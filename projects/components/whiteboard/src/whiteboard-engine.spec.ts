@@ -25,7 +25,6 @@ describe('Whiteboard Konva engine', () => {
   afterEach(() => { engine.destroy(); container.remove(); });
 
   function pointer(type: string, x: number, y: number, options: PointerEventInit = {}): void {
-    engine.stage.draw();
     const bounds = engine.stage.content.getBoundingClientRect();
     engine.stage.content.dispatchEvent(new PointerEvent(type, {
       clientX: bounds.left + x, clientY: bounds.top + y, pointerId: 1,
@@ -61,6 +60,23 @@ describe('Whiteboard Konva engine', () => {
     }
     expect(engine.document.elements.map(element => element.type)).toEqual(['rectangle', 'pencil', 'pencil']);
   });
+  it('starts another stroke over the previous stroke’s selection handles', () => {
+    engine.setTool('pencil');
+    pointer('pointerdown', 300, 240); pointer('pointerup', 380, 260);
+    const transformer = engine.stage.findOne<Konva.Transformer>('Transformer')!;
+    const anchor = transformer.findOne('.bottom-right')!.getAbsolutePosition();
+    engine.stage.draw();
+    pointer('pointerdown', anchor.x, anchor.y); pointer('pointerup', 430, 310);
+    expect(engine.document.elements.map(element => element.type)).toEqual(['rectangle', 'pencil', 'pencil']);
+  });
+  it('saves the final pencil point when a Konva shape stops pointerup propagation', () => {
+    engine.setTool('pencil');
+    const group = engine.stage.findOne<Konva.Group>('#rect')!;
+    group.on('pointerup', event => { event.cancelBubble = true; });
+    pointer('pointerdown', 300, 300); pointer('pointermove', 220, 220); pointer('pointerup', 160, 140);
+    expect(engine.document.elements[1]?.points?.slice(-2)).toEqual([-140, -160]);
+    expect(change).toHaveBeenCalledTimes(1);
+  });
   it('cancels a partially drawn stroke instead of saving it', () => {
     engine.setTool('pencil');
     pointer('pointerdown', 300, 300); pointer('pointermove', 400, 340);
@@ -78,6 +94,14 @@ describe('Whiteboard Konva engine', () => {
     expect(engine.document.elements[1]).toMatchObject({ x: 124, y: 124 });
     engine.deleteSelection(); expect(engine.document.elements).toHaveLength(1);
     engine.undo(); expect(engine.document.elements).toHaveLength(2);
+  });
+  it('selects partially enclosed objects with a backwards marquee at non-default zoom', () => {
+    const line: WhiteboardElement = { ...rectangle, id: 'line', type: 'line', x: 240, y: 90, width: 0, height: 110, points: [0, 0, 0, 110] };
+    const outside = { ...rectangle, id: 'outside', y: 220 };
+    engine.setDocument({ version: 1, elements: [rectangle, line, outside] });
+    engine.setViewport({ x: 20, y: 10, zoom: 2 });
+    pointer('pointerdown', 540, 350); pointer('pointerup', 360, 270);
+    expect(selection).toHaveBeenLastCalledWith([rectangle, line]);
   });
   it.each([{ rotation: 0, zoom: 1 }, { rotation: 30, zoom: 1.5 }])(
     'keeps the rotation stem outside the selection frame at $rotation° and $zoom× zoom',
@@ -275,6 +299,19 @@ describe('Whiteboard Konva engine', () => {
     expect(change).toHaveBeenCalledTimes(1);
     engine.undo();
     expect(engine.document.elements).toEqual([rectangle, line]);
+  });
+  it('erases overlapping objects on the same pass and restores their hit targets after cancellation', () => {
+    const overlapping = [rectangle, { ...rectangle, id: 'second' }, { ...rectangle, id: 'third' }];
+    engine.setDocument({ version: 1, elements: overlapping });
+    engine.setTool('eraser');
+    pointer('pointerdown', 160, 140); pointer('pointercancel', 160, 140);
+    expect(engine.document.elements).toEqual(overlapping);
+    expect(change).not.toHaveBeenCalled();
+    pointer('pointerdown', 160, 140); pointer('pointerup', 160, 140);
+    expect(engine.document.elements).toEqual([]);
+    expect(change).toHaveBeenCalledTimes(1);
+    engine.undo();
+    expect(engine.document.elements).toEqual(overlapping);
   });
   it('shows a temporary screen-space trail while erasing without exporting it', async () => {
     engine.setViewport({ x: 30, y: 40, zoom: 2 });

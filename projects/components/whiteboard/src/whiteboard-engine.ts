@@ -92,8 +92,17 @@ export class WhiteboardEngine {
   private connectorEdit?: { element: WhiteboardElement; handle: ConnectorHandle; start: Point; draft?: WhiteboardElement };
   private pointerId?: number;
   private lastMoveEnd = -Infinity;
+  private readonly pointerListeners = new AbortController();
   toolLocked = true;
   pressureSensitive = false;
+  private readonly preparePointer = (event: PointerEvent) => {
+    if ((event.button !== 0 && event.button !== 1) || this.pointerId !== undefined || this.transformer.isTransforming()) return;
+    // A new gesture can start before Konva's scheduled redraw after an edit or zoom.
+    this.layer.drawHit();
+    this.ui.drawHit();
+  };
+  private readonly movePointer = (event: PointerEvent) => this.pointerMove(event);
+  private readonly finishPointer = (event: PointerEvent) => this.pointerUp(event);
   private readonly cancelPointer = (event: PointerEvent) => {
     if (event.type === 'lostpointercapture' && event.target !== this.stage.content) return;
     if (event.pointerId === this.pointerId) this.cancelGesture();
@@ -119,7 +128,7 @@ export class WhiteboardEngine {
     const rotationStem = new Konva.Shape({
       listening: false, stroke: transformer.borderStroke(), strokeWidth: transformer.borderStrokeWidth(),
       sceneFunc: (context, shape) => {
-        if (!transformer.nodes().length) return;
+        if (!transformer.nodes().length || !transformer.rotateEnabled()) return;
         const [a, b, c, d, x, y] = shape.getAbsoluteTransform().copy().invert()
           .multiply(transformer.getAbsoluteTransform()).getMatrix();
         context.transform(a, b, c, d, x, y);
@@ -132,15 +141,17 @@ export class WhiteboardEngine {
       },
     });
     this.ui.add(this.marquee, rotationStem, transformer, ...Object.values(this.bindingHints), ...Object.values(this.connectorHandles), this.eraserTrail);
-    // Konva translates native pointercancel into pointerup on hit shapes. Cancel first,
-    // including when the pointer is over empty canvas, so interrupted strokes are never saved.
-    this.stage.content.addEventListener('pointercancel', this.cancelPointer, true);
-    this.stage.content.addEventListener('lostpointercapture', this.cancelPointer);
+    // Once captured, a gesture follows native events independently of which Konva node the pointer crosses.
+    const signal = this.pointerListeners.signal;
+    const options = { capture: true, signal };
+    this.stage.content.addEventListener('pointerdown', this.preparePointer, options);
+    this.stage.content.addEventListener('pointermove', this.movePointer, options);
+    this.stage.content.addEventListener('pointerup', this.finishPointer, options);
+    this.stage.content.addEventListener('pointercancel', this.cancelPointer, options);
+    this.stage.content.addEventListener('lostpointercapture', this.cancelPointer, { signal });
     this.transformer.on('transform', () => this.refreshConnections());
     this.transformer.on('transformend', () => this.commitTransforms());
     this.stage.on('pointerdown', (e: Konva.KonvaEventObject<PointerEvent>) => this.pointerDown(e));
-    this.stage.on('pointermove', (e: Konva.KonvaEventObject<PointerEvent>) => this.pointerMove(e.evt));
-    this.stage.on('pointerup', (e: Konva.KonvaEventObject<PointerEvent>) => this.pointerUp(e.evt));
     this.stage.on('wheel', (e: Konva.KonvaEventObject<WheelEvent>) => {
       e.evt.preventDefault();
       const p = this.stage.getPointerPosition();
@@ -335,8 +346,7 @@ export class WhiteboardEngine {
   destroy(): void {
     this.eraserTrailAnimation.stop();
     this.releasePointer();
-    this.stage.content.removeEventListener('pointercancel', this.cancelPointer, true);
-    this.stage.content.removeEventListener('lostpointercapture', this.cancelPointer);
+    this.pointerListeners.abort();
     this.stage.destroy();
   }
 
@@ -464,6 +474,8 @@ export class WhiteboardEngine {
   }
   private updateInteraction(): void {
     const showTransformer = this.canEditCanvas() && this.tool !== 'hand' && this.tool !== 'eraser' && !this.selectedConnector();
+    const transformSelection = this.tool === 'select';
+    this.transformer.setAttrs({ listening: transformSelection, resizeEnabled: transformSelection, rotateEnabled: transformSelection });
     this.transformer.nodes(showTransformer ? [...this.selection].flatMap(id => this.nodes.get(id) ?? []) : []);
     this.updateConnectorHandles();
     this.stage.container().dataset['tool'] = this.pan || this.space || this.readonlyMode ? 'hand' : this.tool;
@@ -610,11 +622,12 @@ export class WhiteboardEngine {
     this.draft = this.createElement(this.tool, point);
     if (['pencil', 'line', 'arrow'].includes(this.tool)) this.draft.points = [0, 0, 0.01, 0.01];
     if (this.tool === 'pencil' && this.pressureSensitive && e.pointerType === 'pen') this.draft.pressures = [e.pressure, e.pressure];
-    this.draftNode = this.createNode(this.draft);
+    this.draftNode = this.createNode(this.draft).listening(false);
     this.layer.add(this.draftNode);
   }
   private pointerMove(event: PointerEvent): void {
     if (event.pointerId !== this.pointerId) return;
+    this.stage.setPointersPositions(event);
     const screen = this.stage.getPointerPosition(), point = this.stage.getRelativePointerPosition();
     if (!screen || !point) return;
     if (this.pan) {
@@ -680,7 +693,7 @@ export class WhiteboardEngine {
       this.draft.height = height;
     }
     this.draftNode?.destroy();
-    this.draftNode = this.createNode(this.draft);
+    this.draftNode = this.createNode(this.draft).listening(false);
     this.layer.add(this.draftNode);
   }
   private moveConnectorHandle(point: Point, event: PointerEvent): void {
@@ -736,11 +749,9 @@ export class WhiteboardEngine {
     if (!this.start) return;
     if (this.tool === 'select') {
       const bounds = this.marquee.getClientRect({ skipStroke: true });
-      if (bounds.width > 3 && bounds.height > 3) {
+      if (Math.max(bounds.width, bounds.height) > 3) {
         for (const [id, node] of this.nodes) {
-          const rect = node.getClientRect({ skipStroke: true });
-          if (rect.x >= bounds.x && rect.y >= bounds.y &&
-              rect.x + rect.width <= bounds.x + bounds.width && rect.y + rect.height <= bounds.y + bounds.height) {
+          if (node.isVisible() && Konva.Util.haveIntersection(bounds, node.getClientRect())) {
             this.selection.add(id);
           }
         }
@@ -790,11 +801,16 @@ export class WhiteboardEngine {
     const x = point.x - start.x, y = point.y - start.y;
     const steps = Math.max(1, Math.ceil(Math.hypot(x, y) / 2));
     for (let i = 1; i <= steps; i++) {
-      const hit = this.layer.getIntersection({ x: start.x + x * i / steps, y: start.y + y * i / steps });
-      const element = hit && this.elementFromNode(hit);
-      if (!element || this.erased.has(element.id)) continue;
-      this.erased.add(element.id);
-      this.nodes.get(element.id)?.opacity(0.15);
+      const sample = { x: start.x + x * i / steps, y: start.y + y * i / steps };
+      for (let hit = this.layer.getIntersection(sample); hit; hit = this.layer.getIntersection(sample)) {
+        const element = this.elementFromNode(hit);
+        const node = element && this.nodes.get(element.id);
+        if (!element || !node || this.erased.has(element.id)) break;
+        this.erased.add(element.id);
+        node.opacity(0.15).listening(false);
+        // Make objects underneath available to the same eraser pass.
+        this.layer.drawHit();
+      }
     }
   }
   private drawEraserTrail(): void {
@@ -847,10 +863,11 @@ export class WhiteboardEngine {
     for (const end of connectorEnds) this.showBindingHint(end);
     this.draft = undefined; this.draftNode?.destroy(); this.draftNode = undefined; this.marquee.hide();
     this.lastErasePoint = undefined;
-    if (this.erased.size) {
-      this.erased.clear();
-      for (const e of this.document.elements) this.nodes.get(e.id)?.opacity(e.opacity);
+    for (const id of this.erased) {
+      const element = this.elements.get(id);
+      if (element) this.nodes.get(id)?.opacity(element.opacity).listening(true);
     }
+    this.erased.clear();
     this.updateInteraction();
   }
   private commitTransforms(): void {
