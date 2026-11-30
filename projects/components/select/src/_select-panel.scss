@@ -25,7 +25,9 @@
   &:not(:has(.ngs-select-body)) {
     max-height: var(--ngs-select-panel-max-height, var(--ngs-dropdown-max-height, 256px));
   }
+}
 
+@mixin panel-content {
   .ngs-select-header,
   .ngs-select-footer {
     display: block;

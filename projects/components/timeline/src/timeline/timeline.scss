@@ -12,7 +12,7 @@
   --ngs-timeline-item-no-timestamp-offset-start: -0.5rem;
   --ngs-timeline-timestamp-font-size: var(--ngs-font-size-xs);
   --ngs-timeline-timestamp-width: --spacing(12);
-  --ngs-timeline-timestamp-color: var(--ngs-color-neutral-500);
+  --ngs-timeline-timestamp-color: var(--ngs-color-on-surface-variant);
   --ngs-timeline-timestamp-padding: 1px 0 0 0;
   --ngs-timeline-item-content-padding: 0 0 --spacing(6) 0;
   --ngs-timeline-title-font-size: var(--ngs-font-size-sm);
@@ -20,14 +20,14 @@
   --ngs-timeline-title-font-weight: 500;
   --ngs-timeline-item-attributes-padding: --spacing(1) 0 0 0;
   --ngs-timeline-item-description-font-size: var(--ngs-font-size-sm);
-  --ngs-timeline-item-description-color: var(--ngs-color-neutral-500);
+  --ngs-timeline-item-description-color: var(--ngs-color-on-surface-variant);
   --ngs-timeline-item-subtitle-font-size: var(--ngs-font-size-sm);
   --ngs-timeline-item-subtitle-color: var(--ngs-color-neutral-500);
-  --ngs-timeline-item-line-bg: var(--ngs-color-muted);
+  --ngs-timeline-item-line-bg: var(--ngs-color-outline);
   --ngs-timeline-item-content-gap: --spacing(1);
   --ngs-timeline-indicator-shape-size: --spacing(3);
   --ngs-timeline-indicator-bg: transparent;
-  --ngs-timeline-indicator-border: 2px solid var(--ngs-color-muted);
+  --ngs-timeline-indicator-border: 2px solid var(--ngs-color-outline);
   --ngs-timeline-indicator-offset: 6px;
   --ngs-timeline-indicator-line-offset: 16px;
 

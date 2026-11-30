@@ -1,34 +1,28 @@
 @reference 'tailwindcss';
 
-:host {
+.list {
+  @apply ps-4 flex flex-col gap-2 outline-none;
+
   .list {
-    @apply ps-4 flex flex-col gap-2 outline-none;
-
-    .list {
-      @apply mt-2 ps-4;
-    }
+    @apply mt-2 ps-4;
   }
+}
 
-  &.list-ordered {
-    .list {
-      list-style-type: decimal;
-    }
-  }
+:host.list-ordered .list {
+  list-style-type: decimal;
+}
 
-  &.list-bullet {
-    .list {
-      list-style-type: disc;
-    }
-  }
+:host.list-bullet .list {
+  list-style-type: disc;
+}
 
-  .list-item-content {
-    @apply outline-none;
+.list-item-content {
+  @apply outline-none;
 
-    &:empty {
-      &:before {
-        content: attr(data-empty-placeholder);
-        color: var(--ngs-content-editor-placeholder-color, var(--ngs-color-on-surface-variant));
-      }
+  &:empty {
+    &:before {
+      content: attr(data-empty-placeholder);
+      color: var(--ngs-content-editor-placeholder-color, var(--ngs-color-on-surface-variant));
     }
   }
 }

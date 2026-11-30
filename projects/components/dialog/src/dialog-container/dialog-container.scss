@@ -30,16 +30,16 @@
   &.ngs-dialog-container-exit {
     opacity: 0;
   }
+}
 
-  .close {
-    &:empty {
-      display: none;
-    }
-
-    width: max-content !important;
-    height: max-content !important;
-    position: absolute;
-    right: --spacing(2);
-    top: --spacing(2);
+.close {
+  &:empty {
+    display: none;
   }
+
+  width: max-content !important;
+  height: max-content !important;
+  position: absolute;
+  right: --spacing(2);
+  top: --spacing(2);
 }

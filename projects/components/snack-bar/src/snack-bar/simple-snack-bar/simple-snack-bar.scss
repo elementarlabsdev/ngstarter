@@ -9,20 +9,22 @@
   border-radius: theme(--radius-xl);
   padding: 0 --spacing(3);
   background: var(--ngs-color-neutral-950);
+}
 
-  .simple-snack-bar-message {
-    padding: 14px 0;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    overflow: hidden;
-    flex: 1 1 auto;
-  }
+.simple-snack-bar-message {
+  padding: 14px 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  flex: 1 1 auto;
+}
 
-  .simple-snack-bar-action {
-    flex: 0 0 auto;
-    margin-left: 8px;
-  }
+.simple-snack-bar-action {
+  flex: 0 0 auto;
+  margin-left: 8px;
+}
 
+:host {
   &:has(.simple-snack-bar-action) {
     padding-inline-end: --spacing(1);
   }

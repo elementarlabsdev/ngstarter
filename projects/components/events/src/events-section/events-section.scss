@@ -10,18 +10,18 @@
   display: flex;
   flex-direction: column;
   gap: var(--ngs-events-section-gap);
+}
 
-  .label {
-    color: var(--ngs-events-section-label-color);
-    font-size: var(--ngs-events-section-label-font-size);
-    font-weight: var(--ngs-events-section-label-font-weight);
-    line-height: 1.35;
-    margin: 0;
-  }
+.label {
+  color: var(--ngs-events-section-label-color);
+  font-size: var(--ngs-events-section-label-font-size);
+  font-weight: var(--ngs-events-section-label-font-weight);
+  line-height: 1.35;
+  margin: 0;
+}
 
-  .items {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ngs-events-section-item-gap);
-  }
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ngs-events-section-item-gap);
 }

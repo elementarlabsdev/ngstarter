@@ -5,7 +5,7 @@
       <dd>
         <div class="emoji-container">
           @for (emoji of group.emoji; track emoji) {
-            <button class="button"
+            <button class="button flex h-9 min-w-0 cursor-pointer items-center justify-center rounded-lg text-2xl"
                     (click)="select(emoji)"
                     (mouseover)="hoverEmoji(emoji)">
               {{ emoji.emoji }}
@@ -28,7 +28,7 @@
     <ngs-skeleton class="h-3 skeleton-heading my-2"/>
     <div class="skeleton-list">
       @for (block of _skeletonEmoji(); track block) {
-        <ngs-skeleton class="size-8 rounded-sm"/>
+        <ngs-skeleton class="h-8 w-full max-w-8 rounded-sm"/>
       }
     </div>
   </div>

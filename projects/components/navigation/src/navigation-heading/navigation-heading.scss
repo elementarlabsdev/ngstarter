@@ -19,9 +19,9 @@
   &:first-child {
     margin-top: 0;
   }
+}
 
-  .content {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+.content {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

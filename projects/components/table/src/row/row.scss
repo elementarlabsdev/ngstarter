@@ -10,13 +10,14 @@
   margin-top: 0;
   background: var(--ngs-data-view-row-bg, var(--ngs-table-row-bg));
   min-height: var(--ngs-table-row-height);
+}
 
-  &:last-child {
-    ::ng-deep .ngs-footer-cell, ::ng-deep td {
-      border-bottom: none;
-    }
-  }
+:host:last-child ::ng-deep .ngs-footer-cell,
+:host:last-child ::ng-deep td {
+  border-bottom: none;
+}
 
+:host {
   :host-context(.highlight-header, .sticky-header, .ngs-table-sticky-header) &:first-of-type {
     border-top: none !important;
   }

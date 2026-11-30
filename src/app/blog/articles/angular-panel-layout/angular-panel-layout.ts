@@ -181,15 +181,15 @@ import { Toolbar, ToolbarSpacer, ToolbarTitle } from '@ngstarter-ui/components/t
 :host {
   display: block;
   height: 100%;
+}
 
-  ngs-layout {
-    height: 100%;
-  }
+ngs-layout {
+  height: 100%;
+}
 
-  .workspace-note {
-    color: var(--ngs-color-on-surface-variant);
-    font-size: 0.875rem;
-    line-height: 1.6;
-  }
+.workspace-note {
+  color: var(--ngs-color-on-surface-variant);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }`;
 }

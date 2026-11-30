@@ -3,16 +3,14 @@
 :host {
   display: block;
   padding: 0 --spacing(2);
-
-  .divider {
-    width: 1px;
-    height: --spacing(6);
-    background: var(--ngs-color-neutral-300);
-  }
 }
 
-:host-context(html.dark) {
-  .divider {
-    background: var(--ngs-color-neutral-500);
-  }
+.divider {
+  width: 1px;
+  height: --spacing(6);
+  background: var(--ngs-color-neutral-300);
+}
+
+:host-context(html.dark) .divider {
+  background: var(--ngs-color-neutral-500);
 }

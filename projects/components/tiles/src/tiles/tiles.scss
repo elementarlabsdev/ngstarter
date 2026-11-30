@@ -19,21 +19,21 @@
     --ngs-tiles-columns: 1 !important;
     grid-template-columns: 1fr !important;
   }
+}
 
-  &._dragged ngs-tile {
-    pointer-events: auto;
+:host._dragged ngs-tile {
+  pointer-events: auto;
 
-    &._dragged {
-      pointer-events: none;
-    }
+  &._dragged {
+    pointer-events: none;
+  }
 
-    & > .t-wrapper {
-      pointer-events: none;
-      will-change: transform;
-    }
+  & > .t-wrapper {
+    pointer-events: none;
+    will-change: transform;
+  }
 
-    & > * {
-      pointer-events: none;
-    }
+  & > * {
+    pointer-events: none;
   }
 }

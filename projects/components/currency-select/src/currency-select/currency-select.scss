@@ -2,14 +2,14 @@
 
 :host {
   display: block;
+}
 
-  .placeholder-text {
-    color: var(--ngs-select-placeholder-color, var(--ngs-field-label-color));
-  }
+.placeholder-text {
+  color: var(--ngs-select-placeholder-color, var(--ngs-field-label-color));
+}
 
-  .select-loading {
-    padding: --spacing(2) --spacing(4);
-    color: var(--ngs-color-on-surface-variant);
-    font-size: var(--ngs-font-size-sm);
-  }
+.select-loading {
+  padding: --spacing(2) --spacing(4);
+  color: var(--ngs-color-on-surface-variant);
+  font-size: var(--ngs-font-size-sm);
 }

@@ -8,12 +8,12 @@
   padding: var(--ngs-card-padding, --spacing(3));
   gap: --spacing(3);
   flex: none;
+}
 
-  .aside {
-    &:empty {
-      display: none;
-    }
-
-    flex: none;
+.aside {
+  &:empty {
+    display: none;
   }
+
+  flex: none;
 }

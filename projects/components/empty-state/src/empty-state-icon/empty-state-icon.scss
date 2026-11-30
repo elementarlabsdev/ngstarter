@@ -10,10 +10,10 @@
   background: var(--ngs-color-surface-container);
   border-radius: calc(infinity * 1px);
   margin-bottom: --spacing(6);
+}
 
-  ::ng-deep {
-    ngs-icon {
-      --ngs-icon-size: --spacing(20);
-    }
+:host ::ng-deep {
+  ngs-icon {
+    --ngs-icon-size: --spacing(20);
   }
 }

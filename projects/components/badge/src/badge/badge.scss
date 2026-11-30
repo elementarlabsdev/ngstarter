@@ -37,25 +37,27 @@
   transition: transform 200ms ease-in-out;
   pointer-events: none;
   z-index: 1;
+}
 
-  :host-context(.ngs-badge-small) & {
-    --_ngs-badge-current-size: var(--ngs-badge-small-size, 6px);
-    min-width: var(--_ngs-badge-current-size);
-    height: var(--_ngs-badge-current-size);
-    line-height: var(--_ngs-badge-current-size);
-    font-size: 0;
-    color: transparent;
-    padding: 0;
+:host-context(.ngs-badge-small) :host {
+  --_ngs-badge-current-size: var(--ngs-badge-small-size, 6px);
+  min-width: var(--_ngs-badge-current-size);
+  height: var(--_ngs-badge-current-size);
+  line-height: var(--_ngs-badge-current-size);
+  font-size: 0;
+  color: transparent;
+  padding: 0;
 
-    &::after {
-      content: none;
-    }
-
-    * {
-      display: none;
-    }
+  &::after {
+    content: none;
   }
+}
 
+:host-context(.ngs-badge-small) :host * {
+  display: none;
+}
+
+:host {
   :host-context(.ngs-badge-large) & {
     --_ngs-badge-current-size: var(--ngs-badge-large-size, 18px);
     min-width: var(--_ngs-badge-current-size);

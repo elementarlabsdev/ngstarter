@@ -169,6 +169,18 @@ afterEach(() => {
 });
 
 describe('Datepicker', () => {
+  it('opens the calendar when a legacy control holds a time string', async () => {
+    const fixture = await createHost(DatepickerHost);
+    (fixture.componentInstance.date as FormControl<unknown>).setValue('09:00');
+    await fixture.whenStable();
+
+    openPicker(fixture);
+    clickDay(fixture, 15);
+
+    expectDate(fixture.componentInstance.date.value, 2026, 4, 15);
+    expect(overlayContent()).toBeNull();
+  });
+
   it('closes the old calendar and opens the newly bound calendar after switching', async () => {
     const fixture = await createHost(SwitchingDatepickerHost);
     openPicker(fixture);

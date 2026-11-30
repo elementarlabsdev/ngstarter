@@ -9,65 +9,61 @@
   cursor: pointer;
   text-decoration: none;
   align-items: center;
+}
 
-  .icon {
-    line-height: 11px;
+:host .icon {
+  line-height: 11px;
 
-    ::ng-deep {
-      .ngs-breadcrumb-item-icon {
-        font-size: 22px;
-        width: 22px;
-        height: 22px;
-        flex: none;
-      }
+  ::ng-deep {
+    .ngs-breadcrumb-item-icon {
+      font-size: 22px;
+      width: 22px;
+      height: 22px;
+      flex: none;
     }
   }
+}
 
-  .icon {
-    &:empty {
-      display: none;
-    }
+.icon {
+  &:empty {
+    display: none;
   }
+}
 
-  .content {
-    &:has(.name:empty) {
-      display: none;
-    }
+.content {
+  &:has(.name:empty) {
+    display: none;
   }
+}
 
-  &:not(:last-child):hover {
-    .icon {
-      color: var(--ngs-breadcrumbs-item-hover-color);
-    }
+:host:not(:last-child):hover .icon {
+  color: var(--ngs-breadcrumbs-item-hover-color);
+}
 
-    .name {
-      color: var(--ngs-breadcrumbs-item-hover-color);
-      text-decoration: underline;
-      text-underline-offset: var(--underline-offset-1);
-    }
-  }
+:host:not(:last-child):hover .name {
+  color: var(--ngs-breadcrumbs-item-hover-color);
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset-1);
+}
 
+:host {
   &:last-child {
     cursor: auto;
     color: var(--ngs-breadcrumbs-active-item-color);
   }
 }
 
-:host-context(.ngs-breadcrumbs.last-item-as-link) {
-  &:last-child {
-    color: var(--ngs-breadcrumbs-item-color);
-    cursor: pointer;
+:host-context(.ngs-breadcrumbs.last-item-as-link):last-child {
+  color: var(--ngs-breadcrumbs-item-color);
+  cursor: pointer;
+}
 
-    &:hover {
-      .icon {
-        color: var(--ngs-breadcrumbs-item-hover-color);
-      }
+:host-context(.ngs-breadcrumbs.last-item-as-link):last-child:hover .icon {
+  color: var(--ngs-breadcrumbs-item-hover-color);
+}
 
-      .name {
-        color: var(--ngs-breadcrumbs-item-hover-color);
-        text-decoration: underline;
-        text-underline-offset: var(--underline-offset-1);
-      }
-    }
-  }
+:host-context(.ngs-breadcrumbs.last-item-as-link):last-child:hover .name {
+  color: var(--ngs-breadcrumbs-item-hover-color);
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset-1);
 }

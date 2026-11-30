@@ -330,18 +330,10 @@ export class TimepickerInput<D = any> implements FormValueControl<D | string | n
   }
 
   getConnectedOverlayOrigin(): ElementRef {
-    if (this._formField) {
-      return this._formField.wrapper();
-    }
-
-    return this._elementRef;
+    return this._formField?.container() ?? this._elementRef;
   }
 
   getOverlayWidth(): string | number {
-    if (this._formField) {
-      return this._formField.wrapper().nativeElement.getBoundingClientRect().width;
-    }
-
-    return 'auto';
+    return this._formField?.container().nativeElement.getBoundingClientRect().width ?? 'auto';
   }
 }

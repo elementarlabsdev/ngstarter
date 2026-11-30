@@ -3,29 +3,27 @@
 :host {
   display: block;
   margin: --spacing(2) 0;
-
-  .content {
-    outline: none;
-    border-inline-start: --spacing(1) solid var(--ngs-color-border);
-    padding: --spacing(2) --spacing(3);
-    margin-bottom: --spacing(2);
-  }
-
-  .caption {
-    outline: none;
-    font-size: var(--ngs-font-size-sm);
-    color: var(--ngs-content-editor-muted-color, var(--ngs-color-on-surface-variant));
-  }
 }
 
-:host-context {
-  .content,
-  .caption {
-    &:empty {
-      &:before {
-        content: attr(data-empty-placeholder);
-        color: var(--ngs-content-editor-placeholder-color, var(--ngs-color-on-surface-variant));
-      }
+.content {
+  outline: none;
+  border-inline-start: --spacing(1) solid var(--ngs-color-border);
+  padding: --spacing(2) --spacing(3);
+  margin-bottom: --spacing(2);
+}
+
+.caption {
+  outline: none;
+  font-size: var(--ngs-font-size-sm);
+  color: var(--ngs-content-editor-muted-color, var(--ngs-color-on-surface-variant));
+}
+
+:host-context .content,
+:host-context .caption {
+  &:empty {
+    &:before {
+      content: attr(data-empty-placeholder);
+      color: var(--ngs-content-editor-placeholder-color, var(--ngs-color-on-surface-variant));
     }
   }
 }

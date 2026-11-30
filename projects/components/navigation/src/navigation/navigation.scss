@@ -68,16 +68,16 @@
   flex-direction: column;
   gap: var(--ngs-navigation-items-gap);
   background: var(--ngs-navigation-bg);
+}
 
-  ::ng-deep {
-    .ngs-navigation-group-toggle-icon {
-      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
-      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-      transition-duration: 150ms;
-    }
+:host ::ng-deep {
+  .ngs-navigation-group-toggle-icon {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
 
-    & > * + .ngs-navigation-heading {
-      margin-top: var(--ngs-navigation-heading-after-margin);
-    }
+  & > * + .ngs-navigation-heading {
+    margin-top: var(--ngs-navigation-heading-after-margin);
   }
 }

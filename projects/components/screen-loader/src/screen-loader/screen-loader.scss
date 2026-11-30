@@ -17,15 +17,15 @@
     z-index: 9999;
     opacity: 1;
   }
+}
 
-  .message {
-    max-width: 600px;
-    line-height: var(--leading-snug);
-    text-align: center;
-  }
+.message {
+  max-width: 600px;
+  line-height: var(--leading-snug);
+  text-align: center;
+}
 
-  .progress-bar {
-    width: --spacing(64);
-    margin-top: --spacing(5);
-  }
+.progress-bar {
+  width: --spacing(64);
+  margin-top: --spacing(5);
 }

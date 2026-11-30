@@ -18,20 +18,20 @@
     color: var(--ngs-command-bar-command-hover-color);
     background: var(--ngs-command-bar-command-hover-bg);
   }
+}
 
-  .shortcut {
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--ngs-command-bar-command-shortcut-bg);
-    border-radius: var(--ngs-command-bar-command-shortcut-border-radius);
-    font-size: var(--ngs-command-bar-command-shortcut-font-size);
-    color: var(--ngs-command-bar-command-shortcut-color);
-    padding: var(--ngs-command-bar-command-shortcut-padding);
-    border: var(--ngs-command-bar-command-shortcut-border);
-    flex: none;
-    width: var(--ngs-command-bar-command-shortcut-size);
-    height: var(--ngs-command-bar-command-shortcut-size);
-  }
+.shortcut {
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ngs-command-bar-command-shortcut-bg);
+  border-radius: var(--ngs-command-bar-command-shortcut-border-radius);
+  font-size: var(--ngs-command-bar-command-shortcut-font-size);
+  color: var(--ngs-command-bar-command-shortcut-color);
+  padding: var(--ngs-command-bar-command-shortcut-padding);
+  border: var(--ngs-command-bar-command-shortcut-border);
+  flex: none;
+  width: var(--ngs-command-bar-command-shortcut-size);
+  height: var(--ngs-command-bar-command-shortcut-size);
 }

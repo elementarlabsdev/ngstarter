@@ -20,6 +20,7 @@ import { DatepickerActions } from './datepicker-actions';
 import { DatepickerPreset } from '../core/datetime/datepicker-preset';
 import type { DatepickerInput } from '../datepicker-input/datepicker-input';
 import { DateRange } from '../core/datetime/date-range';
+import { DateAdapter } from '../core/datetime/date-adapter';
 import { DATEPICKER_ACTION_TARGET } from '../datepicker-action-target';
 
 @Component({
@@ -41,6 +42,7 @@ import { DATEPICKER_ACTION_TARGET } from '../datepicker-action-target';
 export class Datepicker<D> implements OnDestroy {
   private _overlay = inject(Overlay);
   private _viewContainerRef = inject(ViewContainerRef);
+  private readonly _dateAdapter = inject<DateAdapter<D>>(DateAdapter);
 
   readonly _portalTemplate = viewChild.required<TemplateRef<any>>('portal');
   readonly actions = contentChild(DatepickerActions);
@@ -72,7 +74,8 @@ export class Datepicker<D> implements OnDestroy {
 
   open() {
     if (this._overlayRef || !this._datepickerInput || !this._datepickerInput.canSelectDate()) return;
-    this._selected.set(this._datepickerInput.value());
+    const value = this._datepickerInput.value();
+    this._selected.set(this._dateAdapter.isDateInstance(value) && this._dateAdapter.isValid(value) ? value : null);
 
     const strategy = this._overlay
       .position()

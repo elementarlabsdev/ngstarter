@@ -38,24 +38,11 @@ describe('Slider Integration Tests', () => {
     slider = (fixture.debugElement.children[0].componentInstance) as Slider;
   });
 
-  it('should calculate percentage correctly', () => {
-    const wrapper = fixture.nativeElement.querySelector('.ngs-slider-wrapper');
-    vi.spyOn(wrapper, 'getBoundingClientRect').mockReturnValue({
-      left: 0,
-      width: 100,
-      top: 0,
-      height: 10,
-      bottom: 10,
-      right: 100,
-      x: 0,
-      y: 0,
-      toJSON: () => {
-      }
-    } as DOMRect);
+  it('calculates pointer position from the visible track', () => {
+    const track = fixture.nativeElement.querySelector('.ngs-slider-track');
+    vi.spyOn(track, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 0, 100, 4));
 
-    const event = {clientX: 25} as MouseEvent;
-    const percentage = (slider as any)._calculatePercentage(event);
-    expect(percentage).toBe(0.25);
+    expect((slider as any)._calculatePercentage(35)).toBe(0.25);
   });
 
   it('should calculate value from percentage', () => {
@@ -80,6 +67,38 @@ describe('Slider Integration Tests', () => {
 
     const valueHigh = (slider as any)._calculateValueFromPercentage(1.1);
     expect(valueHigh).toBe(90);
+  });
+
+  it('prevents the native range drag and focuses the thumb', async () => {
+    const thumb = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    const event = new MouseEvent('mousedown', { button: 0, bubbles: true, cancelable: true });
+
+    thumb.dispatchEvent(event);
+    thumb.ownerDocument.dispatchEvent(new MouseEvent('mouseup'));
+    await fixture.whenStable();
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(thumb.ownerDocument.activeElement).toBe(thumb);
+  });
+
+  it('preserves the value on grab and the pointer offset during a drag', async () => {
+    const track = fixture.nativeElement.querySelector('.ngs-slider-track');
+    const knob = fixture.nativeElement.querySelector('.ngs-slider-thumb-knob');
+    const thumb = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    const sliderThumb = slider._allThumbs()[0];
+    vi.spyOn(track, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 8, 100, 4));
+    vi.spyOn(knob, 'getBoundingClientRect').mockReturnValue(new DOMRect(50, 0, 20, 20));
+
+    thumb.dispatchEvent(new MouseEvent('mousedown', {
+      button: 0, bubbles: true, cancelable: true, clientX: 65, clientY: 10,
+    }));
+    await fixture.whenStable();
+    expect(sliderThumb.renderedValue).toBe(50);
+
+    thumb.ownerDocument.dispatchEvent(new MouseEvent('mousemove', { clientX: 85, clientY: 10 }));
+    thumb.ownerDocument.dispatchEvent(new MouseEvent('mouseup'));
+    await fixture.whenStable();
+    expect(sliderThumb.renderedValue).toBe(70);
   });
 });
 

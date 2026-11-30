@@ -12,7 +12,9 @@ import {
   input,
   numberAttribute,
   PLATFORM_ID,
-  signal
+  signal,
+  viewChild,
+  viewChildren
 } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -40,6 +42,9 @@ export class Slider {
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _document = inject(DOCUMENT);
   private readonly _platformId = inject(PLATFORM_ID);
+  private readonly _track = viewChild.required<ElementRef<HTMLElement>>('track');
+  private readonly _thumbKnobs = viewChildren<ElementRef<HTMLElement>>('thumbKnob');
+  private _dragOffset = 0;
 
   disabled = input(false, { transform: booleanAttribute });
   discrete = input(false, { transform: booleanAttribute });
@@ -134,9 +139,8 @@ export class Slider {
       .pipe(
         filter(() => !this.disabled()),
         tap((event) => {
-          if (event instanceof TouchEvent) {
-            event.preventDefault();
-          }
+          // The slider handles dragging itself. Suppress the native range drag to avoid competing updates.
+          event.preventDefault();
           this._isDragging.set(true);
           this._onPointerDown(event);
           this._cdr.markForCheck();
@@ -144,7 +148,7 @@ export class Slider {
         switchMap(() =>
           pointerMove$.pipe(
             tap((event) => {
-              if (event instanceof TouchEvent) {
+              if ('touches' in event) {
                 event.preventDefault();
               }
             }),
@@ -223,14 +227,26 @@ export class Slider {
       return;
     }
 
-    const percentage = this._calculatePercentage(event);
+    const point = 'touches' in event ? event.touches[0] : event;
+    const percentage = this._calculatePercentage(point.clientX);
     const closestThumb = this._findClosestThumb(percentage);
 
     if (closestThumb) {
       this._activeThumb.set(closestThumb);
 
-      const value = this._calculateValueFromPercentage(percentage);
-      closestThumb._updateValueFromUser(value);
+      const index = this._allThumbs().indexOf(closestThumb);
+      const knob = this._thumbKnobs()[index]?.nativeElement.getBoundingClientRect();
+      const grabbedThumb = knob &&
+        point.clientX >= knob.left && point.clientX <= knob.right &&
+        point.clientY >= knob.top && point.clientY <= knob.bottom;
+
+      if (grabbedThumb) {
+        this._dragOffset = point.clientX - (knob.left + knob.width / 2);
+      } else {
+        this._dragOffset = 0;
+        closestThumb._updateValueFromUser(this._calculateValueFromPercentage(percentage));
+      }
+
       closestThumb.focus();
       this._cdr.markForCheck();
     }
@@ -241,9 +257,10 @@ export class Slider {
       return;
     }
 
-    const percentage = this._calculatePercentage(event);
     const isDragging = this._isDragging();
     const activeThumb = this._activeThumb();
+    const point = 'touches' in event ? event.touches[0] : event;
+    const percentage = this._calculatePercentage(point.clientX - (isDragging ? this._dragOffset : 0));
 
     if (isDragging && activeThumb) {
       const value = this._calculateValueFromPercentage(percentage);
@@ -259,14 +276,9 @@ export class Slider {
     }
   }
 
-  private _calculatePercentage(event: MouseEvent | TouchEvent): number {
-    const sliderElement = this.elementRef.nativeElement as HTMLElement;
-    const wrapper = sliderElement.querySelector('.ngs-slider-wrapper') as HTMLElement;
-    const rect = (wrapper || sliderElement).getBoundingClientRect();
-    const clientX = 'touches' in event ? event.touches[0].clientX : (event as MouseEvent).clientX;
-
-    let position = (clientX - rect.left) / rect.width;
-    position = Math.max(0, Math.min(1, position));
+  private _calculatePercentage(clientX: number): number {
+    const track = this._track().nativeElement.getBoundingClientRect();
+    const position = Math.max(0, Math.min(1, (clientX - track.left) / track.width));
 
     return this._isRtl ? 1 - position : position;
   }

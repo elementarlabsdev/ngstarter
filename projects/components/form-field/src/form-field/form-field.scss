@@ -27,303 +27,245 @@
 
   display: block;
   width: var(--ngs-form-field-width, 100%);
+}
 
-  &.ngs-form-field-disabled {
-    cursor: default;
+:host.ngs-form-field-disabled {
+  cursor: default;
+}
 
-    .ngs-form-field-container {
-      background: var(--ngs-state-disabled-bg);
-      border-color: var(--ngs-state-disabled-border);
-    }
+:host.ngs-form-field-disabled .ngs-form-field-container {
+  background: var(--ngs-state-disabled-bg);
+  border-color: var(--ngs-state-disabled-border);
+}
 
-    .ngs-form-field-label {
-      color: var(--ngs-state-disabled-color);
-    }
+:host.ngs-form-field-disabled .ngs-form-field-label {
+  color: var(--ngs-state-disabled-color);
+}
 
-    ::ng-deep {
-      input {
-        color: var(--ngs-state-disabled-color);
-      }
-    }
+:host.ngs-form-field-disabled ::ng-deep {
+  input {
+    color: var(--ngs-state-disabled-color);
   }
+}
 
-  &.ngs-form-field-focused {
-    .ngs-form-field-container {
-      border-color: var(--ngs-field-border-focus-color);
-      box-shadow: 0 0 0 1px var(--ngs-field-border-focus-color);
-    }
+:host.ngs-form-field-focused .ngs-form-field-container {
+  border-color: var(--ngs-field-border-focus-color);
+  box-shadow: 0 0 0 1px var(--ngs-field-border-focus-color);
+}
 
-    .ngs-form-field-label {
-      color: var(--ngs-form-field-color);
-    }
+:host.ngs-form-field-focused .ngs-form-field-label {
+  color: var(--ngs-form-field-color);
+}
+
+:host.ngs-form-field-invalid .ngs-form-field-container {
+  border-color: var(--ngs-form-field-error-color);
+}
+
+:host.ngs-form-field-invalid.ngs-form-field-focused .ngs-form-field-container {
+  box-shadow: 0 0 0 1px var(--ngs-form-field-error-color);
+}
+
+:host.ngs-form-field-invalid .ngs-form-field-label {
+  color: var(--ngs-form-field-error-color);
+}
+
+.ngs-form-field-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: var(--ngs-form-field-container-min-height);
+}
+
+.ngs-form-field-container {
+  position: relative;
+  box-sizing: border-box;
+  border: var(--ngs-form-field-border-width) solid var(--ngs-form-field-border-color);
+  border-radius: var(--ngs-form-field-border-radius);
+  background: var(--ngs-form-field-bg);
+  padding: 0 var(--ngs-form-field-padding-x);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  height: var(--ngs-form-field-container-min-height);
+  min-height: var(--ngs-form-field-container-min-height);
+  display: flex;
+  align-items: center;
+}
+
+:host.ngs-form-field-has-icon-prefix .ngs-form-field-container {
+  padding-left: var(--ngs-form-field-icon-affix-padding-x);
+}
+
+:host.ngs-form-field-has-icon-button-prefix .ngs-form-field-container {
+  padding-left: var(--ngs-form-field-icon-button-affix-padding-x);
+}
+
+:host.ngs-form-field-has-icon-suffix .ngs-form-field-container {
+  padding-right: var(--ngs-form-field-icon-affix-padding-x);
+}
+
+:host.ngs-form-field-has-icon-button-suffix .ngs-form-field-container {
+  padding-right: var(--ngs-form-field-icon-button-affix-padding-x);
+}
+
+.ngs-form-field-infix {
+  box-sizing: border-box;
+  flex: 1;
+  position: relative;
+  padding: var(--ngs-form-field-infix-padding-top) 0 var(--ngs-form-field-infix-padding-bottom) 0;
+  min-width: 0;
+  height: 100%;
+  min-height: var(--ngs-form-field-container-min-height);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+:host.ngs-form-field-multiline .ngs-form-field-wrapper {
+  height: auto;
+  min-height: var(--ngs-form-field-container-min-height);
+}
+
+:host.ngs-form-field-multiline .ngs-form-field-container {
+  height: auto;
+  min-height: var(--ngs-form-field-container-min-height);
+  align-items: stretch;
+}
+
+:host.ngs-form-field-multiline .ngs-form-field-infix {
+  height: auto;
+  min-height: calc(var(--ngs-form-field-container-min-height) - 2px);
+  overflow: visible;
+}
+
+:host.ngs-form-field-multiline ::ng-deep textarea.ngs-input {
+  min-height: var(--ngs-form-field-input-height);
+  resize: vertical;
+
+  &.ngs-textarea-autosize {
+    translate: 0 var(--ngs-textarea-autosize-content-offset);
   }
+}
 
-  &.ngs-form-field-invalid {
-    .ngs-form-field-container {
-      border-color: var(--ngs-form-field-error-color);
-    }
+:host:not(.ngs-form-field-has-label) .ngs-form-field-infix,
+:host:not(.ngs-form-field-has-label) .ngs-form-field-affix {
+  box-sizing: border-box;
+  padding: var(--ngs-form-field-no-label-padding-y) 0;
+}
 
-    &.ngs-form-field-focused {
-      .ngs-form-field-container {
-        box-shadow: 0 0 0 1px var(--ngs-form-field-error-color);
-      }
-    }
+:host:not(.ngs-form-field-has-label) .ngs-form-field-affix {
+  height: 100%;
+}
 
-    .ngs-form-field-label {
-      color: var(--ngs-form-field-error-color);
-    }
-  }
+:host:not(.ngs-form-field-has-label) .ngs-form-field-infix {
+  display: flex;
+  justify-content: center;
+}
 
-  .ngs-form-field-wrapper {
-    display: flex;
-    flex-direction: column;
-    height: var(--ngs-form-field-container-min-height);
-  }
+.ngs-form-field-label {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  top: calc(var(--ngs-form-field-container-min-height) / 2);
+  transform-origin: left top;
+  font-size: var(--ngs-field-font-size);
+  color: var(--ngs-form-field-label-color);
+  transition: transform 0.2s ease, font-size 0.2s ease, color 0.2s ease, top 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
 
-  .ngs-form-field-container {
-    position: relative;
-    box-sizing: border-box;
-    border: var(--ngs-form-field-border-width) solid var(--ngs-form-field-border-color);
-    border-radius: var(--ngs-form-field-border-radius);
-    background: var(--ngs-form-field-bg);
-    padding: 0 var(--ngs-form-field-padding-x);
-    transition: border-color 0.2s, box-shadow 0.2s;
-    height: var(--ngs-form-field-container-min-height);
-    min-height: var(--ngs-form-field-container-min-height);
-    display: flex;
-    align-items: center;
-  }
+.ngs-form-field-required-marker {
+  color: var(--ngs-form-field-error-color);
+}
 
-  &.ngs-form-field-has-icon-prefix .ngs-form-field-container {
-    padding-left: var(--ngs-form-field-icon-affix-padding-x);
-  }
+:host.ngs-form-field-should-float .ngs-form-field-label {
+  top: 4px;
+  font-size: var(--ngs-field-label-float-font-size);
+  transform: translateY(0);
+}
 
-  &.ngs-form-field-has-icon-button-prefix .ngs-form-field-container {
-    padding-left: var(--ngs-form-field-icon-button-affix-padding-x);
-  }
-
-  &.ngs-form-field-has-icon-suffix .ngs-form-field-container {
-    padding-right: var(--ngs-form-field-icon-affix-padding-x);
-  }
-
-  &.ngs-form-field-has-icon-button-suffix .ngs-form-field-container {
-    padding-right: var(--ngs-form-field-icon-button-affix-padding-x);
-  }
-
-  .ngs-form-field-infix {
-    box-sizing: border-box;
-    flex: 1;
-    position: relative;
-    padding: var(--ngs-form-field-infix-padding-top) 0 var(--ngs-form-field-infix-padding-bottom) 0;
-    min-width: 0;
-    height: 100%;
-    min-height: var(--ngs-form-field-container-min-height);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-
-  &.ngs-form-field-multiline {
-    .ngs-form-field-wrapper {
-      height: auto;
-      min-height: var(--ngs-form-field-container-min-height);
-    }
-
-    .ngs-form-field-container {
-      height: auto;
-      min-height: var(--ngs-form-field-container-min-height);
-      align-items: stretch;
-    }
-
-    .ngs-form-field-infix {
-      height: auto;
-      min-height: calc(var(--ngs-form-field-container-min-height) - 2px);
-      overflow: visible;
-    }
-
-    ::ng-deep textarea.ngs-input {
-      min-height: var(--ngs-form-field-input-height);
-      resize: vertical;
-
-      &.ngs-textarea-autosize {
-        translate: 0 var(--ngs-textarea-autosize-content-offset);
-      }
-    }
-
-  }
-
-  &:not(.ngs-form-field-has-label) {
-    .ngs-form-field-infix,
-    .ngs-form-field-affix {
-      box-sizing: border-box;
-      padding: var(--ngs-form-field-no-label-padding-y) 0;
-    }
-
-    .ngs-form-field-affix {
-      height: 100%;
-    }
-
-    .ngs-form-field-infix {
-      display: flex;
-      justify-content: center;
-    }
-  }
-
-  .ngs-form-field-label {
-    position: absolute;
-    left: 0;
-    transform: translateY(-50%);
-    top: calc(var(--ngs-form-field-container-min-height) / 2);
-    transform-origin: left top;
-    font-size: var(--ngs-field-font-size);
-    color: var(--ngs-form-field-label-color);
-    transition: transform 0.2s ease, font-size 0.2s ease, color 0.2s ease, top 0.2s ease;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 0.125rem;
-    pointer-events: none;
-    z-index: 1;
-    user-select: none;
-  }
-
-  .ngs-form-field-required-marker {
-    color: var(--ngs-form-field-error-color);
-  }
-
-  &.ngs-form-field-should-float {
-    .ngs-form-field-label {
-      top: 4px;
-      font-size: var(--ngs-field-label-float-font-size);
-      transform: translateY(0);
-    }
-  }
-
+:host {
   &.ngs-form-field-label-floating {
     --ngs-form-field-container-min-height: var(
       --ngs-field-height,
       var(--ngs-field-floating-container-height, 3.125rem)
     );
   }
+}
 
-  &.ngs-form-field-label-external.ngs-form-field-has-label {
-    --ngs-form-field-infix-padding-top: var(--ngs-form-field-no-label-padding-y);
-    --ngs-form-field-infix-padding-bottom: var(--ngs-form-field-no-label-padding-y);
+:host.ngs-form-field-label-external.ngs-form-field-has-label {
+  --ngs-form-field-infix-padding-top: var(--ngs-form-field-no-label-padding-y);
+  --ngs-form-field-infix-padding-bottom: var(--ngs-form-field-no-label-padding-y);
+}
 
-    .ngs-form-field-wrapper {
-      height: calc(
-        var(--ngs-form-field-container-min-height) +
-        var(--ngs-form-field-external-label-line-height) +
-        var(--ngs-form-field-external-label-gap)
-      );
-    }
+:host.ngs-form-field-label-external.ngs-form-field-has-label .ngs-form-field-wrapper {
+  height: calc(
+    var(--ngs-form-field-container-min-height) +
+    var(--ngs-form-field-external-label-line-height) +
+    var(--ngs-form-field-external-label-gap)
+  );
+}
 
-    .ngs-form-field-container {
-      margin-top: calc(
-        var(--ngs-form-field-external-label-line-height) +
-        var(--ngs-form-field-external-label-gap)
-      );
-    }
+:host.ngs-form-field-label-external.ngs-form-field-has-label .ngs-form-field-container {
+  margin-top: calc(
+    var(--ngs-form-field-external-label-line-height) +
+    var(--ngs-form-field-external-label-gap)
+  );
+}
 
-    .ngs-form-field-infix {
-      justify-content: center;
-      overflow: visible;
-      position: static;
-    }
+:host.ngs-form-field-label-external.ngs-form-field-has-label .ngs-form-field-infix {
+  justify-content: center;
+  overflow: visible;
+  position: static;
+}
 
-    .ngs-form-field-label {
-      left: 0;
-      right: 0;
-      width: auto;
-      max-width: none;
-      top: calc(
-        (var(--ngs-form-field-external-label-line-height) +
-        var(--ngs-form-field-external-label-gap)) * -1
-      );
-      transform: none;
-      color: var(--ngs-form-field-external-label-color);
-      font-size: var(--ngs-form-field-external-label-font-size);
-      font-weight: var(--ngs-form-field-external-label-font-weight);
-      line-height: var(--ngs-form-field-external-label-line-height);
-      transition: color 0.2s ease;
-    }
+:host.ngs-form-field-label-external.ngs-form-field-has-label .ngs-form-field-label {
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: none;
+  top: calc(
+    (var(--ngs-form-field-external-label-line-height) +
+    var(--ngs-form-field-external-label-gap)) * -1
+  );
+  transform: none;
+  color: var(--ngs-form-field-external-label-color);
+  font-size: var(--ngs-form-field-external-label-font-size);
+  font-weight: var(--ngs-form-field-external-label-font-weight);
+  line-height: var(--ngs-form-field-external-label-line-height);
+  transition: color 0.2s ease;
+}
 
-    &.ngs-form-field-multiline {
-      .ngs-form-field-wrapper {
-        height: auto;
-        min-height: calc(
-          var(--ngs-form-field-container-min-height) +
-          var(--ngs-form-field-external-label-line-height) +
-          var(--ngs-form-field-external-label-gap)
-        );
-      }
-    }
+:host.ngs-form-field-label-external.ngs-form-field-has-label.ngs-form-field-multiline .ngs-form-field-wrapper {
+  height: auto;
+  min-height: calc(
+    var(--ngs-form-field-container-min-height) +
+    var(--ngs-form-field-external-label-line-height) +
+    var(--ngs-form-field-external-label-gap)
+  );
+}
 
-    &.ngs-form-field-invalid {
-      .ngs-form-field-label {
-        color: var(--ngs-form-field-error-color);
-      }
-    }
+:host.ngs-form-field-label-external.ngs-form-field-has-label.ngs-form-field-invalid .ngs-form-field-label {
+  color: var(--ngs-form-field-error-color);
+}
 
-    &.ngs-form-field-disabled {
-      .ngs-form-field-label {
-        color: var(--ngs-state-disabled-color);
-      }
-    }
-  }
+:host.ngs-form-field-label-external.ngs-form-field-has-label.ngs-form-field-disabled .ngs-form-field-label {
+  color: var(--ngs-state-disabled-color);
+}
 
-  ::ng-deep {
-    input {
-      font-size: var(--ngs-field-font-size);
-      line-height: var(--ngs-field-line-height);
-      outline: none !important;
-      resize: none;
-      text-align: var(--ngs-form-field-input-text-align, start);
-
-      &::placeholder {
-        color: var(--ngs-form-field-label-color);
-        transition: opacity 0.2s;
-      }
-    }
-
-    textarea {
-      min-height: 22px;
-      font-size: var(--ngs-field-font-size);
-      line-height: var(--ngs-field-line-height);
-      outline: none !important;
-      text-align: var(--ngs-form-field-input-text-align, start);
-
-      &::placeholder {
-        color: var(--ngs-form-field-label-color);
-        transition: opacity 0.2s;
-      }
-    }
-  }
-
-  ::ng-deep .ngs-input,
-  ::ng-deep .ngs-chip-input,
-  ::ng-deep .ngs-phone-input,
-  ::ng-deep .ngs-number-input,
-  ::ng-deep ngs-select {
-    width: 100%;
-    border: none !important;
-    background: transparent !important;
-    color: inherit;
+:host ::ng-deep {
+  input {
+    font-size: var(--ngs-field-font-size);
+    line-height: var(--ngs-field-line-height);
     outline: none !important;
-    display: block;
-
-    &:not(textarea):not(ngs-select):not(.ngs-chip-input) {
-      height: var(--ngs-form-field-input-height);
-    }
-
-    &:is(ngs-select) {
-      height: var(--ngs-form-field-input-height);
-      min-height: var(--ngs-form-field-input-height);
-      overflow: hidden;
-    }
+    resize: none;
+    text-align: var(--ngs-form-field-input-text-align, start);
 
     &::placeholder {
       color: var(--ngs-form-field-label-color);
@@ -331,109 +273,148 @@
     }
   }
 
-  ::ng-deep .ngs-input,
-  ::ng-deep .ngs-chip-input,
-  ::ng-deep .ngs-phone-input {
-    padding: 0 !important;
-  }
-
-  ::ng-deep {
-    ngs-chip-grid {
-      &:has(ngs-chip-row) {
-        margin-top: --spacing(1.5);
-      }
-    }
-
-    .ngs-date-range-input {
-      width: 100%;
-      border: none !important;
-      background: transparent !important;
-      padding: 0 !important;
-      font-size: var(--ngs-field-font-size);
-      line-height: var(--ngs-field-line-height);
-      color: inherit;
-      outline: none !important;
-      display: flex;
-      height: var(--ngs-form-field-input-height);
-
-      &::placeholder {
-        color: var(--ngs-form-field-label-color);
-        transition: opacity 0.2s;
-      }
-    }
-
-    input {
-      resize: none;
-      font-size: var(--ngs-field-font-size);
-      line-height: var(--ngs-field-line-height);
-    }
-  }
-
-  &.ngs-form-field-label-floating.ngs-form-field-has-label:not(.ngs-form-field-should-float) {
-    ::ng-deep .ngs-input,
-    ::ng-deep .ngs-chip-input,
-    ::ng-deep .ngs-phone-input,
-    ::ng-deep .ngs-number-input,
-    ::ng-deep ngs-select,
-    ::ng-deep .ngs-date-range-input {
-      &::placeholder,
-      .ngs-select-placeholder {
-        opacity: 0 !important;
-        color: transparent !important;
-      }
-    }
-  }
-
-  .ngs-form-field-affix {
-    display: flex;
-    align-items: center;
-
-    &:empty {
-      display: none;
-    }
-  }
-
-  .ngs-form-field-before {
-    margin-right: var(--ngs-form-field-affix-gap);
-  }
-
-  .ngs-form-field-after {
-    margin-left: var(--ngs-form-field-affix-gap);
-  }
-
-  .ngs-form-field-text-affix {
-    color: var(--ngs-form-field-label-color);
-    white-space: nowrap;
+  textarea {
+    min-height: 22px;
     font-size: var(--ngs-field-font-size);
-    // line-height: var(--ngs-field-line-height);
-    padding-top: var(--ngs-form-field-infix-padding-top);
-    padding-bottom: var(--ngs-form-field-infix-padding-bottom);
-    line-height: 0;
+    line-height: var(--ngs-field-line-height);
+    outline: none !important;
+    text-align: var(--ngs-form-field-input-text-align, start);
+
+    &::placeholder {
+      color: var(--ngs-form-field-label-color);
+      transition: opacity 0.2s;
+    }
+  }
+}
+
+:host ::ng-deep .ngs-input,
+:host ::ng-deep .ngs-chip-input,
+:host ::ng-deep .ngs-phone-input,
+:host ::ng-deep .ngs-number-input,
+:host ::ng-deep ngs-select {
+  width: 100%;
+  border: none !important;
+  background: transparent !important;
+  color: inherit;
+  outline: none !important;
+  display: block;
+
+  &:not(textarea):not(ngs-select):not(.ngs-chip-input) {
+    height: var(--ngs-form-field-input-height);
   }
 
-  .subscript-wrapper {
-    margin-top: 0.25rem;
-    padding: 0 0.5rem;
-    font-size: 0.75rem;
-    min-height: 1.375rem;
+  &:is(ngs-select) {
+    height: var(--ngs-form-field-input-height);
+    min-height: var(--ngs-form-field-input-height);
+    overflow: hidden;
   }
 
-  &.ngs-form-field-subscript-hidden-if-empty {
-    .subscript-wrapper:empty {
-      display: none;
+  &::placeholder {
+    color: var(--ngs-form-field-label-color);
+    transition: opacity 0.2s;
+  }
+}
+
+:host ::ng-deep .ngs-input,
+:host ::ng-deep .ngs-chip-input,
+:host ::ng-deep .ngs-phone-input {
+  padding: 0 !important;
+}
+
+:host ::ng-deep {
+  ngs-chip-grid {
+    &:has(ngs-chip-row) {
+      margin-top: --spacing(1.5);
     }
   }
 
-  .ngs-form-field-error {
+  .ngs-date-range-input {
+    width: 100%;
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    font-size: var(--ngs-field-font-size);
+    line-height: var(--ngs-field-line-height);
+    color: inherit;
+    outline: none !important;
+    display: flex;
+    height: var(--ngs-form-field-input-height);
+
+    &::placeholder {
+      color: var(--ngs-form-field-label-color);
+      transition: opacity 0.2s;
+    }
+  }
+
+  input {
+    resize: none;
+    font-size: var(--ngs-field-font-size);
+    line-height: var(--ngs-field-line-height);
+  }
+}
+
+:host.ngs-form-field-label-floating.ngs-form-field-has-label:not(.ngs-form-field-should-float) ::ng-deep .ngs-input,
+:host.ngs-form-field-label-floating.ngs-form-field-has-label:not(.ngs-form-field-should-float) ::ng-deep .ngs-chip-input,
+:host.ngs-form-field-label-floating.ngs-form-field-has-label:not(.ngs-form-field-should-float) ::ng-deep .ngs-phone-input,
+:host.ngs-form-field-label-floating.ngs-form-field-has-label:not(.ngs-form-field-should-float) ::ng-deep .ngs-number-input,
+:host.ngs-form-field-label-floating.ngs-form-field-has-label:not(.ngs-form-field-should-float) ::ng-deep ngs-select,
+:host.ngs-form-field-label-floating.ngs-form-field-has-label:not(.ngs-form-field-should-float) ::ng-deep .ngs-date-range-input {
+  &::placeholder,
+  .ngs-select-placeholder {
+    opacity: 0 !important;
+    color: transparent !important;
+  }
+}
+
+.ngs-form-field-affix {
+  display: flex;
+  align-items: center;
+
+  &:empty {
     display: none;
   }
+}
 
-  .ngs-form-field-hint-wrapper {
-    display: flex;
-    justify-content: space-between;
-    color: var(--ngs-form-field-label-color);
-  }
+.ngs-form-field-before {
+  margin-right: var(--ngs-form-field-affix-gap);
+}
 
+.ngs-form-field-after {
+  margin-left: var(--ngs-form-field-affix-gap);
+}
+
+.ngs-form-field-text-affix {
+  color: var(--ngs-form-field-label-color);
+  white-space: nowrap;
+  font-size: var(--ngs-field-font-size);
+  // line-height: var(--ngs-field-line-height);
+  padding-top: var(--ngs-form-field-infix-padding-top);
+  padding-bottom: var(--ngs-form-field-infix-padding-bottom);
+  line-height: 0;
+}
+
+.subscript-wrapper {
+  margin-top: 0.25rem;
+  padding: 0 0.5rem;
+  font-size: 0.75rem;
+  min-height: 1.375rem;
+}
+
+:host.ngs-form-field-subscript-hidden-if-empty .subscript-wrapper:empty {
+  display: none;
+}
+
+.ngs-form-field-error {
+  display: none;
+}
+
+.ngs-form-field-hint-wrapper {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ngs-form-field-label-color);
+}
+
+:host {
   &.same-height-as-button {
     --ngs-form-field-input-height: var(--ngs-field-input-height);
     --ngs-form-field-container-min-height: var(--ngs-button-height);

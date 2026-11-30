@@ -8,14 +8,14 @@
   display: inline-flex;
   align-items: center;
   gap: --spacing(3);
+}
 
-  .content {
-    display: flex;
-    flex-direction: column;
-    gap: --spacing(1);
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(1);
 
-    &:empty {
-      display: none;
-    }
+  &:empty {
+    display: none;
   }
 }

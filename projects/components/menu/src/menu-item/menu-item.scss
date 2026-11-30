@@ -40,28 +40,28 @@
     cursor: default;
     pointer-events: none;
   }
+}
 
-  .icon {
-    line-height: 0;
-    opacity: .75;
+.icon {
+  line-height: 0;
+  opacity: .75;
 
-    &:empty {
-      display: none;
-    }
+  &:empty {
+    display: none;
   }
+}
 
-  .ngs-menu-item-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: --spacing(2);
-    flex: 1;
-  }
+.ngs-menu-item-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: --spacing(2);
+  flex: 1;
+}
 
-  .ngs-menu-item-submenu-icon {
-    width: 16px;
-    height: 16px;
-    margin-left: 8px;
-    opacity: 0.5;
-  }
+.ngs-menu-item-submenu-icon {
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  opacity: 0.5;
 }

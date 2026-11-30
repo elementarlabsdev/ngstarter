@@ -2,25 +2,25 @@
 
 :host {
   display: block;
+}
 
-  .content-html {
-    margin: 0;
-    line-height: var(--ngs-content-editor-line-height, 1.6);
-  }
+.content-html {
+  margin: 0;
+  line-height: var(--ngs-content-editor-line-height, 1.6);
+}
 
-  .align-left {
-    text-align: left;
-  }
+.align-left {
+  text-align: left;
+}
 
-  .align-center {
-    text-align: center;
-  }
+.align-center {
+  text-align: center;
+}
 
-  .align-right {
-    text-align: right;
-  }
+.align-right {
+  text-align: right;
+}
 
-  .align-justify {
-    text-align: justify;
-  }
+.align-justify {
+  text-align: justify;
 }

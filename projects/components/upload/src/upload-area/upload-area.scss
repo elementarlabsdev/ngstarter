@@ -44,21 +44,21 @@
     color: var(--ngs-upload-area-drop-invalid-color);
     background: var(--ngs-upload-area-drop-invalid-bg);
   }
+}
 
-  .state {
-    display: none;
+.state {
+  display: none;
 
-    &.is-active {
-      display: block;
-    }
+  &.is-active {
+    display: block;
   }
+}
 
-  .icon {
-    margin-bottom: --spacing(2);
+.icon {
+  margin-bottom: --spacing(2);
 
-    &:empty {
-      display: none;
-    }
+  &:empty {
+    display: none;
   }
 }
 

@@ -59,131 +59,133 @@
   &:has(.ngs-chip-remove:not(:empty)) {
     padding-right: --spacing(1.5);
   }
+}
 
-  .avatar {
-    position: relative;
-    margin-right: --spacing(1);
-    display: flex;
-    height: 100%;
-    justify-content: center;
-    align-items: center;
+:host .avatar {
+  position: relative;
+  margin-right: --spacing(1);
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
 
-    &:empty {
-      display: none;
-    }
-
-    ::ng-deep {
-      ngs-avatar {
-        --ngs-avatar-size: --spacing(6);
-      }
-
-      img {
-        width: --spacing(6);
-        height: --spacing(6);
-        border-radius: 50%;
-      }
-    }
+  &:empty {
+    display: none;
   }
 
-  .shape {
-    position: relative;
-    max-height: max-content;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  ::ng-deep {
+    ngs-avatar {
+      --ngs-avatar-size: --spacing(6);
+    }
 
-    &:empty {
-      display: none;
+    img {
+      width: --spacing(6);
+      height: --spacing(6);
+      border-radius: 50%;
     }
   }
+}
 
+.shape {
+  position: relative;
+  max-height: max-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:empty {
+    display: none;
+  }
+}
+
+:host {
   &.ngs-chip-disabled {
     opacity: 0.4;
     cursor: default;
     pointer-events: none;
   }
+}
 
-  .ngs-chip-content {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    gap: --spacing(1);
+.ngs-chip-content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  gap: --spacing(1);
+}
+
+:host .controls {
+  display: flex;
+  align-items: center;
+  gap: --spacing(.5);
+
+  &:empty {
+    display: none;
   }
 
-  .controls {
-    display: flex;
-    align-items: center;
-    gap: --spacing(.5);
+  ::ng-deep {
+    .ngs-chip-edit,
+    .ngs-chip-remove {
+      --ngs-icon-size: --spacing(4);
 
-    &:empty {
-      display: none;
-    }
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: --spacing(5);
+      height: --spacing(5);
+      padding: 0;
+      margin: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      line-height: 1;
+      vertical-align: middle;
+      cursor: pointer;
+      opacity: 0.65;
 
-    ::ng-deep {
-      .ngs-chip-edit,
-      .ngs-chip-remove {
-        --ngs-icon-size: --spacing(4);
-
-        appearance: none;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex: none;
-        width: --spacing(5);
-        height: --spacing(5);
-        padding: 0;
-        margin: 0;
-        border: 0;
-        border-radius: 50%;
-        background: transparent;
-        color: inherit;
-        font: inherit;
-        line-height: 1;
-        vertical-align: middle;
-        cursor: pointer;
-        opacity: 0.65;
-
-        &:hover {
-          opacity: 1;
-        }
-      }
-
-      .ngs-chip-remove {
-        &:hover {
-          color: var(--ngs-color-danger);
-        }
+      &:hover {
+        opacity: 1;
       }
     }
-  }
 
-  .ngs-chip-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-
-    &[contenteditable="true"] {
-      display: inline-block;
-      min-width: --spacing(5);
-      outline: none;
-      margin-inline-end: --spacing(2);
+    .ngs-chip-remove {
+      &:hover {
+        color: var(--ngs-color-danger);
+      }
     }
   }
+}
 
-  .ngs-chip-avatar {
-    margin-right: --spacing(2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.ngs-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &[contenteditable="true"] {
+    display: inline-block;
+    min-width: --spacing(5);
+    outline: none;
+    margin-inline-end: --spacing(2);
   }
+}
 
-  &.ngs-chip-editing {
-    .avatar,
-    .controls {
-      display: none;
-    }
-  }
+.ngs-chip-avatar {
+  margin-right: --spacing(2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
+:host.ngs-chip-editing .avatar,
+:host.ngs-chip-editing .controls {
+  display: none;
+}
+
+:host {
   &.ngs-chip-selected {
     --ngs-chip-background: var(--ngs-chip-selected-background);
     --ngs-chip-color: var(--ngs-chip-selected-color);

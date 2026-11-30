@@ -7,16 +7,18 @@
   padding: --spacing(1) --spacing(4);
   font-size: var(--ngs-font-size-sm);
   min-height: --spacing(10);
+}
 
-  .title {
-    font-weight: bold;
-    margin-inline-end: --spacing(3);
+.title {
+  font-weight: bold;
+  margin-inline-end: --spacing(3);
 
-    &:empty {
-      display: none;
-    }
+  &:empty {
+    display: none;
   }
+}
 
+:host {
   &[data-variant="neutral"] {
     background: var(--ngs-color-secondary-container);
     color: var(--ngs-color-on-secondary-container);
@@ -41,25 +43,27 @@
     background: var(--ngs-color-danger-container);
     color: var(--ngs-color-on-danger-container);
   }
+}
 
-  .content {
-    display: flex;
-    align-items: center;
-    flex: 1 1 0;
-  }
+.content {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+}
 
-  .message {
-    margin-inline-end: --spacing(3);
-  }
+.message {
+  margin-inline-end: --spacing(3);
+}
 
-  .icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-inline-end: --spacing(2);
-  }
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-inline-end: --spacing(2);
+}
 
+:host {
   &:has(.icon) {
     padding-left: --spacing(3);
   }
@@ -67,24 +71,24 @@
   &:has(.close) {
     padding-right: --spacing(2.5);
   }
+}
 
-  .close {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
+.close {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 
-    [ngsIconButton] {
-      width: 2rem;
-      height: 2rem;
-      min-width: 2rem;
-      min-height: 2rem;
-      --btn-tonal-bg: transparent;
-      --btn-filled-bg: transparent;
+  [ngsIconButton] {
+    width: 2rem;
+    height: 2rem;
+    min-width: 2rem;
+    min-height: 2rem;
+    --btn-tonal-bg: transparent;
+    --btn-filled-bg: transparent;
 
-      ngs-icon {
-        width: 1.25rem;
-        height: 1.25rem;
-      }
+    ngs-icon {
+      width: 1.25rem;
+      height: 1.25rem;
     }
   }
 }

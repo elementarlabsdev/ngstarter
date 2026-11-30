@@ -1,11 +1,9 @@
 @reference 'tailwindcss';
 
-:host {
-  .calendar-example {
-    max-width: --spacing(128);
-  }
+.calendar-example {
+  max-width: --spacing(128);
+}
 
-  ngs-calendar {
-    --ngs-calendar-day-min-height: --spacing(20);
-  }
+ngs-calendar {
+  --ngs-calendar-day-min-height: --spacing(20);
 }

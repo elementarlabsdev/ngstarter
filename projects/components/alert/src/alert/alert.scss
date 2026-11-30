@@ -44,52 +44,59 @@
   &:has(.ngs-alert-title) {
     align-items: stretch;
   }
+}
 
-  .thumbnail {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    background: var(--ngs-alert-thumbnail-bg);
-    color: var(--ngs-alert-icon-color);
-    width: var(--ngs-alert-thumbnail-size);
-    height: var(--ngs-alert-thumbnail-size);
-    border-radius: var(--ngs-alert-thumbnail-border-radius);
+.thumbnail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: var(--ngs-alert-thumbnail-bg);
+  color: var(--ngs-alert-icon-color);
+  width: var(--ngs-alert-thumbnail-size);
+  height: var(--ngs-alert-thumbnail-size);
+  border-radius: var(--ngs-alert-thumbnail-border-radius);
 
-    &:empty {
-      display: none;
-    }
+  &:empty {
+    display: none;
   }
+}
 
-  .title {
-    font-size: var(--ngs-alert-title-font-size);
-    font-weight: var(--ngs-alert-title-font-weight);
-    // margin-bottom: --spacing(1);
-    text-transform: uppercase;
-    display: block;
+.title {
+  font-size: var(--ngs-alert-title-font-size);
+  font-weight: var(--ngs-alert-title-font-weight);
+  // margin-bottom: --spacing(1);
+  text-transform: uppercase;
+  display: block;
 
-    &:empty {
-      display: none;
-    }
+  &:empty {
+    display: none;
   }
+}
 
-  .actions {
-    margin-inline-start: auto;
-    display: flex;
-    align-items: center;
-    gap: var(--ngs-alert-actions-gap);
-    line-height: 0;
-    flex: none;
+.actions {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--ngs-alert-actions-gap);
+  line-height: 0;
+  flex: none;
 
-    &:empty {
-      display: none;
-    }
+  &:empty {
+    display: none;
   }
+}
 
+:host {
   &[ngs-alert-variant="default"],
   &[ngs-alert-variant="neutral"] {
     --ngs-alert-bg-color: var(--ngs-color-surface-container);
-    --ngs-alert-thumbnail-bg: var(--ngs-color-surface-container-highest);
+    --ngs-alert-thumbnail-bg: color-mix(
+      in srgb,
+      var(--ngs-color-neutral-500) 40%,
+      var(--ngs-color-surface-container-highest)
+    );
+    --ngs-alert-icon-color: var(--ngs-color-on-surface);
   }
 
   &[ngs-alert-variant="info"],

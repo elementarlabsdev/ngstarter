@@ -276,9 +276,11 @@
         "--ngs-color-danger-container",
         "--ngs-color-info",
         "--ngs-color-info-container",
+        "--ngs-color-neutral-500",
         "--ngs-color-on-danger-container",
         "--ngs-color-on-info-container",
         "--ngs-color-on-success-container",
+        "--ngs-color-on-surface",
         "--ngs-color-on-warning-container",
         "--ngs-color-success",
         "--ngs-color-success-container",
@@ -776,7 +778,12 @@
       "cssTokens": [
         "--ngs-bottom-sheet-container-background-color",
         "--ngs-bottom-sheet-container-shape",
-        "--ngs-bottom-sheet-container-text-color"
+        "--ngs-bottom-sheet-container-text-color",
+        "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-surface",
+        "--ngs-list-item-color",
+        "--ngs-list-item-line-color"
       ],
       "example": null
     },
@@ -4337,9 +4344,8 @@
       ],
       "cssTokens": [
         "--ngs-color-background",
-        "--ngs-color-on-surface",
-        "--ngs-color-surface-container",
-        "--ngs-color-surface-container-high",
+        "--ngs-color-inverse-on-surface",
+        "--ngs-color-inverse-surface",
         "--ngs-expand-button-bg",
         "--ngs-expand-button-border-radius",
         "--ngs-expand-button-box-shadow",
@@ -4350,6 +4356,7 @@
         "--ngs-expand-button-padding",
         "--ngs-expand-expanded-height",
         "--ngs-expand-fade-color",
+        "--ngs-font-size-xs",
         "--ngs-shadow-md"
       ],
       "example": null
@@ -6447,7 +6454,10 @@
         "selectionChange"
       ],
       "cssTokens": [
-        "--ngs-color-neutral",
+        "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-icon-size",
+        "--ngs-line-height-tight",
         "--ngs-list-gap",
         "--ngs-list-item-active-bg",
         "--ngs-list-item-active-color",
@@ -6472,6 +6482,7 @@
         "--ngs-nav-item-height",
         "--ngs-nav-item-hover-bg",
         "--ngs-nav-item-hover-color",
+        "--ngs-nav-item-icon-size",
         "--ngs-nav-item-padding",
         "--ngs-nav-item-radius"
       ],
@@ -9652,19 +9663,19 @@
         "Snackbar with custom",
         "Snackbar"
       ],
-      "minimalExample": "<div class=\"flex items-center gap-5\">\n  <ngs-form-field subscriptHiddenIfEmpty>\n    <ngs-label>Message</ngs-label>\n    <input ngsInput value=\"Disco party!\" #message>\n  </ngs-form-field>\n  <ngs-form-field subscriptHiddenIfEmpty>\n    <ngs-label>Action</ngs-label>\n    <input ngsInput value=\"Dance\" #action>\n  </ngs-form-field>\n  <button ngsButton=\"outlined\"\n          (click)=\"openSnackBar(message.value, action.value)\">Show snack-bar</button>\n</div>",
+      "minimalExample": "<div class=\"flex items-end gap-5\">\n  <ngs-form-field subscriptHiddenIfEmpty>\n    <ngs-label>Message</ngs-label>\n    <input ngsInput value=\"Disco party!\" #message>\n  </ngs-form-field>\n  <ngs-form-field subscriptHiddenIfEmpty>\n    <ngs-label>Action</ngs-label>\n    <input ngsInput value=\"Dance\" #action>\n  </ngs-form-field>\n  <button ngsButton=\"outlined\"\n          (click)=\"openSnackBar(message.value, action.value)\">Show snack-bar</button>\n</div>",
       "exampleFiles": [
         {
           "name": "basic-snackbar-example",
           "title": "Basic snackbar",
           "file": "projects/docs/src/app/components/snackbar/_examples/basic-snackbar-example/basic-snackbar-example.html",
-          "source": "<div class=\"flex items-center gap-5\">\n  <ngs-form-field subscriptHiddenIfEmpty>\n    <ngs-label>Message</ngs-label>\n    <input ngsInput value=\"Disco party!\" #message>\n  </ngs-form-field>\n  <ngs-form-field subscriptHiddenIfEmpty>\n    <ngs-label>Action</ngs-label>\n    <input ngsInput value=\"Dance\" #action>\n  </ngs-form-field>\n  <button ngsButton=\"outlined\"\n          (click)=\"openSnackBar(message.value, action.value)\">Show snack-bar</button>\n</div>"
+          "source": "<div class=\"flex items-end gap-5\">\n  <ngs-form-field subscriptHiddenIfEmpty>\n    <ngs-label>Message</ngs-label>\n    <input ngsInput value=\"Disco party!\" #message>\n  </ngs-form-field>\n  <ngs-form-field subscriptHiddenIfEmpty>\n    <ngs-label>Action</ngs-label>\n    <input ngsInput value=\"Dance\" #action>\n  </ngs-form-field>\n  <button ngsButton=\"outlined\"\n          (click)=\"openSnackBar(message.value, action.value)\">Show snack-bar</button>\n</div>"
         },
         {
           "name": "configurable-snackbar-example",
           "title": "Configurable snackbar",
           "file": "projects/docs/src/app/components/snackbar/_examples/configurable-snackbar-example/configurable-snackbar-example.html",
-          "source": "<div class=\"flex items-center gap-5\">\n  <ngs-form-field subscriptHiddenIfEmpty>\n    <ngs-label>Horizontal position</ngs-label>\n    <ngs-select [(ngModel)]=\"horizontalPosition\">\n      <ngs-option value=\"start\">Start</ngs-option>\n      <ngs-option value=\"center\">Center</ngs-option>\n      <ngs-option value=\"end\">End</ngs-option>\n      <ngs-option value=\"left\">Left</ngs-option>\n      <ngs-option value=\"right\">Right</ngs-option>\n    </ngs-select>\n  </ngs-form-field>\n  <ngs-form-field subscriptHiddenIfEmpty>\n    <ngs-label>Vertical position</ngs-label>\n    <ngs-select [(ngModel)]=\"verticalPosition\">\n      <ngs-option value=\"top\">Top</ngs-option>\n      <ngs-option value=\"bottom\">Bottom</ngs-option>\n    </ngs-select>\n  </ngs-form-field>\n  <button ngsButton=\"outlined\" (click)=\"openSnackBar()\" aria-label=\"Show an example snack-bar\">\n    Pool party!\n  </button>\n</div>"
+          "source": "<div class=\"flex items-end gap-5\">\n  <ngs-form-field subscriptHiddenIfEmpty>\n    <ngs-label>Horizontal position</ngs-label>\n    <ngs-select [(ngModel)]=\"horizontalPosition\">\n      <ngs-option value=\"start\">Start</ngs-option>\n      <ngs-option value=\"center\">Center</ngs-option>\n      <ngs-option value=\"end\">End</ngs-option>\n      <ngs-option value=\"left\">Left</ngs-option>\n      <ngs-option value=\"right\">Right</ngs-option>\n    </ngs-select>\n  </ngs-form-field>\n  <ngs-form-field subscriptHiddenIfEmpty>\n    <ngs-label>Vertical position</ngs-label>\n    <ngs-select [(ngModel)]=\"verticalPosition\">\n      <ngs-option value=\"top\">Top</ngs-option>\n      <ngs-option value=\"bottom\">Bottom</ngs-option>\n    </ngs-select>\n  </ngs-form-field>\n  <button ngsButton=\"outlined\" (click)=\"openSnackBar()\" aria-label=\"Show an example snack-bar\">\n    Pool party!\n  </button>\n</div>"
         },
         {
           "name": "snackbar-example",
@@ -10838,9 +10849,10 @@
       "inputs": [],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-muted",
         "--ngs-color-neutral-500",
         "--ngs-color-neutral-800",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-outline",
         "--ngs-font-size-sm",
         "--ngs-font-size-xs",
         "--ngs-timeline-header-bg",
@@ -10955,6 +10967,7 @@
         "--ngs-dropdown-padding",
         "--ngs-dropdown-radius",
         "--ngs-dropdown-shadow",
+        "--ngs-select-panel-gap",
         "--ngs-timepicker-content-padding"
       ],
       "example": null

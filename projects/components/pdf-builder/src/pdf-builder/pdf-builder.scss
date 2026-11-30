@@ -11,1196 +11,1194 @@
   width: 100%;
   height: 100%;
   min-height: 560px;
+}
 
-  .pdf-builder-shell {
-    height: 100%;
-    min-height: inherit;
-    overflow: hidden;
+.pdf-builder-shell {
+  height: 100%;
+  min-height: inherit;
+  overflow: hidden;
+}
+
+:host :host-context(.ngs-pdf-builder-drag-cursor) .pdf-builder-shell,
+:host :host-context(.ngs-pdf-builder-drag-cursor) .pdf-builder-shell * {
+  cursor: grabbing !important;
+}
+
+:host :host-context(.ngs-pdf-builder-drag-cursor) ::ng-deep .pdf-builder-shell * {
+  cursor: grabbing !important;
+}
+
+.pdf-builder-header {
+  min-height: --spacing(14);
+}
+
+button[ngsButton].is-disabled,
+button[ngsIconButton].is-disabled {
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.pdf-viewer-toolbar {
+  position: relative;
+
+  &__center {
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
   }
 
-  :host-context(.ngs-pdf-builder-drag-cursor) {
-    .pdf-builder-shell,
-    .pdf-builder-shell * {
-      cursor: grabbing !important;
-    }
-
-    ::ng-deep .pdf-builder-shell * {
-      cursor: grabbing !important;
-    }
-  }
-
-  .pdf-builder-header {
-    min-height: --spacing(14);
-  }
-
-  button[ngsButton].is-disabled,
-  button[ngsIconButton].is-disabled {
-    opacity: 0.48;
-    pointer-events: none;
-  }
-
-  .pdf-viewer-toolbar {
+  &__start,
+  &__end {
     position: relative;
-
-    &__center {
-      left: 50%;
-      position: absolute;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 1;
-    }
-
-    &__start,
-    &__end {
-      position: relative;
-      z-index: 2;
-    }
-
-    .builder-field-count {
-      flex: none;
-      color: var(--ngs-color-on-surface-variant);
-      font-size: var(--ngs-font-size-sm);
-      font-weight: 500;
-      line-height: 1;
-      white-space: nowrap;
-    }
+    z-index: 2;
   }
 
-  .builder-library {
-    overflow: hidden;
-    transition:
-      width 180ms cubic-bezier(0, 0, 0.2, 1),
-      min-width 180ms cubic-bezier(0, 0, 0.2, 1),
-      opacity 140ms cubic-bezier(0, 0, 0.2, 1);
-  }
-
-  .builder-tabs {
-    height: 100%;
-    --ngs-tab-label-height: --spacing(11);
-  }
-
-  .palette-heading {
-    margin: 0;
+  .builder-field-count {
+    flex: none;
     color: var(--ngs-color-on-surface-variant);
-    font-size: var(--ngs-font-size-xs);
-    font-weight: 600;
-    letter-spacing: 0;
-    text-transform: uppercase;
+    font-size: var(--ngs-font-size-sm);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+
+.builder-library {
+  overflow: hidden;
+  transition:
+    width 180ms cubic-bezier(0, 0, 0.2, 1),
+    min-width 180ms cubic-bezier(0, 0, 0.2, 1),
+    opacity 140ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.builder-tabs {
+  height: 100%;
+  --ngs-tab-label-height: --spacing(11);
+}
+
+.palette-heading {
+  margin: 0;
+  color: var(--ngs-color-on-surface-variant);
+  font-size: var(--ngs-font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.pdf-builder-palette-item {
+  --ngs-button-outlined-border: var(--ngs-color-border);
+  --ngs-button-outlined-color: var(--ngs-color-on-surface);
+  --ngs-button-hover-bg: var(--ngs-color-surface-container-low);
+
+  display: flex;
+  width: 100%;
+  min-height: --spacing(14);
+  align-items: center;
+  justify-content: flex-start;
+  border: 1px solid var(--ngs-color-border);
+  border-radius: var(--ngs-radius-current);
+  background: var(--ngs-color-surface-container-lowest);
+  color: var(--ngs-color-on-surface);
+  cursor: grab;
+  padding: --spacing(3.5);
+  text-align: start;
+  transition:
+    background-color 160ms cubic-bezier(0, 0, 0.2, 1),
+    border-color 160ms cubic-bezier(0, 0, 0.2, 1),
+    box-shadow 160ms cubic-bezier(0, 0, 0.2, 1);
+
+  &:hover {
+    border-color: var(--ngs-color-border-strong, var(--ngs-color-border));
+    background: var(--ngs-color-surface-container-low);
   }
 
-  .pdf-builder-palette-item {
-    --ngs-button-outlined-border: var(--ngs-color-border);
-    --ngs-button-outlined-color: var(--ngs-color-on-surface);
-    --ngs-button-hover-bg: var(--ngs-color-surface-container-low);
+  &:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px var(--ngs-state-focus-ring);
+  }
 
-    display: flex;
-    width: 100%;
-    min-height: --spacing(14);
-    align-items: center;
-    justify-content: flex-start;
-    border: 1px solid var(--ngs-color-border);
-    border-radius: var(--ngs-radius-current);
-    background: var(--ngs-color-surface-container-lowest);
-    color: var(--ngs-color-on-surface);
+  &:active {
+    cursor: grabbing;
+  }
+
+  small {
+    color: color-mix(in srgb, var(--ngs-color-on-surface), transparent 38%);
+    font-size: var(--ngs-font-size-xs);
+    font-weight: 400;
+    line-height: 1.35;
+  }
+}
+
+.pdf-builder-palette-item-content {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: --spacing(3);
+  justify-content: flex-start;
+}
+
+.pdf-builder-palette-item-content > ngs-icon,
+.pdf-builder-palette-item-content > .initials-mark {
+  display: inline-flex;
+  width: --spacing(7);
+  height: --spacing(7);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--ngs-color-on-surface);
+  font-size: var(--ngs-font-size-xl);
+  line-height: 1;
+}
+
+.initials-mark {
+  border-bottom: 2px solid currentColor;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.pdf-builder-palette-stamp-icon {
+  filter:
+    drop-shadow(0.4px 0 0 currentColor)
+    drop-shadow(-0.2px 0 0 currentColor);
+}
+
+.pdf-builder-palette-item-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: --spacing(0.5);
+}
+
+.pdf-builder-palette-item-label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--ngs-font-size-sm);
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.layers-scroll {
+  .layers-content,
+  ngs-tree {
+    min-width: max-content;
+  }
+
+  ngs-tree {
+    --ngs-tree-node-gap: --spacing(1);
+  }
+
+  ngs-tree-node {
+    width: max-content;
+    min-width: 100%;
     cursor: grab;
-    padding: --spacing(3.5);
-    text-align: start;
-    transition:
-      background-color 160ms cubic-bezier(0, 0, 0.2, 1),
-      border-color 160ms cubic-bezier(0, 0, 0.2, 1),
-      box-shadow 160ms cubic-bezier(0, 0, 0.2, 1);
-
-    &:hover {
-      border-color: var(--ngs-color-border-strong, var(--ngs-color-border));
-      background: var(--ngs-color-surface-container-low);
-    }
-
-    &:focus-visible {
-      outline: 0;
-      box-shadow: 0 0 0 3px var(--ngs-state-focus-ring);
-    }
 
     &:active {
       cursor: grabbing;
     }
-
-    small {
-      color: color-mix(in srgb, var(--ngs-color-on-surface), transparent 38%);
-      font-size: var(--ngs-font-size-xs);
-      font-weight: 400;
-      line-height: 1.35;
-    }
   }
+}
 
-  .pdf-builder-palette-item-content {
-    display: flex;
-    width: 100%;
-    min-width: 0;
-    align-items: center;
-    gap: --spacing(3);
-    justify-content: flex-start;
-  }
+.layer-toggle,
+.layer-toggle-spacer {
+  flex: none;
+  width: --spacing(10);
+}
 
-  .pdf-builder-palette-item-content > ngs-icon,
-  .pdf-builder-palette-item-content > .initials-mark {
-    display: inline-flex;
-    width: --spacing(7);
-    height: --spacing(7);
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    color: var(--ngs-color-on-surface);
-    font-size: var(--ngs-font-size-xl);
-    line-height: 1;
-  }
+.layer-toggle-spacer {
+  display: inline-block;
+}
 
-  .initials-mark {
-    border-bottom: 2px solid currentColor;
-    font-weight: 500;
-    letter-spacing: 0;
-  }
+.layer-tree-item {
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-start;
+  overflow: hidden;
+  font-weight: 400;
 
-  .pdf-builder-palette-stamp-icon {
-    filter:
-      drop-shadow(0.4px 0 0 currentColor)
-      drop-shadow(-0.2px 0 0 currentColor);
-  }
-
-  .pdf-builder-palette-item-copy {
-    display: flex;
-    min-width: 0;
-    flex: 1;
-    flex-direction: column;
-    gap: --spacing(0.5);
-  }
-
-  .pdf-builder-palette-item-label {
-    display: block;
+  > span:not(.layer-required-marker) {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: var(--ngs-font-size-sm);
-    font-weight: 500;
-    line-height: 1.25;
     white-space: nowrap;
   }
 
-  .layers-scroll {
-    .layers-content,
-    ngs-tree {
-      min-width: max-content;
-    }
-
-    ngs-tree {
-      --ngs-tree-node-gap: --spacing(1);
-    }
-
-    ngs-tree-node {
-      width: max-content;
-      min-width: 100%;
-      cursor: grab;
-
-      &:active {
-        cursor: grabbing;
-      }
-    }
-  }
-
-  .layer-toggle,
-  .layer-toggle-spacer {
-    flex: none;
-    width: --spacing(10);
-  }
-
-  .layer-toggle-spacer {
-    display: inline-block;
-  }
-
-  .layer-tree-item {
-    min-width: 0;
-    flex: 1;
-    justify-content: flex-start;
-    overflow: hidden;
+  small {
+    margin-inline-start: auto;
+    color: var(--ngs-color-on-surface-variant);
+    font-size: var(--ngs-font-size-xs);
     font-weight: 400;
+  }
 
-    > span:not(.layer-required-marker) {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+  .layer-required-marker {
+    flex: none;
+    color: var(--ngs-color-danger);
+    font-size: var(--ngs-font-size-md);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  &.is-selected {
+    background: var(--ngs-color-primary-container);
+    color: var(--ngs-color-on-primary-container);
 
     small {
-      margin-inline-start: auto;
-      color: var(--ngs-color-on-surface-variant);
-      font-size: var(--ngs-font-size-xs);
-      font-weight: 400;
+      color: currentColor;
     }
 
     .layer-required-marker {
-      flex: none;
       color: var(--ngs-color-danger);
-      font-size: var(--ngs-font-size-md);
-      font-weight: 600;
-      line-height: 1;
-    }
-
-    &.is-selected {
-      background: var(--ngs-color-primary-container);
-      color: var(--ngs-color-on-primary-container);
-
-      small {
-        color: currentColor;
-      }
-
-      .layer-required-marker {
-        color: var(--ngs-color-danger);
-      }
     }
   }
+}
 
-  .builder-workspace {
-    position: relative;
-    overflow: hidden;
+.builder-workspace {
+  position: relative;
+  overflow: hidden;
+  background: var(--ngs-color-surface-container-low);
+}
+
+.page-thumbnail {
+  --ngs-button-border-radius: --spacing(3);
+  --ngs-button-content-gap: 0;
+  --ngs-button-height: auto;
+  --ngs-button-padding: 0;
+
+  display: flex;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  border: 0;
+  border-radius: --spacing(3);
+  background: transparent;
+  color: var(--ngs-color-on-surface-variant);
+  cursor: pointer;
+  padding: --spacing(1);
+  font-size: var(--ngs-font-size-xs);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+
+  &.is-active {
     background: var(--ngs-color-surface-container-low);
+    color: var(--ngs-color-on-surface);
+
+    .page-thumbnail-preview {
+      border-color: var(--ngs-color-primary);
+      box-shadow:
+        0 0 0 2px var(--ngs-color-primary),
+        var(--ngs-shadow-xs);
+    }
   }
 
-  .page-thumbnail {
-    --ngs-button-border-radius: --spacing(3);
-    --ngs-button-content-gap: 0;
-    --ngs-button-height: auto;
-    --ngs-button-padding: 0;
+  .page-thumbnail-label {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-top: --spacing(2);
+    overflow: hidden;
+    color: inherit;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
 
+.page-thumbnail-preview {
+  display: flex;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--ngs-color-border);
+  border-radius: --spacing(1);
+  background: var(--ngs-color-surface);
+  box-shadow: var(--ngs-shadow-xs);
+}
+
+.page-thumbnail-blank {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ngs-color-surface);
+}
+
+.thumbnail-pdf-viewer {
+  --ngs-pdf-viewer-height: 100%;
+  --ngs-pdf-viewer-min-height: 100%;
+  --ngs-pdf-viewer-page-padding: 0;
+  --ngs-pdf-viewer-page-gap: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.viewer-scrollbar {
+  inset: 0;
+}
+
+.viewer-stage {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--ngs-pdf-viewer-page-gap);
+  width: 100%;
+  min-width: calc(var(--pdf-builder-page-width, 792px) + var(--ngs-pdf-viewer-page-padding) * 2);
+  min-height: 100%;
+  padding: var(--ngs-pdf-viewer-page-padding);
+
+  &.is-vertical {
+    grid-auto-flow: row;
+    grid-auto-rows: max-content;
+    align-content: start;
+    justify-items: center;
+  }
+
+  &.is-horizontal {
+    width: max-content;
+    align-content: center;
+    align-items: center;
+    grid-auto-columns: max-content;
+    grid-auto-flow: column;
+    justify-content: start;
+  }
+}
+
+.pdf-builder-spread {
+  display: grid;
+  align-items: start;
+  gap: --spacing(4);
+  grid-auto-columns: max-content;
+  grid-auto-flow: column;
+  justify-content: center;
+}
+
+.pdf-builder-spread-placeholder {
+  width: var(--pdf-builder-page-width, 792px);
+  height: var(--pdf-builder-page-height, 1120px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.pdf-page-shell {
+  flex: none;
+  position: relative;
+  width: var(--pdf-builder-page-width, 792px);
+  height: var(--pdf-builder-page-height, 1120px);
+  margin: 0;
+  background: var(--ngs-color-surface);
+  overflow: hidden;
+
+  &.is-placement-target {
+    outline: 2px solid var(--ngs-color-primary);
+    outline-offset: --spacing(1);
+  }
+
+  &.is-rotated-90,
+  &.is-rotated-270 {
+    width: var(--pdf-builder-page-height, 1120px);
+    height: var(--pdf-builder-page-width, 792px);
+  }
+
+  &.is-rotated-90,
+  &.is-rotated-180,
+  &.is-rotated-270 {
+    > .embedded-pdf-viewer,
+    > .blank-pdf-page,
+    > .pdf-overlay-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--pdf-builder-page-width, 792px);
+      height: var(--pdf-builder-page-height, 1120px);
+      transform-origin: top left;
+    }
+  }
+
+  &.is-rotated-90 {
+    > .embedded-pdf-viewer,
+    > .blank-pdf-page,
+    > .pdf-overlay-layer {
+      transform: rotate(90deg) translateY(-100%);
+    }
+  }
+
+  &.is-rotated-180 {
+    > .embedded-pdf-viewer,
+    > .blank-pdf-page,
+    > .pdf-overlay-layer {
+      transform: rotate(180deg) translate(-100%, -100%);
+    }
+  }
+
+  &.is-rotated-270 {
+    > .embedded-pdf-viewer,
+    > .blank-pdf-page,
+    > .pdf-overlay-layer {
+      transform: rotate(-90deg) translateX(-100%);
+    }
+  }
+}
+
+.embedded-pdf-viewer {
+  --ngs-pdf-viewer-height: var(--pdf-builder-page-height, 1120px);
+  --ngs-pdf-viewer-min-height: var(--pdf-builder-page-height, 1120px);
+  --ngs-pdf-viewer-page-padding: 0;
+  --ngs-pdf-viewer-page-gap: 0;
+
+  display: block;
+  width: var(--pdf-builder-page-width, 792px);
+  height: var(--pdf-builder-page-height, 1120px);
+}
+
+.blank-pdf-page {
+  width: var(--pdf-builder-page-width, 792px);
+  height: var(--pdf-builder-page-height, 1120px);
+  background: #fff;
+}
+
+:host ::ng-deep .embedded-pdf-viewer,
+:host ::ng-deep .thumbnail-pdf-viewer {
+  .pdf-viewer-panel {
+    border: 0;
+    border-radius: 0;
+    background: var(--ngs-color-surface);
+  }
+
+  .pdf-viewer-body {
+    overflow: hidden;
+  }
+
+  .pdf-viewer-pages {
+    align-content: start;
+    justify-items: center;
+  }
+
+  .pdf-viewer-page__surface {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.pdf-viewer-sidebar__page {
+  &.is-active {
+    .pdf-viewer-sidebar__thumb {
+      outline: 2px solid var(--ngs-color-primary);
+    }
+  }
+}
+
+:host ::ng-deep .page-thumbnail {
+  .content {
     display: flex;
     width: 100%;
-    height: auto;
-    min-height: 0;
-    min-width: 0;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    gap: 0;
-    border: 0;
-    border-radius: --spacing(3);
-    background: transparent;
+    line-height: normal;
+  }
+}
+
+:host ::ng-deep .thumbnail-pdf-viewer {
+  ngs-block-loader,
+  .pdf-viewer-state {
+    display: none;
+  }
+}
+
+.pdf-overlay-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.overlay-field {
+  position: absolute;
+  left: var(--pdf-builder-field-left, 0);
+  top: var(--pdf-builder-field-top, 0);
+  box-sizing: border-box;
+  display: flex;
+  width: var(--pdf-builder-field-width, --spacing(44));
+  height: var(--pdf-builder-field-height, --spacing(10));
+  min-width: --spacing(9);
+  min-height: --spacing(9);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: --spacing(1);
+  border: 1px solid var(--ngs-color-primary);
+  border-radius: --spacing(1);
+  margin: 0;
+  appearance: none;
+  background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
+  color: var(--ngs-color-on-surface);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.2;
+  overflow: visible;
+  padding: 0;
+  pointer-events: auto;
+  text-align: start;
+  transition:
+    background-color 140ms cubic-bezier(0, 0, 0.2, 1),
+    border-color 140ms cubic-bezier(0, 0, 0.2, 1);
+  white-space: normal;
+
+  &.is-locked {
+    border-style: dashed;
     color: var(--ngs-color-on-surface-variant);
-    cursor: pointer;
-    padding: --spacing(1);
-    font-size: var(--ngs-font-size-xs);
-    font-weight: 500;
-    line-height: 1.25;
-    text-align: center;
+  }
 
-    &.is-active {
-      background: var(--ngs-color-surface-container-low);
-      color: var(--ngs-color-on-surface);
+  &.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
 
-      .page-thumbnail-preview {
-        border-color: var(--ngs-color-primary);
-        box-shadow:
-          0 0 0 2px var(--ngs-color-primary),
-          var(--ngs-shadow-xs);
-      }
-    }
+  &.is-resizing {
+    cursor: nwse-resize;
+    user-select: none;
+  }
 
-    .page-thumbnail-label {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      margin-top: --spacing(2);
+  &.is-editing {
+    cursor: text;
+  }
+}
+
+.overlay-field.is-selected {
+  outline: 0;
+}
+
+.selection-toolbar {
+  position: absolute;
+  left: var(--pdf-builder-toolbar-left, 50%);
+  top: var(--pdf-builder-toolbar-top, 0);
+  z-index: 5;
+  display: inline-flex;
+  max-width: min(260px, calc(100vw - --spacing(8)));
+  align-items: center;
+  gap: --spacing(1);
+  pointer-events: auto;
+  transform: translate(-50%, calc(-100% - --spacing(2)));
+
+  button[ngsIconButton] {
+    --ngs-button-height: --spacing(7);
+    flex: none;
+  }
+
+  .selection-recipient-trigger {
+    --ngs-button-bg: var(--ngs-color-surface);
+    --ngs-button-height: --spacing(7);
+    --ngs-button-padding: 0 --spacing(2.5);
+    --ngs-button-border-radius: var(--ngs-radius-sm);
+    --ngs-button-content-gap: --spacing(1);
+    --ngs-button-font-size: var(--ngs-font-size-xs);
+    max-width: --spacing(32);
+    min-width: 0;
+
+    span {
+      min-width: 0;
       overflow: hidden;
-      color: inherit;
-      line-height: 1.25;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
   }
+}
 
-  .page-thumbnail-preview {
-    display: flex;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 4;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border: 1px solid var(--ngs-color-border);
-    border-radius: --spacing(1);
-    background: var(--ngs-color-surface);
-    box-shadow: var(--ngs-shadow-xs);
+.placement-ghost {
+  position: fixed;
+  left: var(--pdf-builder-ghost-left, 0);
+  top: var(--pdf-builder-ghost-top, 0);
+  z-index: 1000;
+  display: flex;
+  width: var(--pdf-builder-ghost-width, --spacing(44));
+  height: var(--pdf-builder-ghost-height, --spacing(10));
+  min-width: --spacing(9);
+  min-height: --spacing(9);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ngs-color-border);
+  border-radius: --spacing(1);
+  background: var(--ngs-color-surface);
+  box-shadow: var(--ngs-shadow-lg);
+  opacity: 0.9;
+  pointer-events: none;
+  transform: none;
+
+  &.is-over-page {
+    border-color: var(--ngs-color-primary);
+    background: color-mix(in srgb, var(--ngs-color-primary), var(--ngs-color-surface) 92%);
   }
 
-  .page-thumbnail-blank {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: var(--ngs-color-surface);
-  }
-
-  .thumbnail-pdf-viewer {
-    --ngs-pdf-viewer-height: 100%;
-    --ngs-pdf-viewer-min-height: 100%;
-    --ngs-pdf-viewer-page-padding: 0;
-    --ngs-pdf-viewer-page-gap: 0;
-
-    display: block;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-
-  .viewer-scrollbar {
-    inset: 0;
-  }
-
-  .viewer-stage {
-    position: relative;
-    box-sizing: border-box;
-    display: grid;
-    gap: var(--ngs-pdf-viewer-page-gap);
-    width: 100%;
-    min-width: calc(var(--pdf-builder-page-width, 792px) + var(--ngs-pdf-viewer-page-padding) * 2);
-    min-height: 100%;
-    padding: var(--ngs-pdf-viewer-page-padding);
-
-    &.is-vertical {
-      grid-auto-flow: row;
-      grid-auto-rows: max-content;
-      align-content: start;
-      justify-items: center;
-    }
-
-    &.is-horizontal {
-      width: max-content;
-      align-content: center;
-      align-items: center;
-      grid-auto-columns: max-content;
-      grid-auto-flow: column;
-      justify-content: start;
-    }
-  }
-
-  .pdf-builder-spread {
-    display: grid;
-    align-items: start;
-    gap: --spacing(4);
-    grid-auto-columns: max-content;
-    grid-auto-flow: column;
-    justify-content: center;
-  }
-
-  .pdf-builder-spread-placeholder {
-    width: var(--pdf-builder-page-width, 792px);
-    height: var(--pdf-builder-page-height, 1120px);
-    pointer-events: none;
-    visibility: hidden;
-  }
-
-  .pdf-page-shell {
-    flex: none;
-    position: relative;
-    width: var(--pdf-builder-page-width, 792px);
-    height: var(--pdf-builder-page-height, 1120px);
-    margin: 0;
-    background: var(--ngs-color-surface);
-    overflow: hidden;
-
-    &.is-placement-target {
-      outline: 2px solid var(--ngs-color-primary);
-      outline-offset: --spacing(1);
-    }
-
-    &.is-rotated-90,
-    &.is-rotated-270 {
-      width: var(--pdf-builder-page-height, 1120px);
-      height: var(--pdf-builder-page-width, 792px);
-    }
-
-    &.is-rotated-90,
-    &.is-rotated-180,
-    &.is-rotated-270 {
-      > .embedded-pdf-viewer,
-      > .blank-pdf-page,
-      > .pdf-overlay-layer {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: var(--pdf-builder-page-width, 792px);
-        height: var(--pdf-builder-page-height, 1120px);
-        transform-origin: top left;
-      }
-    }
-
-    &.is-rotated-90 {
-      > .embedded-pdf-viewer,
-      > .blank-pdf-page,
-      > .pdf-overlay-layer {
-        transform: rotate(90deg) translateY(-100%);
-      }
-    }
-
-    &.is-rotated-180 {
-      > .embedded-pdf-viewer,
-      > .blank-pdf-page,
-      > .pdf-overlay-layer {
-        transform: rotate(180deg) translate(-100%, -100%);
-      }
-    }
-
-    &.is-rotated-270 {
-      > .embedded-pdf-viewer,
-      > .blank-pdf-page,
-      > .pdf-overlay-layer {
-        transform: rotate(-90deg) translateX(-100%);
-      }
-    }
-  }
-
-  .embedded-pdf-viewer {
-    --ngs-pdf-viewer-height: var(--pdf-builder-page-height, 1120px);
-    --ngs-pdf-viewer-min-height: var(--pdf-builder-page-height, 1120px);
-    --ngs-pdf-viewer-page-padding: 0;
-    --ngs-pdf-viewer-page-gap: 0;
-
-    display: block;
-    width: var(--pdf-builder-page-width, 792px);
-    height: var(--pdf-builder-page-height, 1120px);
-  }
-
-  .blank-pdf-page {
-    width: var(--pdf-builder-page-width, 792px);
-    height: var(--pdf-builder-page-height, 1120px);
-    background: #fff;
-  }
-
-  ::ng-deep .embedded-pdf-viewer,
-  ::ng-deep .thumbnail-pdf-viewer {
-    .pdf-viewer-panel {
-      border: 0;
-      border-radius: 0;
-      background: var(--ngs-color-surface);
-    }
-
-    .pdf-viewer-body {
-      overflow: hidden;
-    }
-
-    .pdf-viewer-pages {
-      align-content: start;
-      justify-items: center;
-    }
-
-    .pdf-viewer-page__surface {
-      border-radius: 0;
-      box-shadow: none;
-    }
-  }
-
-  .pdf-viewer-sidebar__page {
-    &.is-active {
-      .pdf-viewer-sidebar__thumb {
-        outline: 2px solid var(--ngs-color-primary);
-      }
-    }
-  }
-
-  ::ng-deep .page-thumbnail {
-    .content {
-      display: flex;
-      width: 100%;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      line-height: normal;
-    }
-  }
-
-  ::ng-deep .thumbnail-pdf-viewer {
-    ngs-block-loader,
-    .pdf-viewer-state {
-      display: none;
-    }
-  }
-
-  .pdf-overlay-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  .overlay-field {
-    position: absolute;
-    left: var(--pdf-builder-field-left, 0);
-    top: var(--pdf-builder-field-top, 0);
-    box-sizing: border-box;
-    display: flex;
-    width: var(--pdf-builder-field-width, --spacing(44));
-    height: var(--pdf-builder-field-height, --spacing(10));
-    min-width: --spacing(9);
-    min-height: --spacing(9);
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: --spacing(1);
-    border: 1px solid var(--ngs-color-primary);
-    border-radius: --spacing(1);
-    margin: 0;
-    appearance: none;
-    background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
-    color: var(--ngs-color-on-surface);
-    cursor: pointer;
-    font: inherit;
-    line-height: 1.2;
-    overflow: visible;
-    padding: 0;
-    pointer-events: auto;
-    text-align: start;
-    transition:
-      background-color 140ms cubic-bezier(0, 0, 0.2, 1),
-      border-color 140ms cubic-bezier(0, 0, 0.2, 1);
-    white-space: normal;
-
-    &.is-locked {
-      border-style: dashed;
-      color: var(--ngs-color-on-surface-variant);
-    }
-
-    &.is-dragging {
-      cursor: grabbing;
-      user-select: none;
-    }
-
-    &.is-resizing {
-      cursor: nwse-resize;
-      user-select: none;
-    }
-
-    &.is-editing {
-      cursor: text;
-    }
-  }
-
-  .overlay-field.is-selected {
-    outline: 0;
-  }
-
-  .selection-toolbar {
-    position: absolute;
-    left: var(--pdf-builder-toolbar-left, 50%);
-    top: var(--pdf-builder-toolbar-top, 0);
-    z-index: 5;
-    display: inline-flex;
-    max-width: min(260px, calc(100vw - --spacing(8)));
-    align-items: center;
-    gap: --spacing(1);
-    pointer-events: auto;
-    transform: translate(-50%, calc(-100% - --spacing(2)));
-
-    button[ngsIconButton] {
-      --ngs-button-height: --spacing(7);
-      flex: none;
-    }
-
-    .selection-recipient-trigger {
-      --ngs-button-bg: var(--ngs-color-surface);
-      --ngs-button-height: --spacing(7);
-      --ngs-button-padding: 0 --spacing(2.5);
-      --ngs-button-border-radius: var(--ngs-radius-sm);
-      --ngs-button-content-gap: --spacing(1);
-      --ngs-button-font-size: var(--ngs-font-size-xs);
-      max-width: --spacing(32);
-      min-width: 0;
-
-      span {
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-    }
-  }
-
-  .placement-ghost {
-    position: fixed;
-    left: var(--pdf-builder-ghost-left, 0);
-    top: var(--pdf-builder-ghost-top, 0);
-    z-index: 1000;
-    display: flex;
-    width: var(--pdf-builder-ghost-width, --spacing(44));
-    height: var(--pdf-builder-ghost-height, --spacing(10));
-    min-width: --spacing(9);
-    min-height: --spacing(9);
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--ngs-color-border);
-    border-radius: --spacing(1);
-    background: var(--ngs-color-surface);
-    box-shadow: var(--ngs-shadow-lg);
-    opacity: 0.9;
-    pointer-events: none;
-    transform: none;
-
-    &.is-over-page {
-      border-color: var(--ngs-color-primary);
-      background: color-mix(in srgb, var(--ngs-color-primary), var(--ngs-color-surface) 92%);
-    }
-
-    &.is-checkbox {
-      min-width: 0;
-      min-height: 0;
-      border-color: var(--ngs-color-border-strong);
-      border-radius: --spacing(0.75);
-      background: transparent;
-      box-shadow: none;
-
-      &.is-over-page {
-        border-color: var(--ngs-color-primary);
-        background: transparent;
-      }
-    }
-  }
-
-  .placement-ghost .field-badge {
-    max-width: calc(100% - --spacing(4));
-  }
-
-  .overlay-slot-primary {
-    align-items: flex-start;
-    padding: --spacing(2) --spacing(3);
-  }
-
-  .overlay-slot-date {
-    align-items: center;
-    justify-content: center;
-    padding: 0 --spacing(3);
-  }
-
-  .overlay-slot-signature {
-    align-items: center;
-    justify-content: center;
-    padding: 0 --spacing(4);
-  }
-
-  .overlay-slot-initials {
-    align-items: center;
-    justify-content: center;
-    padding: 0 --spacing(3);
-  }
-
-  .overlay-slot-checkbox {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: --spacing(2);
-    padding: 0 --spacing(3);
-  }
-
-  .overlay-slot-comment {
-    border-color: var(--ngs-color-border);
-    border-radius: 999px;
-    background: var(--ngs-color-surface);
-    color: var(--ngs-color-on-surface-variant);
-    box-shadow: var(--ngs-shadow-sm);
-
-    .field-badge {
-      gap: 0;
-
-      span,
-      + .field-value {
-        display: none;
-      }
-    }
-  }
-
-  .overlay-slot-footer {
-    align-items: flex-start;
-    padding: --spacing(2) --spacing(3);
-  }
-
-  .overlay-slot-side {
-    align-items: flex-start;
-    padding: --spacing(2) --spacing(3);
-  }
-
-  .overlay-type-stamp {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
-    border-radius: --spacing(1.5);
-    background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
-    box-shadow: none;
-    padding: 0 --spacing(3);
-
-    .field-badge {
-      display: flex;
-      width: auto;
-      max-width: 100%;
-      height: auto;
-      min-width: 0;
-      align-items: center;
-      justify-content: center;
-      gap: --spacing(3);
-      color: var(--ngs-color-primary);
-    }
-
-    .field-badge .field-label {
-      display: inline;
-      flex: none;
-      min-width: max-content;
-      overflow: visible;
-      color: var(--ngs-color-on-surface);
-      text-overflow: clip;
-      font-size: var(--ngs-font-size-md);
-      font-weight: 400;
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    ngs-icon {
-      font-size: var(--ngs-font-size-2xl);
-    }
-
-    &.is-selected {
-      border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
-      background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
-    }
-  }
-
-  .overlay-type-text {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: flex-start;
-    border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
-    background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
-    padding: --spacing(2.5) --spacing(2) --spacing(1.5);
-
-    .field-badge {
-      display: none;
-    }
-
-    .field-label {
-      display: none;
-    }
-
-    .field-value {
-      display: block;
-      width: 100%;
-      margin: 0;
-      color: var(--pdf-builder-text-font-color, #000000);
-      font-family: var(--pdf-builder-text-font-family, inherit);
-      font-size: var(--pdf-builder-text-font-size, var(--ngs-font-size-md));
-      font-weight: 400;
-      line-height: 1.25;
-      overflow: hidden;
-      overflow-wrap: anywhere;
-      text-overflow: clip;
-      white-space: pre-wrap;
-
-      &.is-placeholder {
-        color: var(--ngs-color-on-surface-variant);
-      }
-    }
-
-    .text-field-editor {
-      display: block;
-      width: 100%;
-      min-height: 0;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      box-shadow: none;
-      color: var(--pdf-builder-text-font-color, #000000);
-      font-family: var(--pdf-builder-text-font-family, inherit);
-      font-size: var(--pdf-builder-text-font-size, var(--ngs-font-size-md));
-      font-weight: 400;
-      line-height: 1.25;
-      overflow: visible;
-      overflow-wrap: anywhere;
-      padding: 0;
-      white-space: pre-wrap;
-
-      &:empty::before {
-        color: var(--ngs-color-on-surface-variant);
-        content: attr(data-placeholder);
-        pointer-events: none;
-      }
-    }
-
-    &.is-selected {
-      border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
-      background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
-    }
-  }
-
-  .overlay-type-variable {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    padding: --spacing(1.5) --spacing(2);
-
-    .field-badge {
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      color: var(--ngs-color-warning);
-
-      ngs-icon {
-        flex: none;
-      }
-    }
-
-    .field-value {
-      min-width: 0;
-      margin: 0;
-      color: var(--ngs-color-on-surface);
-      font-family: var(--ngs-font-family-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
-      font-size: var(--ngs-font-size-sm);
-      font-weight: 500;
-      line-height: 1;
-    }
-
-    .field-label {
-      display: none;
-    }
-  }
-
-  .overlay-type-date {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
-    background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
-    padding: 0 --spacing(2);
-
-    .field-badge {
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      gap: --spacing(2);
-      color: var(--ngs-color-primary);
-    }
-
-    ngs-icon {
-      flex: none;
-      font-size: var(--ngs-font-size-xl);
-    }
-
-    .field-value {
-      min-width: 0;
-      margin: 0;
-      color: var(--ngs-color-on-surface);
-      font-size: var(--ngs-font-size-sm);
-      font-weight: 400;
-      line-height: 1;
-
-      &.is-placeholder {
-        color: var(--ngs-color-on-surface-variant);
-      }
-    }
-
-    .field-label {
-      display: none;
-    }
-  }
-
-  .overlay-type-signature {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: --spacing(3);
-    border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
-    background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
-
-    .field-badge {
-      width: auto;
-      min-height: 0;
-      align-items: center;
-      justify-content: center;
-      gap: --spacing(3);
-      border-bottom: 0;
-      color: var(--ngs-color-primary);
-    }
-
-    .field-label {
-      display: inline;
-      color: var(--ngs-color-on-surface);
-      font-size: var(--ngs-font-size-md);
-      font-weight: 400;
-      line-height: 1;
-    }
-
-    ngs-icon {
-      font-size: var(--ngs-font-size-2xl);
-    }
-
-    .signature-field-image {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      pointer-events: none;
-    }
-
-    &.is-selected {
-      border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
-      background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
-    }
-  }
-
-  .overlay-type-initials {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: --spacing(3);
-    border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
-    background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
-
-    .field-badge {
-      width: auto;
-      min-height: 0;
-      align-items: center;
-      justify-content: center;
-      gap: --spacing(3);
-      color: var(--ngs-color-primary);
-    }
-
-    .initials-mark {
-      border-bottom-width: 2px;
-      font-size: var(--ngs-font-size-xl);
-    }
-
-    .field-label {
-      display: inline;
-      color: var(--ngs-color-on-surface);
-      font-size: var(--ngs-font-size-md);
-      font-weight: 400;
-      line-height: 1;
-    }
-
-    &.is-selected {
-      border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
-      background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
-    }
-  }
-
-  .overlay-type-signature,
-  .overlay-type-initials {
-    .signature-field-image.is-typed-signature-image {
-      width: auto;
-      max-width: none;
-      height: 85%;
-      object-fit: contain;
-    }
-  }
-
-  .overlay-type-checkbox {
-    min-width: --spacing(4);
-    min-height: --spacing(4);
+  &.is-checkbox {
+    min-width: 0;
+    min-height: 0;
     border-color: var(--ngs-color-border-strong);
     border-radius: --spacing(0.75);
     background: transparent;
-    padding: 0;
+    box-shadow: none;
 
-    .field-badge {
-      display: none;
-    }
-
-    .field-label {
-      display: none;
-    }
-
-    .field-value {
-      margin: 0;
-      color: var(--ngs-color-on-surface);
-      font-size: var(--ngs-font-size-sm);
-      font-weight: 500;
-    }
-
-    &.is-selected {
+    &.is-over-page {
       border-color: var(--ngs-color-primary);
       background: transparent;
     }
   }
+}
 
-  .overlay-field:not(.is-selected):not(.is-dragging):hover {
-    border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 48%);
-    background: color-mix(in srgb, var(--ngs-color-primary), transparent 89%);
-  }
+.placement-ghost .field-badge {
+  max-width: calc(100% - --spacing(4));
+}
 
-  .overlay-field.is-selected {
-    border-color: color-mix(in srgb, var(--ngs-color-primary), var(--ngs-color-on-surface) 18%);
-    background: color-mix(in srgb, var(--ngs-color-primary), transparent 88%);
-  }
+.overlay-slot-primary {
+  align-items: flex-start;
+  padding: --spacing(2) --spacing(3);
+}
 
-  .overlay-type-variable {
-    border-color: color-mix(in srgb, var(--ngs-color-warning), transparent 30%);
-    background: color-mix(in srgb, var(--ngs-color-warning-container), transparent 0%);
-    color: var(--ngs-color-on-warning-container);
+.overlay-slot-date {
+  align-items: center;
+  justify-content: center;
+  padding: 0 --spacing(3);
+}
 
-    .field-badge {
-      color: var(--ngs-color-warning);
-    }
+.overlay-slot-signature {
+  align-items: center;
+  justify-content: center;
+  padding: 0 --spacing(4);
+}
 
-    .field-value {
-      color: var(--ngs-color-on-warning-container);
-    }
-  }
+.overlay-slot-initials {
+  align-items: center;
+  justify-content: center;
+  padding: 0 --spacing(3);
+}
 
-  .overlay-type-variable:not(.is-selected):not(.is-dragging):hover {
-    border-color: color-mix(in srgb, var(--ngs-color-warning), var(--ngs-color-on-surface) 12%);
-    background: color-mix(in srgb, var(--ngs-color-warning-container), var(--ngs-color-warning) 6%);
-  }
+.overlay-slot-checkbox {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: --spacing(2);
+  padding: 0 --spacing(3);
+}
 
-  .overlay-type-variable.is-selected {
-    border-color: color-mix(in srgb, var(--ngs-color-warning), var(--ngs-color-on-surface) 18%);
-    background: color-mix(in srgb, var(--ngs-color-warning-container), var(--ngs-color-warning) 16%);
-  }
-
-  .overlay-field.is-filled,
-  .overlay-field.is-filled.is-selected,
-  .overlay-field.is-filled:not(.is-selected):not(.is-dragging):hover,
-  .overlay-type-variable.is-filled,
-  .overlay-type-variable.is-filled.is-selected,
-  .overlay-type-variable.is-filled:not(.is-selected):not(.is-dragging):hover {
-    background: transparent;
-  }
+.overlay-slot-comment {
+  border-color: var(--ngs-color-border);
+  border-radius: 999px;
+  background: var(--ngs-color-surface);
+  color: var(--ngs-color-on-surface-variant);
+  box-shadow: var(--ngs-shadow-sm);
 
   .field-badge {
-    display: inline-flex;
-    min-width: 0;
-    max-width: 100%;
-    align-items: center;
-    gap: --spacing(1.5);
-    color: var(--ngs-color-primary);
-    font-size: var(--ngs-font-size-xs);
-    font-weight: 600;
+    gap: 0;
 
-    .field-label {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    span,
+    + .field-value {
+      display: none;
+    }
+  }
+}
+
+.overlay-slot-footer {
+  align-items: flex-start;
+  padding: --spacing(2) --spacing(3);
+}
+
+.overlay-slot-side {
+  align-items: flex-start;
+  padding: --spacing(2) --spacing(3);
+}
+
+.overlay-type-stamp {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
+  border-radius: --spacing(1.5);
+  background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
+  box-shadow: none;
+  padding: 0 --spacing(3);
+
+  .field-badge {
+    display: flex;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    gap: --spacing(3);
+    color: var(--ngs-color-primary);
+  }
+
+  .field-badge .field-label {
+    display: inline;
+    flex: none;
+    min-width: max-content;
+    overflow: visible;
+    color: var(--ngs-color-on-surface);
+    text-overflow: clip;
+    font-size: var(--ngs-font-size-md);
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  ngs-icon {
+    font-size: var(--ngs-font-size-2xl);
+  }
+
+  &.is-selected {
+    border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
+    background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
+  }
+}
+
+.overlay-type-text {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
+  background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
+  padding: --spacing(2.5) --spacing(2) --spacing(1.5);
+
+  .field-badge {
+    display: none;
+  }
+
+  .field-label {
+    display: none;
+  }
+
+  .field-value {
+    display: block;
+    width: 100%;
+    margin: 0;
+    color: var(--pdf-builder-text-font-color, #000000);
+    font-family: var(--pdf-builder-text-font-family, inherit);
+    font-size: var(--pdf-builder-text-font-size, var(--ngs-font-size-md));
+    font-weight: 400;
+    line-height: 1.25;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: pre-wrap;
+
+    &.is-placeholder {
+      color: var(--ngs-color-on-surface-variant);
+    }
+  }
+
+  .text-field-editor {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--pdf-builder-text-font-color, #000000);
+    font-family: var(--pdf-builder-text-font-family, inherit);
+    font-size: var(--pdf-builder-text-font-size, var(--ngs-font-size-md));
+    font-weight: 400;
+    line-height: 1.25;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    padding: 0;
+    white-space: pre-wrap;
+
+    &:empty::before {
+      color: var(--ngs-color-on-surface-variant);
+      content: attr(data-placeholder);
+      pointer-events: none;
+    }
+  }
+
+  &.is-selected {
+    border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
+    background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
+  }
+}
+
+.overlay-type-variable {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  padding: --spacing(1.5) --spacing(2);
+
+  .field-badge {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    color: var(--ngs-color-warning);
+
+    ngs-icon {
+      flex: none;
     }
   }
 
   .field-value {
-    margin-top: --spacing(1);
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: var(--ngs-font-size-xs);
+    min-width: 0;
+    margin: 0;
+    color: var(--ngs-color-on-surface);
+    font-family: var(--ngs-font-family-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+    font-size: var(--ngs-font-size-sm);
     font-weight: 500;
-    white-space: nowrap;
+    line-height: 1;
   }
 
-  .date-picker-anchor {
-    position: fixed;
-    left: var(--pdf-builder-date-anchor-left, -10000px);
-    top: var(--pdf-builder-date-anchor-top, -10000px);
-    z-index: -1;
-    width: var(--pdf-builder-date-anchor-width, --spacing(28));
-    height: var(--pdf-builder-date-anchor-height, --spacing(7));
-    border: 0;
-    opacity: 0;
+  .field-label {
+    display: none;
+  }
+}
+
+.overlay-type-date {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
+  background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
+  padding: 0 --spacing(2);
+
+  .field-badge {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    gap: --spacing(2);
+    color: var(--ngs-color-primary);
+  }
+
+  ngs-icon {
+    flex: none;
+    font-size: var(--ngs-font-size-xl);
+  }
+
+  .field-value {
+    min-width: 0;
+    margin: 0;
+    color: var(--ngs-color-on-surface);
+    font-size: var(--ngs-font-size-sm);
+    font-weight: 400;
+    line-height: 1;
+
+    &.is-placeholder {
+      color: var(--ngs-color-on-surface-variant);
+    }
+  }
+
+  .field-label {
+    display: none;
+  }
+}
+
+.overlay-type-signature {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: --spacing(3);
+  border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
+  background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
+
+  .field-badge {
+    width: auto;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    gap: --spacing(3);
+    border-bottom: 0;
+    color: var(--ngs-color-primary);
+  }
+
+  .field-label {
+    display: inline;
+    color: var(--ngs-color-on-surface);
+    font-size: var(--ngs-font-size-md);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  ngs-icon {
+    font-size: var(--ngs-font-size-2xl);
+  }
+
+  .signature-field-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     pointer-events: none;
   }
 
-  .resize-handle {
-    position: absolute;
-    width: --spacing(2);
-    height: --spacing(2);
-    border: 1px solid var(--ngs-color-primary);
-    border-radius: 2px;
-    background: var(--ngs-color-surface);
-    cursor: nwse-resize;
-    pointer-events: auto;
+  &.is-selected {
+    border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
+    background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
   }
+}
 
-  .handle-se {
-    right: calc(--spacing(1) * -1);
-    bottom: calc(--spacing(1) * -1);
-  }
+.overlay-type-initials {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: --spacing(3);
+  border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
+  background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
 
-  .handle-e {
-    top: 50%;
-    right: calc(--spacing(1) * -1);
-    cursor: ew-resize;
-    transform: translateY(-50%);
-  }
-
-  .pdf-builder-shell.is-library-collapsed {
-    .builder-library {
-      width: 0;
-      min-width: 0;
-      border-right: 0;
-      opacity: 0;
-      pointer-events: none;
-      visibility: hidden;
-    }
-  }
-
-  .builder-viewer-aside {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .field-settings-header {
-    display: flex;
-    flex: none;
+  .field-badge {
+    width: auto;
+    min-height: 0;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: --spacing(3);
-    min-height: --spacing(20);
-    padding: --spacing(4);
-    border-bottom: 1px solid var(--ngs-color-border);
-
-    h3 {
-      margin: 0;
-      overflow: hidden;
-      color: var(--ngs-color-on-surface);
-      font-size: var(--ngs-font-size-sm);
-      font-weight: 600;
-      line-height: 1.25;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    color: var(--ngs-color-primary);
   }
 
-  .field-settings-header {
-    justify-content: flex-start;
+  .initials-mark {
+    border-bottom-width: 2px;
+    font-size: var(--ngs-font-size-xl);
   }
 
-  .field-settings-panel {
-    z-index: 2;
-    min-height: 0;
-    background: var(--ngs-color-surface);
-    box-shadow: -10px 0 22px color-mix(in srgb, var(--ngs-color-on-surface), transparent 92%);
+  .field-label {
+    display: inline;
+    color: var(--ngs-color-on-surface);
+    font-size: var(--ngs-font-size-md);
+    font-weight: 400;
+    line-height: 1;
   }
 
-  .field-settings-body {
-    display: flex;
-    min-height: 0;
-    flex: 1;
-    flex-direction: column;
-    gap: --spacing(4);
-    padding: --spacing(4);
+  &.is-selected {
+    border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
+    background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
+  }
+}
+
+.overlay-type-signature,
+.overlay-type-initials {
+  .signature-field-image.is-typed-signature-image {
+    width: auto;
+    max-width: none;
+    height: 85%;
+    object-fit: contain;
+  }
+}
+
+.overlay-type-checkbox {
+  min-width: --spacing(4);
+  min-height: --spacing(4);
+  border-color: var(--ngs-color-border-strong);
+  border-radius: --spacing(0.75);
+  background: transparent;
+  padding: 0;
+
+  .field-badge {
+    display: none;
   }
 
-  .field-settings-actions {
-    display: flex;
-    flex-direction: column;
-    gap: --spacing(2);
+  .field-label {
+    display: none;
   }
 
-  .text-field-settings {
-    display: grid;
-    gap: --spacing(3);
+  .field-value {
+    margin: 0;
+    color: var(--ngs-color-on-surface);
+    font-size: var(--ngs-font-size-sm);
+    font-weight: 500;
+  }
 
-    ngs-form-field {
-      width: 100%;
-    }
+  &.is-selected {
+    border-color: var(--ngs-color-primary);
+    background: transparent;
+  }
+}
+
+.overlay-field:not(.is-selected):not(.is-dragging):hover {
+  border-color: color-mix(in srgb, var(--ngs-color-primary), transparent 48%);
+  background: color-mix(in srgb, var(--ngs-color-primary), transparent 89%);
+}
+
+.overlay-field.is-selected {
+  border-color: color-mix(in srgb, var(--ngs-color-primary), var(--ngs-color-on-surface) 18%);
+  background: color-mix(in srgb, var(--ngs-color-primary), transparent 88%);
+}
+
+.overlay-type-variable {
+  border-color: color-mix(in srgb, var(--ngs-color-warning), transparent 30%);
+  background: color-mix(in srgb, var(--ngs-color-warning-container), transparent 0%);
+  color: var(--ngs-color-on-warning-container);
+
+  .field-badge {
+    color: var(--ngs-color-warning);
+  }
+
+  .field-value {
+    color: var(--ngs-color-on-warning-container);
+  }
+}
+
+.overlay-type-variable:not(.is-selected):not(.is-dragging):hover {
+  border-color: color-mix(in srgb, var(--ngs-color-warning), var(--ngs-color-on-surface) 12%);
+  background: color-mix(in srgb, var(--ngs-color-warning-container), var(--ngs-color-warning) 6%);
+}
+
+.overlay-type-variable.is-selected {
+  border-color: color-mix(in srgb, var(--ngs-color-warning), var(--ngs-color-on-surface) 18%);
+  background: color-mix(in srgb, var(--ngs-color-warning-container), var(--ngs-color-warning) 16%);
+}
+
+.overlay-field.is-filled,
+.overlay-field.is-filled.is-selected,
+.overlay-field.is-filled:not(.is-selected):not(.is-dragging):hover,
+.overlay-type-variable.is-filled,
+.overlay-type-variable.is-filled.is-selected,
+.overlay-type-variable.is-filled:not(.is-selected):not(.is-dragging):hover {
+  background: transparent;
+}
+
+.field-badge {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: --spacing(1.5);
+  color: var(--ngs-color-primary);
+  font-size: var(--ngs-font-size-xs);
+  font-weight: 600;
+
+  .field-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.field-value {
+  margin-top: --spacing(1);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--ngs-font-size-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.date-picker-anchor {
+  position: fixed;
+  left: var(--pdf-builder-date-anchor-left, -10000px);
+  top: var(--pdf-builder-date-anchor-top, -10000px);
+  z-index: -1;
+  width: var(--pdf-builder-date-anchor-width, --spacing(28));
+  height: var(--pdf-builder-date-anchor-height, --spacing(7));
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.resize-handle {
+  position: absolute;
+  width: --spacing(2);
+  height: --spacing(2);
+  border: 1px solid var(--ngs-color-primary);
+  border-radius: 2px;
+  background: var(--ngs-color-surface);
+  cursor: nwse-resize;
+  pointer-events: auto;
+}
+
+.handle-se {
+  right: calc(--spacing(1) * -1);
+  bottom: calc(--spacing(1) * -1);
+}
+
+.handle-e {
+  top: 50%;
+  right: calc(--spacing(1) * -1);
+  cursor: ew-resize;
+  transform: translateY(-50%);
+}
+
+.pdf-builder-shell.is-library-collapsed {
+  .builder-library {
+    width: 0;
+    min-width: 0;
+    border-right: 0;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+}
+
+.builder-viewer-aside {
+  position: relative;
+  overflow: hidden;
+}
+
+.field-settings-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: --spacing(3);
+  min-height: --spacing(20);
+  padding: --spacing(4);
+  border-bottom: 1px solid var(--ngs-color-border);
+
+  h3 {
+    margin: 0;
+    overflow: hidden;
+    color: var(--ngs-color-on-surface);
+    font-size: var(--ngs-font-size-sm);
+    font-weight: 600;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.field-settings-header {
+  justify-content: flex-start;
+}
+
+.field-settings-panel {
+  z-index: 2;
+  min-height: 0;
+  background: var(--ngs-color-surface);
+  box-shadow: -10px 0 22px color-mix(in srgb, var(--ngs-color-on-surface), transparent 92%);
+}
+
+.field-settings-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: --spacing(4);
+  padding: --spacing(4);
+}
+
+.field-settings-actions {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(2);
+}
+
+.text-field-settings {
+  display: grid;
+  gap: --spacing(3);
+
+  ngs-form-field {
+    width: 100%;
   }
 }

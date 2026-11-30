@@ -2,120 +2,120 @@
 
 :host {
   display: block;
+}
 
-  .ngs-form-renderer-section {
+.ngs-form-renderer-section {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(4);
+
+  header {
     display: flex;
     flex-direction: column;
-    gap: --spacing(4);
+    gap: --spacing(1);
 
-    header {
-      display: flex;
-      flex-direction: column;
-      gap: --spacing(1);
+    h3 {
+      color: var(--ngs-color-on-surface);
+      font-size: var(--ngs-font-size-lg);
+      font-weight: 600;
+    }
 
-      h3 {
-        color: var(--ngs-color-on-surface);
-        font-size: var(--ngs-font-size-lg);
-        font-weight: 600;
-      }
-
-      p {
-        color: var(--ngs-color-on-surface-variant);
-        font-size: var(--ngs-font-size-sm);
-      }
+    p {
+      color: var(--ngs-color-on-surface-variant);
+      font-size: var(--ngs-font-size-sm);
     }
   }
+}
 
-  .ngs-form-renderer-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: --spacing(4);
-  }
+.ngs-form-renderer-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: --spacing(4);
+}
 
-  .ngs-form-renderer-step-description {
-    color: var(--ngs-color-on-surface-variant);
-    font-size: var(--ngs-font-size-sm);
-    margin-bottom: --spacing(4);
-  }
+.ngs-form-renderer-step-description {
+  color: var(--ngs-color-on-surface-variant);
+  font-size: var(--ngs-font-size-sm);
+  margin-bottom: --spacing(4);
+}
 
-  .ngs-form-renderer-step-content {
+.ngs-form-renderer-step-content {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(6);
+}
+
+.ngs-form-renderer-step-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: --spacing(3);
+  margin-top: --spacing(6);
+}
+
+.ngs-form-renderer-grid-field {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  gap: --spacing(4);
+  border: 1px solid;
+  border-color: var(--ngs-color-outline-variant);
+  border-radius: var(--ngs-radius-lg);
+  padding: --spacing(4);
+
+  > header {
     display: flex;
-    flex-direction: column;
-    gap: --spacing(6);
-  }
-
-  .ngs-form-renderer-step-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: --spacing(3);
-    margin-top: --spacing(6);
-  }
-
-  .ngs-form-renderer-grid-field {
-    display: flex;
-    grid-column: 1 / -1;
-    flex-direction: column;
-    gap: --spacing(4);
-    border: 1px solid;
-    border-color: var(--ngs-color-outline-variant);
-    border-radius: var(--ngs-radius-lg);
-    padding: --spacing(4);
-
-    > header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: --spacing(3);
-
-      h4 {
-        color: var(--ngs-color-on-surface);
-        font-size: var(--ngs-font-size-base);
-        font-weight: 600;
-      }
-
-      p {
-        color: var(--ngs-color-on-surface-variant);
-        font-size: var(--ngs-font-size-sm);
-      }
-    }
-  }
-
-  .ngs-form-renderer-repeater-items {
-    display: flex;
-    flex-direction: column;
-    gap: --spacing(4);
-  }
-
-  .ngs-form-renderer-repeater-item {
-    display: flex;
-    flex-direction: column;
-    gap: --spacing(4);
-    border: 1px dashed var(--ngs-color-outline-variant);
-    border-radius: var(--ngs-radius-md);
-    padding: --spacing(4);
-  }
-
-  .ngs-form-renderer-repeater-item-header {
-    display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: --spacing(3);
 
-    span {
+    h4 {
+      color: var(--ngs-color-on-surface);
+      font-size: var(--ngs-font-size-base);
+      font-weight: 600;
+    }
+
+    p {
       color: var(--ngs-color-on-surface-variant);
       font-size: var(--ngs-font-size-sm);
-      font-weight: 500;
     }
   }
+}
 
-  .ngs-form-renderer-repeater-empty {
+.ngs-form-renderer-repeater-items {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(4);
+}
+
+.ngs-form-renderer-repeater-item {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(4);
+  border: 1px dashed var(--ngs-color-outline-variant);
+  border-radius: var(--ngs-radius-md);
+  padding: --spacing(4);
+}
+
+.ngs-form-renderer-repeater-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: --spacing(3);
+
+  span {
     color: var(--ngs-color-on-surface-variant);
     font-size: var(--ngs-font-size-sm);
-    margin: 0;
+    font-weight: 500;
   }
+}
 
-  .ngs-form-renderer-repeater-actions {
-    display: flex;
-    justify-content: flex-start;
-  }
+.ngs-form-renderer-repeater-empty {
+  color: var(--ngs-color-on-surface-variant);
+  font-size: var(--ngs-font-size-sm);
+  margin: 0;
+}
+
+.ngs-form-renderer-repeater-actions {
+  display: flex;
+  justify-content: flex-start;
 }

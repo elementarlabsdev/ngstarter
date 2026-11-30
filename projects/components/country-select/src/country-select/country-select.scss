@@ -2,10 +2,10 @@
 
 :host {
   display: block;
+}
 
-  .select-loading {
-    padding: --spacing(2) --spacing(4);
-    color: var(--ngs-color-on-surface-variant);
-    font-size: var(--ngs-font-size-sm);
-  }
+.select-loading {
+  padding: --spacing(2) --spacing(4);
+  color: var(--ngs-color-on-surface-variant);
+  font-size: var(--ngs-font-size-sm);
 }

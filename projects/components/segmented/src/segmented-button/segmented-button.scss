@@ -15,34 +15,36 @@
   height: var(--ngs-segmented-button-height);
   position: relative;
   z-index: 1;
+}
 
-  &.icon-only {
-    --ngs-segmented-button-min-width: 0;
-    --ngs-segmented-button-icon-offset-margin: 0;
+:host.icon-only {
+  --ngs-segmented-button-min-width: 0;
+  --ngs-segmented-button-icon-offset-margin: 0;
 
-    width: var(--ngs-segmented-button-height);
-    gap: 0;
-    padding: 0;
+  width: var(--ngs-segmented-button-height);
+  gap: 0;
+  padding: 0;
+}
 
-    .content {
-      display: none;
-    }
+:host.icon-only .content {
+  display: none;
+}
+
+.icon {
+  line-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: var(--ngs-segmented-button-icon-offset-margin);
+}
+
+.icon {
+  &:empty {
+    display: none;
   }
+}
 
-  .icon {
-    line-height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-inline-start: var(--ngs-segmented-button-icon-offset-margin);
-  }
-
-  .icon {
-    &:empty {
-      display: none;
-    }
-  }
-
+:host {
   &:hover {
     background: var(--ngs-segmented-button-hover-bg);
     color: var(--ngs-segmented-button-hover-color);

@@ -2,14 +2,14 @@
 
 :host {
   display: block;
+}
 
-  figure {
-    margin: 0;
-  }
+figure {
+  margin: 0;
+}
 
-  iframe {
-    background: var(--ngs-color-surface-container-low);
-    display: block;
-    max-width: 100%;
-  }
+iframe {
+  background: var(--ngs-color-surface-container-low);
+  display: block;
+  max-width: 100%;
 }

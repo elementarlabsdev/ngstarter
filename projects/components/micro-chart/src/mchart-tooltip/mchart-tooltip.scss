@@ -8,17 +8,17 @@
   background: white;
   font-size: var(--ngs-font-size-xs);
   overflow: hidden;
+}
 
-  .title {
-    &:empty {
-      display: none;
-    }
+.title {
+  &:empty {
+    display: none;
   }
+}
 
-  .body {
-    &:empty {
-      display: none;
-    }
+.body {
+  &:empty {
+    display: none;
   }
 }
 

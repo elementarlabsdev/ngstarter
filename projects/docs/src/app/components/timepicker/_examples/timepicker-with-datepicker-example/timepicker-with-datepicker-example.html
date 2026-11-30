@@ -2,7 +2,7 @@
   <div class="col-span-1">
     <ngs-form-field class="w-full">
       <ngs-label>Meeting date</ngs-label>
-      <input ngsInput [ngsDatepicker]="datepicker" [(ngModel)]="value">
+      <input ngsInput [ngsDatepicker]="datepicker" [formField]="date">
       <ngs-datepicker #datepicker/>
       <ngs-datepicker-toggle [for]="datepicker" ngsIconButtonSuffix/>
     </ngs-form-field>
@@ -10,14 +10,11 @@
   <div class="col-span-1">
     <ngs-form-field class="w-full">
       <ngs-label>Meeting time</ngs-label>
-      <input ngsInput
-             [ngsTimepicker]="timepicker"
-             [(ngModel)]="value"
-             [ngModelOptions]="{updateOn: 'blur'}">
+      <input ngsInput [ngsTimepicker]="timepicker" [formField]="time">
       <ngs-timepicker #timepicker/>
       <ngs-timepicker-toggle [for]="timepicker" ngsIconButtonSuffix/>
     </ngs-form-field>
   </div>
 </div>
 
-<p>Value: {{value}}</p>
+<p>Value: {{ value() }}</p>

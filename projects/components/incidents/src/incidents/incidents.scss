@@ -28,9 +28,9 @@
   --ngs-incidents-description-opacity: 80%;
 
   display: contents;
+}
 
-  .list-container {
-    display: none;
-    height: calc(100vh - var(--ngs-layout-top-header-top) + var(--ngs-layout-top-header-height));
-  }
+.list-container {
+  display: none;
+  height: calc(100vh - var(--ngs-layout-top-header-top) + var(--ngs-layout-top-header-height));
 }

@@ -1,6 +1,6 @@
 @reference 'tailwindcss';
 :host {
   display: block; min-width: 0;
-  ngs-upload-area { --ngs-upload-area-padding: --spacing(6) --spacing(10); }
-  img { max-width: 100%; }
 }
+ngs-upload-area { --ngs-upload-area-padding: --spacing(6) --spacing(10); }
+img { max-width: 100%; }

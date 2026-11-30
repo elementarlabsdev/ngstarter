@@ -28,46 +28,48 @@
   padding: var(--ngs-file-padding);
   border-radius: var(--ngs-file-border-radius);
   background: var(--ngs-file-bg);
+}
 
-  .name {
-    font-size: var(--ngs-file-name-font-size);
-  }
+.name {
+  font-size: var(--ngs-file-name-font-size);
+}
 
-  .info {
-    font-size: var(--ngs-file-info-font-size);
-    color: var(--ngs-file-info-color);
-  }
+.info {
+  font-size: var(--ngs-file-info-font-size);
+  color: var(--ngs-file-info-color);
+}
 
-  .content {
-    min-width: 0;
-    flex-grow: 1;
-  }
+.content {
+  min-width: 0;
+  flex-grow: 1;
+}
 
-  .controls {
-    display: flex;
-    align-items: center;
-    gap: var(--ngs-file-controls-gap)
-  }
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--ngs-file-controls-gap)
+}
 
-  .progress {
-    background: var(--ngs-file-progress-bg);
-    height: var(--ngs-file-progress-height);
-    flex: none;
-    border-radius: var(--ngs-file-progress-border-radius);
-    margin: var(--ngs-file-progress-margin);
-  }
+.progress {
+  background: var(--ngs-file-progress-bg);
+  height: var(--ngs-file-progress-height);
+  flex: none;
+  border-radius: var(--ngs-file-progress-border-radius);
+  margin: var(--ngs-file-progress-margin);
+}
 
-  .progress-bar {
-    background: var(--ngs-file-progress-bar-bg);
-    border-radius: var(--ngs-file-progress-border-radius);
-    height: 100%;
-  }
+.progress-bar {
+  background: var(--ngs-file-progress-bar-bg);
+  border-radius: var(--ngs-file-progress-border-radius);
+  height: 100%;
+}
 
-  .error {
-    font-size: var(--ngs-file-error-font-size);
-    color: var(--ngs-file-error-color);
-  }
+.error {
+  font-size: var(--ngs-file-error-font-size);
+  color: var(--ngs-file-error-color);
+}
 
+:host {
   &.has-error {
     background: var(--ngs-file-error-bg);
   }

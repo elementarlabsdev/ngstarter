@@ -170,7 +170,7 @@ const CODEX_SKILL_ADMIN_RULES = [
   '',
   '- Use Tailwind utility classes in templates for layout, responsive behavior, sizing, spacing, flex, grid, and alignment.',
   '- Start local SCSS files that use Tailwind tokens with `@reference "tailwindcss";`.',
-  '- In component SCSS, put component-local styling under `:host`.',
+  '- In component SCSS, use `:host` for declarations on the host element and its states. Put template element rules outside the host block. Use a host-qualified selector when the rule depends on the host state, context, or DOM relationship, or needs a local anchor for `::ng-deep`.',
   '- Override NgStarter components through selectors such as `ngs-card`, `ngs-form-field`, `table[ngs-table]`, `button[ngsButton]`, and `button[ngsIconButton]`.',
   '- Do not restyle NgStarter components through wrapper-only classes when a component selector or token fits.',
   '- Do not put visual styling in templates with `[style.*]`, `[attr.style]`, `[ngStyle]`, or inline `style`.',

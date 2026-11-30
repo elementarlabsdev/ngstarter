@@ -12,10 +12,10 @@
   --ngs-list-item-font-size: var(--ngs-nav-item-font-size);
   --ngs-list-item-gap: var(--ngs-nav-item-gap);
   --ngs-list-item-radius: var(--ngs-nav-item-radius);
-  --ngs-list-item-color: var(--ngs-nav-item-color);
+  --ngs-list-item-color: var(--ngs-color-on-surface);
   --ngs-list-item-hover-color: var(--ngs-nav-item-hover-color);
   --ngs-list-gap: --spacing(1);
-  --ngs-list-item-line-color: var(--ngs-color-neutral);
+  --ngs-list-item-line-color: var(--ngs-color-on-surface-variant);
 
   display: flex;
   flex-direction: column;

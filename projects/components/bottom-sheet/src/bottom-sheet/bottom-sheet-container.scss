@@ -2,7 +2,7 @@
 
 :host {
   box-shadow: 0 8px 10px -5px rgba(0, 0, 0, 0.2), 0px 16px 24px 2px rgba(0, 0, 0, 0.14), 0px 6px 30px 5px rgba(0, 0, 0, 0.12);
-  padding: 8px 16px;
+  padding: --spacing(4);
   min-width: 512px;
   max-width: 100vw;
   box-sizing: border-box;
@@ -11,8 +11,8 @@
   max-height: 80vh;
   overflow: auto;
   position: relative;
-  background: var(--ngs-bottom-sheet-container-background-color, white);
-  color: var(--ngs-bottom-sheet-container-text-color, black);
+  background: var(--ngs-bottom-sheet-container-background-color, var(--ngs-color-surface, white));
+  color: var(--ngs-bottom-sheet-container-text-color, var(--ngs-color-on-surface, black));
   border-top-left-radius: var(--ngs-bottom-sheet-container-shape, 28px);
   border-top-right-radius: var(--ngs-bottom-sheet-container-shape, 28px);
   visibility: hidden;
@@ -39,5 +39,14 @@
     min-width: 100vw;
     border-top-left-radius: 0;
     border-top-right-radius: 0;
+  }
+}
+
+:host ::ng-deep ngs-list {
+  --ngs-list-item-color: var(--ngs-color-on-surface);
+  --ngs-list-item-line-color: var(--ngs-color-on-surface-variant);
+
+  .ngs-list-item {
+    padding-block: --spacing(2);
   }
 }

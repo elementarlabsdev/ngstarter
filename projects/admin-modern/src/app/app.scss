@@ -5,6 +5,7 @@
   min-height: 100vh;
   color: var(--modern-ink);
   background: var(--modern-bg);
+}
 
 ngs-sidenav-container.modern-shell {
   height: 100%;
@@ -53,7 +54,7 @@ ngs-sidebar.modern-sidebar ngs-sidebar-nav-item::after {
   content: none;
 }
 
-ngs-sidebar.modern-sidebar ngs-sidebar-nav-item ::ng-deep .inner.ngs-ripple {
+:host ngs-sidebar.modern-sidebar ngs-sidebar-nav-item ::ng-deep .inner.ngs-ripple {
   margin-left: 0;
 }
 
@@ -206,7 +207,7 @@ ngs-form-field.search-field {
   color: var(--modern-ink);
 }
 
-.user-card ::ng-deep .content {
+:host .user-card ::ng-deep .content {
   display: flex;
   width: 100%;
   min-width: 0;
@@ -215,7 +216,7 @@ ngs-form-field.search-field {
   line-height: 1.2;
 }
 
-.user-card ::ng-deep .icon {
+:host .user-card ::ng-deep .icon {
   left: 0;
 }
 
@@ -281,5 +282,4 @@ ngs-form-field.search-field {
   .dashboard-stage {
     padding-inline: --spacing(3);
   }
-}
 }

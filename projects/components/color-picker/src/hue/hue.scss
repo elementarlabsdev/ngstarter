@@ -9,19 +9,19 @@
   height: var(--ngs-color-picker-hue-height);
   position: relative;
   border-radius: var(--ngs-color-picker-border-radius);
+}
 
-  .pointer {
-    z-index: 1;
-    flex: none;
-    position: absolute;
-    cursor: pointer;
-    left: 0;
-    border-radius: 50%;
-    width: var(--ngs-color-picker-hue-pointer-size);
-    height: var(--ngs-color-picker-hue-pointer-size);
-    box-shadow: var(--ngs-color-picker-hue-pointer-shadow);
-    border: var(--ngs-color-picker-hue-pointer-border);
-    top: 50%;
-    transform: translate(-50%, -50%);
-  }
+.pointer {
+  z-index: 1;
+  flex: none;
+  position: absolute;
+  cursor: pointer;
+  left: 0;
+  border-radius: 50%;
+  width: var(--ngs-color-picker-hue-pointer-size);
+  height: var(--ngs-color-picker-hue-pointer-size);
+  box-shadow: var(--ngs-color-picker-hue-pointer-shadow);
+  border: var(--ngs-color-picker-hue-pointer-border);
+  top: 50%;
+  transform: translate(-50%, -50%);
 }

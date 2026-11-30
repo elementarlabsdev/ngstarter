@@ -55,170 +55,170 @@
   --ngs-filter-builder-condition-remove-hover-color: var(--ngs-color-danger);
 
   display: block;
+}
 
-  ::ng-deep {
-    .ngs-form-field-infix {
-      --ngs-form-field-container-height: 46px !important;
-      --ngs-form-field-container-vertical-padding: 12px !important;
-    }
-
-    .subscript-wrapper {
-      display: none;
-    }
+:host ::ng-deep {
+  .ngs-form-field-infix {
+    --ngs-form-field-container-height: 46px !important;
+    --ngs-form-field-container-vertical-padding: 12px !important;
   }
 
-  .form-field {
-    width: 200px;
-  }
-
-  .form-field-number {
-    width: 140px;
-  }
-
-  .group-operations {
-    gap: var(--ngs-filter-builder-group-operations-gap);
-  }
-
-  .group {
-    margin: var(--ngs-filter-builder-group-margin);
-    padding: var(--ngs-filter-builder-group-padding);
-    display: flex;
-    flex-direction: column;
-    gap: var(--ngs-filter-builder-group-gap);
-  }
-
-  .group .group {
-    margin-left: --spacing(4);
-  }
-
-  .icon:empty {
+  .subscript-wrapper {
     display: none;
   }
+}
 
-  .group-operation {
-    display: flex;
-    align-items: center;
-    width: max-content;
-    user-select: none;
-    cursor: pointer;
-    height: var(--ngs-filter-builder-group-operation-height);
-    font-size: var(--ngs-filter-builder-group-operation-font-size);
-    font-weight: var(--ngs-filter-builder-group-operation-font-weight);
-    color: var(--ngs-filter-builder-group-operation-color);
-    background: var(--ngs-filter-builder-group-operation-bg);
-    border: var(--ngs-filter-builder-group-operation-border);
-    border-radius: var(--ngs-filter-builder-group-operation-border-radius);
-    padding: var(--ngs-filter-builder-group-operation-bpadding);
-  }
+.form-field {
+  width: 200px;
+}
 
-  .group-operation:hover {
-    color: var(--ngs-filter-builder-group-operation-hover-color);
-    background: var(--ngs-filter-builder-group-operation-hover-bg);
-  }
+.form-field-number {
+  width: 140px;
+}
 
-  .group-operation:active,
-  .group-operation.active {
-    color: var(--ngs-filter-builder-group-operation-active-color);
-    background: var(--ngs-filter-builder-group-operation-active-bg);
-  }
+.group-operations {
+  gap: var(--ngs-filter-builder-group-operations-gap);
+}
 
-  .condition {
-    display: flex;
-    align-items: center;
-    gap: var(--ngs-filter-builder-condition-gap);
-  }
+.group {
+  margin: var(--ngs-filter-builder-group-margin);
+  padding: var(--ngs-filter-builder-group-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ngs-filter-builder-group-gap);
+}
 
-  .condition-field {
-    display: flex;
-    align-items: center;
-    width: max-content;
-    user-select: none;
-    cursor: pointer;
-    height: var(--ngs-filter-builder-condition-field-height);
-    font-size: var(--ngs-filter-builder-condition-field-font-size);
-    font-weight: var(--ngs-filter-builder-condition-field-font-weight);
-    color: var(--ngs-filter-builder-condition-field-color);
-    background: var(--ngs-filter-builder-condition-field-bg);
-    border-radius: var(--ngs-filter-builder-condition-field-border-radius);
-    padding: var(--ngs-filter-builder-condition-field-bpadding);
-  }
+.group .group {
+  margin-left: --spacing(4);
+}
 
-  .condition-field:hover {
-    color: var(--ngs-filter-builder-condition-field-hover-color);
-    background: var(--ngs-filter-builder-condition-field-hover-bg);
-  }
+.icon:empty {
+  display: none;
+}
 
-  .add {
-    line-height: 0;
-    color: var(--ngs-filter-builder-group-add-color);
-    cursor: pointer;
-  }
+.group-operation {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  user-select: none;
+  cursor: pointer;
+  height: var(--ngs-filter-builder-group-operation-height);
+  font-size: var(--ngs-filter-builder-group-operation-font-size);
+  font-weight: var(--ngs-filter-builder-group-operation-font-weight);
+  color: var(--ngs-filter-builder-group-operation-color);
+  background: var(--ngs-filter-builder-group-operation-bg);
+  border: var(--ngs-filter-builder-group-operation-border);
+  border-radius: var(--ngs-filter-builder-group-operation-border-radius);
+  padding: var(--ngs-filter-builder-group-operation-bpadding);
+}
 
-  .add:hover {
-    color: var(--ngs-filter-builder-group-add-hover-color);
-  }
+.group-operation:hover {
+  color: var(--ngs-filter-builder-group-operation-hover-color);
+  background: var(--ngs-filter-builder-group-operation-hover-bg);
+}
 
-  .remove {
-    line-height: 0;
-    color: var(--ngs-filter-builder-condition-remove-color);
-    cursor: pointer;
-  }
+.group-operation:active,
+.group-operation.active {
+  color: var(--ngs-filter-builder-group-operation-active-color);
+  background: var(--ngs-filter-builder-group-operation-active-bg);
+}
 
-  .remove:hover {
-    color: var(--ngs-filter-builder-condition-remove-hover-color);
-  }
+.condition {
+  display: flex;
+  align-items: center;
+  gap: var(--ngs-filter-builder-condition-gap);
+}
 
-  .condition-field:active,
-  .condition-field.active {
-    color: var(--ngs-filter-builder-condition-field-active-color);
-    background: var(--ngs-filter-builder-condition-field-active-bg);
-  }
+.condition-field {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  user-select: none;
+  cursor: pointer;
+  height: var(--ngs-filter-builder-condition-field-height);
+  font-size: var(--ngs-filter-builder-condition-field-font-size);
+  font-weight: var(--ngs-filter-builder-condition-field-font-weight);
+  color: var(--ngs-filter-builder-condition-field-color);
+  background: var(--ngs-filter-builder-condition-field-bg);
+  border-radius: var(--ngs-filter-builder-condition-field-border-radius);
+  padding: var(--ngs-filter-builder-condition-field-bpadding);
+}
 
-  .condition-operation {
-    display: flex;
-    align-items: center;
-    width: max-content;
-    user-select: none;
-    cursor: pointer;
-    height: var(--ngs-filter-builder-condition-operation-height);
-    font-size: var(--ngs-filter-builder-condition-operation-font-size);
-    font-weight: var(--ngs-filter-builder-condition-operation-font-weight);
-    color: var(--ngs-filter-builder-condition-operation-color);
-    background: var(--ngs-filter-builder-condition-operation-bg);
-    border-radius: var(--ngs-filter-builder-condition-operation-border-radius);
-    padding: var(--ngs-filter-builder-condition-operation-bpadding);
-  }
+.condition-field:hover {
+  color: var(--ngs-filter-builder-condition-field-hover-color);
+  background: var(--ngs-filter-builder-condition-field-hover-bg);
+}
 
-  .condition-operation:hover {
-    color: var(--ngs-filter-builder-condition-operation-hover-color);
-    background: var(--ngs-filter-builder-condition-operation-hover-bg);
-  }
+.add {
+  line-height: 0;
+  color: var(--ngs-filter-builder-group-add-color);
+  cursor: pointer;
+}
 
-  .condition-operation:active,
-  .condition-operation.active {
-    color: var(--ngs-filter-builder-condition-operation-active-color);
-    background: var(--ngs-filter-builder-condition-operation-active-bg);
-  }
+.add:hover {
+  color: var(--ngs-filter-builder-group-add-hover-color);
+}
 
-  .condition-value {
-    display: flex;
-    align-items: center;
-    width: max-content;
-    user-select: none;
-    cursor: pointer;
-    height: var(--ngs-filter-builder-condition-value-height);
-    font-size: var(--ngs-filter-builder-condition-value-font-size);
-    font-weight: var(--ngs-filter-builder-condition-value-font-weight);
-    color: var(--ngs-filter-builder-condition-value-color);
-    background: var(--ngs-filter-builder-condition-value-bg);
-    border-radius: var(--ngs-filter-builder-condition-value-border-radius);
-    padding: var(--ngs-filter-builder-condition-value-bpadding);
-  }
+.remove {
+  line-height: 0;
+  color: var(--ngs-filter-builder-condition-remove-color);
+  cursor: pointer;
+}
 
-  .condition-value:hover {
-    color: var(--ngs-filter-builder-condition-value-hover-color);
-    background: var(--ngs-filter-builder-condition-value-hover-bg);
-  }
+.remove:hover {
+  color: var(--ngs-filter-builder-condition-remove-hover-color);
+}
+
+.condition-field:active,
+.condition-field.active {
+  color: var(--ngs-filter-builder-condition-field-active-color);
+  background: var(--ngs-filter-builder-condition-field-active-bg);
+}
+
+.condition-operation {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  user-select: none;
+  cursor: pointer;
+  height: var(--ngs-filter-builder-condition-operation-height);
+  font-size: var(--ngs-filter-builder-condition-operation-font-size);
+  font-weight: var(--ngs-filter-builder-condition-operation-font-weight);
+  color: var(--ngs-filter-builder-condition-operation-color);
+  background: var(--ngs-filter-builder-condition-operation-bg);
+  border-radius: var(--ngs-filter-builder-condition-operation-border-radius);
+  padding: var(--ngs-filter-builder-condition-operation-bpadding);
+}
+
+.condition-operation:hover {
+  color: var(--ngs-filter-builder-condition-operation-hover-color);
+  background: var(--ngs-filter-builder-condition-operation-hover-bg);
+}
+
+.condition-operation:active,
+.condition-operation.active {
+  color: var(--ngs-filter-builder-condition-operation-active-color);
+  background: var(--ngs-filter-builder-condition-operation-active-bg);
+}
+
+.condition-value {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  user-select: none;
+  cursor: pointer;
+  height: var(--ngs-filter-builder-condition-value-height);
+  font-size: var(--ngs-filter-builder-condition-value-font-size);
+  font-weight: var(--ngs-filter-builder-condition-value-font-weight);
+  color: var(--ngs-filter-builder-condition-value-color);
+  background: var(--ngs-filter-builder-condition-value-bg);
+  border-radius: var(--ngs-filter-builder-condition-value-border-radius);
+  padding: var(--ngs-filter-builder-condition-value-bpadding);
+}
+
+.condition-value:hover {
+  color: var(--ngs-filter-builder-condition-value-hover-color);
+  background: var(--ngs-filter-builder-condition-value-hover-bg);
 }
 
 :host-context(html.dark) {

@@ -10,53 +10,53 @@
 
   display: block;
   width: 100%;
+}
 
-  .content {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    padding: 0.5rem;
+.content {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 0.5rem;
 
-    .track {
-      display: flex;
-      gap: var(--ngs-marquee-repeat-gap);
-      width: max-content;
-      animation: ngs-marquee-animation var(--ngs-marquee-animation-duration) infinite linear var(--ngs-marquee-reverse);
-      will-change: transform;
-    }
-
-    .item {
-      display: flex;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
+  .track {
+    display: flex;
+    gap: var(--ngs-marquee-repeat-gap);
+    width: max-content;
+    animation: ngs-marquee-animation var(--ngs-marquee-animation-duration) infinite linear var(--ngs-marquee-reverse);
+    will-change: transform;
   }
 
-  .content:hover {
-    .track {
-      animation-play-state: var(--ngs-marquee-pause);
-    }
+  .item {
+    display: flex;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
+}
 
-  .content.out-of-view {
-    .track {
-      animation-play-state: paused;
-    }
+.content:hover {
+  .track {
+    animation-play-state: var(--ngs-marquee-pause);
   }
+}
 
-  .invisible {
-    width: 0;
-    height: 0;
-    display: none;
-    pointer-events: none;
+.content.out-of-view {
+  .track {
+    animation-play-state: paused;
   }
+}
 
-  @keyframes ngs-marquee-animation {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(calc((var(--ngs-marquee-item-width) + var(--ngs-marquee-repeat-gap)) * -1));
-    }
+.invisible {
+  width: 0;
+  height: 0;
+  display: none;
+  pointer-events: none;
+}
+
+@keyframes ngs-marquee-animation {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc((var(--ngs-marquee-item-width) + var(--ngs-marquee-repeat-gap)) * -1));
   }
 }

@@ -7,10 +7,10 @@
   overflow-y: auto;
   overflow-x: hidden;
   position: relative;
+}
 
-  .scroll-content {
-    padding: 0;
-  }
+.scroll-content {
+  padding: 0;
 }
 
 :host-context(.ngs-sidebar.compact),

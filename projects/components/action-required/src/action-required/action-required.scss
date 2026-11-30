@@ -13,24 +13,24 @@
   align-items: center;
   background: var(--ngs-action-required-bg);
   color: var(--ngs-action-text-color);
+}
 
-  .action-text {
-    display: flex;
-    border-radius: var(--ngs-radius-xl);
-    background: var(--ngs-action-action-text-bg);
-    padding: --spacing(2.5) --spacing(3) --spacing(2.5) --spacing(2.5);
-    align-items: center;
-    flex: none;
-    font-size: var(--text-md);
-    gap: --spacing(1.5);
-  }
+.action-text {
+  display: flex;
+  border-radius: var(--ngs-radius-xl);
+  background: var(--ngs-action-action-text-bg);
+  padding: --spacing(2.5) --spacing(3) --spacing(2.5) --spacing(2.5);
+  align-items: center;
+  flex: none;
+  font-size: var(--text-md);
+  gap: --spacing(1.5);
+}
 
-  .description {
-    flex-grow: 1;
-  }
+.description {
+  flex-grow: 1;
+}
 
-  .button {
-    flex: none;
-  }
+.button {
+  flex: none;
 }
 

@@ -1,7 +1,6 @@
 :host {
   display: block;
-
-  ngs-comment-editor {
-    --ngs-comment-editor-content-max-height: 100px;
-  }
+}
+ngs-comment-editor {
+  --ngs-comment-editor-content-max-height: 100px;
 }

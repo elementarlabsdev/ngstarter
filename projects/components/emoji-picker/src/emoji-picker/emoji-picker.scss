@@ -18,91 +18,83 @@
   animation: .15s ngs-emoji-picker-animation;
   margin: var(--ngs-emoji-picker-margin) 0;
   outline: var(--ngs-menu-border, var(--ngs-dropdown-border));
+}
 
-  ngs-skeleton {
-    --ngs-skeleton-from-bg: var(--ngs-color-surface-container-high);
-    --ngs-skeleton-to-bg: var(--ngs-color-surface-container-highest);
+ngs-skeleton {
+  --ngs-skeleton-from-bg: var(--ngs-color-surface-container-high);
+  --ngs-skeleton-to-bg: var(--ngs-color-surface-container-highest);
+}
+
+.list {
+  padding: --spacing(0) --spacing(2) --spacing(2) --spacing(2);
+  height: var(--ngs-emoji-picker-list-height);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.hovered-emoji {
+  height: --spacing(11);
+  display: flex;
+  padding: 0 --spacing(4);
+  align-items: center;
+  gap: --spacing(3);
+  border-top: 1px solid var(--ngs-color-subtle);
+}
+
+.emoji-preview {
+  font-size: var(--ngs-font-size-xl);
+}
+
+.emoji-label,
+.select-message {
+  font-size: var(--ngs-font-size-xs);
+}
+
+.select-message {
+  color: var(--ngs-color-neutral-500);
+}
+
+dt {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: --spacing(10);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: var(--ngs-font-size-sm);
+  background: var(--ngs-emoji-picker-bg);
+}
+
+.skeleton-list,
+.emoji-container {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.skeleton-list {
+  row-gap: --spacing(1);
+  justify-items: center;
+}
+
+.button:hover {
+  background: var(--ngs-color-surface-container-highest);
+}
+
+@keyframes ngs-emoji-picker-animation {
+  0% {
+    transform: scale(.9);
+    opacity: 0;
   }
 
-  .list {
-    padding: --spacing(0) --spacing(2) --spacing(2) --spacing(2);
-    height: var(--ngs-emoji-picker-list-height);
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-
-  .hovered-emoji {
-    height: --spacing(11);
-    display: flex;
-    padding: 0 --spacing(4);
-    align-items: center;
-    gap: --spacing(3);
-    border-top: 1px solid var(--ngs-color-subtle);
-  }
-
-  .emoji-preview {
-    font-size: var(--ngs-font-size-xl);
-  }
-
-  .emoji-label,
-  .select-message {
-    font-size: var(--ngs-font-size-xs);
-  }
-
-  .select-message {
-    color: var(--ngs-color-neutral-500);
-  }
-
-  dt {
-    position: sticky;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: --spacing(10);
-    display: flex;
-    align-items: center;
-    font-weight: 600;
-    font-size: var(--ngs-font-size-sm);
-    background: var(--ngs-emoji-picker-bg);
-  }
-
-  .skeleton-list,
-  .emoji-container {
-    @apply flex flex-wrap;
-  }
-
-  .skeleton-list {
-    @apply gap-2 items-center justify-center;
-  }
-
-  .button {
-    @apply size-9 flex-none rounded-lg cursor-pointer flex items-center justify-center text-2xl;
-
-    &:hover {
-      background: var(--ngs-color-surface-container-highest);
-    }
-  }
-
-  .skeleton-button {
-    flex: none;
-  }
-
-  @keyframes ngs-emoji-picker-animation {
-    0% {
-      transform: scale(.9);
-      opacity: 0;
-    }
-
-    100% {
-      transform: scale(1);
-      opacity: 1;
-    }
+  100% {
+    transform: scale(1);
+    opacity: 1;
   }
 }
 
-:host-context(html.dark) {
-  ngs-skeleton {
-    --ngs-skeleton-from-bg: var(--ngs-color-surface-container-low);
-    --ngs-skeleton-to-bg: var(--ngs-color-surface-container-lowest);
-  }
+:host-context(html.dark) ngs-skeleton {
+  --ngs-skeleton-from-bg: var(--ngs-color-surface-container-low);
+  --ngs-skeleton-to-bg: var(--ngs-color-surface-container-lowest);
 }

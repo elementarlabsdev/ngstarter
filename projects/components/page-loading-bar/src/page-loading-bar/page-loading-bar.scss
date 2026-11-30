@@ -10,24 +10,26 @@
   right: 0;
   z-index: -99999;
   display: none;
+}
 
-  .ngs-progress-bar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: var(--ngs-loading-bar-height);
+.ngs-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--ngs-loading-bar-height);
 
-    &__progress {
-      background: var(--ngs-loading-bar-bg);
-      border-radius: 0;
-    }
-
-    &__value {
-      border-radius: 0;
-    }
+  &__progress {
+    background: var(--ngs-loading-bar-bg);
+    border-radius: 0;
   }
 
+  &__value {
+    border-radius: 0;
+  }
+}
+
+:host {
   &.is-fixed {
     width: 100vw;
     position: fixed;

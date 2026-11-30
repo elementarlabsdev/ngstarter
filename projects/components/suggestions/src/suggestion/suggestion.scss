@@ -13,30 +13,30 @@
     background: var(--ngs-suggestion-hover-bg);
     cursor: pointer;
   }
+}
 
-  .figure {
-    line-height: 0;
-  }
+.figure {
+  line-height: 0;
+}
 
-  .icon,
-  .thumb {
-    line-height: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    --ngs-avatar-size: --spacing(8);
-    border-radius: calc(infinity * 1px);
-  }
+.icon,
+.thumb {
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  --ngs-avatar-size: --spacing(8);
+  border-radius: calc(infinity * 1px);
+}
 
-  .icon:empty,
-  .thumb:empty {
-    display: none;
-  }
+.icon:empty,
+.thumb:empty {
+  display: none;
+}
 
-  .content {
-    display: flex;
-    align-items: center;
-    gap: --spacing(2.5);
-    font-size: var(--ngs-font-size-sm);
-  }
+.content {
+  display: flex;
+  align-items: center;
+  gap: --spacing(2.5);
+  font-size: var(--ngs-font-size-sm);
 }

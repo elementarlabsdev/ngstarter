@@ -50,16 +50,18 @@
   background: var(--ngs-command-bar-bg);
   margin: var(--ngs-command-bar-margin);
   gap: --spacing(1);
+}
 
-  .content {
-    &:empty {
-      display: none;
-    }
-
-    white-space: nowrap;
-    padding: var(--ngs-command-bar-content-padding);
+.content {
+  &:empty {
+    display: none;
   }
 
+  white-space: nowrap;
+  padding: var(--ngs-command-bar-content-padding);
+}
+
+:host {
   &.is-open {
     opacity: 1;
     z-index: var(--ngs-command-bar-zindex);
@@ -80,28 +82,28 @@
   &[ngs-command-bar-position="bottom"].is-open {
     animation: 0.3s ngs-command-bar-animation-from-bottom;
   }
+}
 
-  @keyframes ngs-command-bar-animation-from-top {
-    0% {
-      transform: translateY(-150%) scale(.9);
-      opacity: 0;
-    }
-
-    100% {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-    }
+@keyframes ngs-command-bar-animation-from-top {
+  0% {
+    transform: translateY(-150%) scale(.9);
+    opacity: 0;
   }
 
-  @keyframes ngs-command-bar-animation-from-bottom {
-    0% {
-      transform: translateY(150%) scale(.9);
-      opacity: 0;
-    }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
 
-    100% {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-    }
+@keyframes ngs-command-bar-animation-from-bottom {
+  0% {
+    transform: translateY(150%) scale(.9);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
   }
 }

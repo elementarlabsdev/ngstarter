@@ -5,33 +5,29 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  .content {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--ngs-font-size-xs);
-    padding: --spacing(1.5);
-    height: --spacing(6);
-    border-radius: var(--ngs-radius-lg);
-    background: var(--ngs-color-surface-container);
-    min-width: --spacing(6);
-    line-height: 0;
-    flex: none;
-    gap: --spacing(0.5);
-  }
-
-  .plus {
-    display: none;
-    font-size: var(--ngs-font-size-xs);
-  }
 }
 
-:host-context(.ngs-kdb-group) {
-  &:not(:last-child) {
-    .plus {
-      display: inline-flex;
-      margin: 0 --spacing(1);
-    }
-  }
+.content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--ngs-font-size-xs);
+  padding: --spacing(1.5);
+  height: --spacing(6);
+  border-radius: var(--ngs-radius-lg);
+  background: var(--ngs-color-surface-container);
+  min-width: --spacing(6);
+  line-height: 0;
+  flex: none;
+  gap: --spacing(0.5);
+}
+
+.plus {
+  display: none;
+  font-size: var(--ngs-font-size-xs);
+}
+
+:host-context(.ngs-kdb-group):not(:last-child) .plus {
+  display: inline-flex;
+  margin: 0 --spacing(1);
 }

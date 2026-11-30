@@ -24,7 +24,9 @@
     --ngs-tab-group-header-border-bottom: none;
     --ngs-tab-group-header-border-top: 1px solid var(--ngs-color-border);
   }
+}
 
+@mixin ngs-tabs-common-header-content {
   .ngs-tab-group-header-container {
     display: flex;
     flex-direction: row;
@@ -68,7 +70,7 @@
     }
   }
 
-  .ngs-tab-label, .ngs-tab-link {
+  :host .ngs-tab-label, :host .ngs-tab-link {
     padding: var(--ngs-tab-label-padding);
     cursor: var(--ngs-tab-label-cursor);
     color: var(--ngs-tab-label-color);
@@ -161,7 +163,7 @@
     }
   }
 
-  .ngs-tab-group-pagination-control-before {
+  :host .ngs-tab-group-pagination-control-before {
     border-right: var(--ngs-tab-group-pagination-control-before-border-right);
 
     .ngs-tab-group-inverted & {
@@ -169,7 +171,7 @@
     }
   }
 
-  .ngs-tab-group-pagination-control-after {
+  :host .ngs-tab-group-pagination-control-after {
     border-left: var(--ngs-tab-group-pagination-control-after-border-left);
 
     .ngs-tab-group-inverted & {

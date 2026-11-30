@@ -3,47 +3,46 @@
   border-spacing: 0;
   width: 100%;
   border-collapse: collapse;
+}
+:host ::ng-deep {
+  th {
+    font-size: var(--ngs-table-header-cell-font-size);
+    font-weight: var(--ngs-table-header-cell-font-weight);
+    color: var(--ngs-table-header-cell-color);
+    text-transform: uppercase;
+    overflow: hidden;
+    vertical-align: middle;
+    text-align: start;
+    padding: var(--ngs-table-cell-padding);
+    height: var(--ngs-table-row-height);
+    background: var(--ngs-table-background);
+    border-bottom: 1px solid var(--ngs-table-border-color);
+  }
 
-  ::ng-deep {
-    th {
-      font-size: var(--ngs-table-header-cell-font-size);
-      font-weight: var(--ngs-table-header-cell-font-weight);
-      color: var(--ngs-table-header-cell-color);
-      text-transform: uppercase;
-      overflow: hidden;
-      vertical-align: middle;
-      text-align: start;
-      padding: var(--ngs-table-cell-padding);
-      height: var(--ngs-table-row-height);
-      background: var(--ngs-table-background);
-      border-bottom: 1px solid var(--ngs-table-border-color);
-    }
+  td {
+    text-align: start;
+    padding: var(--ngs-table-cell-padding);
+    font-size: var(--ngs-table-cell-font-size);
+    height: var(--ngs-table-row-height);
+    background: var(--ngs-table-background);
+    vertical-align: middle;
+    border-bottom: 1px solid var(--ngs-table-border-color);
+  }
 
-    td {
-      text-align: start;
-      padding: var(--ngs-table-cell-padding);
-      font-size: var(--ngs-table-cell-font-size);
-      height: var(--ngs-table-row-height);
-      background: var(--ngs-table-background);
-      vertical-align: middle;
-      border-bottom: 1px solid var(--ngs-table-border-color);
-    }
+  tr {
+    position: relative;
+    border: none;
+    height: auto;
+    border-radius: 0;
+    margin-top: 0;
+    background: var(--ngs-data-view-row-bg, var(--ngs-table-row-bg));
+    min-height: var(--ngs-table-row-height);
+  }
 
-    tr {
-      position: relative;
-      border: none;
-      height: auto;
-      border-radius: 0;
-      margin-top: 0;
-      background: var(--ngs-data-view-row-bg, var(--ngs-table-row-bg));
-      min-height: var(--ngs-table-row-height);
-    }
-
-    tbody {
-      tr:last-child {
-        td {
-          border-bottom: none;
-        }
+  tbody {
+    tr:last-child {
+      td {
+        border-bottom: none;
       }
     }
   }

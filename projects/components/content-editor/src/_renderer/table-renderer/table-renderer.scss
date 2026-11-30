@@ -2,20 +2,20 @@
 
 :host {
   display: block;
+}
 
-  .table-overflow {
-    overflow-x: auto;
-    overflow-y: hidden;
+.table-overflow {
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+}
+
+table {
+  width: auto;
+  word-break: break-word;
+
+  &.is-full-width {
     width: 100%;
-  }
-
-  table {
-    width: auto;
-    word-break: break-word;
-
-    &.is-full-width {
-      width: 100%;
-      table-layout: fixed;
-    }
+    table-layout: fixed;
   }
 }

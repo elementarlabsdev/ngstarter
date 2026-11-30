@@ -2,10 +2,10 @@
 
 :host {
   display: block;
+}
 
-  .hints {
-    &:empty {
-      display: none;
-    }
+.hints {
+  &:empty {
+    display: none;
   }
 }

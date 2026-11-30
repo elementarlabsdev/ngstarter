@@ -11,13 +11,13 @@
   animation-fill-mode: both;
   animation-timing-function: linear;
   animation-timeline: view(inline);
+}
 
-  @keyframes ngs-carousel-fade {
-    from, to {
-      opacity: .3;
-    }
-    50% {
-      opacity: 1
-    }
+@keyframes ngs-carousel-fade {
+  from, to {
+    opacity: .3;
+  }
+  50% {
+    opacity: 1
   }
 }

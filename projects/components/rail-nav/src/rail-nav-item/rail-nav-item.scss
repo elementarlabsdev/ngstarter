@@ -9,56 +9,52 @@
   cursor: pointer;
   gap: var(--ngs-rail-nav-item-gap);
   color: var(--ngs-rail-nav-bg-item-color);
+}
 
-  .icon {
-    padding: var(--ngs-rail-nav-item-icon-padding);
-    border-radius: var(--ngs-rail-nav-item-icon-radius);
-    color: var(--ngs-rail-nav-bg-item-icon-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.icon {
+  padding: var(--ngs-rail-nav-item-icon-padding);
+  border-radius: var(--ngs-rail-nav-item-icon-radius);
+  color: var(--ngs-rail-nav-bg-item-icon-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    &:empty {
-      display: none;
-    }
+  &:empty {
+    display: none;
   }
+}
 
-  &:hover {
-    .icon {
-      background: var(--ngs-rail-nav-bg-item-icon-hover-bg);
+:host:hover .icon {
+  background: var(--ngs-rail-nav-bg-item-icon-hover-bg);
 
-      ::ng-deep * {
-        scale: 1.025;
-        transition-property: all;
-        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-        transition-duration: 250ms;
-      }
-    }
+  ::ng-deep * {
+    scale: 1.025;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 250ms;
   }
+}
 
-  &:active {
-    .icon {
-      background: var(--ngs-rail-nav-bg-item-icon-active-bg);
-    }
-  }
+:host:active .icon {
+  background: var(--ngs-rail-nav-bg-item-icon-active-bg);
+}
 
-  &.is-active {
-    --ngs-icon-color: var(--ngs-rail-nav-bg-item-icon-is-active-color);
+:host.is-active {
+  --ngs-icon-color: var(--ngs-rail-nav-bg-item-icon-is-active-color);
+}
 
-    .icon {
-      background: var(--ngs-rail-nav-bg-item-icon-is-active-bg);
-    }
+:host.is-active .icon {
+  background: var(--ngs-rail-nav-bg-item-icon-is-active-bg);
+}
 
-    color: var(--ngs-rail-nav-bg-item-active-color);
-  }
+:host.is-active {
+  color: var(--ngs-rail-nav-bg-item-active-color);
+}
 
-  &.is-active:active {
-    .icon {
-      background: var(--ngs-rail-nav-bg-item-icon-is-active-active-bg);
-    }
-  }
+:host.is-active:active .icon {
+  background: var(--ngs-rail-nav-bg-item-icon-is-active-active-bg);
+}
 
-  .label {
-    font-size: var(--ngs-rail-nav-label-font-size);
-  }
+.label {
+  font-size: var(--ngs-rail-nav-label-font-size);
 }

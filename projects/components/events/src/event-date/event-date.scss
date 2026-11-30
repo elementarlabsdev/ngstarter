@@ -33,21 +33,21 @@
     background: var(--ngs-event-date-border-color);
     transform: translateY(-50%);
   }
+}
 
-  .weekday {
-    display: block;
-    color: var(--ngs-event-date-weekday-color);
-    font-size: var(--ngs-event-date-weekday-font-size);
-    font-weight: var(--ngs-event-date-weekday-font-weight);
-    line-height: 1.1;
-    text-transform: uppercase;
-  }
+.weekday {
+  display: block;
+  color: var(--ngs-event-date-weekday-color);
+  font-size: var(--ngs-event-date-weekday-font-size);
+  font-weight: var(--ngs-event-date-weekday-font-weight);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
 
-  .day {
-    display: block;
-    color: var(--ngs-event-date-day-color);
-    font-size: var(--ngs-event-date-day-font-size);
-    font-weight: var(--ngs-event-date-day-font-weight);
-    line-height: 1;
-  }
+.day {
+  display: block;
+  color: var(--ngs-event-date-day-color);
+  font-size: var(--ngs-event-date-day-font-size);
+  font-weight: var(--ngs-event-date-day-font-weight);
+  line-height: 1;
 }

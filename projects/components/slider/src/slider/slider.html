@@ -1,9 +1,9 @@
 <div class="ngs-slider-wrapper">
-  <div class="ngs-slider-track">
+  <div #track class="ngs-slider-track">
     <div class="ngs-slider-track-background"></div>
     <div class="ngs-slider-track-active"
-         [style.left.%]="(_trackLeft() / 100) * 100"
-         [style.right.%]="(_trackRight() / 100) * 100"></div>
+         [style.left.%]="_isRtl ? _trackRight() : _trackLeft()"
+         [style.right.%]="_isRtl ? _trackLeft() : _trackRight()"></div>
     @if (showTickMarks()) {
       <div class="ngs-slider-tick-marks">
         @for (tick of _tickMarks(); track $index) {
@@ -18,9 +18,9 @@
   <div class="ngs-slider-visual-thumbs">
     @for (thumb of _allThumbs(); track thumb) {
       <div class="ngs-slider-visual-thumb"
-           [style.left.%]="thumb.percentage * 100"
+           [style.left.%]="(_isRtl ? 1 - thumb.percentage : thumb.percentage) * 100"
            [class.ngs-slider-visual-thumb-active]="thumb === _activeThumb()">
-        <div class="ngs-slider-thumb-knob"></div>
+        <div #thumbKnob class="ngs-slider-thumb-knob"></div>
         @if (discrete()) {
           <div class="ngs-slider-value-indicator-container">
             <div class="ngs-slider-value-indicator">

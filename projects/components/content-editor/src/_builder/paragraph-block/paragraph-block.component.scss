@@ -3,24 +3,22 @@
 :host {
   display: block;
   position: relative;
-
-  p {
-    line-height: var(--ngs-content-editor-line-height, 1.6);
-  }
-
-  .content {
-    outline: none;
-  }
 }
 
-:host-context(.block.is-active),
-:host-context(.block.cdk-focused) {
-  .content {
-    &:empty {
-      &:before {
-        content: attr(data-empty-placeholder);
-        color: var(--ngs-content-editor-placeholder-color, var(--ngs-color-on-surface-variant));
-      }
+p {
+  line-height: var(--ngs-content-editor-line-height, 1.6);
+}
+
+.content {
+  outline: none;
+}
+
+:host-context(.block.is-active) .content,
+:host-context(.block.cdk-focused) .content {
+  &:empty {
+    &:before {
+      content: attr(data-empty-placeholder);
+      color: var(--ngs-content-editor-placeholder-color, var(--ngs-color-on-surface-variant));
     }
   }
 }

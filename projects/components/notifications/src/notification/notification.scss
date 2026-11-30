@@ -22,101 +22,100 @@
   gap: var(--ngs-notification-gap);
   padding: var(--ngs-notification-padding);
   transition: background-color 140ms ease;
+}
 
-  .avatar {
-    position: relative;
-    flex: none;
+.avatar {
+  position: relative;
+  flex: none;
 
-    &:empty {
-      display: none;
-    }
+  &:empty {
+    display: none;
   }
+}
 
-  .body {
-    min-width: 0;
+.body {
+  min-width: 0;
+}
+
+.message {
+  display: block;
+  line-height: 1.375rem;
+
+  &:empty {
+    display: none;
   }
+}
 
-  .message {
-    display: block;
-    line-height: 1.375rem;
+.content {
+  color: var(--ngs-color-on-surface-variant);
+}
 
-    &:empty {
-      display: none;
-    }
+.time {
+  min-width: max-content;
+  margin-inline-start: --spacing(3);
+  margin-inline-end: var(--ngs-notification-action-space, 0);
+
+  &:empty {
+    display: none;
   }
+}
 
-  .content {
-    color: var(--ngs-color-on-surface-variant);
+.controls {
+  position: absolute;
+  z-index: 1;
+  top: --spacing(2);
+  inset-inline-end: --spacing(2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+
+  &:empty {
+    display: none;
   }
+}
 
-  .time {
-    min-width: max-content;
-    margin-inline-start: --spacing(3);
-    margin-inline-end: var(--ngs-notification-action-space, 0);
+:host.has-controls {
+  --ngs-notification-action-space: --spacing(11);
+}
 
-    &:empty {
-      display: none;
-    }
-  }
+:host.has-controls:hover,
+:host.has-controls:focus-within {
+  background: var(--ngs-notification-hover-bg);
+}
 
-  .controls {
-    position: absolute;
-    z-index: 1;
-    top: --spacing(2);
-    inset-inline-end: --spacing(2);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 120ms ease;
+:host.has-controls:hover .controls,
+:host.has-controls:focus-within .controls {
+  opacity: 1;
+  pointer-events: auto;
+}
 
-    &:empty {
-      display: none;
-    }
-  }
-
-  &.has-controls {
-    --ngs-notification-action-space: --spacing(11);
-
+:host.has-controls {
+  &.is-unread {
     &:hover,
     &:focus-within {
-      background: var(--ngs-notification-hover-bg);
-
-      .controls {
-        opacity: 1;
-        pointer-events: auto;
-      }
-    }
-
-    &.is-unread {
-      &:hover,
-      &:focus-within {
-        background: var(--ngs-notification-is-unread-hover-bg);
-      }
+      background: var(--ngs-notification-is-unread-hover-bg);
     }
   }
+}
 
-  &.is-unread {
-    .avatar {
-      &::after {
-        position: absolute;
-        top: -2px;
-        inset-inline-end: -2px;
-        width: --spacing(2.5);
-        height: --spacing(2.5);
-        border-radius: var(--ngs-radius-full);
-        background: var(--ngs-notification-unread-indicator-color);
-        box-shadow: 0 0 0 2px var(--ngs-notification-unread-indicator-outline-color);
-        content: '';
-      }
-    }
+:host.is-unread .avatar {
+  &::after {
+    position: absolute;
+    top: -2px;
+    inset-inline-end: -2px;
+    width: --spacing(2.5);
+    height: --spacing(2.5);
+    border-radius: var(--ngs-radius-full);
+    background: var(--ngs-notification-unread-indicator-color);
+    box-shadow: 0 0 0 2px var(--ngs-notification-unread-indicator-outline-color);
+    content: '';
   }
+}
 
-  @media (hover: none) {
-    &.has-controls {
-      .controls {
-        opacity: 1;
-        pointer-events: auto;
-      }
-    }
+@media (hover: none) {
+  :host.has-controls .controls {
+    opacity: 1;
+    pointer-events: auto;
   }
 }
 

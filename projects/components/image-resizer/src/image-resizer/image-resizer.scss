@@ -15,26 +15,26 @@
   &.align-end {
     @apply justify-end;
   }
+}
 
-  img {
-    max-width: 100%;
+img {
+  max-width: 100%;
+}
+
+.handler {
+  @apply w-3 border-2 border-white rounded-full max-h-12 h-full shadow-sm cursor-ew-resize;
+  @apply absolute top-1/2 -translate-y-1/2 bg-[var(--ngs-color-white)];
+  border: 4px solid var(--ngs-color-on-secondary-fixed);
+
+  &-start {
+    @apply start-3;
   }
 
-  .handler {
-    @apply w-3 border-2 border-white rounded-full max-h-12 h-full shadow-sm cursor-ew-resize;
-    @apply absolute top-1/2 -translate-y-1/2 bg-[var(--ngs-color-white)];
-    border: 4px solid var(--ngs-color-on-secondary-fixed);
+  &-end {
+    @apply end-3;
+  }
 
-    &-start {
-      @apply start-3;
-    }
-
-    &-end {
-      @apply end-3;
-    }
-
-    &:active {
-      @apply scale-95;
-    }
+  &:active {
+    @apply scale-95;
   }
 }

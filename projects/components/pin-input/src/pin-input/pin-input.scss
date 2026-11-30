@@ -8,14 +8,14 @@
 
   display: block;
   width: max-content;
+}
 
-  .inputs {
-    display: flex;
-    align-items: center;
-    gap: var(--ngs-pin-gap);
-  }
+.inputs {
+  display: flex;
+  align-items: center;
+  gap: var(--ngs-pin-gap);
+}
 
-  .input {
-    flex: none;
-  }
+.input {
+  flex: none;
 }

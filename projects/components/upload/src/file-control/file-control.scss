@@ -9,10 +9,10 @@
   &:hover {
     color: var(--ngs-file-control-hover-color);
   }
+}
 
-  ::ng-deep {
-    ngs-icon {
-      --ngs-icon-size: --spacing(6);
-    }
+:host ::ng-deep {
+  ngs-icon {
+    --ngs-icon-size: --spacing(6);
   }
 }

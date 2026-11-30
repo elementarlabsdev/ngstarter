@@ -42,21 +42,21 @@
   &.ngs-select-has-filter-trigger.ngs-select-has-clear {
     --ngs-select-clear-overlap: --spacing(2);
   }
+}
 
-  &.ngs-select-panel-open.ngs-select-has-filter-trigger {
-    .ngs-select-arrow-wrapper {
-      transform: rotate(-180deg);
-    }
+@mixin control-content {
+  :host.ngs-select-panel-open.ngs-select-has-filter-trigger .ngs-select-arrow-wrapper {
+    transform: rotate(-180deg);
   }
 
-  &.ngs-select-disabled {
+  :host.ngs-select-disabled {
     cursor: default;
     pointer-events: none;
     --ngs-select-border-color: color-mix(in srgb, var(--ngs-color-outline), transparent 80%);
+  }
 
-    .ngs-select-trigger {
-      opacity: 0.38;
-    }
+  :host.ngs-select-disabled .ngs-select-trigger {
+    opacity: 0.38;
   }
 
   .ngs-select-value {
@@ -90,7 +90,7 @@
     color: var(--ngs-select-placeholder-color);
   }
 
-  .ngs-form-field & {
+  .ngs-form-field :host {
     min-width: 0;
   }
 
@@ -101,7 +101,7 @@
     color: var(--ngs-select-arrow-color);
   }
 
-  .ngs-select-clear-button {
+  :host .ngs-select-clear-button {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
@@ -141,7 +141,7 @@
     display: flex;
   }
 
-  .ngs-select-arrow-wrapper {
+  :host .ngs-select-arrow-wrapper {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
@@ -175,7 +175,7 @@
     }
   }
 
-  ::ng-deep {
+  :host ::ng-deep {
     ngs-select-trigger,
     .ngs-select-trigger-content {
       display: flex;

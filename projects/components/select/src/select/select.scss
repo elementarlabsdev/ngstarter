@@ -6,10 +6,10 @@
   @include select-control.control;
 }
 
-:host-context(.ngs-form-field-focused) {
-  .ngs-select-arrow-wrapper {
-    transform: rotate(180deg);
-  }
+@include select-control.control-content;
+
+:host-context(.ngs-form-field-focused) .ngs-select-arrow-wrapper {
+  transform: rotate(180deg);
 }
 
 .ngs-select-panel-wrapper {
@@ -18,4 +18,5 @@
 
 .ngs-select-panel {
   @include select-panel.panel;
+  @include select-panel.panel-content;
 }

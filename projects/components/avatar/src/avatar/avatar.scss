@@ -67,29 +67,29 @@
     --ngs-avatar-bg: transparent;
     --ngs-avatar-color: var(--ngs-color-on-surface);
   }
+}
 
-  .text {
-    z-index: 0;
-    width: 100%;
-    height: 100%;
-  }
+.text {
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
 
-  .generated-avatar {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    border-radius: inherit;
-  }
+.generated-avatar {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
 
-  &.has-loaded-image {
-    .text {
-      display: none;
-    }
-  }
+:host.has-loaded-image .text {
+  display: none;
+}
 
+:host {
   &.is-clickable {
     cursor: pointer;
   }
@@ -103,48 +103,50 @@
       scale: .97;
     }
   }
+}
 
-  .image {
-    display: inline;
-    object-fit: cover;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-    z-index: 1;
+.image {
+  display: inline;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.presence-indicator {
+  position: absolute;
+  z-index: 1;
+  outline: var(--ngs-avatar-presence-indicator-outline);
+  border-radius: 6.1875rem;
+  width: var(--ngs-avatar-presence-indicator-size);
+  height: var(--ngs-avatar-presence-indicator-size);
+  top: var(--ngs-avatar-presence-indicator-position-top);
+  inset-inline-end: var(--ngs-avatar-presence-indicator-position-end);
+
+  &.is-online {
+    background: var(--ngs-avatar-presence-indicator-online-bg);
   }
 
-  .presence-indicator {
-    position: absolute;
-    z-index: 1;
-    outline: var(--ngs-avatar-presence-indicator-outline);
-    border-radius: 6.1875rem;
-    width: var(--ngs-avatar-presence-indicator-size);
-    height: var(--ngs-avatar-presence-indicator-size);
-    top: var(--ngs-avatar-presence-indicator-position-top);
-    inset-inline-end: var(--ngs-avatar-presence-indicator-position-end);
-
-    &.is-online {
-      background: var(--ngs-avatar-presence-indicator-online-bg);
-    }
-
-    &.is-offline {
-      background: var(--ngs-avatar-presence-indicator-offline-bg);
-    }
-
-    &.is-away {
-      background: var(--ngs-avatar-presence-indicator-away-bg);
-    }
+  &.is-offline {
+    background: var(--ngs-avatar-presence-indicator-offline-bg);
   }
 
-  ::ng-deep {
-    .ngs-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+  &.is-away {
+    background: var(--ngs-avatar-presence-indicator-away-bg);
   }
+}
 
+:host ::ng-deep {
+  .ngs-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+:host {
   &.has-automatic-color {
     // border: 1px solid var(--ngs-avatar-border-color);
     --ngs-avatar-border-color: var(--ngs-avatar-border-color-auto, transparent);

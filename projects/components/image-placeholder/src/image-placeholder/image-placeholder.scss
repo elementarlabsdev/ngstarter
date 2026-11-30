@@ -12,27 +12,27 @@
   background: var(--ngs-image-placeholder-bg);
   align-items: center;
   justify-content: center;
+}
 
-  svg {
-    width: 40%;
-    min-width: 100px;
-  }
+svg {
+  width: 40%;
+  min-width: 100px;
+}
 
-  .placeholder-mountain-bg {
-    fill: var(--ngs-image-placeholder-illustration-bg);
-  }
+.placeholder-mountain-bg {
+  fill: var(--ngs-image-placeholder-illustration-bg);
+}
 
-  .placeholder-mountain-1 {
-    fill: var(--ngs-image-placeholder-illustration-primary);
-  }
+.placeholder-mountain-1 {
+  fill: var(--ngs-image-placeholder-illustration-primary);
+}
 
-  .placeholder-mountain-2 {
-    fill: var(--ngs-image-placeholder-illustration-secondary);
-  }
+.placeholder-mountain-2 {
+  fill: var(--ngs-image-placeholder-illustration-secondary);
+}
 
-  .placeholder-mountain-sun {
-    fill: var(--ngs-image-placeholder-illustration-accent);
-    stroke: var(--ngs-image-placeholder-illustration-accent-border);
-    stroke-width: 1px;
-  }
+.placeholder-mountain-sun {
+  fill: var(--ngs-image-placeholder-illustration-accent);
+  stroke: var(--ngs-image-placeholder-illustration-accent-border);
+  stroke-width: 1px;
 }

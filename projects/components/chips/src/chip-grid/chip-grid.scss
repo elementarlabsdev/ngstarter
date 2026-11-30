@@ -9,17 +9,17 @@
   align-items: center;
   gap: var(--ngs-chip-set-gap);
   width: 100%;
+}
 
-  ::ng-deep {
-    .ngs-chip-input {
-      outline: none;
-      flex: 1 0 100%;
-      min-width: 0;
-      max-width: 100%;
-      width: 100% !important;
-      height: var(--ngs-chip-input-height);
-      min-height: var(--ngs-chip-input-height);
-      box-sizing: border-box;
-    }
+:host ::ng-deep {
+  .ngs-chip-input {
+    outline: none;
+    flex: 1 0 100%;
+    min-width: 0;
+    max-width: 100%;
+    width: 100% !important;
+    height: var(--ngs-chip-input-height);
+    min-height: var(--ngs-chip-input-height);
+    box-sizing: border-box;
   }
 }

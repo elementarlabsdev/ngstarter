@@ -13,10 +13,10 @@
   &:has(> ngs-toolbar-row) {
     flex-direction: column;
   }
+}
 
-  & > ngs-toolbar-item {
-    flex-shrink: 0;
-  }
+:host > ngs-toolbar-item {
+  flex-shrink: 0;
 }
 
 .ngs-toolbar-overflow-dialog {

@@ -25,35 +25,35 @@
     background: var(--ngs-tab-panel-item-active-bg);
     color: var(--ngs-tab-panel-item-active-color);
   }
+}
 
-  .icon {
-    line-height: 0;
-    display: inline-block;
+.icon {
+  line-height: 0;
+  display: inline-block;
 
-    &:empty {
-      display: none;
-    }
+  &:empty {
+    display: none;
   }
+}
 
-  .text {
-    top: -1px;
-    white-space: nowrap;
-    position: relative;
-    line-height: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    width: var(--ngs-tab-panel-item-width);
-    padding: 0 --spacing(1);
-    text-align: center;
-  }
+.text {
+  top: -1px;
+  white-space: nowrap;
+  position: relative;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: var(--ngs-tab-panel-item-width);
+  padding: 0 --spacing(1);
+  text-align: center;
 }
 
 :host-context(.ngs-tab-panel.is-compact) {
   width: var(--ngs-tab-panel-compact-item-width);
   height: var(--ngs-tab-panel-compact-item-height);
+}
 
-  .text {
-    display: none;
-    width: var(--ngs-tab-panel-compact-item-width);
-  }
+:host-context(.ngs-tab-panel.is-compact) .text {
+  display: none;
+  width: var(--ngs-tab-panel-compact-item-width);
 }

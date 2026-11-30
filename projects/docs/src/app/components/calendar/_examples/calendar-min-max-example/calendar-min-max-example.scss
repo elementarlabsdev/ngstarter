@@ -1,7 +1,5 @@
 @reference 'tailwindcss';
 
-:host {
-  .calendar-example {
-    max-width: --spacing(96);
-  }
+.calendar-example {
+  max-width: --spacing(96);
 }

@@ -310,9 +310,15 @@ export class AutocompleteTrigger implements OnDestroy {
       }
       this._syncSelectedOption();
 
+      const inputElement = this._elementRef.nativeElement;
       if (this.autocomplete().options().length === 0 && this.panelOpen) {
         this.closePanel();
-      } else if (this.autocomplete().options().length > 0 && !this.panelOpen && this._elementRef.nativeElement === document.activeElement && this._canOpenOnInput) {
+      } else if (
+        this.autocomplete().options().length > 0 &&
+        !this.panelOpen &&
+        this._canOpenOnInput &&
+        inputElement === inputElement.ownerDocument.activeElement
+      ) {
         this.openPanel();
       }
     });

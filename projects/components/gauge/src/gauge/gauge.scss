@@ -21,21 +21,21 @@
   &:not([class*="h-"]):not([class*="size-"]) {
     height: var(--ngs-gauge-size);
   }
+}
 
-  .bg {
-    color: var(--ngs-gauge-bg);
-  }
+.bg {
+  color: var(--ngs-gauge-bg);
+}
 
-  .fill {
-    transition: stroke-dasharray 1s ease 0s, stroke 1s ease 0s;
-    animation: ngs-gauge-fill 1s ease forwards;
-    color: var(--ngs-gauge-fill);
-  }
+.fill {
+  transition: stroke-dasharray 1s ease 0s, stroke 1s ease 0s;
+  animation: ngs-gauge-fill 1s ease forwards;
+  color: var(--ngs-gauge-fill);
+}
 
-  @keyframes ngs-gauge-fill {
-    from {
-      stroke-dashoffset: 332;
-    }
+@keyframes ngs-gauge-fill {
+  from {
+    stroke-dashoffset: 332;
   }
 }
 

@@ -29,56 +29,59 @@
     pointer-events: none;
     opacity: var(--ngs-list-item-disabled-opacity);
   }
+}
 
-  .ngs-list-item-content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    overflow: hidden;
+.ngs-list-item-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.ngs-list-item-title,
+.ngs-list-item-line {
+  line-height: var(--ngs-line-height-tight);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &:empty {
+    display: none;
   }
+}
 
-  .ngs-list-item-title {
-    font-size: var(--ngs-list-item-title-font-size);
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.ngs-list-item-title {
+  font-size: var(--ngs-list-item-title-font-size);
+}
 
-    &:empty {
-      display: none;
-    }
-  }
+.ngs-list-item-line {
+  font-size: var(--ngs-list-item-line-font-size);
+  color: var(--ngs-list-item-line-color);
+}
 
-  .ngs-list-item-line {
-    font-size: var(--ngs-list-item-line-font-size);
-    color: var(--ngs-list-item-line-color);
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+:host ::ng-deep > .ngs-list-item-icon {
+  --ngs-icon-size: var(--ngs-nav-item-icon-size);
+}
 
-    &:empty {
-      display: none;
-    }
-  }
+.ngs-list-item-avatar {
+  flex-shrink: 0;
+}
 
-  .ngs-list-item-avatar {
-    flex-shrink: 0;
-  }
+.ngs-list-item-meta {
+  flex-shrink: 0;
+  margin-left: auto;
+}
 
-  .ngs-list-item-meta {
-    flex-shrink: 0;
-    margin-left: auto;
-  }
+.ngs-subheader {
+  display: block;
+  padding: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ngs-list-item-line-color);
+}
 
-  .ngs-subheader {
-    display: block;
-    padding: 16px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ngs-list-item-line-color);
-  }
-
+:host {
   &[data-lines="2"] {
     --ngs-list-item-min-height: 72px;
   }

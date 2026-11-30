@@ -178,9 +178,9 @@
         <section id="sizing-and-tokens">
           <h2>Keep sizing and tokens local</h2>
           <p>
-            The panel should fill the workspace it is placed in. Keep routine spacing in template
-            utility classes, and put small local tokens or component overrides under
-            <code>:host</code>.
+            The panel should fill its workspace. Keep routine spacing in template utility classes.
+            Use <code>:host</code> to size the host element and put template element overrides in
+            their own rules in the component stylesheet.
           </p>
           <ngs-code-highlighter class="rounded-lg overflow-hidden mb-10"
             [code]="sizingCode"

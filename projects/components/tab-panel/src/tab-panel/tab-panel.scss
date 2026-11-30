@@ -26,17 +26,15 @@
   display: flex;
   width: min-content;
   align-items: stretch;
+}
 
-  .panel {
-    display: flex;
-    flex-direction: column;
-    width: var(--ngs-tab-panel-width);
-    flex: none;
-  }
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: var(--ngs-tab-panel-width);
+  flex: none;
+}
 
-  &.is-compact {
-    .panel {
-      width: var(--ngs-tab-panel-compact-width);
-    }
-  }
+:host.is-compact .panel {
+  width: var(--ngs-tab-panel-compact-width);
 }

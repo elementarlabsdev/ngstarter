@@ -2,15 +2,22 @@
 
 :host {
   display: block;
-  .content {
-    margin: 0; outline: none;
-    font-weight: var(--ngs-content-editor-heading-weight, 650);
-    line-height: var(--ngs-content-editor-heading-line-height, 1.2);
-  }
-  &.level-1 { .content { font-size: var(--ngs-content-editor-heading-1-size, 2.5rem); } }
-  &.level-2 { .content { font-size: var(--ngs-content-editor-heading-2-size, 2rem); } }
-  &.level-3 { .content { font-size: var(--ngs-content-editor-heading-3-size, 1.5rem); } }
-  &.level-4 { .content { font-size: var(--ngs-content-editor-heading-4-size, 1.25rem); } }
-  &.level-5 { .content { font-size: var(--ngs-content-editor-heading-5-size, 1.125rem); } }
-  &.level-6 { .content { font-size: var(--ngs-content-editor-heading-6-size, 1rem); } }
 }
+
+.content {
+  margin: 0; outline: none;
+  font-weight: var(--ngs-content-editor-heading-weight, 650);
+  line-height: var(--ngs-content-editor-heading-line-height, 1.2);
+}
+
+:host.level-1 .content { font-size: var(--ngs-content-editor-heading-1-size, 2.5rem); }
+
+:host.level-2 .content { font-size: var(--ngs-content-editor-heading-2-size, 2rem); }
+
+:host.level-3 .content { font-size: var(--ngs-content-editor-heading-3-size, 1.5rem); }
+
+:host.level-4 .content { font-size: var(--ngs-content-editor-heading-4-size, 1.25rem); }
+
+:host.level-5 .content { font-size: var(--ngs-content-editor-heading-5-size, 1.125rem); }
+
+:host.level-6 .content { font-size: var(--ngs-content-editor-heading-6-size, 1rem); }

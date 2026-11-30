@@ -123,6 +123,7 @@ export class Timepicker {
 
     const strategy = this._overlay.position()
       .flexibleConnectedTo(input.getConnectedOverlayOrigin())
+      .withPush(false)
       .withTransformOriginOn('.ngs-timepicker-panel')
       .withPositions([
         { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },

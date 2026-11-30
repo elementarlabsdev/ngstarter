@@ -52,6 +52,9 @@ Prefer the narrowest command that verifies the change. For component library cha
   unless existing local patterns or interoperability require the older API.
 - Keep `ChangeDetectionStrategy.OnPush` for UI components unless there is a specific reason not to.
 - Keep styles component-scoped unless a value belongs in shared theme tokens.
+- Use `:host` for declarations on the component host and its states. Put template element rules
+  outside the host block. Use a host-qualified selector when a rule depends on the host's state,
+  context, or DOM relationship, or needs a local anchor for `::ng-deep`.
 
 ## Dialog Construction Rules
 
@@ -345,12 +348,6 @@ Styling rules for admin UIs:
   must stay in TailwindCSS first.
 - Start local component SCSS files that use Tailwind tokens with `@reference 'tailwindcss';`.
 - In local SCSS, express spacing values with the Tailwind function `--spacing(N)`.
-- In component SCSS files, all component-local styling MUST be nested under the `:host` selector;
-  do not write top-level component-local selectors outside `:host`.
-- In component SCSS files, nested element/state styles MUST use nested SCSS blocks instead of flat
-  descendant selectors. For example, write `:host-context(.state) { .child { ... } }`, never
-  `:host-context(.state) .child { ... }`; write `:host(.state) { .child { ... } }`, never
-  `:host(.state) .child { ... }`.
 - Locally override NgStarter components through component or directive selectors such as
   `ngs-card`, `ngs-navigation`, `ngs-form-field`, `table[ngs-table]`, `button[ngsButton]`, and
   `button[ngsIconButton]`.

@@ -16,14 +16,14 @@
   &:not(:empty) {
     padding: var(--ngs-incidents-list-padding);
   }
+}
 
-  .container {
-    display: grid;
-    height: min-content;
-    grid-area: content;
-    grid-row-gap: var(--ngs-incidents-list-gap);
-    grid-auto-flow: row;
-  }
+.container {
+  display: grid;
+  height: min-content;
+  grid-area: content;
+  grid-row-gap: var(--ngs-incidents-list-gap);
+  grid-auto-flow: row;
 }
 
 :host(.is-fixed) {

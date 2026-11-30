@@ -8,255 +8,253 @@
   position: relative;
   overflow: hidden;
   background: var(--ngs-comment-editor-bg);
+}
 
-  .content {
-    box-sizing: border-box;
-    position: absolute;
-    inset: 0;
-    height: --spacing(14);
-    min-height: --spacing(10);
-    padding: --spacing(4);
-    outline: none;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-    font-size: var(--ngs-font-size-sm);
-    line-height: var(--ngs-line-height-base);
+:host .content {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  height: --spacing(14);
+  min-height: --spacing(10);
+  padding: --spacing(4);
+  outline: none;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: var(--ngs-font-size-sm);
+  line-height: var(--ngs-line-height-base);
 
-    // The editor document is rendered imperatively, so its nodes do not receive
-    // Angular's emulated-encapsulation attribute. Keep document styles scoped by
-    // the host-owned `.content` boundary while allowing them to reach those nodes.
-    ::ng-deep {
-      [data-ngs-headless-editor-placeholder] {
-        position: relative;
+  // The editor document is rendered imperatively, so its nodes do not receive
+  // Angular's emulated-encapsulation attribute. Keep document styles scoped by
+  // the host-owned `.content` boundary while allowing them to reach those nodes.
+  ::ng-deep {
+    [data-ngs-headless-editor-placeholder] {
+      position: relative;
 
-        &::before {
-          content: attr(data-ngs-headless-editor-placeholder);
-          color: var(--ngs-color-neutral-500);
-          pointer-events: none;
-          position: absolute;
-          inset-block-start: 0;
-          inset-inline-start: 0;
-          font: inherit;
-        }
+      &::before {
+        content: attr(data-ngs-headless-editor-placeholder);
+        color: var(--ngs-color-neutral-500);
+        pointer-events: none;
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        font: inherit;
       }
+    }
 
-      p,
-      blockquote,
-      pre,
-      ul,
-      ol {
-        margin: 0;
-        min-height: 1.5em;
+    p,
+    blockquote,
+    pre,
+    ul,
+    ol {
+      margin: 0;
+      min-height: 1.5em;
 
-        & + p,
-        & + blockquote,
-        & + pre,
-        & + ul,
-        & + ol {
-          margin-top: --spacing(2);
-        }
+      & + p,
+      & + blockquote,
+      & + pre,
+      & + ul,
+      & + ol {
+        margin-top: --spacing(2);
       }
+    }
 
-      blockquote {
-        padding-inline-start: --spacing(3);
-        border-inline-start: 3px solid var(--ngs-color-border);
-        color: var(--ngs-color-neutral-600);
-      }
+    blockquote {
+      padding-inline-start: --spacing(3);
+      border-inline-start: 3px solid var(--ngs-color-border);
+      color: var(--ngs-color-neutral-600);
+    }
 
-      pre {
-        padding: --spacing(3);
-        border-radius: var(--ngs-radius-md);
-        background: var(--ngs-color-surface-container-high);
-        font-family: var(--ngs-font-family-mono);
-        white-space: pre-wrap;
-      }
+    pre {
+      padding: --spacing(3);
+      border-radius: var(--ngs-radius-md);
+      background: var(--ngs-color-surface-container-high);
+      font-family: var(--ngs-font-family-mono);
+      white-space: pre-wrap;
+    }
 
-      ul {
-        list-style: disc;
-        padding-inline-start: --spacing(6);
-      }
+    ul {
+      list-style: disc;
+      padding-inline-start: --spacing(6);
+    }
 
-      ol {
-        list-style: decimal;
-        padding-inline-start: --spacing(6);
-      }
+    ol {
+      list-style: decimal;
+      padding-inline-start: --spacing(6);
+    }
 
-      code {
-        padding: 0 --spacing(1);
-        border-radius: var(--ngs-radius-xs);
-        background: var(--ngs-color-surface-container-high);
-        font-family: var(--ngs-font-family-mono);
-      }
+    code {
+      padding: 0 --spacing(1);
+      border-radius: var(--ngs-radius-xs);
+      background: var(--ngs-color-surface-container-high);
+      font-family: var(--ngs-font-family-mono);
+    }
 
-      a[data-ngs-headless-editor-mark='link'] {
-        color: var(--ngs-color-primary);
-        text-decoration-line: underline;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 0.15em;
-        cursor: pointer;
-      }
+    a[data-ngs-headless-editor-mark='link'] {
+      color: var(--ngs-color-primary);
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.15em;
+      cursor: pointer;
+    }
 
-      .single-emoji {
-        font-size: var(--ngs-font-size-3xl);
-      }
+    .single-emoji {
+      font-size: var(--ngs-font-size-3xl);
+    }
 
-      .ngs-comment-editor-media {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: --spacing(6) 0;
+    .ngs-comment-editor-media {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: --spacing(6) 0;
+      max-width: 100%;
+
+      img {
+        display: block;
+        height: auto;
         max-width: 100%;
+      }
+    }
 
-        img {
-          display: block;
-          height: auto;
-          max-width: 100%;
-        }
+    .ngs-comment-editor-image-upload {
+      img {
+        opacity: 0.7;
       }
 
-      .ngs-comment-editor-image-upload {
-        img {
-          opacity: 0.7;
-        }
+      .ngs-comment-editor-upload-status {
+        position: absolute;
+        inset-inline: --spacing(3);
+        top: --spacing(3);
+        padding: --spacing(2) --spacing(3);
+        border-radius: var(--ngs-radius-sm);
+        background: var(--ngs-color-surface-container-highest);
+        color: var(--ngs-color-on-surface);
+        font-size: var(--ngs-font-size-xs);
+        box-shadow: var(--ngs-shadow-sm);
 
-        .ngs-comment-editor-upload-status {
-          position: absolute;
-          inset-inline: --spacing(3);
-          top: --spacing(3);
-          padding: --spacing(2) --spacing(3);
-          border-radius: var(--ngs-radius-sm);
-          background: var(--ngs-color-surface-container-highest);
-          color: var(--ngs-color-on-surface);
-          font-size: var(--ngs-font-size-xs);
-          box-shadow: var(--ngs-shadow-sm);
-
-          &[role='alert'] {
-            background: var(--ngs-color-danger);
-            color: var(--ngs-color-on-danger);
-          }
-        }
-      }
-
-      .ngs-comment-editor-youtube {
-        background: var(--ngs-color-neutral-100);
-        padding: --spacing(3);
-
-        iframe {
-          display: block;
-          width: 100%;
-          min-width: 200px;
-          min-height: 200px;
-          aspect-ratio: 16 / 9;
-          border: 0;
+        &[role='alert'] {
+          background: var(--ngs-color-danger);
+          color: var(--ngs-color-on-danger);
         }
       }
     }
-  }
 
-  .editor-content {
-    padding: 0 --spacing(4);
+    .ngs-comment-editor-youtube {
+      background: var(--ngs-color-neutral-100);
+      padding: --spacing(3);
 
-    &:empty {
-      display: none;
+      iframe {
+        display: block;
+        width: 100%;
+        min-width: 200px;
+        min-height: 200px;
+        aspect-ratio: 16 / 9;
+        border: 0;
+      }
     }
   }
+}
 
-  .footer {
-    height: --spacing(14);
-    padding: 0 --spacing(2.5);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.editor-content {
+  padding: 0 --spacing(4);
+
+  &:empty {
+    display: none;
   }
+}
 
-  .footer-tools {
-    display: flex;
-    align-items: center;
-    flex: 1 1 auto;
-    min-width: 0;
-    padding-inline-end: --spacing(3);
+.footer {
+  height: --spacing(14);
+  padding: 0 --spacing(2.5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-tools {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-inline-end: --spacing(3);
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: --spacing(2);
+}
+
+.toolbar {
+  height: --spacing(14);
+  padding: 0 --spacing(3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ngs-color-border);
+}
+
+.bubble-menu-layer {
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  transform: translate(-50%, calc(-100% - --spacing(2)));
+
+  &.bubble-menu-positioned {
+    visibility: visible;
   }
+}
 
-  .footer-actions {
-    display: flex;
-    align-items: center;
-    flex: none;
-    gap: --spacing(2);
+.button {
+  &.active {
+    background: var(--ngs-color-neutral-200);
   }
+}
 
-  .toolbar {
-    height: --spacing(14);
-    padding: 0 --spacing(3);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--ngs-color-border);
-  }
-
-  .bubble-menu-layer {
-    position: fixed;
-    z-index: 999;
-    top: 0;
-    left: 0;
-    visibility: hidden;
-    transform: translate(-50%, calc(-100% - --spacing(2)));
-
-    &.bubble-menu-positioned {
-      visibility: visible;
-    }
-  }
-
+:host ::ng-deep {
   .button {
     &.active {
       background: var(--ngs-color-neutral-200);
     }
   }
+}
 
-  ::ng-deep {
-    .button {
-      &.active {
-        background: var(--ngs-color-neutral-200);
-      }
-    }
-  }
+:host.full-view .content {
+  position: static;
+  height: auto;
+  min-height: --spacing(12);
+  max-height: var(--ngs-comment-editor-content-max-height);
+  overflow-y: auto;
+}
 
-  &.full-view {
-    .content {
-      position: static;
-      height: auto;
-      min-height: --spacing(12);
-      max-height: var(--ngs-comment-editor-content-max-height);
-      overflow-y: auto;
-    }
-  }
-
+:host {
   &.ngs-comment-editor-disabled {
     opacity: 0.7;
   }
 }
 
-:host-context(html.dark) {
+:host-context(html.dark) .button {
+  &.active {
+    background: var(--ngs-color-neutral-650);
+    color: var(--ngs-color-neutral-200);
+  }
+}
+
+:host-context(html.dark) ::ng-deep {
   .button {
     &.active {
       background: var(--ngs-color-neutral-650);
       color: var(--ngs-color-neutral-200);
     }
   }
+}
 
-  ::ng-deep {
-    .button {
-      &.active {
-        background: var(--ngs-color-neutral-650);
-        color: var(--ngs-color-neutral-200);
-      }
-    }
-  }
-
-  .content {
-    .ngs-comment-editor-youtube {
-      background: var(--ngs-color-neutral-800);
-    }
+:host-context(html.dark) .content {
+  .ngs-comment-editor-youtube {
+    background: var(--ngs-color-neutral-800);
   }
 }

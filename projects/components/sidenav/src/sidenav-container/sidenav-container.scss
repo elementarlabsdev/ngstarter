@@ -6,14 +6,14 @@
   --ngs-sidenav-transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
   --ngs-sidenav-width: 280px;
   --ngs-sidenav-collapsed-width: 74px;
+}
 
-  &.is-settled {
-    .ngs-sidenav-backdrop {
-      transition: opacity var(--ngs-sidenav-transition-duration) var(--ngs-sidenav-transition-timing-function),
-                  visibility var(--ngs-sidenav-transition-duration) var(--ngs-sidenav-transition-timing-function);
-    }
-  }
+:host.is-settled .ngs-sidenav-backdrop {
+  transition: opacity var(--ngs-sidenav-transition-duration) var(--ngs-sidenav-transition-timing-function),
+              visibility var(--ngs-sidenav-transition-duration) var(--ngs-sidenav-transition-timing-function);
+}
 
+:host {
   position: relative;
   z-index: 1;
   box-sizing: border-box;

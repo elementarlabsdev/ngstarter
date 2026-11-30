@@ -10,33 +10,33 @@
   &.ngs-calendar-multiple-months {
     width: auto;
   }
+}
 
-  .ngs-calendar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: var(--ngs-calendar-header-padding);
-    flex-shrink: 0;
-    margin-inline-start: --spacing(2);
+.ngs-calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--ngs-calendar-header-padding);
+  flex-shrink: 0;
+  margin-inline-start: --spacing(2);
+}
+
+.ngs-calendar-period-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+
+  &:hover {
+    color: var(--ngs-color-primary);
   }
+}
 
-  .ngs-calendar-period-button {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
+.ngs-calendar-content-multiple {
+  display: flex;
+  gap: --spacing(2);
 
-    &:hover {
-      color: var(--ngs-color-primary);
-    }
-  }
-
-  .ngs-calendar-content-multiple {
-    display: flex;
-    gap: --spacing(2);
-
-    ngs-month-view {
-      flex: 0 0 calc(var(--ngs-calendar-cell-size) * 7);
-    }
+  ngs-month-view {
+    flex: 0 0 calc(var(--ngs-calendar-cell-size) * 7);
   }
 }

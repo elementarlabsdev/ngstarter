@@ -55,245 +55,245 @@
   &.is-width-12 {
     grid-column: span 12;
   }
+}
 
-  .ngs-form-builder-check-field {
-    display: flex;
-    min-height: --spacing(11);
-    flex-direction: column;
-    justify-content: center;
-    gap: --spacing(1);
+.ngs-form-builder-check-field {
+  display: flex;
+  min-height: --spacing(11);
+  flex-direction: column;
+  justify-content: center;
+  gap: --spacing(1);
 
-    span {
-      color: var(--ngs-color-on-surface-variant);
-      font-size: var(--ngs-font-size-xs);
-    }
+  span {
+    color: var(--ngs-color-on-surface-variant);
+    font-size: var(--ngs-font-size-xs);
+  }
+}
+
+.ngs-form-builder-choice-field {
+  display: flex;
+  min-height: --spacing(11);
+  flex-direction: column;
+  gap: --spacing(2);
+}
+
+.ngs-form-builder-signature-field {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(2);
+
+  &.is-disabled {
+    pointer-events: none;
+    opacity: .7;
   }
 
-  .ngs-form-builder-choice-field {
-    display: flex;
-    min-height: --spacing(11);
-    flex-direction: column;
-    gap: --spacing(2);
-  }
-
-  .ngs-form-builder-signature-field {
-    display: flex;
-    flex-direction: column;
-    gap: --spacing(2);
-
-    &.is-disabled {
-      pointer-events: none;
-      opacity: .7;
-    }
-
-    ngs-signature-pad {
-      width: 100%;
-      max-width: 100%;
-      overflow: hidden;
-      border: 1px solid var(--ngs-color-outline-variant);
-      border-radius: var(--ngs-field-radius);
-    }
-  }
-
-  .ngs-form-builder-upload-field {
-    display: flex;
-    flex-direction: column;
-    gap: --spacing(2);
-
-    &.is-disabled {
-      pointer-events: none;
-      opacity: .7;
-    }
-
-    ngs-upload-area {
-      --ngs-upload-area-padding: --spacing(6);
-      --ngs-upload-area-border-radius: var(--ngs-field-radius);
-    }
-  }
-
-  .ngs-form-builder-logo-upload-field {
-    display: flex;
-    flex-direction: column;
-    gap: --spacing(3);
-
-    &.is-disabled {
-      pointer-events: none;
-      opacity: .7;
-    }
-
-    ngs-upload-area {
-      --ngs-upload-area-padding: --spacing(4) 0;
-      --ngs-upload-area-border-radius: var(--ngs-field-radius);
-      --ngs-upload-area-border: 0;
-      --ngs-upload-area-drop-active-border: 0;
-      align-items: flex-start;
-      justify-content: flex-start;
-      outline: 0;
-      text-align: left;
-    }
-  }
-
-  .ngs-form-builder-logo-upload-content {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: --spacing(4);
+  ngs-signature-pad {
     width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--ngs-color-outline-variant);
+    border-radius: var(--ngs-field-radius);
+  }
+}
+
+.ngs-form-builder-upload-field {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(2);
+
+  &.is-disabled {
+    pointer-events: none;
+    opacity: .7;
+  }
+
+  ngs-upload-area {
+    --ngs-upload-area-padding: --spacing(6);
+    --ngs-upload-area-border-radius: var(--ngs-field-radius);
+  }
+}
+
+.ngs-form-builder-logo-upload-field {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(3);
+
+  &.is-disabled {
+    pointer-events: none;
+    opacity: .7;
+  }
+
+  ngs-upload-area {
+    --ngs-upload-area-padding: --spacing(4) 0;
+    --ngs-upload-area-border-radius: var(--ngs-field-radius);
+    --ngs-upload-area-border: 0;
+    --ngs-upload-area-drop-active-border: 0;
+    align-items: flex-start;
+    justify-content: flex-start;
+    outline: 0;
     text-align: left;
   }
+}
 
-  .ngs-form-builder-logo-upload-avatar {
-    --ngs-avatar-size: --spacing(20);
-    --ngs-avatar-font-weight: 650;
-  }
+.ngs-form-builder-logo-upload-content {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: --spacing(4);
+  width: 100%;
+  text-align: left;
+}
 
-  .ngs-form-builder-logo-upload-body {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: --spacing(1);
+.ngs-form-builder-logo-upload-avatar {
+  --ngs-avatar-size: --spacing(20);
+  --ngs-avatar-font-weight: 650;
+}
 
-    strong {
-      color: var(--ngs-color-on-surface);
-      font-weight: 600;
-    }
+.ngs-form-builder-logo-upload-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: --spacing(1);
 
-    span {
-      color: var(--ngs-color-on-surface-variant);
-      font-size: var(--ngs-font-size-sm);
-    }
-  }
-
-  .ngs-form-builder-logo-upload-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: --spacing(2);
-    margin-top: --spacing(2);
-  }
-
-  .ngs-form-builder-logo-upload-requirements {
-    color: var(--ngs-color-on-surface-variant);
-    font-size: var(--ngs-font-size-sm);
-  }
-
-  .ngs-form-builder-choice-label {
+  strong {
     color: var(--ngs-color-on-surface);
-    font-weight: 500;
-  }
-
-  .ngs-form-builder-choice-hint {
-    color: var(--ngs-color-on-surface-variant);
-    font-size: var(--ngs-font-size-sm);
-  }
-
-  .ngs-form-builder-field-error,
-  .ngs-form-builder-check-field .ngs-form-builder-field-error {
-    color: var(--ngs-color-danger);
-    font-size: var(--ngs-font-size-xs);
-  }
-
-  .ngs-form-builder-validation-rules {
-    display: flex;
-    flex-direction: column;
-    gap: --spacing(3);
-  }
-
-  .ngs-form-builder-validation-rule-list {
-    display: flex;
-    flex-direction: column;
-    gap: --spacing(3);
-  }
-
-  .ngs-form-builder-validation-rule {
-    display: flex;
-    flex-direction: column;
-    gap: --spacing(2);
-    border-radius: theme('radius.md');
-    padding: --spacing(2);
-    outline: 1px solid var(--ngs-color-border);
-  }
-
-  .ngs-form-builder-validation-rule-description {
-    color: var(--ngs-color-on-surface-variant);
-    font-size: var(--ngs-font-size-xs);
-  }
-
-  .ngs-form-builder-validation-rule-settings {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: --spacing(2);
-  }
-
-  .ngs-form-builder-spacer {
-    min-height: --spacing(6);
-
-    &.is-height-8 {
-      min-height: --spacing(2);
-    }
-
-    &.is-height-16 {
-      min-height: --spacing(4);
-    }
-
-    &.is-height-24 {
-      min-height: --spacing(6);
-    }
-
-    &.is-height-32 {
-      min-height: --spacing(8);
-    }
-
-    &.is-height-48 {
-      min-height: --spacing(12);
-    }
-
-    &.is-height-64 {
-      min-height: --spacing(16);
-    }
-  }
-
-  .ngs-form-builder-plain-text {
-    display: flex;
-    min-height: var(--ngs-field-height, var(--ngs-field-container-height));
-    align-items: center;
-    color: var(--ngs-color-on-surface);
-    font-size: var(--ngs-field-font-size);
-    line-height: var(--ngs-field-line-height);
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-
-  .ngs-form-builder-alert {
-    --ngs-alert-border-radius: var(--ngs-radius-current);
-
-    align-items: flex-start;
-  }
-
-  .ngs-form-builder-alert-content {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: --spacing(1);
-  }
-
-  .ngs-form-builder-alert-row {
-    display: flex;
-    min-width: 0;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: --spacing(1.5);
-  }
-
-  .ngs-form-builder-alert-label {
-    color: var(--ngs-color-on-surface-variant);
-    font-weight: 500;
-  }
-
-  .ngs-form-builder-alert-path {
-    color: var(--ngs-color-primary);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     font-weight: 600;
-    overflow-wrap: anywhere;
   }
+
+  span {
+    color: var(--ngs-color-on-surface-variant);
+    font-size: var(--ngs-font-size-sm);
+  }
+}
+
+.ngs-form-builder-logo-upload-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: --spacing(2);
+  margin-top: --spacing(2);
+}
+
+.ngs-form-builder-logo-upload-requirements {
+  color: var(--ngs-color-on-surface-variant);
+  font-size: var(--ngs-font-size-sm);
+}
+
+.ngs-form-builder-choice-label {
+  color: var(--ngs-color-on-surface);
+  font-weight: 500;
+}
+
+.ngs-form-builder-choice-hint {
+  color: var(--ngs-color-on-surface-variant);
+  font-size: var(--ngs-font-size-sm);
+}
+
+.ngs-form-builder-field-error,
+.ngs-form-builder-check-field .ngs-form-builder-field-error {
+  color: var(--ngs-color-danger);
+  font-size: var(--ngs-font-size-xs);
+}
+
+.ngs-form-builder-validation-rules {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(3);
+}
+
+.ngs-form-builder-validation-rule-list {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(3);
+}
+
+.ngs-form-builder-validation-rule {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(2);
+  border-radius: theme('radius.md');
+  padding: --spacing(2);
+  outline: 1px solid var(--ngs-color-border);
+}
+
+.ngs-form-builder-validation-rule-description {
+  color: var(--ngs-color-on-surface-variant);
+  font-size: var(--ngs-font-size-xs);
+}
+
+.ngs-form-builder-validation-rule-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: --spacing(2);
+}
+
+.ngs-form-builder-spacer {
+  min-height: --spacing(6);
+
+  &.is-height-8 {
+    min-height: --spacing(2);
+  }
+
+  &.is-height-16 {
+    min-height: --spacing(4);
+  }
+
+  &.is-height-24 {
+    min-height: --spacing(6);
+  }
+
+  &.is-height-32 {
+    min-height: --spacing(8);
+  }
+
+  &.is-height-48 {
+    min-height: --spacing(12);
+  }
+
+  &.is-height-64 {
+    min-height: --spacing(16);
+  }
+}
+
+.ngs-form-builder-plain-text {
+  display: flex;
+  min-height: var(--ngs-field-height, var(--ngs-field-container-height));
+  align-items: center;
+  color: var(--ngs-color-on-surface);
+  font-size: var(--ngs-field-font-size);
+  line-height: var(--ngs-field-line-height);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ngs-form-builder-alert {
+  --ngs-alert-border-radius: var(--ngs-radius-current);
+
+  align-items: flex-start;
+}
+
+.ngs-form-builder-alert-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: --spacing(1);
+}
+
+.ngs-form-builder-alert-row {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: --spacing(1.5);
+}
+
+.ngs-form-builder-alert-label {
+  color: var(--ngs-color-on-surface-variant);
+  font-weight: 500;
+}
+
+.ngs-form-builder-alert-path {
+  color: var(--ngs-color-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
