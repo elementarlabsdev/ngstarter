@@ -1,19 +1,41 @@
 @reference 'tailwindcss';
 
 :host {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: --spacing(8);
-  width: --spacing(40);
-  height: --spacing(40);
-  background: var(--ngs-color-surface-container);
-  border-radius: calc(infinity * 1px);
-  margin-bottom: --spacing(6);
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  container-type: size;
+  inline-size: min(100%, --spacing(40));
+  min-block-size: 0;
+  // Include the spacing below the circle in the area that can shrink.
+  aspect-ratio: 20 / 23;
 }
 
-:host ::ng-deep {
+.icon-surface {
+  --_ngs-empty-state-icon-size: min(100cqi, 100cqb * 20 / 23);
+
+  display: grid;
+  place-items: center;
+  inline-size: var(--_ngs-empty-state-icon-size);
+  aspect-ratio: 1;
+  background: var(--ngs-color-surface-container);
+  border-radius: 50%;
+}
+
+:host .icon-surface ::ng-deep {
   ngs-icon {
-    --ngs-icon-size: --spacing(20);
+    --ngs-icon-size: calc(var(--_ngs-empty-state-icon-size) / 2);
+  }
+
+  ngs-icon svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  > img,
+  > svg {
+    max-inline-size: calc(var(--_ngs-empty-state-icon-size) * 0.6);
+    max-block-size: calc(var(--_ngs-empty-state-icon-size) * 0.6);
+    object-fit: contain;
   }
 }
