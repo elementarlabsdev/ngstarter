@@ -447,7 +447,7 @@ Typography:
   exports: `Accordion`, `ActionRow`, `ExpansionPanel`, `ExpansionPanelDescription`, `ExpansionPanelHeader`, `ExpansionPanelTitle`
   inputs: `disabled`, `expanded`, `hideToggle`, `multi`
   outputs: `closed`, `expandedChange`, `opened`
-  tokens: `--ngs-color-neutral-300`, `--ngs-color-on-surface`, `--ngs-color-on-surface-variant`, `--ngs-color-subtle`, `--ngs-color-surface`, `--ngs-expansion-panel-background`, `--ngs-expansion-panel-color`, `--ngs-expansion-panel-content-padding`, `--ngs-expansion-panel-description-color`, `--ngs-expansion-panel-disabled-color`, `--ngs-expansion-panel-divider-color`, `--ngs-expansion-panel-header-expanded-height`, `--ngs-expansion-panel-header-height`, `--ngs-expansion-panel-radius`, `--ngs-radius-xl`
+  tokens: `--ngs-color-border`, `--ngs-color-on-surface`, `--ngs-color-on-surface-variant`, `--ngs-color-surface`, `--ngs-expansion-panel-background`, `--ngs-expansion-panel-color`, `--ngs-expansion-panel-content-padding`, `--ngs-expansion-panel-description-color`, `--ngs-expansion-panel-disabled-color`, `--ngs-expansion-panel-divider-color`, `--ngs-expansion-panel-header-expanded-height`, `--ngs-expansion-panel-header-height`, `--ngs-expansion-panel-radius`, `--ngs-radius-xl`, `--ngs-state-disabled-color`
 - file-type: `@ngstarter-ui/components/file-type` docs: /components/file-type
   purpose: The NgStarter Angular File Type component renders built-in SVG file icons from a MIME type, extension, or file name.
   use when: Choose File Type when the workflow matches examples such as Basic File Type, Icon Sizes, MIME Type Detection, File Type Gallery, File type sizes.

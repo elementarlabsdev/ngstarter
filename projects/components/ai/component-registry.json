@@ -4430,10 +4430,9 @@
         "opened"
       ],
       "cssTokens": [
-        "--ngs-color-neutral-300",
+        "--ngs-color-border",
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
-        "--ngs-color-subtle",
         "--ngs-color-surface",
         "--ngs-expansion-panel-background",
         "--ngs-expansion-panel-color",
@@ -4444,7 +4443,8 @@
         "--ngs-expansion-panel-header-expanded-height",
         "--ngs-expansion-panel-header-height",
         "--ngs-expansion-panel-radius",
-        "--ngs-radius-xl"
+        "--ngs-radius-xl",
+        "--ngs-state-disabled-color"
       ],
       "example": null
     },
