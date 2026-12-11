@@ -113,6 +113,89 @@ describe('NgsHeadlessEditorSurface', () => {
     expect(fixture.componentInstance.editor.document().blocks).toHaveLength(2);
   });
 
+  it('pastes sanitized HTML across the selection in one undo step', async () => {
+    fixture.autoDetectChanges();
+    const editor = fixture.componentInstance.editor;
+    editor.insertText('Before replace after');
+    await fixture.whenStable();
+    const surface = fixture.nativeElement.querySelector('[ngsHeadlessEditorSurface]') as HTMLElement;
+    const paragraph = surface.querySelector('p')!;
+    surface.focus();
+    const range = document.createRange();
+    range.setStart(paragraph.firstChild!, 7);
+    range.setEnd(paragraph.firstChild!, 14);
+    document.getSelection()?.removeAllRanges();
+    document.getSelection()?.addRange(range);
+
+    const clipboardData = new DataTransfer();
+    clipboardData.setData('text/html', '<p><b>First</b></p>\n<script>ignored</script>\n<p><i>Second</i></p>');
+    clipboardData.setData('text/plain', 'Fallback');
+    const event = new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData });
+    surface.dispatchEvent(event);
+    await fixture.whenStable();
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(getNgsHeadlessEditorDocumentText(editor.document())).toBe('Before First\nSecond after');
+    expect(surface.querySelector('strong')?.textContent).toBe('First');
+    expect(surface.querySelector('em')?.textContent).toBe('Second');
+    expect(editor.undo()).toBe(true);
+    expect(getNgsHeadlessEditorDocumentText(editor.document())).toBe('Before replace after');
+  });
+
+  it('drops sanitized HTML at the event range and undoes it in one step', async () => {
+    fixture.autoDetectChanges();
+    const editor = fixture.componentInstance.editor;
+    editor.insertText('Before after');
+    await fixture.whenStable();
+    const surface = fixture.nativeElement.querySelector('[ngsHeadlessEditorSurface]') as HTMLElement;
+    const text = placeCaretAtEnd(surface);
+    const dataTransfer = new DataTransfer();
+    dataTransfer.setData('text/html', '<b>rich </b><script>ignored</script>');
+    const range = new StaticRange({ startContainer: text, startOffset: 7, endContainer: text, endOffset: 7 });
+    const event = new InputEvent('beforeinput', {
+      inputType: 'insertFromDrop', dataTransfer, bubbles: true, cancelable: true,
+      targetRanges: [range]
+    });
+    // WebKit exposes these on trusted drops but ignores them in InputEventInit.
+    if (!event.dataTransfer) Object.defineProperty(event, 'dataTransfer', { value: dataTransfer });
+    if (!event.getTargetRanges().length) Object.defineProperty(event, 'getTargetRanges', { value: () => [range] });
+    surface.dispatchEvent(event);
+    await fixture.whenStable();
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(getNgsHeadlessEditorDocumentText(editor.document())).toBe('Before rich after');
+    expect(surface.querySelector('strong')?.textContent).toBe('rich ');
+    expect(editor.undo()).toBe(true);
+    expect(getNgsHeadlessEditorDocumentText(editor.document())).toBe('Before after');
+  });
+
+  it('moves existing block DOM nodes in place and inserts new nodes separately', async () => {
+    fixture.autoDetectChanges();
+    const editor = fixture.componentInstance.editor;
+    const first = createNgsHeadlessEditorParagraph('First');
+    const second = createNgsHeadlessEditorParagraph('Second');
+    editor.setDocument({ version: 1, blocks: [first, second] });
+    await fixture.whenStable();
+    const surface = fixture.nativeElement.querySelector('[ngsHeadlessEditorSurface]') as HTMLElement;
+    const [firstNode, secondNode] = Array.from(surface.children);
+    const move = typeof surface.moveBefore === 'function' ? vi.spyOn(surface, 'moveBefore') : undefined;
+    const insert = vi.spyOn(surface, 'insertBefore');
+    try {
+      editor.updateDocument({ version: 1, blocks: [second, first, createNgsHeadlessEditorParagraph('New')] });
+      await fixture.whenStable();
+
+      expect(surface.children[0]).toBe(secondNode);
+      expect(surface.children[1]).toBe(firstNode);
+      const newNode = surface.children[2];
+      expect(newNode.textContent).toBe('New');
+      expect(insert).toHaveBeenCalledWith(newNode, null);
+      expect(move ?? insert).toHaveBeenCalledWith(secondNode, firstNode);
+    } finally {
+      move?.mockRestore();
+      insert.mockRestore();
+    }
+  });
+
   it('commits browser composition DOM back into the model', () => {
     const surface = fixture.nativeElement.querySelector('[ngsHeadlessEditorSurface]') as HTMLElement;
     const paragraph = surface.querySelector('p') as HTMLElement;

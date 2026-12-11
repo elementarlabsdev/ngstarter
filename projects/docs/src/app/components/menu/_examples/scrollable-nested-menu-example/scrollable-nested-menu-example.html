@@ -1,0 +1,18 @@
+<button type="button" ngsButton [ngsMenuTriggerFor]="documentMenu">Document actions</button>
+
+<ngs-menu #documentMenu="ngsMenu" maxHeight="12rem">
+  <button type="button" ngs-menu-item>Rename</button>
+  <button type="button" ngs-menu-item [ngsMenuTriggerFor]="exportMenu">Export</button>
+  <button type="button" ngs-menu-item>Duplicate</button>
+  <button type="button" ngs-menu-item>Move to folder</button>
+  <button type="button" ngs-menu-item>Copy link</button>
+  <button type="button" ngs-menu-item>Version history</button>
+  <button type="button" ngs-menu-item>Print</button>
+  <button type="button" ngs-menu-item>Archive</button>
+</ngs-menu>
+
+<ngs-menu #exportMenu="ngsMenu">
+  <button type="button" ngs-menu-item>PDF</button>
+  <button type="button" ngs-menu-item>Markdown</button>
+  <button type="button" ngs-menu-item>Plain text</button>
+</ngs-menu>

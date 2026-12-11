@@ -4,6 +4,7 @@
     [id]="id"
     class="ngs-menu-panel"
     [class]="classList()"
+    [style.--ngs-menu-max-height]="maxHeight()"
     [class.ngs-menu-before]="_panelClasses().includes('ngs-menu-before')"
     [class.ngs-menu-after]="_panelClasses().includes('ngs-menu-after')"
     [class.ngs-menu-above]="_panelClasses().includes('ngs-menu-above')"
@@ -13,7 +14,7 @@
     (keydown)="_handleKeydown($event)"
   >
     <ng-content select="ngs-menu-header,[ngs-menu-header]"/>
-    <div class="ngs-menu-content">
+    <div #scrollContent class="ngs-menu-content" (scroll)="_handleContentScroll(scrollContent)">
       @if (content()) {
         <ng-container [ngTemplateOutlet]="content()!.templateRef" [ngTemplateOutletContext]="_context()" />
       } @else {

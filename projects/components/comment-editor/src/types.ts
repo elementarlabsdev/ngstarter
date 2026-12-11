@@ -23,6 +23,7 @@ export interface CommentEditorAPI {
   showFullView(): void;
   hideFullView(): void;
   insertText(text: string): void;
+  insertHtml(html: string): boolean;
   insertImage(file: File): void;
   insertYoutube(url: string): boolean;
   getMarkAttributes(type: string): NgsHeadlessEditorMarkAttributes | undefined;

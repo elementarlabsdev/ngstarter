@@ -12,6 +12,7 @@ export * from './src/table/table.plugin';
 export * from './src/table/table-block/table-block';
 export * from './src/table/table-view/table-view';
 export * from './src/render';
+export { parseNgsHeadlessEditorHtml } from './src/html';
 export * from './src/headless-editor-inline-region';
 export * from './src/headless-editor-runs.directive';
 export * from './src/table/table.options';

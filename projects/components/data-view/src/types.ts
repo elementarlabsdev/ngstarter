@@ -13,6 +13,7 @@ export interface DataViewAPI<T = any> {
   isSelected(row: T): boolean;
   hasSelected(): boolean;
   refresh(): void;
+  scrollToRow(index: number): void;
   getSnapshot(): DataViewState[];
   getSelection(): DataViewSelectionState<T>;
   setColumnFilter(field: string, filter: DataViewColumnFilter | null): void;
@@ -87,6 +88,33 @@ export interface DataViewActionBarAPI {
 }
 
 export type DataViewRowModelType = 'clientSide' | 'serverSide';
+
+export type DataViewColumnarValue = string | number | boolean | Date | null | undefined;
+
+/** A numeric column calculated from the original, zero-based row index. */
+export interface DataViewColumnarSequence {
+  readonly kind: 'sequence';
+  readonly start: number;
+  readonly step: number;
+  /** A positive divisor for the JavaScript remainder operator. */
+  readonly modulo?: number;
+}
+
+export type DataViewColumnarColumn =
+  | Float32Array | Float64Array
+  | Int8Array | Uint8Array | Uint8ClampedArray
+  | Int16Array | Uint16Array | Int32Array | Uint32Array
+  | readonly DataViewColumnarValue[]
+  | DataViewColumnarSequence;
+
+/** Client-side data indexed by the original, zero-based row number. */
+export interface DataViewColumnarSource {
+  rowCount: number;
+  /** Missing columns and entries are empty. Keys match column definition fields exactly. */
+  columns: Readonly<Record<string, DataViewColumnarColumn>>;
+  /** Fields used by quick search. Defaults to all supplied columns. */
+  searchFields?: readonly string[];
+}
 
 export interface DataViewGetRowsParams {
   startRow: number;

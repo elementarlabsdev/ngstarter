@@ -37,7 +37,9 @@ import { contentEditorConvertBlock, ContentEditorConvertibleBlockType, CONTENT_E
 import { ContentEditorContentEditableDirective } from '../content-editor-content-editable.directive';
 import { findContentEditorBlock } from '../document';
 import { ContentEditorImporter } from '../import/content-importer';
+import { contentEditorImportedText } from '../import/inline-content';
 import { ContentEditorHtmlImportOptions, ContentEditorImportOptions, ContentEditorImportError, ContentEditorImportPlacement } from '../import/types';
+import { ContentEditorClipboardData, readContentEditorClipboard, readContentEditorTransfer, writeContentEditorClipboard } from '../clipboard';
 import { ContentEditorDocument, ContentEditorBlock, ContentEditorText } from '../types';
 import { Icon } from '@ngstarter-ui/components/icon';
 import { AsyncPipe, isPlatformServer, NgComponentOutlet } from '@angular/common';
@@ -63,6 +65,7 @@ import { fromEvent, Observable, Subject, Subscription } from 'rxjs';
 import { auditTime, distinctUntilChanged, map, startWith, shareReplay } from 'rxjs/operators';
 import { SelectionModel } from '@angular/cdk/collections';
 import { List, ListItem, ListItemIcon, ListItemTitle } from '@ngstarter-ui/components/list';
+import { SnackBar } from '@ngstarter-ui/components/snack-bar';
 
 @Component({
   selector: 'ngs-content-editor-builder',
@@ -129,6 +132,8 @@ export class ContentBuilderComponent implements OnInit, AfterViewInit, OnDestroy
   private readonly globalConfig = inject(CONTENT_EDITOR_CONFIG);
   private readonly htmlSerializer = inject(ContentEditorHtmlSerializer);
   private readonly importer = inject(ContentEditorImporter);
+  private readonly snackBar = inject(SnackBar);
+  private readonly destroyRef = inject(DestroyRef);
   readonly config = input<ContentEditorConfig>({});
   /** One insertion menu shared by root controls, nested collections and custom blocks. */
   readonly conversionMenu = viewChild.required<Menu>('conversionMenu');
@@ -1089,8 +1094,8 @@ export class ContentBuilderComponent implements OnInit, AfterViewInit, OnDestroy
     return this.editor.document();
   }
 
-  /** Structural HTML paste splits the active text block without flattening lists/tables. */
-  pasteBlocksAtSelection(id: string, imported: ContentEditorDocument, start: number, end: number): boolean {
+  /** Structured transfers split the active text block without flattening lists/tables. */
+  pasteBlocksAtSelection(id: string, imported: ContentEditorDocument, start: number, end: number, preserveBlocks = false): boolean {
     if (this.editor.readOnly() || !imported.blocks.length) return false;
     const blocks = cloneContentEditorValue([...this.editor.document().blocks]);
     const source = findContentEditorBlock(blocks, id);
@@ -1107,7 +1112,7 @@ export class ContentBuilderComponent implements OnInit, AfterViewInit, OnDestroy
     const after = contentEditorSliceText(text, Math.max(start, end));
     const insertion = contentEditorCopyBlocks(imported.blocks);
     if (contentEditorText(before)) {
-      if (source.type === 'paragraph' && insertion[0].type === 'paragraph') insertion[0] = {
+      if (!preserveBlocks && source.type === 'paragraph' && insertion[0].type === 'paragraph') insertion[0] = {
         ...source, content: [...before, ...insertion[0].content as ContentEditorText]
       };
       else insertion.unshift({ ...source, content: before });
@@ -1116,7 +1121,7 @@ export class ContentBuilderComponent implements OnInit, AfterViewInit, OnDestroy
     const textLast = ['paragraph', 'heading'].includes(last.type);
     const caretLines = textLast ? contentEditorText(last.content).split('\n') : [''];
     const caretPoint = { blockId: `line-${caretLines.length - 1}`, offset: caretLines.at(-1)!.length };
-    if (textLast) insertion[insertion.length - 1] = { ...last, content: [...last.content as ContentEditorText, ...after] };
+    if (textLast && !preserveBlocks) insertion[insertion.length - 1] = { ...last, content: [...last.content as ContentEditorText, ...after] };
     else if (contentEditorText(after)) insertion.push({ id: uuid(), type: 'paragraph', content: after, attrs: { props: source.attrs?.['props'] ?? [] } });
     const items = [...contentEditorCollection(blocks, scope)];
     items.splice(items.findIndex(block => block.id === id), 1, ...insertion);
@@ -1133,6 +1138,43 @@ export class ContentBuilderComponent implements OnInit, AfterViewInit, OnDestroy
 
   importHtml(html: string, config: ContentEditorConfig = {}, options: ContentEditorHtmlImportOptions & ContentEditorImportPlacement = {}): ContentEditorDocument {
     return this.applyImport(this.importer.fromHtml(html, mergeContentEditorConfig(this.config(), config), options), options);
+  }
+
+  async copyBlocksToClipboard(ids: readonly string[] = this.selectedBlocksModel.selected): Promise<boolean> {
+    const selected = new Set(ids);
+    const collect = (blocks: readonly ContentEditorBlock[]): ContentEditorBlock[] => blocks.flatMap(block =>
+      selected.has(block.id) ? [block] : contentEditorChildCollections(block).flatMap(collect)
+    );
+    const blocks = collect(this.getData().blocks);
+    if (!blocks.length) return false;
+    const document: ContentEditorDocument = { version: 1, blocks };
+    const text = contentEditorText(contentEditorImportedText(blocks));
+    let copied = false;
+    try {
+      const config = mergeContentEditorConfig(this.htmlExportConfig(), {
+        includeStyles: false,
+        unknownBlockToHtml: this.config().unknownBlockToHtml ?? this.globalConfig.unknownBlockToHtml ??
+          ((block, context) => `<p>${context.escape(contentEditorText(block.content))}</p>`)
+      });
+      copied = await writeContentEditorClipboard(this.document, {
+        json: JSON.stringify(document), html: this.htmlSerializer.toHtml(document, config), text
+      });
+    } catch {
+      // A custom converter or inaccessible clipboard can prevent copying.
+    }
+    if (!this.destroyRef.destroyed) {
+      this.snackBar.open(copied ? 'Blocks copied' : 'Could not copy blocks', undefined, { duration: 2500 });
+    }
+    return copied;
+  }
+
+  async pasteBlocksFromClipboard(target = this.getInsertionTarget()): Promise<boolean> {
+    if (this.editor.readOnly()) return false;
+    const data = await readContentEditorClipboard(this.document);
+    if (this.destroyRef.destroyed || this.editor.readOnly()) return false;
+    const inserted = !!data && this.pasteClipboardBlocks(data, target);
+    if (!inserted) this.snackBar.open('Could not paste blocks', undefined, { duration: 2500 });
+    return inserted;
   }
 
   getInsertionTarget(): ContentEditorBlockInsertionTarget {
@@ -1171,8 +1213,12 @@ export class ContentBuilderComponent implements OnInit, AfterViewInit, OnDestroy
 
   /** Exports the live document, including nested blocks, through the configured converters. */
   toHtml(config: ContentEditorConfig = {}): string {
+    return this.htmlSerializer.toHtml(this.getData(), mergeContentEditorConfig(this.htmlExportConfig(), config));
+  }
+
+  private htmlExportConfig(): ContentEditorConfig {
     const defaults: ContentEditorConfig = { blocks: Object.fromEntries(this.blockDefs().map(def => [def.type, { toHtml: def.toHtml }])) };
-    return this.htmlSerializer.toHtml(this.getData(), mergeContentEditorConfig(defaults, this.globalConfig, this.config(), config));
+    return mergeContentEditorConfig(defaults, this.globalConfig, this.config());
   }
 
   blockToHtml(block: ContentEditorBlock, config: ContentEditorConfig = {}): string {
@@ -1369,10 +1415,9 @@ export class ContentBuilderComponent implements OnInit, AfterViewInit, OnDestroy
       return;
     }
 
-    const html = event.clipboardData?.getData('text/html');
-    const text = event.clipboardData?.getData('text/plain');
-
-    if (!html && !text) {
+    if (!event.clipboardData || this.editor.readOnly()) return;
+    const data = readContentEditorTransfer(event.clipboardData);
+    if (!data.html && !data.text && !data.json) {
       return;
     }
 
@@ -1389,45 +1434,34 @@ export class ContentBuilderComponent implements OnInit, AfterViewInit, OnDestroy
     event.preventDefault();
     event.stopPropagation();
 
-    let index = this._content().length;
-
-    if (activeBlockId) {
-      const activeIndex = this._content().findIndex(b => b.id === activeBlockId);
-      if (activeIndex !== -1) {
-        index = activeIndex + 1;
-      }
-    }
-
-    if (html) {
-      try { this._handleHtmlPaste(html, index); }
-      catch { if (text) this._handleTextPaste(text, index); }
-    } else if (text) {
-      this._handleTextPaste(text, index);
-    }
+    const afterId = activeBlockId && this._content().some(block => block.id === activeBlockId) ? activeBlockId : undefined;
+    this.pasteClipboardBlocks(data, { scope: {}, afterId });
   }
 
-  private _handleTextPaste(text: string, index: number) {
-    const lines = text.split(/\r?\n/);
-    if (lines.length === 1) {
-      this.insertBlock('paragraph', index, {}, false, [createNgsHeadlessEditorText(text)]);
-    } else {
-      // If it looks like code (has indentation or common code characters), insert as a single code block
-      const isCodeLike = text.includes('{') || text.includes('}') || text.includes(';') || text.includes('  ') || text.includes('\t');
-      if (isCodeLike) {
-        this.insertBlock('code', index, { language: 'none' }, false, [createNgsHeadlessEditorText(text)]);
-        return;
-      }
-
-      lines.forEach((line, i) => {
-        if (line.trim().length > 0) {
-          this.insertBlock('paragraph', index + i, {}, false, [createNgsHeadlessEditorText(line)]);
-        }
-      });
+  private pasteClipboardBlocks(data: ContentEditorClipboardData, target: ContentEditorBlockInsertionTarget): boolean {
+    let imported: ContentEditorDocument | undefined;
+    try {
+      imported = this.importer.fromClipboard(data, this.config())?.document;
+    } catch {
+      // Plain text may still be usable when rich HTML cannot be imported.
     }
-  }
-
-  private _handleHtmlPaste(html: string, index: number) {
-    const afterId = this.editor.document().blocks[index - 1]?.id;
-    this.importHtml(html, {}, { mode: 'insert', target: { scope: {}, afterId } });
+    if (!imported?.blocks.length && data.text) {
+      const lines = data.text.split(/\r?\n/);
+      const isCodeLike = lines.length > 1 && /[{};\t]| {2}/.test(data.text);
+      const blocks: ContentEditorBlock[] = isCodeLike
+        ? [{ id: uuid(), type: 'code', content: [createNgsHeadlessEditorText(data.text)], attrs: { settings: { language: 'none' } } }]
+        : (lines.length === 1 ? lines : lines.filter(line => line.trim())).map(line => ({
+            id: uuid(), type: 'paragraph', content: [createNgsHeadlessEditorText(line)]
+          }));
+      imported = { version: 1, blocks };
+    }
+    if (!imported?.blocks.length) return false;
+    try {
+      this.applyImport(imported, { mode: 'insert', target });
+      return true;
+    } catch {
+      // The document or destination may have changed while waiting for access.
+      return false;
+    }
   }
 }

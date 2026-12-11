@@ -161,6 +161,7 @@ export class CommentEditor {
     showFullView: () => this.showFullView(),
     hideFullView: () => this.hideFullView(),
     insertText: text => this.insertText(text),
+    insertHtml: html => this.insertHtml(html),
     insertImage: file => this.insertImage(file),
     insertYoutube: url => this.insertYoutube(url),
     getMarkAttributes: type => this.editor.getActiveMark(type)?.attrs,
@@ -233,11 +234,11 @@ export class CommentEditor {
         return;
       }
       const reposition = () => this.scheduleBubbleMenuPosition();
-      windowRef.addEventListener('resize', reposition);
-      this.documentRef.addEventListener('scroll', reposition, true);
+      const listeners = new windowRef.AbortController();
+      windowRef.addEventListener('resize', reposition, { signal: listeners.signal });
+      this.documentRef.addEventListener('scroll', reposition, { capture: true, signal: listeners.signal });
       this.destroyRef.onDestroy(() => {
-        windowRef.removeEventListener('resize', reposition);
-        this.documentRef.removeEventListener('scroll', reposition, true);
+        listeners.abort();
         if (this.bubbleMenuFrame !== null) {
           windowRef.cancelAnimationFrame(this.bubbleMenuFrame);
         }
@@ -279,6 +280,13 @@ export class CommentEditor {
     }
     this.showFullView();
     queueMicrotask(() => this.focus());
+  }
+
+  insertHtml(html: string): boolean {
+    if (this.disabled() || this.readOnly() || !this.editor.insertHtml(html)) return false;
+    this.showFullView();
+    queueMicrotask(() => this.focus());
+    return true;
   }
 
   isCommandDisabled(command: string): boolean | null {

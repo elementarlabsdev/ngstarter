@@ -8,7 +8,7 @@ import { contentEditorToHtml } from '../html/to-html';
 import { contentEditorFromJson } from './from-json';
 import { contentEditorFromHtml } from './from-html';
 import { ContentEditorImporter } from './content-importer';
-import { ContentEditorImportError } from './types';
+import { ContentEditorHtmlImportContext, ContentEditorImportError } from './types';
 
 const text = (value: string) => [createNgsHeadlessEditorText(value)];
 const paragraph = (id = 'paragraph'): ContentEditorBlock => ({ id, type: 'paragraph', content: text('Content') });
@@ -31,6 +31,16 @@ const allBlocks = (): ContentEditorBlock[] => [
   { id: 'gallery', type: 'gallery', content: { images: [{ id: 'photo', src: '/photo.png', alt: 'Photo', caption: text('Caption') }] } },
   { id: 'grid', type: 'grid', content: { cells: [{ id: 'cell', blocks: [paragraph('grid-text')] }] }, attrs: { settings: { columns: 3, gap: 'large', stackOnMobile: true } } }
 ];
+
+function documentWithoutSetHtml(): Document {
+  const owner = document.implementation.createHTMLDocument('');
+  vi.spyOn(owner.implementation, 'createHTMLDocument').mockImplementation(title => {
+    const parsed = document.implementation.createHTMLDocument(title);
+    Object.defineProperty(parsed.body, 'setHTML', { value: undefined });
+    return parsed;
+  });
+  return owner;
+}
 
 describe('Content Editor import', () => {
   afterEach(() => { TestBed.resetTestingModule(); vi.restoreAllMocks(); });
@@ -72,13 +82,16 @@ describe('Content Editor import', () => {
     expect(contentEditorFromJson(doc({ id: 'custom', type: 'custom', content: {} }), {}, { allowUnknownBlocks: true }).blocks[0].type).toBe('custom');
   });
 
-  it('recognizes every built-in HTML export, including nested layout, table metadata and literal code', () => {
-    const imported = contentEditorFromHtml(contentEditorToHtml(doc(...allBlocks())));
+  it.each([false, true])('recognizes every built-in HTML export (fallback: %s)', fallback => {
+    const imported = contentEditorFromHtml(contentEditorToHtml(doc(...allBlocks())), {}, {
+      document: fallback ? documentWithoutSetHtml() : document
+    });
     expect(imported.blocks.map(block => block.type)).toEqual(allBlocks().map(block => block.type));
     expect((imported.blocks[2].content as any)[0].text).toBe('let x = 1;\n<x>');
     expect(imported.blocks[7].attrs?.['cellMetadata']).toEqual([[{ props: [{ name: 'text-alignment', value: 'right' }], options: { colspan: 2, rowspan: 3, width: 120 } }]]);
     expect(imported.blocks[7].attrs?.['settings']).toBeUndefined();
     expect(getNgsHeadlessEditorTableData(imported.blocks[7]).header).toBe(true);
+    expect(imported.blocks[11].attrs?.['settings']).toEqual({ variant: 'warning' });
     expect((imported.blocks[12].content as any).blocks[0].type).toBe('paragraph');
     expect(imported.blocks[15].attrs?.['settings']).toEqual({ columns: 3, gap: 'large', stackOnMobile: true });
     expect((imported.blocks[15].content as any).cells[0].blocks[0].type).toBe('paragraph');
@@ -112,7 +125,28 @@ describe('Content Editor import', () => {
     expect(() => contentEditorFromHtml('<p>A</p><p>B</p>', {}, { maxBlocks: 1 })).toThrow('Maximum block count');
   });
 
-  it('supports per-block overrides/default parsing and mark definitions inside nested blocks', () => {
+  it.each([true, false])('sanitizes before custom import callbacks (fallback: %s)', fallback => {
+    const owner = fallback ? documentWithoutSetHtml() : document;
+    const parse = vi.fn((element: Element, ctx: ContentEditorHtmlImportContext) => {
+      expect(element.getAttribute('data-callout')).toBe('note');
+      expect(element.hasAttribute('class')).toBe(false);
+      expect(element.hasAttribute('onclick')).toBe(false);
+      expect(element.querySelector('script, [href^="javascript:"]')).toBeNull();
+      expect((element as HTMLElement).style.color).toBe('red');
+      expect((element as HTMLElement).style.backgroundImage).toBe('');
+      expect(ctx.parseText(element)).toEqual([createNgsHeadlessEditorText('Label', [{ type: 'textColor', attrs: { color: 'red' } }])]);
+      return null;
+    });
+    contentEditorFromHtml(
+      '<aside data-callout="note" onclick="ignored()" style="color:red;background-image:url(/image)"><script>ignored</script><a href="javascript:void(0)">Label</a></aside>',
+      { blocks: { callout: { fromHtml: { selector: 'aside', parse } } } },
+      { document: owner }
+    );
+    expect(parse).toHaveBeenCalledOnce();
+  });
+
+  it.each([false, true])('supports per-block overrides and custom mark metadata (fallback: %s)', fallback => {
+    const options = { document: fallback ? documentWithoutSetHtml() : document };
     const config = {
       blocks: {
         heading: { fromHtml: { selector: 'h2', parse: (el: Element, ctx: any) => ctx.defaultFromHtml(el).map((block: any) => ({ ...block, attrs: { settings: { level: 4 } } })) } },
@@ -120,12 +154,12 @@ describe('Content Editor import', () => {
       },
       importMarks: [{ type: 'mention', tagName: 'span', parseTags: ['span'], readAttributes: (el: HTMLElement) => el.hasAttribute('data-mention') ? { id: el.getAttribute('data-mention')! } : undefined }]
     };
-    const imported = contentEditorFromHtml('<details><summary>Details</summary><h2>Title</h2><div data-product="sku-1"></div><p><span data-mention="user">Name</span></p></details>', config);
+    const imported = contentEditorFromHtml('<details><summary>Details</summary><h2>Title</h2><div data-product="sku-1"></div><p><span data-mention="user">Name</span></p></details>', config, options);
     const blocks: any = (imported.blocks[0].content as any).blocks;
     expect(blocks[0].attrs.settings.level).toBe(4);
     expect(blocks[1].type).toBe('product');
     expect(blocks[2].content[0].marks).toEqual([{ type: 'mention', attrs: { id: 'user' } }]);
-    expect(() => contentEditorFromHtml('<div data-product=""></div>', config)).toThrow('Missing sku');
+    expect(() => contentEditorFromHtml('<div data-product=""></div>', config, options)).toThrow('Missing sku');
   });
 
   it('inherits route import configuration without changing parent configuration', () => {

@@ -2,6 +2,11 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
+    path: 'large-datasets',
+    loadComponent: () => import('./large-datasets/large-datasets').then(c => c.DataViewLargeDatasets),
+    title: 'Data View / Large Datasets'
+  },
+  {
     path: 'workflows',
     loadComponent: () => import('./workflows/workflows').then(c => c.DataViewWorkflows),
     title: 'Data View / Workflows'

@@ -157,9 +157,12 @@ export class ContextMenuTrigger implements OnDestroy {
   }
 
   private _getPositionStrategy(x: number, y: number): FlexibleConnectedPositionStrategy {
+    const push = this.menu()?.pushIntoViewport() ?? false;
     return this._overlay.position()
       .flexibleConnectedTo({ x, y })
-      .withPush(false)
+      .withFlexibleDimensions(!push)
+      .withPush(push)
+      .withViewportMargin(push ? 8 : 0)
       .withPositions([
         {
           originX: 'start',

@@ -205,6 +205,9 @@ export class MenuTrigger implements OnDestroy {
     this._setIsMenuOpen(false);
     const menu = this.menu();
     menu?._closePanel(reason);
+    const restoreScrollFocus = reason === 'scroll' && this._overlayRef.overlayElement.contains(
+      this._elementRef.nativeElement.ownerDocument.activeElement
+    );
 
     if (this._menu) {
       this._menu._triggerClosed(this);
@@ -218,8 +221,12 @@ export class MenuTrigger implements OnDestroy {
     this._clearCloseTimeout();
     this.menuClosed.emit(reason);
 
-    if (reason !== 'tab' && this.restoreFocus() && this._previouslyFocusedElement) {
-      this._previouslyFocusedElement.focus();
+    if (this.restoreFocus()) {
+      if (restoreScrollFocus) {
+        this._elementRef.nativeElement.focus({ preventScroll: true });
+      } else if (reason !== 'scroll' && reason !== 'tab') {
+        this._previouslyFocusedElement?.focus();
+      }
     }
 
     this._previouslyFocusedElement = null;

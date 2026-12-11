@@ -1,3 +1,4 @@
+import { parseNgsHeadlessEditorHtml } from '../html';
 import {
   createNgsHeadlessEditorId,
   createNgsHeadlessEditorText,
@@ -242,21 +243,20 @@ export function parseNgsHeadlessEditorTableText(
 }
 
 /**
- * Extracts the table from clipboard HTML (text content only; markup and
- * attributes are discarded). Returns null when the clipboard also contains text
- * outside the table, so copying an article that happens to include a table is
- * pasted as text, and on the server where there is no DOMParser.
+ * Extracts a table and its registered inline marks from sanitized clipboard HTML.
+ * Returns null when the clipboard also contains text outside the table.
  */
 export function parseNgsHeadlessEditorTableHtml(
   html: string | null | undefined,
-  marks?: NgsHeadlessEditorMarkRegistry
+  marks?: NgsHeadlessEditorMarkRegistry,
+  owner?: Document
 ): NgsHeadlessEditorTableCellContent[][] | null {
-  if (!html || !/<table[\s>]/i.test(html) || typeof DOMParser === 'undefined') {
+  if (!html || !/<table[\s>]/i.test(html)) {
     return null;
   }
-  const parsed = new DOMParser().parseFromString(html, 'text/html');
-  const table = parsed.querySelector('table');
-  if (!table) {
+  const parsed = parseNgsHeadlessEditorHtml(html, owner);
+  const table = parsed?.body.querySelector('table');
+  if (!parsed || !table) {
     return null;
   }
   const outside = (parsed.body.textContent ?? '').replace(table.textContent ?? '', '').trim();
@@ -265,7 +265,7 @@ export function parseNgsHeadlessEditorTableHtml(
   }
   const registry: NgsHeadlessEditorMarkRegistry = marks ?? { getMarkDefinition: () => undefined, getMarkDefinitions: () => [] };
   const rows = [...table.querySelectorAll('tr')].map(row => [...row.querySelectorAll('th, td')].map(cell => (
-    trimRuns(readNgsHeadlessEditorInlineContent(cell, registry, { lineBreaks: true })
+    trimRuns(readNgsHeadlessEditorInlineContent(cell, registry, { lineBreaks: true, externalHtml: true })
       .map(run => createNgsHeadlessEditorText(run.text.replace(/\u00a0/g, ' '), run.marks)))
   )));
   const filtered = rows.filter(row => row.length > 0);

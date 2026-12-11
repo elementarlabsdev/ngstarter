@@ -1,0 +1,43 @@
+<div class="flex flex-wrap gap-4">
+  <figure class="not-prose w-full max-w-52">
+    <figcaption class="mb-2 text-sm font-medium">Narrow sidebar</figcaption>
+    <ngs-card appearance="outlined" class="preview h-88">
+      <ng-container [ngTemplateOutlet]="emptyState" />
+    </ngs-card>
+  </figure>
+
+  <figure class="not-prose min-w-0 flex-1 basis-56">
+    <figcaption class="mb-2 text-sm font-medium">Resizable workspace</figcaption>
+    <ngs-card
+      appearance="outlined"
+      class="preview h-88 max-h-96 min-h-36 min-w-[min(100%,12rem)] max-w-full resize overflow-auto"
+    >
+      <ng-container [ngTemplateOutlet]="emptyState" />
+    </ngs-card>
+  </figure>
+</div>
+
+<figure class="not-prose mt-4">
+  <figcaption class="mb-2 text-sm font-medium">Short panel with image</figcaption>
+  <ngs-card appearance="outlined" class="preview h-44">
+    <ng-container [ngTemplateOutlet]="emptyState" [ngTemplateOutletContext]="{ withImage: true }" />
+  </ngs-card>
+</figure>
+
+<ng-template #emptyState let-withImage="withImage">
+  <ngs-empty-state>
+    @if (withImage) {
+      <ngs-empty-state-image>
+        <img src="/assets/empty-state/search-fail.svg" alt="" />
+      </ngs-empty-state-image>
+    } @else {
+      <ngs-empty-state-icon aria-hidden="true">
+        <ngs-icon name="fluent:search-info-24-regular" />
+      </ngs-empty-state-icon>
+    }
+    <ngs-empty-state-title class="text-center wrap-anywhere">No results found</ngs-empty-state-title>
+    <ngs-empty-state-content class="max-w-72 wrap-anywhere">
+      Try a different search term to find files.
+    </ngs-empty-state-content>
+  </ngs-empty-state>
+</ng-template>

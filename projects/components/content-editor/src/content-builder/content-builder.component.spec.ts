@@ -34,7 +34,7 @@ describe('Content builder with a headless document', () => {
     await fixture.whenStable();
     await expect.poll(() => fixture.debugElement.queryAll(By.directive(ContentEditorContentEditableDirective)).length).toBe(3);
   });
-  afterEach(() => TestBed.resetTestingModule());
+  afterEach(() => { TestBed.resetTestingModule(); vi.restoreAllMocks(); });
 
   it('loads native inputs, includes a trailing paragraph and starts without user history', () => {
     expect(fixture.componentInstance.getData().version).toBe(1);
@@ -114,6 +114,40 @@ describe('Content builder with a headless document', () => {
     expect(builder.getData()).toEqual(before);
   });
 
+  it('copies blocks in three clipboard formats and pastes validated block data with fresh IDs', async () => {
+    const builder = fixture.componentInstance;
+    const before = builder.getData();
+    const original = before.blocks.find(block => block.id === 'table')!;
+    const webFormat = 'web application/x-ngstarter-content-editor+json';
+    let copiedItems: ClipboardItem[] = [];
+    const write = vi.spyOn(navigator.clipboard, 'write').mockImplementation(async items => { copiedItems = items; });
+    vi.spyOn(navigator.clipboard, 'read').mockImplementation(async () => copiedItems);
+
+    builder.selectBlock('table');
+    expect(await builder.copyBlocksToClipboard()).toBe(true);
+    expect(write).toHaveBeenCalledOnce();
+    const [item] = copiedItems;
+    expect(item.types).toEqual(expect.arrayContaining([webFormat, 'text/html', 'text/plain']));
+    expect(await (await item.getType('text/plain')).text()).toBe('Cell');
+    expect(await (await item.getType('text/html')).text()).toContain('<table');
+
+    expect(await builder.pasteBlocksFromClipboard({ scope: {}, afterId: 'p' })).toBe(true);
+    const inserted = builder.getData().blocks[1];
+    expect(inserted.id).not.toBe(original.id);
+    expect(inserted).toEqual({ ...original, id: inserted.id });
+    expect(builder.editor.undo()).toBe(true);
+    expect(builder.getData()).toEqual(before);
+  });
+
+  it('falls back to HTML when clipboard JSON fails validation', () => {
+    const builder = fixture.componentInstance;
+    const clipboardData = new DataTransfer();
+    clipboardData.setData('application/x-ngstarter-content-editor+json', '{"version":2,"blocks":[]}');
+    clipboardData.setData('text/html', '<h2>Portable heading</h2>');
+    fixture.nativeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
+    expect(builder.getData().blocks.find(block => block.type === 'heading')?.content).toEqual([createNgsHeadlessEditorText('Portable heading')]);
+  });
+
   it('converts selected text through every text block type without losing marks or selection', async () => {
     const builder = fixture.componentInstance;
     const element = fixture.debugElement.query(By.directive(ContentEditorContentEditableDirective));
@@ -159,14 +193,28 @@ describe('Content builder with a headless document', () => {
     await fixture.whenStable();
   });
 
-  it('pastes lists and tables at the caret without flattening them or losing surrounding text', async () => {
+  it.each(['paste', 'drop'])('inserts lists and tables through %s without flattening surrounding text', async operation => {
     const builder = fixture.componentInstance;
     const original = builder.getData();
     const surface = fixture.nativeElement.querySelector('[data-block-id="p"] [contenteditable]') as HTMLElement;
     const region = ContentEditorContentEditableDirective.forElement(surface)!;
     region.region.editor.setSelection({ anchor: { blockId: 'line-0', offset: 2 }, focus: { blockId: 'line-0', offset: 3 } }); region.focus();
     const clipboardData = new DataTransfer(); clipboardData.setData('text/html', '<ul><li><b>Item</b></li></ul><table><tr><td>Cell</td></tr></table>');
-    surface.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true })); await fixture.whenStable();
+    if (operation === 'paste') {
+      surface.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
+    } else {
+      const text = surface.querySelector('p')!.firstChild!;
+      const range = new StaticRange({ startContainer: text, startOffset: 2, endContainer: text, endOffset: 3 });
+      const event = new InputEvent('beforeinput', {
+        inputType: 'insertFromDrop', dataTransfer: clipboardData, bubbles: true, cancelable: true,
+        targetRanges: [range]
+      });
+      if (!event.dataTransfer) Object.defineProperty(event, 'dataTransfer', { value: clipboardData });
+      if (!event.getTargetRanges().length) Object.defineProperty(event, 'getTargetRanges', { value: () => [range] });
+      surface.dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(true);
+    }
+    await fixture.whenStable();
     const blocks = builder.getData().blocks;
     expect(blocks.slice(0, 4).map(block => block.type)).toEqual(['paragraph', 'bulletList', 'table', 'paragraph']);
     expect(contentEditorText(blocks[0].content)).toBe('He'); expect(contentEditorText(blocks[3].content)).toBe('lo');

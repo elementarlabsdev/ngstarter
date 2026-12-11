@@ -33,6 +33,64 @@ export const appConfig = { providers: [provideDataView({ pageSize: 20, withSaved
   (selectionStateChanged)="onSelection($event)" (rowActivated)="openRecord($event)"/>
 ```
 
+## Large client-side datasets
+
+Bind `columnarSource` to supply typed arrays and generated numeric columns. Column keys
+match the corresponding `columnDefs` fields. Declare the total number of rows
+in `rowCount`; missing columns and entries render as empty cells.
+
+```ts
+import type { DataViewColumnDef, DataViewColumnarSource } from '@ngstarter-ui/components/data-view';
+
+const rowCount = 1_000_000;
+const source: DataViewColumnarSource = {
+  rowCount,
+  columns: {
+    id: Int32Array.from({ length: rowCount }, (_, index) => index + 1),
+    amount: Float64Array.from({ length: rowCount }, (_, index) => (index % 1_000) / 10),
+    score: { kind: 'sequence', start: 442, step: 31, modulo: 10_000 },
+  },
+  searchFields: ['id'],
+};
+const columns: DataViewColumnDef[] = [
+  { field: 'id', name: 'ID', width: 100, pinned: true, sortable: true },
+  { field: 'amount', name: 'Amount', width: 160, sortable: true, filter: { type: 'number' } },
+  { field: 'score', name: 'Score', width: 160, sortable: true, filter: { type: 'number' } },
+];
+```
+
+```html
+<ngs-data-view #grid="ngsDataView" [columnDefs]="columns" [columnarSource]="source"/>
+```
+
+Call `grid.api.scrollToRow(500_000)` to go to row 500,001.
+
+Rows and unpinned columns render within a buffered viewport. Use
+`scrollToRow(index)` with a zero-based index in the current sorted/filtered
+page. The scrollbar scales automatically for pages that exceed browser layout
+limits. Ctrl/Command + End reveals the final row on that page.
+
+Columnar sort and filters run in a Web Worker in the browser. A column defined
+by `DataViewColumnarSequence` evaluates `start + index * step` using the
+original row index. When `modulo` is set, the result uses JavaScript's
+remainder operator with that positive divisor. The grid computes values as
+cells render, and the worker computes them as needed for queries. A generated
+column stores a single descriptor regardless of row count.
+
+Quick search is debounced by 300 ms and examines
+`searchFields` or all supplied columns by default. String, boolean and date columns can use ordinary
+arrays. Cell renderers and row events receive read-only row views. Dotted field
+names are literal column keys in these views. Replace the source or call
+`api.refresh()` after updating its buffers. Replacing the source clears selection.
+The worker leaves the caller's buffers intact and transfers the resulting row
+indexes back to the grid.
+Configure CSP to allow `worker-src blob:` when using columnar queries.
+
+Typed arrays reduce the cost per stored value. Define the columns you need in
+the grid and supply values only for the columns with data. The existing
+`[data]` input continues to accept record arrays with main-thread client
+sorting and filtering, and `datasource` continues to handle server queries.
+
 ## Stable row selection
 
 `getRowId: (row: T) => string | number` is optional for local/reference-based

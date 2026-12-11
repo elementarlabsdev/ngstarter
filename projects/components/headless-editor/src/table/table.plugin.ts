@@ -197,6 +197,12 @@ export const NGS_HEADLESS_EDITOR_TABLE_DELETE: NgsHeadlessEditorCommand = {
  * editor works inside a focused cell unless `formatting` restricts it.
  */
 export function tableEditorPlugin(options: NgsHeadlessEditorTablePluginOptions = {}): NgsHeadlessEditorPlugin {
+  const insertData: NonNullable<NgsHeadlessEditorPlugin['handleInsertData']> = (data, editor, owner) => {
+    const marks = ngsHeadlessEditorTableCellMarks(editor, options.formatting);
+    const rows = parseNgsHeadlessEditorTableHtml(data.getData('text/html'), marks, owner) ??
+      parseNgsHeadlessEditorTableText(data.getData('text/plain'));
+    return rows ? insertNgsHeadlessEditorTable(editor, createNgsHeadlessEditorTable(rows, false)) : false;
+  };
   return defineNgsHeadlessEditorPlugin({
     id: 'table',
     blocks: [
@@ -221,15 +227,9 @@ export function tableEditorPlugin(options: NgsHeadlessEditorTablePluginOptions =
       NGS_HEADLESS_EDITOR_TABLE_DELETE
     ] as NgsHeadlessEditorCommand<unknown>[],
     providers: [{ provide: NGS_HEADLESS_EDITOR_TABLE_OPTIONS, useValue: options }],
-    handlePaste: options.paste === false
-      ? undefined
-      : (event, editor) => {
-        // Cell formatting from the clipboard (bold, links, ...) is kept for the
-        // marks that are allowed in cells.
-        const marks = ngsHeadlessEditorTableCellMarks(editor, options.formatting);
-        const rows = parseNgsHeadlessEditorTableHtml(event.clipboardData?.getData('text/html'), marks) ??
-          parseNgsHeadlessEditorTableText(event.clipboardData?.getData('text/plain'));
-        return rows ? insertNgsHeadlessEditorTable(editor, createNgsHeadlessEditorTable(rows, false)) : false;
-      }
+    handlePaste: options.paste === false ? undefined : (event, editor) => (
+      !!event.clipboardData && insertData(event.clipboardData, editor, (event.target as Node | null)?.ownerDocument ?? undefined)
+    ),
+    handleInsertData: options.paste === false ? undefined : insertData
   });
 }

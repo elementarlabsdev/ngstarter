@@ -168,6 +168,7 @@ ngs-form-field.view-selector {
 }
 
 .grid-header {
+  display: flex;
   user-select: text;
   background-color: var(--ngs-data-view-header-bg);
   color: var(--ngs-color-on-background);
@@ -235,6 +236,8 @@ ngs-form-field.view-selector {
 }
 
 .grid-body {
+  display: flex;
+  position: relative;
   font-size: 0.875rem;
   overflow: hidden;
   flex: 1 1 auto;
@@ -247,6 +250,9 @@ ngs-form-field.view-selector {
   }
 
   .grid-row {
+    display: flex;
+    position: absolute;
+    inset-inline-start: 0;
     background-color: var(--ngs-data-view-row-bg);
     box-sizing: border-box;
     color: var(--ngs-color-on-background);
@@ -325,32 +331,57 @@ ngs-form-field.view-selector {
     }
     .pinned-content {
       position: relative;
+
+      .grid-row {
+        inset-inline-end: 0;
+      }
     }
   }
 
   .grid-body-center {
+    position: relative;
+    overflow: hidden;
     contain: layout paint;
 
-    .rows-container {
+    .cell {
+      flex: none;
+    }
+
+    .rows-viewport {
       position: sticky;
-      top: 0;
-      left: 0;
-      will-change: transform;
-      width: 100%;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      height: var(--data-view-viewport-height);
+      margin-block-end: calc(-1 * var(--data-view-viewport-height));
+      contain: paint;
       z-index: 1;
+    }
+
+    .rows-container {
+      position: relative;
+      will-change: transform;
     }
   }
 }
 
 .grid-header-center {
+  display: flex;
+  overflow: hidden;
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
   }
   contain: layout paint;
   .header-inner {
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
     will-change: transform;
     contain: layout paint;
+  }
+
+  .header-cell {
+    flex: none;
   }
 }
 

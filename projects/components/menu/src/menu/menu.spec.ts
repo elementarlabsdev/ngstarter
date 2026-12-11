@@ -325,6 +325,47 @@ describe('Menu', () => {
     expect(document.activeElement).toBe(parentItem);
   });
 
+  it('closes a submenu when its parent scrolls and preserves the scroll position', async () => {
+    const fixture = await createHost(KeyboardMenuHost);
+    fixture.autoDetectChanges();
+    keydown(getTrigger(fixture), 'ArrowDown');
+    await fixture.whenStable();
+
+    const parent = getPanel();
+    parent.style.setProperty('--ngs-menu-max-height', '120px');
+    parent.style.setProperty('--ngs-menu-item-height', '36px');
+    const parentContent = parent.querySelector<HTMLElement>('.ngs-menu-content')!;
+    const parentItems = parentContent.querySelectorAll<HTMLElement>('[ngs-menu-item], ngs-menu-item');
+    parentItems[3].style.minHeight = '300px';
+    keydown(document.activeElement as HTMLElement, 'ArrowDown');
+    const anchor = parentItems[2];
+    expect(document.activeElement).toBe(anchor);
+    keydown(anchor, 'ArrowRight');
+    await fixture.whenStable();
+
+    const submenu = getOverlayRoot().querySelectorAll<HTMLElement>('.ngs-menu-panel')[1];
+    expect(submenu.contains(document.activeElement)).toBe(true);
+    submenu.style.setProperty('--ngs-menu-max-height', '32px');
+    submenu.style.setProperty('--ngs-menu-item-height', '36px');
+    const submenuContent = submenu.querySelector<HTMLElement>('.ngs-menu-content')!;
+    expect(submenuContent.scrollHeight).toBeGreaterThan(submenuContent.clientHeight);
+    await new Promise<void>(resolve => {
+      submenuContent.addEventListener('scroll', () => resolve(), { once: true });
+      submenuContent.scrollTop = submenuContent.scrollHeight - submenuContent.clientHeight;
+    });
+    expect(submenu.isConnected).toBe(true);
+
+    const end = parentContent.scrollHeight - parentContent.clientHeight;
+    expect(end).toBeGreaterThan(parentContent.scrollTop);
+    parentContent.scrollTop = end;
+    await expect.poll(() => submenu.isConnected).toBe(false);
+
+    expect(parent.isConnected).toBe(true);
+    expect(anchor.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(anchor);
+    expect(parentContent.scrollTop).toBe(end);
+  });
+
   it('closes on Tab without preventing browser focus navigation', async () => {
     const fixture = await createHost(KeyboardMenuHost);
     const trigger = getTrigger(fixture);
@@ -386,6 +427,29 @@ describe('Menu', () => {
     expect(getPanel()).toBeNull();
     expect(document.activeElement).toBe(trigger);
   });
+
+  it('caps context menus at 80% of the viewport and keeps them inside it by default', async () => {
+    const fixture = await createHost(KeyboardMenuHost);
+    const trigger = fixture.nativeElement.querySelector('.context') as HTMLElement;
+    const styles = document.createElement('style');
+    styles.textContent = '.ngs-menu-panel { --ngs-menu-item-height: 100dvh; }';
+    document.head.append(styles);
+    try {
+      trigger.dispatchEvent(new MouseEvent('contextmenu', {
+        bubbles: true, cancelable: true, clientX: 100, clientY: Math.round(window.innerHeight / 2)
+      }));
+      await fixture.whenStable();
+      const panel = getPanel();
+      await expect.poll(() => panel.getBoundingClientRect().height).toBeCloseTo(window.innerHeight * 0.8, 0);
+      const content = panel.querySelector<HTMLElement>('.ngs-menu-content')!;
+      expect(content.scrollHeight).toBeGreaterThan(content.clientHeight);
+      expect(panel.getBoundingClientRect().top).toBeGreaterThanOrEqual(7);
+      expect(panel.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight - 7);
+    } finally {
+      styles.remove();
+    }
+  });
+
   it('keeps a tall menu inside the viewport without shrinking its panel', async () => {
     const fixture = await createHost(MenuProjectionHost);
     fixture.componentInstance.push.set(true);

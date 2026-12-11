@@ -3,7 +3,7 @@ import { NgsHeadlessEditorMarkDefinition } from '../plugin';
 import { NgsHeadlessEditorMarkRegistry } from '../render';
 
 export interface NgsHeadlessEditorTablePluginOptions {
-  /** Turn pasted spreadsheet ranges and HTML tables into table blocks. Default: true. */
+  /** Turn pasted or dropped spreadsheet ranges and HTML tables into table blocks. Default: true. */
   readonly paste?: boolean;
   /**
    * Formatting inside cells. true (default) allows every mark of the editor that

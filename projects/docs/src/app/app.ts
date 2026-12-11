@@ -1187,6 +1187,7 @@ export class App implements OnInit {
       type: 'group',
       name: 'Data View',
       children: [
+        { key: uuid(), type: 'link', name: 'Large Datasets', link: '/libraries/data-view/large-datasets' },
         { key: uuid(), type: 'link', name: 'Workflows', link: '/libraries/data-view/workflows' },
         {
           key: uuid(),

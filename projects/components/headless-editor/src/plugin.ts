@@ -19,6 +19,8 @@ export interface NgsHeadlessEditorMarkDefinition {
   readonly type: string;
   readonly tagName: string;
   readonly parseTags?: readonly string[];
+  /** Also read attributes from inline CSS when importing external HTML. */
+  readonly parseStyle?: boolean;
   /**
    * Whether the mark is available in nested editors such as table cells.
    * Default: true. Set false for marks that only make sense in the main text.
@@ -79,6 +81,8 @@ export interface NgsHeadlessEditorPlugin {
   readonly keymap?: readonly NgsHeadlessEditorKeyBinding[];
   readonly providers?: readonly Provider[];
   handlePaste?(event: ClipboardEvent, editor: NgsHeadlessEditor): boolean;
+  /** Handle a shared transfer format for paste or drop. */
+  handleInsertData?(data: DataTransfer, editor: NgsHeadlessEditor, owner?: Document): boolean;
   setup?(editor: NgsHeadlessEditor): void | (() => void);
 }
 

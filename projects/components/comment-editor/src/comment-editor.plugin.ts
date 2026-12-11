@@ -4,7 +4,8 @@ import {
   defineNgsHeadlessEditorPlugin,
   NgsHeadlessEditorBlock,
   NgsHeadlessEditorCommand,
-  NgsHeadlessEditorPlugin
+  NgsHeadlessEditorPlugin,
+  normalizeNgsHeadlessEditorLink
 } from '@ngstarter-ui/components/headless-editor';
 
 export interface CommentEditorMediaAttributes {
@@ -66,7 +67,10 @@ export function commentEditorPlugin(): NgsHeadlessEditorPlugin {
           element.setAttribute('target', '_blank');
           element.setAttribute('rel', 'noopener noreferrer');
         },
-        readAttributes: element => ({ href: element.getAttribute('href') ?? '' })
+        readAttributes: element => {
+          const href = normalizeNgsHeadlessEditorLink(element.getAttribute('href'));
+          return href ? { href } : undefined;
+        }
       },
       {
         type: 'singleEmoji',
@@ -105,12 +109,8 @@ export function createCommentEditorMediaBlock(
 
 export function normalizeLinkUrl(value: string): string {
   const url = value.trim();
-  if (!url) {
-    return '';
-  }
-  if (/^(https?:|mailto:|tel:)/i.test(url)) {
-    return url;
-  }
+  if (!url) return '';
+  if (/^(https?:|mailto:|tel:|[/#?])/i.test(url)) return url;
   return `https://${url}`;
 }
 

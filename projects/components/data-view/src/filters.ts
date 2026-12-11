@@ -40,6 +40,15 @@ export function normalizeDataViewFilter(filter: DataViewColumnFilter): DataViewC
 }
 
 export function matchesDataViewFilter(value: unknown, filter: DataViewColumnFilter): boolean {
+  return matchDataViewFilter(value, filter, dataViewDateKey);
+}
+
+// The worker passes the date parser explicitly so both paths use the same filter semantics.
+export function matchDataViewFilter(
+  value: unknown,
+  filter: DataViewColumnFilter,
+  dateKey: typeof dataViewDateKey,
+): boolean {
   switch (filter.type) {
     case 'text': {
       const text = String(value ?? '').toLocaleLowerCase(); const term = filter.value.toLocaleLowerCase();
@@ -63,7 +72,7 @@ export function matchesDataViewFilter(value: unknown, filter: DataViewColumnFilt
       }
     }
     case 'date': {
-      const day = dataViewDateKey(value);
+      const day = dateKey(value);
       return !!day && (!filter.from || day >= filter.from) && (!filter.to || day <= filter.to);
     }
     case 'enum': return filter.values.some(item => item === value);

@@ -224,6 +224,7 @@ const DATA_VIEW_EXAMPLE_TITLES: Record<string, SeoTitleConfig> = {
   'custom-empty-state': { label: 'Data View Custom Empty State', detail: 'No Data and No Results UI' },
   embedded: { label: 'Data View Embedded', detail: 'Compact Grids in Panels and Cards' },
   'filter-data': { label: 'Data View Filtering', detail: 'Search and Filtered Results' },
+  'large-datasets': { label: 'Data View Large Datasets', detail: '1 Million Rows and 16,384 Columns' },
   'loading-state': { label: 'Data View Loading State', detail: 'Grid Loading and Refresh Feedback' },
   'pinning-pagination': { label: 'Data View Pinning and Pagination', detail: 'Wide Paginated Tables' },
   refresh: { label: 'Data View Refresh', detail: 'Client and Server Data Reloading' },

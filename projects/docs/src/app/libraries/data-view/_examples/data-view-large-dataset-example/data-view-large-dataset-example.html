@@ -1,0 +1,14 @@
+@if (dataset(); as data) {
+  <div class="mb-3 flex flex-wrap items-center gap-2">
+    <ngs-form-field class="w-full sm:w-52">
+      <input ngsInput type="search" [(ngModel)]="search" placeholder="Search by ID" aria-label="Search by ID"/>
+    </ngs-form-field>
+    <button ngsButton="outlined" type="button" (click)="grid.api.scrollToRow(0)">First row</button>
+    <button ngsButton="outlined" type="button" (click)="grid.api.scrollToRow(data.source.rowCount - 1)">Last row</button>
+  </div>
+
+  <ngs-data-view #grid="ngsDataView" [columnDefs]="data.columnDefs" [columnarSource]="data.source"
+                 [(search)]="search" ariaLabel="Million-row example"/>
+} @else {
+  <div class="grid h-[488px] place-items-center" role="status">Preparing the grid…</div>
+}

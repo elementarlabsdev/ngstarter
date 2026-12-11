@@ -90,6 +90,15 @@
             <div ngsListItemTitle>Turn into</div>
           </ngs-list-item>
         }
+        <button ngs-list-item type="button" (click)="copyBlocksToClipboard(); trigger.close()">
+          <ngs-icon name="fluent:copy-24-regular" ngsListItemIcon/>
+          <span ngsListItemTitle>Copy</span>
+        </button>
+        <button ngs-list-item type="button" [disabled]="editor.readOnly()"
+                (click)="pasteBlocksFromClipboard({scope: {}, afterId: selectedBlocksModel.selected.at(-1)}); trigger.close()">
+          <ngs-icon name="fluent:clipboard-paste-24-regular" ngsListItemIcon/>
+          <span ngsListItemTitle>Paste</span>
+        </button>
         <ngs-list-item (click)="duplicateSelectedBlocks(settingsPopover)">
           <ngs-icon name="fluent:copy-24-regular" ngsListItemIcon/>
           <div ngsListItemTitle>Duplicate</div>

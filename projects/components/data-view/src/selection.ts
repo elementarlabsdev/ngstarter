@@ -4,6 +4,7 @@ export class DataViewSelection<T> {
   readonly excluded = new Set<unknown>();
   allMatching = false;
   constructor(private key: (row: T) => unknown) {}
+  get size(): number { return this.records.size; }
   get selected(): T[] { return [...this.records.values()]; }
   get keys(): unknown[] { return [...this.records.keys()]; }
   hasValue(): boolean { return this.allMatching || this.records.size > 0; }

@@ -77,6 +77,7 @@ function colorMark(
   return {
     type,
     tagName: 'span',
+    parseStyle: true,
     applyAttributes: (element, mark) => {
       const color = normalizeNgsHeadlessEditorColor(String(mark.attrs?.['color'] ?? ''));
       if (color) {

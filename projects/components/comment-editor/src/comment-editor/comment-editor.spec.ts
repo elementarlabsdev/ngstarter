@@ -21,7 +21,7 @@ describe('CommentEditor', () => {
     await fixture.whenStable();
   });
 
-  afterEach(() => TestBed.resetTestingModule());
+  afterEach(() => { TestBed.resetTestingModule(); vi.restoreAllMocks(); });
 
   it('restores full-view and toolbar state while keeping the signal editor', () => {
     expect(component.api.isEditorActivated()).toBe(false);
@@ -98,6 +98,45 @@ describe('CommentEditor', () => {
     expect(submitted).toHaveLength(1);
     expect(sent).toEqual(['<p>Hello</p>']);
     expect(getNgsHeadlessEditorDocumentText(component.editor.document())).toBe('');
+  });
+
+  it('pastes links and formatting through the shared HTML insertion path', async () => {
+    fixture.autoDetectChanges();
+    const surface = fixture.nativeElement.querySelector('.content') as HTMLElement;
+    const clipboardData = new DataTransfer();
+    clipboardData.setData('text/html', '<a href="/docs" onclick="ignored()"><b>Docs</b></a> <a href="javascript:void(0)">Text</a>');
+    surface.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData }));
+    await fixture.whenStable();
+
+    expect(surface.querySelectorAll('a')).toHaveLength(1);
+    expect(surface.querySelector('a')?.getAttribute('href')).toBe('/docs');
+    expect(surface.querySelector('a')?.hasAttribute('onclick')).toBe(false);
+    expect(surface.querySelector('strong')?.textContent).toBe('Docs');
+    expect(surface.textContent).toBe('Docs Text');
+  });
+
+  it.each([false, true])('keeps both color marks on HTML insertion (fallback: %s)', async fallback => {
+    const parserDescriptor = Object.getOwnPropertyDescriptor(Document, 'parseHTML');
+    if (fallback) {
+      if (parserDescriptor) Object.defineProperty(Document, 'parseHTML', { ...parserDescriptor, value: undefined });
+      const createDocument = document.implementation.createHTMLDocument.bind(document.implementation);
+      vi.spyOn(document.implementation, 'createHTMLDocument').mockImplementation(title => {
+        const parsed = createDocument(title);
+        Object.defineProperty(parsed.body, 'setHTML', { value: undefined });
+        return parsed;
+      });
+    }
+    try {
+      expect(component.api.insertHtml('<span style="color: red; background-color: yellow">Color</span>')).toBe(true);
+      await fixture.whenStable();
+      const html = serializeCommentEditorDocument(component.editor.document());
+      expect(html).toContain('color: red');
+      expect(html).toContain('background-color: yellow');
+      expect(component.api.insertHtml('<script>ignored</script>')).toBe(false);
+      expect(getNgsHeadlessEditorDocumentText(component.editor.document())).toBe('Color');
+    } finally {
+      if (fallback && parserDescriptor) Object.defineProperty(Document, 'parseHTML', parserDescriptor);
+    }
   });
 
   it('keeps the legacy empty HTML output when empty content is explicitly allowed', () => {

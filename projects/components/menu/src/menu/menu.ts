@@ -50,6 +50,7 @@ export class Menu implements OnDestroy {
   private static _nextId = 0;
   readonly id = `ngs-menu-${Menu._nextId++}`;
   private readonly _panel = viewChild<ElementRef<HTMLElement>>('panel');
+  private readonly _scrollContent = viewChild<ElementRef<HTMLElement>>('scrollContent');
   private readonly _registeredItems = signal<MenuItem[]>([]);
   private readonly _navigationItems = computed(() => this._registeredItems()
     .slice().sort((a, b) => a.element.compareDocumentPosition(b.element) & Node.DOCUMENT_POSITION_PRECEDING ? 1 : -1)
@@ -68,10 +69,12 @@ export class Menu implements OnDestroy {
   readonly themeSource = input<HTMLElement | null>(null);
   readonly role = input<'menu' | 'menubar'>('menu');
   readonly classList = input<string>('');
+  /** Overrides the theme's maximum height for this menu panel. */
+  readonly maxHeight = input<string>();
   readonly xPosition = input<'before' | 'after'>('after');
   readonly yPosition = input<'above' | 'below'>('below');
   /** Keep the panel's own dimensions and shift it inside the viewport when needed. */
-  readonly pushIntoViewport = input(false, { transform: booleanAttribute });
+  readonly pushIntoViewport = input(true, { transform: booleanAttribute });
 
   protected readonly _panelClasses = signal<string[]>([]);
   readonly closed = output<MenuCloseReason>();
@@ -87,7 +90,9 @@ export class Menu implements OnDestroy {
   private _parentMenu = inject(Menu, { optional: true, skipSelf: true });
   private _parentMenuTrigger = inject<MenuTrigger>(MENU_TRIGGER, { optional: true });
   private _itemSubscription = Subscription.EMPTY;
-  private _openedTrigger: any = null;
+  private _openedTrigger: MenuTrigger | null = null;
+  private _submenuScrollTop = 0;
+  private _submenuScrollLeft = 0;
 
   constructor() {
     if (this._parentMenu || this._parentMenuTrigger) {
@@ -234,17 +239,28 @@ export class Menu implements OnDestroy {
     this._context.set(context);
   }
 
-  _triggerOpened(trigger: any): void {
+  _triggerOpened(trigger: MenuTrigger | null): void {
     if (this._openedTrigger && this._openedTrigger !== trigger) {
       this._openedTrigger.closeMenu('mouse', true);
     }
     this._openedTrigger = trigger;
+    const content = this._scrollContent()?.nativeElement;
+    this._submenuScrollTop = content?.scrollTop ?? 0;
+    this._submenuScrollLeft = content?.scrollLeft ?? 0;
   }
 
-  _triggerClosed(trigger: any): void {
+  _triggerClosed(trigger: MenuTrigger): void {
     if (this._openedTrigger === trigger) {
       this._openedTrigger = null;
       this._childMenuClosed.next();
+    }
+  }
+
+  protected _handleContentScroll(content: HTMLElement): void {
+    // A queued scroll event from keyboard navigation before opening a submenu
+    // does not move its anchor again.
+    if (content.scrollTop !== this._submenuScrollTop || content.scrollLeft !== this._submenuScrollLeft) {
+      this._openedTrigger?.closeMenu('scroll');
     }
   }
 

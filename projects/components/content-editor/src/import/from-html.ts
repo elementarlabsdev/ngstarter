@@ -1,6 +1,7 @@
 import {
   basicTextEditorPlugin, colorEditorPlugin, linkEditorPlugin, createNgsHeadlessEditorId,
-  createNgsHeadlessEditorText, normalizeNgsHeadlessEditorTextContent, NgsHeadlessEditorMark, NgsHeadlessEditorText
+  createNgsHeadlessEditorText, normalizeNgsHeadlessEditorTextContent, NgsHeadlessEditorMark, NgsHeadlessEditorText,
+  parseNgsHeadlessEditorHtml
 } from '@ngstarter-ui/components/headless-editor';
 import type { ContentEditorConfig } from '../config';
 import type { ContentEditorBlock, ContentEditorDocument, ContentEditorListItem } from '../types';
@@ -10,16 +11,37 @@ import { contentEditorFromJson } from './from-json';
 
 const ignoredTags = new Set(['script', 'style', 'noscript', 'template', 'object', 'embed', 'head', 'meta', 'link']);
 const blockTags = new Set(['p', 'div', 'section', 'article', 'header', 'footer', 'main', 'aside', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'pre', 'blockquote', 'figure', 'ul', 'ol', 'table', 'details', 'hr']);
+const embedAttribute = 'data-content-editor-embed';
+const mediaSelector = `img, video, span[${embedAttribute}]`;
+const mediaAndAttachmentSelector = `${mediaSelector}, a[download]`;
+const structuralSelector = `${[...blockTags].join(', ')}, ${mediaAndAttachmentSelector}`;
+
+/** Preserve the model fields of legacy iframe exports before setHTML removes iframes. */
+function prepareEmbeds(body: HTMLElement): void {
+  for (const iframe of Array.from(body.querySelectorAll('iframe'))) {
+    const src = safeContentEditorHtmlUrl(iframe.getAttribute('src'), 'embed');
+    if (!src) {
+      iframe.remove();
+      continue;
+    }
+    const metadata = body.ownerDocument.createElement('span');
+    metadata.setAttribute(embedAttribute, src);
+    for (const name of ['title', 'width', 'height']) {
+      const value = iframe.getAttribute(name);
+      if (value !== null) metadata.setAttribute(name, value);
+    }
+    iframe.parentNode?.replaceChild(metadata, iframe);
+  }
+}
 
 /** Imports semantic HTML into native blocks. Scripts, event handlers and arbitrary CSS are never stored. */
 export function contentEditorFromHtml(html: string, config: ContentEditorConfig = {}, options: ContentEditorHtmlImportOptions = {}): ContentEditorDocument {
   if (typeof html !== 'string') throw new ContentEditorImportError('$html', 'Expected an HTML string');
-  const owner = options.document ?? globalThis.document;
-  if (!owner?.implementation?.createHTMLDocument) {
+  const prepare = /<iframe[\s/>]/i.test(html) ? prepareEmbeds : undefined;
+  const inert = parseNgsHeadlessEditorHtml(html, options.document, prepare);
+  if (!inert) {
     throw new ContentEditorImportError('$html', 'HTML import requires a DOM document; supply options.document when running on the server');
   }
-  const inert = owner.implementation.createHTMLDocument('');
-  inert.body.innerHTML = html;
   const maxDepth = options.maxDepth ?? 64;
   const maxBlocks = options.maxBlocks ?? 10000;
   if (!Number.isInteger(maxDepth) || maxDepth < 1 || !Number.isInteger(maxBlocks) || maxBlocks < 1) throw new ContentEditorImportError('$options', 'maxDepth and maxBlocks must be positive integers');
@@ -59,7 +81,7 @@ export function contentEditorFromHtml(html: string, config: ContentEditorConfig 
       if (node.nodeType !== 1) return;
       const el = node as HTMLElement;
       const name = tag(el);
-      if (ignoredTags.has(name) || ['iframe', 'img', 'video', 'audio', 'ul', 'ol'].includes(name)) return;
+      if (ignoredTags.has(name) || el.matches(mediaSelector) || ['audio', 'ul', 'ol'].includes(name)) return;
       if (name === 'br') { runs.push(createNgsHeadlessEditorText('\n', marks)); return; }
       const next = [...marks];
       for (const definition of definitions) {
@@ -97,7 +119,9 @@ export function contentEditorFromHtml(html: string, config: ContentEditorConfig 
   const media = (element: Element, figure?: Element): ContentEditorBlock[] => {
     const name = tag(element);
     const kind = name === 'img' ? 'image' : name === 'video' ? 'media' : 'embed';
-    const src = safeContentEditorHtmlUrl(element.getAttribute('src') || element.querySelector('source')?.getAttribute('src'), kind);
+    const source = kind === 'embed' ? element.getAttribute(embedAttribute)
+      : element.getAttribute('src') || element.querySelector('source')?.getAttribute('src');
+    const src = safeContentEditorHtmlUrl(source, kind);
     if (!src) return [];
     const caption = figure ? direct(figure, 'figcaption') : undefined;
     const settings = Object.fromEntries(['width', 'height'].flatMap(key => { const n = dimension(element, key); return n ? [[key, n]] : []; }));
@@ -130,7 +154,7 @@ export function contentEditorFromHtml(html: string, config: ContentEditorConfig 
       return [createBlock('grid', { cells }, { settings })];
     }
     if (name === 'p' || /^h[1-6]$/.test(name)) {
-      if (element.querySelector('img, video, iframe, a[download]')) return parseBlocks(element);
+      if (element.querySelector(mediaAndAttachmentSelector)) return parseBlocks(element);
       return [createBlock(name === 'p' ? 'paragraph' : 'heading', parseText(element), { ...attrs, ...(name !== 'p' ? { settings: { level: Number(name[1]) } } : {}) })];
     }
     if (name === 'hr') return [createBlock('divider', null)];
@@ -172,10 +196,10 @@ export function contentEditorFromHtml(html: string, config: ContentEditorConfig 
       })];
     }
     if (name === 'figure') {
-      const child = direct(element, 'img, video, iframe');
+      const child = direct(element, mediaSelector);
       if (child) return media(child, element);
     }
-    if (['img', 'video', 'iframe'].includes(name)) return media(element);
+    if (element.matches(mediaSelector)) return media(element);
     if (name === 'a' && element.hasAttribute('download')) {
       const url = safeContentEditorHtmlUrl(element.getAttribute('href'), 'attachment');
       return url ? [createBlock('attachment', { url, name: element.getAttribute('download') || element.textContent?.trim() || 'Download', size: 0, mimeType: '' })] : [];
@@ -208,11 +232,11 @@ export function contentEditorFromHtml(html: string, config: ContentEditorConfig 
       if (node.nodeType === 1) {
         const child = node as Element;
         if (ignoredTags.has(tag(child))) continue;
-        if (blockTags.has(tag(child)) || ['img', 'video', 'iframe'].includes(tag(child)) || child.matches('a[download]') || overrides.some(override => child.matches(override.selector))) {
+        if (child.matches(structuralSelector) || overrides.some(override => child.matches(override.selector))) {
           flush(); output.push(...parseElement(child)); continue;
         }
         // Unknown inline wrappers may contain block elements; keep those structures.
-        if (child.querySelector([...blockTags, 'img', 'video', 'iframe', 'a[download]'].join(',')) || overrides.some(override => child.querySelector(override.selector))) { flush(); output.push(...parseElement(child)); continue; }
+        if (child.querySelector(structuralSelector) || overrides.some(override => child.querySelector(override.selector))) { flush(); output.push(...parseElement(child)); continue; }
       }
       inline.appendChild(node.cloneNode(true));
     }

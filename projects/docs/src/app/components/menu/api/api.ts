@@ -32,9 +32,10 @@ export class Api {
   readonly properties = [
     { name: 'role', description: 'The ARIA role for the menu.', type: "'menu' | 'menubar'", default: 'menu' },
     { name: 'classList', description: 'Classes to be passed to the menu panel.', type: 'string', default: "''" },
+    { name: 'maxHeight', description: 'CSS maximum height. The menu sizes to its content and scrolls when it reaches this limit.', type: 'string', default: '80dvh' },
     { name: 'xPosition', description: 'Position of the menu in the X axis.', type: "'before' | 'after'", default: 'after' },
     { name: 'yPosition', description: 'Position of the menu in the Y axis.', type: "'above' | 'below'", default: 'below' },
-    { name: 'pushIntoViewport', description: 'Preserves the panel size and shifts the menu inside the viewport when needed.', type: 'boolean', default: 'false' },
+    { name: 'pushIntoViewport', description: 'Shifts the sized menu panel inside the viewport when needed.', type: 'boolean', default: 'true' },
   ];
 
   readonly triggerProperties = [

@@ -86,20 +86,25 @@ export function findNgsHeadlessEditorMarkDefinition(
 export function readNgsHeadlessEditorInlineContent(
   element: Element,
   registry: NgsHeadlessEditorMarkRegistry,
-  options: { lineBreaks?: boolean } = {}
+  options: { lineBreaks?: boolean; externalHtml?: boolean } = {}
 ): NgsHeadlessEditorText[] {
   const runs: NgsHeadlessEditorText[] = [];
+  const styleMarks = options.externalHtml ? registry.getMarkDefinitions().filter(definition => definition.parseStyle) : [];
   const blockTags = new Set(['p', 'div', 'li', 'tr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'pre']);
   const newline = () => {
     if (options.lineBreaks && runs.length > 0 && !runs[runs.length - 1].text.endsWith('\n')) {
       runs.push(createNgsHeadlessEditorText('\n'));
     }
   };
-  const visit = (node: Node, marks: readonly NgsHeadlessEditorMark[]) => {
+  const visit = (node: Node, marks: readonly NgsHeadlessEditorMark[], preserveWhitespace: boolean) => {
     if (node.nodeType === Node.TEXT_NODE) {
-      if (node.textContent) {
-        runs.push(createNgsHeadlessEditorText(node.textContent, marks));
+      let text = node.textContent ?? '';
+      if (options.externalHtml && !preserveWhitespace) {
+        text = text.replace(/[\t\n\f\r ]+/g, ' ');
+        const previous = runs.at(-1)?.text;
+        if (!previous || /[ \n]$/.test(previous)) text = text.replace(/^ /, '');
       }
+      if (text) runs.push(createNgsHeadlessEditorText(text, marks));
       return;
     }
     if (!(node instanceof Element)) {
@@ -119,11 +124,18 @@ export function readNgsHeadlessEditorInlineContent(
     }
     const definition = node instanceof HTMLElement ? findNgsHeadlessEditorMarkDefinition(node, registry) : undefined;
     const attrs = definition?.readAttributes?.(node as HTMLElement);
-    const nextMarks = definition && (!definition.readAttributes || attrs)
+    let nextMarks = definition && (!definition.readAttributes || attrs)
       ? [...marks, { type: definition.type, attrs }]
       : marks;
+    if (node instanceof HTMLElement && node.hasAttribute('style')) {
+      for (const styleMark of styleMarks) {
+        if (styleMark === definition) continue;
+        const styleAttrs = styleMark.readAttributes?.(node);
+        if (styleAttrs) nextMarks = [...nextMarks, { type: styleMark.type, attrs: styleAttrs }];
+      }
+    }
     for (const child of node.childNodes) {
-      visit(child, nextMarks);
+      visit(child, nextMarks, preserveWhitespace || tag === 'pre');
     }
     if (isBlock) {
       newline();
@@ -131,7 +143,7 @@ export function readNgsHeadlessEditorInlineContent(
   };
 
   for (const child of element.childNodes) {
-    visit(child, []);
+    visit(child, [], false);
   }
   if (options.lineBreaks) {
     while (runs.length > 0 && runs[runs.length - 1].text === '\n') {

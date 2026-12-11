@@ -1,4 +1,4 @@
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { TestBed } from '@angular/core/testing';
 import { DataView } from './data-view';
 
@@ -174,6 +174,37 @@ describe('DataView server lifecycle', () => {
     expect(fixture.componentInstance.pageIndex()).toBe(1);
     expect(label()).toBe('3 – 4');
     expect(next().disabled).toBe(true);
+  });
+});
+
+describe('DataView column actions', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it.each([
+    { height: 700, scrolls: false },
+    { height: 220, scrolls: true }
+  ])('only scrolls beyond 80% of a $height px viewport', async ({ height, scrolls }) => {
+    const originalSize = { width: window.innerWidth, height: window.innerHeight };
+    const styles = document.createElement('style');
+    styles.textContent = '.ngs-menu-panel { --ngs-menu-item-height: 36px; }';
+    document.head.append(styles);
+    try {
+      await page.viewport(800, height);
+      const fixture = await create({ withColumnSettings: true });
+      fixture.nativeElement.querySelector('[aria-label="Name column actions"]').click();
+      await fixture.whenStable();
+
+      const menu = document.querySelector<HTMLElement>('.cdk-overlay-container .ngs-menu-panel')!;
+      const content = menu.querySelector<HTMLElement>('.ngs-menu-content')!;
+      expect(content.textContent).toContain('Reset Columns');
+      expect(content.clientHeight).toBeGreaterThan(0);
+      expect(content.scrollHeight > content.clientHeight).toBe(scrolls);
+      expect(menu.offsetHeight).toBeLessThanOrEqual(Math.round(height * 0.8));
+    } finally {
+      TestBed.resetTestingModule();
+      styles.remove();
+      await page.viewport(originalSize.width, originalSize.height);
+    }
   });
 });
 
@@ -364,5 +395,118 @@ describe('DataView view comparison', () => {
     f.componentInstance.applyView('v'); await f.whenStable();
     expect((f.componentInstance as any).dirtyView()).toBe(false);
     f.componentInstance.pageSize.set(20); await f.whenStable(); expect((f.componentInstance as any).dirtyView()).toBe(true);
+  });
+});
+
+describe('DataView large columnar data', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('bounds the DOM and reaches the final column and row with compressed scrolling', async () => {
+    const rowCount = 1_000_000;
+    const columnCount = 16_384;
+    const fixture = await create({
+      rowHeight: 50,
+      columnarSource: {
+        rowCount, columns: { id: Int32Array.from({ length: rowCount }, (_, index) => index) },
+      },
+      columnDefs: [
+        { field: 'id', name: 'ID', width: 96, pinned: true },
+        ...Array.from({ length: columnCount - 1 }, (_, index) => ({
+          field: `col${index + 1}`, name: `Column ${index + 1}`, width: 96, resizable: true,
+        })),
+      ],
+    });
+    const root = fixture.nativeElement as HTMLElement;
+    root.style.width = '640px';
+    const grid = root.querySelector<HTMLElement>('[role="grid"]')!;
+    const scroller = grid.querySelector<HTMLElement>('.scrollable-content')!;
+    const lastRow = () => grid.querySelector<HTMLElement>(`.grid-body-center [data-row-index="${rowCount - 1}"]`);
+    const lastHeader = () => grid.querySelector<HTMLElement>(`[role="columnheader"][aria-colindex="${columnCount}"]`);
+
+    await expect.poll(() => scroller.clientWidth).toBeGreaterThan(0);
+    expect(grid.getAttribute('aria-rowcount')).toBe(String(rowCount + 1));
+    expect(grid.getAttribute('aria-colcount')).toBe(String(columnCount));
+    expect(scroller.scrollHeight).toBeLessThan(rowCount * 50);
+    expect(grid.querySelectorAll('[role="columnheader"]').length).toBeLessThan(20);
+    expect(grid.querySelectorAll('[role="gridcell"]').length).toBeLessThan(400);
+
+    fixture.componentInstance.api.scrollToRow(500_001);
+    await expect.poll(() => {
+      const row = grid.querySelector<HTMLElement>('.grid-body-center [data-row-index="500001"]');
+      return row && Math.round(row.getBoundingClientRect().top - scroller.getBoundingClientRect().top);
+    }).toBe(0);
+
+    scroller.scrollTop = scroller.scrollHeight;
+    await expect.poll(() => lastRow()?.getAttribute('aria-rowindex')).toBe(String(rowCount + 1));
+    await expect.poll(() => {
+      const row = lastRow();
+      return row && Math.round(row.getBoundingClientRect().bottom - scroller.getBoundingClientRect().bottom);
+    }).toBe(0);
+
+    grid.focus();
+    await userEvent.keyboard('{Control>}{End}{/Control}');
+    await expect.poll(() => lastHeader()?.textContent).toContain(`Column ${columnCount - 1}`);
+    const pinned = grid.querySelector<HTMLElement>(`.grid-body-left [data-row-index="${rowCount - 1}"]`)!;
+    const active = grid.querySelector<HTMLElement>(`#${grid.getAttribute('aria-activedescendant')}`)!;
+    expect(pinned.textContent).toContain('999999');
+    expect(pinned.getBoundingClientRect().top).toBe(lastRow()?.getBoundingClientRect().top);
+    expect(active.getAttribute('aria-colindex')).toBe(String(columnCount));
+    expect(Math.round(active.getBoundingClientRect().right)).toBe(Math.round(lastHeader()!.getBoundingClientRect().right));
+    expect(grid.querySelectorAll('[role="gridcell"]').length).toBeLessThan(400);
+  });
+
+  it('applies the latest worker sort and filter, retaining the source buffers', async () => {
+    const rowCount = 1_000_000;
+    const ids = Int32Array.from({ length: rowCount }, (_, index) => rowCount - index - 1);
+    const fixture = await create({
+      columnarSource: { rowCount, columns: { id: ids }, searchFields: ['id'] },
+      columnDefs: [{ field: 'id', name: 'ID', width: 120, sortable: true, filter: { type: 'number' } }],
+    });
+    const view = fixture.componentInstance;
+    view.sortState.set({ active: 'id', direction: 'asc' });
+    await fixture.whenStable();
+    view.api.setColumnFilter('id', { type: 'number', operator: 'between', value: 100, to: 102 });
+    await expect.poll(() => fixture.nativeElement.querySelector('[role="grid"]').getAttribute('aria-rowcount')).toBe('4');
+    expect([...fixture.nativeElement.querySelectorAll('[role="gridcell"]')].map(cell => (cell as HTMLElement).textContent?.trim()))
+      .toEqual(['100', '101', '102']);
+
+    view.api.search('101');
+    await expect.poll(() => fixture.nativeElement.querySelector('[role="grid"]').getAttribute('aria-rowcount')).toBe('2');
+    expect(fixture.nativeElement.querySelector('[role="gridcell"]').textContent.trim()).toBe('101');
+    expect(view.error()).toBeNull();
+    expect(ids.length).toBe(rowCount);
+    expect(ids[0]).toBe(999_999);
+  });
+
+  it('sorts and filters a generated column by its original row index', async () => {
+    const rowCount = 1_000_000;
+    const score = { kind: 'sequence', start: 8, step: 7, modulo: 10 } as const;
+    const fixture = await create({
+      columnarSource: {
+        rowCount,
+        columns: { id: Int32Array.from({ length: rowCount }, (_, index) => index), score },
+      },
+      columnDefs: [
+        { field: 'id', name: 'ID', width: 96, pinned: true, filter: { type: 'number' } },
+        { field: 'score', name: 'Score', width: 120, sortable: true, filter: { type: 'number' } },
+      ],
+    });
+    const view = fixture.componentInstance;
+    const grid = (fixture.nativeElement as HTMLElement).querySelector('[role="grid"]')!;
+    const values = (field: string) => Array.from(
+      grid.querySelectorAll(`[role="gridcell"][data-column-field="${field}"]`),
+      cell => cell.textContent?.trim(),
+    );
+    expect(values('score').slice(0, 3)).toEqual(['8', '5', '2']);
+
+    view.sortState.set({ active: 'score', direction: 'desc' });
+    await expect.poll(() => values('score')[0], { timeout: 4000 }).toBe('9');
+
+    view.api.setColumnFilter('id', { type: 'number', operator: 'between', value: 1, to: 6 });
+    view.api.setColumnFilter('score', { type: 'number', operator: 'between', value: 2, to: 6 });
+    await expect.poll(() => grid.getAttribute('aria-rowcount'), { timeout: 4000 }).toBe('5');
+    expect(values('id')).toEqual(['4', '1', '5', '2']);
+    expect(values('score')).toEqual(['6', '5', '3', '2']);
+    expect(view.error()).toBeNull();
   });
 });

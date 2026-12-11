@@ -1,6 +1,7 @@
 import {
   computed,
   DestroyRef,
+  DOCUMENT,
   inject,
   Injectable,
   InjectionToken,
@@ -9,6 +10,7 @@ import {
   signal
 } from '@angular/core';
 import { NgsHeadlessEditorHistory } from './history';
+import { parseNgsHeadlessEditorHtml } from './html';
 import {
   cloneNgsHeadlessEditorDocument,
   createNgsHeadlessEditorDocument,
@@ -36,6 +38,7 @@ import {
   NgsHeadlessEditorMarkDefinition,
   NgsHeadlessEditorPlugin
 } from './plugin';
+import { readNgsHeadlessEditorInlineContent } from './render';
 
 export type NgsHeadlessEditorChangeOrigin = 'external' | 'api' | 'keyboard' | 'paste' | 'composition' | 'history' | 'command';
 
@@ -56,6 +59,7 @@ export function provideNgsHeadlessEditor(...features: readonly NgsHeadlessEditor
 
 @Injectable()
 export class NgsHeadlessEditor {
+  private readonly domDocument = inject(DOCUMENT);
   private readonly history = inject(NgsHeadlessEditorHistory);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injectedPlugins = inject(NGS_HEADLESS_EDITOR_PLUGINS, { optional: true }) ?? [];
@@ -261,12 +265,32 @@ export class NgsHeadlessEditor {
   }
 
   handlePaste(event: ClipboardEvent): boolean {
+    const data = event.clipboardData;
+    const owner = (event.target as Node | null)?.ownerDocument ?? this.domDocument;
     for (const plugin of this._plugins()) {
-      if (plugin.handlePaste?.(event, this)) {
+      const handled = plugin.handlePaste
+        ? plugin.handlePaste(event, this)
+        : data && plugin.handleInsertData?.(data, this, owner);
+      if (handled) {
         return true;
       }
     }
     return false;
+  }
+
+  handleDrop(data: DataTransfer): boolean {
+    return this._plugins().some(plugin => plugin.handleInsertData?.(data, this, this.domDocument));
+  }
+
+  /** Inserts sanitized HTML as text runs using the editor's registered marks. */
+  insertHtml(html: string, origin: NgsHeadlessEditorChangeOrigin = 'api'): boolean {
+    if (!html || this._readOnly()) return false;
+    const target = this._inlineTarget();
+    if (target) return target.insertHtml(html, origin);
+    const parsed = parseNgsHeadlessEditorHtml(html, this.domDocument);
+    if (!parsed) return false;
+    const content = readNgsHeadlessEditorInlineContent(parsed.body, this, { lineBreaks: true, externalHtml: true });
+    return content.some(run => run.text.length > 0) && this.insertTextContent(content, origin);
   }
 
   insertText(text: string, origin: NgsHeadlessEditorChangeOrigin = 'keyboard'): boolean {

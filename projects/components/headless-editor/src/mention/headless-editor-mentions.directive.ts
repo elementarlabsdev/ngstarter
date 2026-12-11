@@ -150,17 +150,17 @@ export class NgsHeadlessEditorMentions<TOption extends NgsHeadlessEditorMentionO
     });
 
     const destroyRef = inject(DestroyRef);
+    const listeners = new AbortController();
     afterNextRender(() => {
       this.initialized.set(true);
       // Capture before the surface processes Enter or a table handles Tab.
-      this.host.addEventListener('keydown', this.onKeydown, true);
-      this.document.addEventListener('scroll', this.onViewportChange, true);
-      this.document.defaultView?.addEventListener('resize', this.onViewportChange);
+      const options = { capture: true, signal: listeners.signal };
+      this.host.addEventListener('keydown', this.onKeydown, options);
+      this.document.addEventListener('scroll', this.onViewportChange, options);
+      this.document.defaultView?.addEventListener('resize', this.onViewportChange, { signal: listeners.signal });
     });
     destroyRef.onDestroy(() => {
-      this.host.removeEventListener('keydown', this.onKeydown, true);
-      this.document.removeEventListener('scroll', this.onViewportChange, true);
-      this.document.defaultView?.removeEventListener('resize', this.onViewportChange);
+      listeners.abort();
       if (this.frame !== null) this.document.defaultView?.cancelAnimationFrame(this.frame);
       this.clearAria();
       this.menuClosed?.unsubscribe();

@@ -1,0 +1,48 @@
+@reference 'tailwindcss';
+
+.preview {
+  container: empty-state-preview / size;
+}
+
+ngs-empty-state-icon,
+ngs-empty-state-image {
+  --preview-media-size: clamp(--spacing(8), min(45cqi, calc(100cqb - --spacing(28))), --spacing(40));
+
+  flex: none;
+  inline-size: var(--preview-media-size);
+  block-size: var(--preview-media-size);
+  padding: 0;
+  margin-block-end: clamp(--spacing(2), 4cqb, --spacing(4));
+}
+
+ngs-empty-state-icon ngs-icon {
+  --ngs-icon-size: calc(var(--preview-media-size) / 2);
+}
+
+ngs-empty-state-image {
+  max-inline-size: --spacing(24);
+  max-block-size: --spacing(24);
+}
+
+ngs-empty-state-title {
+  --ngs-empty-state-title-font-size: clamp(
+    var(--ngs-font-size-md),
+    min(calc(0.5rem + 3cqi), calc(0.5rem + 3.5cqb)),
+    var(--ngs-font-size-xl)
+  );
+
+  line-height: var(--ngs-line-height-tight);
+}
+
+ngs-empty-state-content {
+  font-size: clamp(var(--ngs-font-size-xs), calc(0.5rem + 1.75cqmin), var(--ngs-font-size-sm));
+  line-height: var(--ngs-line-height-base);
+}
+
+@container empty-state-preview (width < 18rem) or (height < 20rem) {
+  ngs-empty-state {
+    --ngs-empty-state-padding: --spacing(3);
+
+    gap: --spacing(2);
+  }
+}

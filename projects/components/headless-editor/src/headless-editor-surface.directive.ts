@@ -79,6 +79,8 @@ const componentAcceptsBlock = new WeakMap<Type<unknown>, boolean>();
     '(beforeinput)': 'onBeforeInput($event)',
     '(keydown)': 'onKeydown($event)',
     '(paste)': 'onPaste($event)',
+    '(dragstart)': 'onDragStart($event)',
+    '(dragend)': 'onDragEnd()',
     '(input)': 'onInput($event)',
     '(compositionstart)': 'onCompositionStart($event)',
     '(compositionend)': 'onCompositionEnd($event)',
@@ -107,6 +109,7 @@ export class NgsHeadlessEditorSurface {
   private rendering = false;
   private initialized = false;
   private programmaticFocus = false;
+  private draggingSelection = false;
   private removeSelectionListener?: () => void;
   private rendered = new Map<string, RenderedBlock>();
   private renderedPlugins: readonly NgsHeadlessEditorPlugin[] | null = null;
@@ -164,7 +167,7 @@ export class NgsHeadlessEditorSurface {
   }
 
   onBeforeInput(event: InputEvent): void {
-    if (this.isForeignEvent(event)) {
+    if (event.defaultPrevented || this.isForeignEvent(event)) {
       return;
     }
     if (this.disabled() || this.editor.readOnly()) {
@@ -227,8 +230,13 @@ export class NgsHeadlessEditorSurface {
       case 'formatStrikeThrough':
         this.editor.toggleMark('strike');
         break;
+      case 'insertFromDrop': {
+        const data = this.selectDropTarget(event);
+        handled = !!data;
+        if (data && !this.editor.handleDrop(data)) this.insertTransferText(data);
+        break;
+      }
       case 'insertFromPaste':
-      case 'insertFromDrop':
       case 'insertCompositionText':
       case 'deleteByDrag':
         handled = false;
@@ -262,7 +270,7 @@ export class NgsHeadlessEditorSurface {
   }
 
   onPaste(event: ClipboardEvent): void {
-    if (this.isForeignEvent(event)) {
+    if (event.defaultPrevented || this.isForeignEvent(event)) {
       return;
     }
     if (this.disabled() || this.editor.readOnly()) {
@@ -274,11 +282,37 @@ export class NgsHeadlessEditorSurface {
       event.preventDefault();
       return;
     }
-    const text = event.clipboardData?.getData('text/plain');
-    if (typeof text === 'string') {
-      event.preventDefault();
-      this.editor.insertText(text, 'paste');
-    }
+    event.preventDefault();
+    if (event.clipboardData) this.insertTransferText(event.clipboardData);
+  }
+
+  onDragStart(event: DragEvent): void {
+    this.draggingSelection = !this.isForeignEvent(event) && !!this.readSelectionFromDom();
+  }
+
+  onDragEnd(): void {
+    this.draggingSelection = false;
+  }
+
+  /** Selects the browser's drop range before inserting through the editor model. */
+  selectDropTarget(event: InputEvent): DataTransfer | null {
+    const data = event.dataTransfer;
+    if (!event.cancelable || event.defaultPrevented || this.disabled() || this.editor.readOnly() ||
+        event.isComposing || this.editor.composing() || this.isForeignEvent(event) || !data) return null;
+    // The native move also deletes its source. Leave that pair of edits together.
+    if (this.draggingSelection && data.dropEffect !== 'copy') return null;
+    if (!data.getData('text/html') && !data.getData('text/plain')) return null;
+    const target = this.readTargetRange(event);
+    if (!target) return null;
+    this.editor.setSelection(target);
+    return data;
+  }
+
+  private insertTransferText(data: DataTransfer): void {
+    const html = data.getData('text/html');
+    if (html && this.editor.insertHtml(html, 'paste')) return;
+    const text = data.getData('text/plain');
+    if (text) this.editor.insertText(text, 'paste');
   }
 
   onInput(event?: Event): void {
@@ -447,12 +481,14 @@ export class NgsHeadlessEditorSurface {
         !dirty.has(previous.element) &&
         previous.definition === definition &&
         previous.component === component &&
-        (component !== null || (previous.block === block && previous.placeholder === placeholder))
+        (component !== null || (previous.placeholder === placeholder && (
+          previous.block === block || ngsHeadlessEditorBlocksEqual(previous.block, block)
+        )))
       ) {
         entry = previous;
-        if (previous.componentRef && previous.block !== block) {
+        if (previous.block !== block) {
           // Keep component instances (and their DOM, e.g. a playing video) alive.
-          setComponentBlock(previous.componentRef, component, block);
+          if (previous.componentRef) setComponentBlock(previous.componentRef, component, block);
           entry = { ...previous, block };
         }
       } else {
@@ -478,7 +514,11 @@ export class NgsHeadlessEditorSurface {
           cursor = cursor.nextSibling;
           continue;
         }
-        root.insertBefore(element, cursor);
+        if (element.parentNode === root && typeof root.moveBefore === 'function') {
+          root.moveBefore(element, cursor);
+        } else {
+          root.insertBefore(element, cursor);
+        }
       }
       while (cursor) {
         const nextNode: ChildNode | null = cursor.nextSibling;

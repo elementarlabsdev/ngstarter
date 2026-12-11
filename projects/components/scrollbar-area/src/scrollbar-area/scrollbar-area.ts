@@ -64,6 +64,8 @@ export class ScrollbarArea {
   readonly scrollbarWidth = input<string>('8px');
   readonly autoHide = input(true, { transform: booleanAttribute });
   readonly absolute = input(true, { transform: booleanAttribute });
+  /** An element that defines the scroll extent of virtualized content. */
+  readonly scrollSizeElement = input<HTMLElement | null>(null);
 
   readonly scrolled = output<Event>();
 
@@ -151,13 +153,18 @@ export class ScrollbarArea {
         this.isInitialized.set(true);
       }
     });
+    effect(onCleanup => {
+      if (!this.isInitialized()) return;
+      const sizeElement = this.scrollSizeElement();
+      untracked(() => this.setupObservers(sizeElement));
+      onCleanup(() => this.observersSubscription?.unsubscribe());
+    });
     this.setupStyleEffects();
     this.destroyRef.onDestroy(() => this.cleanup());
   }
 
   private initializeComponentLogic(): void {
     this.updateDimensions();
-    this.setupObservers();
     this.setupEventStreams();
     this.setupRouteChanges();
   }
@@ -255,7 +262,7 @@ export class ScrollbarArea {
     });
   }
 
-  private setupObservers(): void {
+  private setupObservers(sizeElement: HTMLElement | null): void {
     const scrollableElement = this.scrollableContentRef().nativeElement;
     const hostElement = this.elRef.nativeElement;
 
@@ -273,9 +280,13 @@ export class ScrollbarArea {
 
     const resize$ = new Observable<ResizeObserverEntry[]>(observer => {
       const resizeObserver = new ResizeObserver(entries => this.zone.run(() => observer.next(entries)));
-      // Observe host (tracks may affect layout) and the entire subtree of scrollable content
-      observeSubtree(resizeObserver, scrollableElement);
       resizeObserver.observe(hostElement);
+      if (sizeElement) {
+        resizeObserver.observe(scrollableElement);
+        resizeObserver.observe(sizeElement);
+      } else {
+        observeSubtree(resizeObserver, scrollableElement);
+      }
       return () => resizeObserver.disconnect();
     }).pipe(debounceTime(50));
 
@@ -312,11 +323,11 @@ export class ScrollbarArea {
       debounceTime(50)
     );
 
-    this.observersSubscription = merge(resize$, mutation$)
-      .subscribe(() => {
-        // Use rAF to ensure layout is settled before measuring
-        this.raf(() => this.zone.run(() => this.updateDimensions()));
-      });
+    const contentChanges = sizeElement ? resize$ : merge(resize$, mutation$);
+    this.observersSubscription = contentChanges.subscribe(() => {
+      // Use rAF to ensure layout is settled before measuring.
+      this.raf(() => this.zone.run(() => this.updateDimensions()));
+    });
   }
 
   private setupEventStreams(): void {

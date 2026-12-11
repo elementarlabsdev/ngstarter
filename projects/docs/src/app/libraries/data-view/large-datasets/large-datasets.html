@@ -1,0 +1,19 @@
+<app-page>
+  <h1 appPageTitle>Data View with 1,000,000 rows × 16,384 columns</h1>
+  <div appPageContent>
+    <p>
+      Scroll in both directions and watch ID stay pinned. Focus the grid and press
+      <kbd>Ctrl + End</kbd> or <kbd>Command + End</kbd> to reach its last cell.
+    </p>
+    <p class="mt-3">
+      Click any column heading to sort, or use the filter icon on any column from Amount onward.
+      Try filtering Column 16,384 to <code>4608</code>. A Web Worker computes the generated values
+      when it runs each query. ID search uses the typed ID column.
+    </p>
+
+    <ngs-playground exampleUrl="_docs/libraries/data-view/_examples"
+                    exampleName="data-view-large-dataset-example" fullscreen>
+      <app-data-view-large-dataset-example/>
+    </ngs-playground>
+  </div>
+</app-page>

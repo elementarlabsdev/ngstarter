@@ -15,11 +15,13 @@ import {
 import {
   EmptyStateWithCustomIconExample
 } from '../_examples/empty-state-with-custom-icon-example/empty-state-with-custom-icon-example';
+import { EmptyStateInContainersExample } from '../_examples/empty-state-in-containers-example/empty-state-in-containers-example';
 
 @Component({
   imports: [
     Playground,
     BasicEmptyStateExample,
+    EmptyStateInContainersExample,
     EmptyStateWithImageExample,
     EmptyStateWithIconExample,
     EmptyStateWithActionsExample,

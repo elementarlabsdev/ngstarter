@@ -10,6 +10,7 @@ import { contentEditorImportedText } from './import/inline-content';
 import { CONTENT_BUILDER } from './types';
 import type { ContentBuilderComponent } from './content-builder/content-builder.component';
 import { ContentBuilderStore } from './content-builder.store';
+import { readContentEditorTransfer } from './clipboard';
 import { createNgsHeadlessEditorId } from '@ngstarter-ui/components/headless-editor';
 import { ContentEditorItemProperty, ContentEditorText } from './types';
 
@@ -38,6 +39,7 @@ export class ContentEditorContentEditableDirective implements OnDestroy {
   private readonly store = inject(ContentBuilderStore, { optional: true });
   private readonly historyGroup = createNgsHeadlessEditorId('content-region');
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly listeners = new AbortController();
   readonly content = input<ContentEditorText>([], { alias: 'ngsContentEditorContentEditable' });
   readonly settings = input<unknown>({});
   readonly props = input<ContentEditorItemProperty[]>([]);
@@ -69,9 +71,10 @@ export class ContentEditorContentEditableDirective implements OnDestroy {
     });
     // Capture before the surface and the block's own listeners. Structural Enter
     // stays with the content builder; multiline fields use the headless surface.
-    this.element.addEventListener('paste', this.onPaste, true);
-    this.element.addEventListener('keydown', this.onKeydown, true);
-    this.element.addEventListener('beforeinput', this.onBeforeInput, true);
+    const options = { capture: true, signal: this.listeners.signal };
+    this.element.addEventListener('paste', this.onPaste, options);
+    this.element.addEventListener('keydown', this.onKeydown, options);
+    this.element.addEventListener('beforeinput', this.onBeforeInput, options);
     afterNextRender(() => this.initialized.emit());
     afterRenderEffect(() => {
       const pending = this.store?.restoreTextSelection();
@@ -104,36 +107,42 @@ export class ContentEditorContentEditableDirective implements OnDestroy {
     ]);
   }
   private readonly onPaste = (event: ClipboardEvent) => {
-    if (event.defaultPrevented || this.region.editor.readOnly()) return;
-    const html = event.clipboardData?.getData('text/html');
-    if (!html) return;
+    if (event.defaultPrevented || this.surface.disabled() || this.region.editor.readOnly() || !event.clipboardData) return;
+    this.insertTransferredBlocks(event, event.clipboardData);
+  };
+
+  private insertTransferredBlocks(event: Event, transfer: DataTransfer, useDropTarget = false): void {
+    const data = readContentEditorTransfer(transfer);
+    if (!data.html && !data.json) return;
+    this.activate();
+    if (!useDropTarget) this.surface.syncSelectionFromDom();
+    const consume = () => { event.preventDefault(); event.stopImmediatePropagation(); };
     try {
       const config = this.builder?.rootBuilder.config() ?? {};
-      const parsed = this.importer.fromHtml(html, config);
-      this.activate();
-      this.surface.syncSelectionFromDom();
+      const imported = this.importer.fromClipboard(data, config);
+      if (!imported) return;
+      const { document: parsed, native } = imported;
       const id = this.element.closest('[data-block-id]')?.getAttribute('data-block-id');
-      const structural = parsed.blocks.length > 1 || parsed.blocks.some(block => block.type !== 'paragraph');
+      const structural = native || parsed.blocks.length > 1 || parsed.blocks.some(block => block.type !== 'paragraph');
       const selection = this.region.editor.selection();
       if (structural && id && this.builder && selection) {
         const lines = this.region.editor.document().blocks;
         const offset = (point: { blockId: string; offset: number }) => lines.slice(0, lines.findIndex(line => line.id === point.blockId))
           .reduce((sum, line) => sum + (line.content as ContentEditorText).reduce((total, run) => total + run.text.length, 0) + 1, 0) + point.offset;
-        if (this.builder.rootBuilder.pasteBlocksAtSelection(id, parsed, offset(selection.anchor), offset(selection.focus))) {
-          event.preventDefault(); event.stopImmediatePropagation(); return;
+        if (this.builder.rootBuilder.pasteBlocksAtSelection(id, parsed, offset(selection.anchor), offset(selection.focus), native)) {
+          consume();
+          return;
         }
       }
       const content = contentEditorImportedText(parsed.blocks);
       if (!content.some(run => run.text)) return;
-      this.activate();
-      this.surface.syncSelectionFromDom();
-      event.preventDefault();
-      event.stopImmediatePropagation();
+      consume();
       this.region.editor.insertTextContent(content);
     } catch {
-      // The surface can still paste the plain-text representation on parse failure.
+      consume();
+      if (data.text) this.region.editor.insertText(data.text, 'paste');
     }
-  };
+  }
   private readonly onKeydown = (event: KeyboardEvent) => {
     if (event.key === 'Enter' && this.singleLine() && !event.shiftKey && !event.isComposing) {
       event.preventDefault();
@@ -142,6 +151,11 @@ export class ContentEditorContentEditableDirective implements OnDestroy {
     }
   };
   private readonly onBeforeInput = (event: InputEvent) => {
+    if (event.inputType === 'insertFromDrop') {
+      const data = this.surface.selectDropTarget(event);
+      if (data) this.insertTransferredBlocks(event, data, true);
+      return;
+    }
     if (event.inputType === 'insertParagraph' && this.singleLine() && !event.isComposing) {
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -150,8 +164,6 @@ export class ContentEditorContentEditableDirective implements OnDestroy {
   };
   ngOnDestroy(): void {
     regions.delete(this.element);
-    this.element.removeEventListener('paste', this.onPaste, true);
-    this.element.removeEventListener('keydown', this.onKeydown, true);
-    this.element.removeEventListener('beforeinput', this.onBeforeInput, true);
+    this.listeners.abort();
   }
 }

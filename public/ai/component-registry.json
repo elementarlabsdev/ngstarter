@@ -5388,6 +5388,7 @@
         "normalizeNgsHeadlessEditorTableCell",
         "normalizeNgsHeadlessEditorTableRows",
         "normalizeNgsHeadlessEditorTextContent",
+        "parseNgsHeadlessEditorHtml",
         "parseNgsHeadlessEditorTableHtml",
         "parseNgsHeadlessEditorTableText",
         "pendingNgsHeadlessEditorTableFocus",
@@ -6681,6 +6682,7 @@
       "inputs": [
         "classList",
         "disabled",
+        "maxHeight",
         "multiple",
         "ngsContextMenuTriggerData",
         "ngsContextMenuTriggerFor",

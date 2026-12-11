@@ -28,12 +28,15 @@ import {
   DataViewAPI,
   DataViewCellRendererDef,
   DataViewColumnDef,
+  DataViewColumnarSource,
   DataViewDatasource,
   DataViewGetRowsParams,
   DataViewRowModelType,
   DataViewRowSelectionEvent, DATA_VIEW, DataViewState, DataViewPinAlign, DataViewRowId, DataViewSelectionScope, DataViewSelectionState, DataViewFilterModel, DataViewColumnFilter, DataViewViewState, DataViewSavedView,
 } from '../types';
 import { DataViewSelection } from '../selection';
+import { ColumnarQueryResult, ColumnarRows, runColumnarQuery } from '../columnar-data';
+import { columnWindow, sameRange, verticalScrollRange } from '../viewport';
 import { dataViewFilterLabel, matchesDataViewFilter, normalizeDataViewFilter, normalizeDataViewFilters } from '../filters';
 import { DataViewColumnFilterDialog } from '../column-filter-dialog/column-filter-dialog';
 import { Chip, ChipSet, ChipRemove } from '@ngstarter-ui/components/chips';
@@ -128,7 +131,9 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   ]);
   protected activeCellId = computed(() => {
     const active = this.activeCell(); const field = this.logicalColumns()[active.column];
-    return field && this.visibleRows().some(row => row.index === active.row) ? this.cellId(active.row, field) : null;
+    const { start, end } = this.visibleRange();
+    return field && active.row >= start && active.row < end && this.renderedColumnFields().has(field)
+      ? this.cellId(active.row, field) : null;
   });
   protected ariaRowCount = computed(() => this.rowModelType() === 'serverSide'
     ? this._serverCountKnown() ? this._serverSideRowCount() + 1 : -1 : this.effectivePaginatorLength() + 1);
@@ -183,11 +188,14 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   });
   protected normalizedFilters = computed(() => {
     const filters = normalizeDataViewFilters(this.columnFilters());
-    const columns = new Map(this.columnDefs().map(column => [column.field, { ...this.defaultColDef(), ...column }]));
     for (const field of Object.keys(filters)) {
-      const column = columns.get(field);
-      if (!column) delete filters[field];
-      else if (column.filter && column.filter.type !== filters[field].type) throw new Error(`Filter type must be ${column.filter.type}`);
+      const column = this.columnDefsByField().get(field);
+      if (!column) {
+        delete filters[field];
+        continue;
+      }
+      const type = ('filter' in column ? column.filter : this.defaultColDef().filter)?.type;
+      if (type && type !== filters[field].type) throw new Error(`Filter type must be ${type}`);
     }
     return filters;
   });
@@ -212,17 +220,22 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
 
   private _dataSource = new TableDataSource<T>([]);
 
-  // ViewChildren for scroll synchronization
-  private _headerCenter = viewChild('headerCenter', { read: ElementRef<HTMLElement> });
-  private _headerCenterInner = viewChild('headerCenterInner', { read: ElementRef<HTMLElement> });
-  private _bodyLeftContent = viewChild('bodyLeftContent', { read: ElementRef<HTMLElement> });
   private _scrollbarArea = viewChild(ScrollbarArea);
-  private _bodyCenterContent = viewChild('bodyCenterContent', { read: ElementRef<HTMLElement> });
-  private _bodyRightContent = viewChild('bodyRightContent', { read: ElementRef<HTMLElement> });
 
   columnDefs = input<DataViewColumnDef[]>([]);
+  private readonly columnDefsByField = computed(() =>
+    new Map(this.columnDefs().map(column => [column.field, column])),
+  );
   defaultColDef = input<Partial<DataViewColumnDef>>(this._config?.defaultColDef ?? {});
   data = input<T[]>([]);
+  columnarSource = input<DataViewColumnarSource | null>(null);
+  private readonly _columnarRowKeys = new WeakMap<object, number>();
+  private readonly _columnarRows = computed(() => {
+    const source = this.columnarSource();
+    return source && this.rowModelType() === 'clientSide'
+      ? new ColumnarRows<T>(source, this._columnarRowKeys) : null;
+  });
+  private readonly _columnarResult = signal<{ rows: ColumnarRows<T>; result: ColumnarQueryResult } | null>(null);
   datasource = input<DataViewDatasource | null>(null);
   rowHeight = input(this._config?.rowHeight ?? 50, { transform: (v: any) => parseInt(v, 10) || this._config?.rowHeight || 50 });
   headerHeight = input(this._config?.headerHeight ?? 50, { transform: (v: any) => parseInt(v, 10) || this._config?.headerHeight || 50 });
@@ -263,12 +276,10 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   selectionWidth = input(this._config?.selectionWidth ?? 52, { transform: (v: any) => parseInt(v, 10) || this._config?.selectionWidth || 52 });
   minColumnWidth = input(this._config?.minColumnWidth ?? 50, { transform: (v: any) => parseInt(v, 10) || this._config?.minColumnWidth || 40 });
 
-  private _lastScrollTop = 0;
-  private _lastScrollLeft = 0;
-
-  // Virtualization state
+  private _scrollAnchor: { physical: number; logical: number; scale: number } | null = null;
   private _scrollTop = signal(0);
-  private _viewportHeight = signal(0);
+  private _scrollLeft = signal(0);
+  protected readonly viewportHeight = signal(0);
   private _viewportWidth = signal(0);
   protected loaded = signal(false);
   protected isBrowser = signal(false);
@@ -282,9 +293,6 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   private _manualPinned = signal<Record<string, { pinned: boolean, pinAlign: DataViewPinAlign } | undefined>>({});
   private _isResizing = signal(false);
   private _resizeLineLeft = signal(0);
-  private _resizeStartX = 0;
-  private _resizeStartWidth = 0;
-  private _resizeColField: string | null = null;
 
   protected isResizing() { return this._isResizing(); }
   protected resizeLineLeft() { return this._resizeLineLeft(); }
@@ -295,29 +303,29 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
     return /^\d+$/.test(sWidth) ? `${sWidth}px` : sWidth;
   }
 
+  private readonly orderedColumnDefs = computed(() => {
+    const defs = this.columnDefs();
+    const order = this._manualOrder();
+    if (!order) return defs;
+    const columns = new Map(this.columnDefsByField());
+    const ordered: DataViewColumnDef[] = [];
+    for (const field of order) {
+      const column = columns.get(field);
+      if (!column) continue;
+      ordered.push(column);
+      columns.delete(field);
+    }
+    ordered.push(...columns.values());
+    return ordered;
+  });
+
   protected normalizedColumns = computed(() => {
     const overrides = this._manualWidths();
     const pinOverrides = this._manualPinned();
-    const order = this._manualOrder();
     const visibility = this._manualVisibility();
-
-    const defs = this.columnDefs();
-    let orderedDefs = [...defs];
-
-    if (order) {
-      orderedDefs.sort((a, b) => {
-        const indexA = order.indexOf(a.field);
-        const indexB = order.indexOf(b.field);
-        if (indexA === -1 && indexB === -1) return 0;
-        if (indexA === -1) return 1;
-        if (indexB === -1) return -1;
-        return indexA - indexB;
-      });
-    }
-
     const defaultColDef = this.defaultColDef() || {};
 
-    return orderedDefs.map(col => {
+    return this.orderedColumnDefs().map(col => {
       const mergedCol = {
         ...defaultColDef,
         ...col
@@ -378,111 +386,81 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
     };
   });
 
-  protected centerWidth = computed(() => {
-    const totalFixed = this.centerColumns().reduce((acc, col) => acc + (col.width ? parseInt(col.width, 10) : 0), 0);
-    const hasFlex = this.centerColumns().some(c => !!c.flex);
-    const availableWidth = this._viewportWidth();
-    if (hasFlex) {
-      const isBrowser = this.isBrowser();
-      // Ensure we have at least some width for flex columns, and handle initial zero viewportWidth
-      if (availableWidth === 0 && !isBrowser) {
-        // In SSR, we don't know the viewport width, but we want flex columns to expand.
-        // Returning totalFixed might cause the center to collapse if all columns are flex.
-        return '100%' as any;
-      }
-      return Math.max(totalFixed, availableWidth, 300);
-    }
-    return Math.max(totalFixed, availableWidth);
+  private readonly centerLayout = computed(() => {
+    const columns = this.centerColumns();
+    const viewport = this._viewportWidth();
+    const offsets = new Float64Array(columns.length + 1);
+    const fieldIndexes = new Map<string, number>();
+    let baseWidth = 0;
+    let flex = 0;
+    columns.forEach((column, index) => {
+      fieldIndexes.set(column.field, index);
+      const width = column.width ? this.fixedCenterWidth(column.width, viewport) : 40;
+      offsets[index + 1] = width;
+      baseWidth += width;
+      if (!column.width) flex += column.flex ?? 1;
+    });
+
+    const remaining = Math.max(0, (viewport || (flex ? 300 : 0)) - baseWidth);
+    columns.forEach((column, index) => {
+      const extra = column.width || !flex ? 0 : remaining * (column.flex ?? 1) / flex;
+      offsets[index + 1] += offsets[index] + extra;
+    });
+    return { offsets, fieldIndexes };
   });
+
+  protected readonly centerWidth = computed(() => {
+    const offsets = this.centerLayout().offsets;
+    return Math.max(offsets[offsets.length - 1], this._viewportWidth());
+  });
+  private readonly centerRange = computed(() => columnWindow(
+    this.centerLayout().offsets,
+    Math.abs(this._scrollLeft()),
+    this._viewportWidth() || 300,
+  ), { equal: sameRange });
+  protected readonly visibleCenterColumns = computed(() => {
+    const { start, end } = this.centerRange();
+    return this.centerColumns().slice(start, end);
+  });
+  protected readonly centerWindowOffset = computed(() => this.centerLayout().offsets[this.centerRange().start]);
+  private readonly columnIndexes = computed(() => new Map(this.logicalColumns().map((field, index) => [field, index + 1])));
+  private readonly renderedColumns = computed(() => [
+    ...(this.withSelection() ? ['__selection'] : []),
+    ...this.pinnedLeftColumns().map(column => column.field),
+    ...this.visibleCenterColumns().map(column => column.field),
+    ...this.pinnedRightColumns().map(column => column.field),
+    ...(this.actionBarTemplateRef ? ['__actions'] : []),
+  ]);
+  private readonly renderedColumnFields = computed(() => new Set(this.renderedColumns()));
+
+  protected centerColumnWidth(field: string): number {
+    const { offsets, fieldIndexes } = this.centerLayout();
+    const index = fieldIndexes.get(field)!;
+    return offsets[index + 1] - offsets[index];
+  }
+
+  private fixedCenterWidth(width: string, viewport: number): number {
+    const value = parseFloat(width);
+    if (width.endsWith('%') && viewport) return Math.max(40, value * viewport / 100);
+    if (width.endsWith('rem') || width.endsWith('em')) {
+      const element = width.endsWith('rem') ? this._doc.documentElement : this._elRef.nativeElement;
+      const fontSize = Number.parseFloat(this._doc.defaultView?.getComputedStyle(element).fontSize ?? '');
+      return Math.max(40, value * (fontSize || 16));
+    }
+    return Math.max(40, value || 0);
+  }
 
   protected onColumnResizeStart(event: MouseEvent, col: any) {
     if (!this.isBrowser() || !col?.resizable || event.button !== 0 || this._isResizing()) return;
     event.preventDefault();
     event.stopPropagation();
 
-    // Determine initial width from DOM if not fixed yet
     const target = event.currentTarget as HTMLElement;
-    const cell = target.closest('.header-cell') as HTMLElement | null;
-    const startWidth = (col?.width ? parseInt(col.width, 10) : (cell ? cell.getBoundingClientRect().width : 0)) || 0;
-
-    // Before starting resize — freeze widths of all columns to the left within the same section
-    try {
-      const overrides = { ...this._manualWidths() };
-      const gridRoot = this._elRef.nativeElement.querySelector('.grid-root') as HTMLElement | null;
-
-      const leftCols = this.pinnedLeftColumns();
-      const centerCols = this.centerColumns();
-      const rightCols = this.pinnedRightColumns();
-
-      const byField = (arr: any[]) => arr.findIndex(c => c.field === col.field);
-      const leftIdx = byField(leftCols);
-      const centerIdx = byField(centerCols);
-      const rightIdx = byField(rightCols);
-
-      const freezeAll = (cols: any[], containerSelector: string, extraOffset = 0) => {
-        const container = gridRoot?.querySelector(containerSelector) as HTMLElement | null;
-        if (!container) return;
-        const cells = Array.from(container.querySelectorAll(':scope .header-cell')) as HTMLElement[];
-        for (let i = 0; i < cols.length; i++) {
-          const colDef = cols[i];
-          if (!colDef) continue;
-          if (!overrides[colDef.field]) {
-            const domIndex = i + extraOffset;
-            const cellEl = cells[domIndex];
-            const w = cellEl ? Math.round(cellEl.getBoundingClientRect().width) : (colDef.width ? parseInt(colDef.width, 10) : undefined);
-            if (w && w > 0) {
-              overrides[colDef.field] = `${w}px`;
-            }
-          }
-        }
-      };
-
-      const extraLeft = this.withSelection() ? 1 : 0;
-      freezeAll(leftCols, '.grid-header-left .header-inner', extraLeft);
-      freezeAll(centerCols, '.grid-header-center .header-inner');
-      freezeAll(rightCols, '.grid-header-right .header-inner');
-
-      this._manualWidths.set(overrides);
-    } catch {
-      // best-effort freezing; ignore errors and continue
-    }
-
-    let nextCol: any = null;
-    let nextColStartWidth = 0;
-    try {
-      const leftCols = this.pinnedLeftColumns();
-      const centerCols = this.centerColumns();
-      const rightCols = this.pinnedRightColumns();
-
-      const byField = (arr: any[]) => arr.findIndex(c => c.field === col.field);
-      const leftIdx = byField(leftCols);
-      const centerIdx = byField(centerCols);
-      const rightIdx = byField(rightCols);
-
-      const findNextInfo = (cols: any[], idx: number, containerSelector: string, extraOffset = 0) => {
-        if (idx < 0 || idx >= cols.length - 1) return null;
-        const next = cols[idx + 1];
-        const gridRoot = this._elRef.nativeElement.querySelector('.grid-root') as HTMLElement | null;
-        const container = gridRoot?.querySelector(containerSelector) as HTMLElement | null;
-        const cells = container ? Array.from(container.querySelectorAll(':scope .header-cell')) as HTMLElement[] : [];
-        const domIndex = idx + 1 + extraOffset;
-        const cellEl = cells[domIndex];
-        const width = cellEl ? Math.round(cellEl.getBoundingClientRect().width) : (next.width ? parseInt(next.width, 10) : 0);
-        return { col: next, width };
-      };
-
-      let nextInfo: any = null;
-      if (leftIdx >= 0) {
-        nextInfo = findNextInfo(leftCols, leftIdx, '.grid-header-left .header-inner', this.withSelection() ? 1 : 0);
-      } else if (rightIdx >= 0) {
-        nextInfo = findNextInfo(rightCols, rightIdx, '.grid-header-right .header-inner');
-      }
-
-      if (nextInfo) {
-        nextCol = nextInfo.col;
-        nextColStartWidth = nextInfo.width;
-      }
-    } catch { }
+    const startWidth = this.columnPixelWidth(col);
+    const pinned = col.pinAlign === 'end' ? this.pinnedRightColumns() : this.pinnedLeftColumns();
+    const pinnedIndex = col.pinned ? pinned.findIndex(column => column.field === col.field) : -1;
+    const nextCol = pinnedIndex >= 0 ? pinned[pinnedIndex + 1] : undefined;
+    const nextColStartWidth = nextCol ? this.columnPixelWidth(nextCol) : 0;
 
     const gridRoot = this._elRef.nativeElement.querySelector('.grid-root') as HTMLElement;
     const hostRect = gridRoot.getBoundingClientRect();
@@ -491,10 +469,7 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
     const scrollbarArea = this._scrollbarArea();
     const initialScrollLeft = (!col.pinned && scrollbarArea) ? scrollbarArea.scrollableContentRef().nativeElement.scrollLeft : 0;
 
-    const initialManualWidths = { ...this._manualWidths() };
-    this._resizeStartX = event.clientX;
-    this._resizeStartWidth = startWidth;
-    this._resizeColField = col?.field ?? null;
+    const startX = event.clientX;
     this._resizeLineLeft.set(handleRect.right - hostRect.left - borderLeft);
     this._isResizing.set(true);
 
@@ -504,7 +479,8 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
     const minLineLeft = leftPinnedWidth;
 
     let moved = false;
-    const colStartInHost = (handleRect.right - this._resizeStartWidth) - hostRect.left - borderLeft + initialScrollLeft;
+    let resizedWidth = startWidth;
+    const colStartInHost = (handleRect.right - startWidth) - hostRect.left - borderLeft + initialScrollLeft;
 
     this._ngZone.runOutsideAngular(() => {
       const mouseMove$ = fromEvent<MouseEvent>(this._doc, 'mousemove', { capture: true });
@@ -558,22 +534,12 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
         this._ngZone.run(() => {
           this._isResizing.set(false);
 
-          if (!moved) {
-            this._manualWidths.set(initialManualWidths);
-          } else {
-            // Restore flex for columns that were not manually resized but were frozen
-            const finalManualWidths = { ...this._manualWidths() };
-            const currentFields = new Set([this._resizeColField, nextCol?.field].filter(Boolean));
-
-            for (const field of Object.keys(finalManualWidths)) {
-              if (!currentFields.has(field) && !initialManualWidths[field]) {
-                delete finalManualWidths[field];
-              }
-            }
-            this._manualWidths.set(finalManualWidths);
+          if (moved) {
+            const widths: Record<string, DataViewColumnDef['width']> = { ...this._manualWidths(), [col.field]: `${resizedWidth}px` };
+            if (nextCol) widths[nextCol.field] = `${nextColStartWidth - (resizedWidth - startWidth)}px`;
+            this._manualWidths.set(widths);
           }
 
-          this._resizeColField = null;
         });
       };
 
@@ -592,22 +558,22 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
       ).subscribe(e => {
         if (!this._isResizing()) return;
 
-        const dx = e.clientX - this._resizeStartX;
+        const dx = e.clientX - startX;
         if (Math.abs(dx) > 2) moved = true;
 
         const minWidthVal = col.minWidth !== undefined ? parseInt(col.minWidth, 10) : this.minColumnWidth();
         const maxWidthVal = col.maxWidth !== undefined ? parseInt(col.maxWidth, 10) : Infinity;
 
         // 1. Initial width based on mouse movement
-        let newWidth = Math.round(this._resizeStartWidth + dx);
+        let newWidth = Math.round(startWidth + dx);
 
         // 2. Constraints for the column itself
         newWidth = Math.max(minWidthVal, Math.min(maxWidthVal, newWidth));
 
         // 3. Constraint by next column (if exists, e.g. in pinned sections)
         if (nextCol) {
-          const nextMinWidth = nextCol.minWidth !== undefined ? parseInt(nextCol.minWidth, 10) : this.minColumnWidth();
-          const maxPossibleWidth = (this._resizeStartWidth + nextColStartWidth) - nextMinWidth;
+          const nextMinWidth = nextCol.minWidth !== undefined ? parseInt(String(nextCol.minWidth), 10) : this.minColumnWidth();
+          const maxPossibleWidth = (startWidth + nextColStartWidth) - nextMinWidth;
           if (newWidth > maxPossibleWidth) {
             newWidth = maxPossibleWidth;
           }
@@ -637,122 +603,93 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
 
           this._resizeLineLeft.set(lineLeft);
 
-          if (this._resizeColField) {
-            const map = { ...this._manualWidths() };
-            map[this._resizeColField] = `${newWidth}px`;
-
-            // If we have a next column, it gets squeezed/expanded
-            if (nextCol) {
-              const currentNextWidth = Math.max(
-                0,
-                nextColStartWidth - (newWidth - this._resizeStartWidth)
-              );
-              map[nextCol.field] = `${currentNextWidth}px`;
-            }
-
-            this._manualWidths.set(map);
-          }
+          resizedWidth = newWidth;
         });
       });
     });
   }
 
-  protected effectiveDataLength = computed(() => {
-    // depend on data source render changes
+  private readonly clientRowCount = computed(() => {
+    const rows = this._columnarRows();
+    if (rows) return this.columnarOrder(rows)?.length ?? rows.length;
     this._dsRenderTick();
-    const dataSource = this.dataSource();
-    // Use filteredData because it contains all items that passed filtering
-    // and is what we should base pagination on.
-    const totalDataLength = (this.rowModelType() === 'serverSide' ? dataSource.data : dataSource.filteredData)?.length || 0;
-    const pSize = this.pageSize();
-    const pIndex = this.pageIndex();
-
-    if (this.rowModelType() === 'serverSide') {
-      return totalDataLength;
-    }
-
-    if (this.withPagination()) {
-      const start = pIndex * pSize;
-      const end = Math.min(start + pSize, totalDataLength);
-      return Math.max(0, end - start);
-    }
-
-    return totalDataLength;
+    return this._dataSource.filteredData.length;
   });
+  private readonly rawClientRowCount = computed(() => this._columnarRows()?.length ?? this.data().length);
 
-  protected effectivePaginatorLength = computed(() => {
-    this._dsRenderTick();
-    if (this.rowModelType() === 'serverSide') {
-      return this._serverSideRowCount() || 0;
-    }
-    // Since we now manage pagination ourselves and don't set dataSource.paginator,
-    // we should use the length of filtered data for the paginator.
-    const ds = this.dataSource();
-    return ds.filteredData?.length || 0;
-  });
-  protected readonly paginatorLengthKnown = computed(() =>
-    this.rowModelType() !== 'serverSide' || this._serverCountKnown()
+  private readonly pageOffset = computed(() =>
+    this.rowModelType() === 'clientSide' && this.withPagination() ? this.pageIndex() * this.pageSize() : 0,
   );
 
-  protected totalHeight = computed(() => {
-    return this.effectiveDataLength() * this.rowHeight();
-  });
-
-  protected visibleRange = computed(() => {
-    // We still use signals here for parts that should trigger re-computation
-    // like dataSource changes, but we access _scrollTop and _viewportHeight
-    // which are updated manually.
-    const top = this._scrollTop();
-    const height = this._viewportHeight();
-    const rowHeight = this.rowHeight();
-    const buffer = this.bufferRows();
-    const dataSource = this.dataSource();
-    const dataLength = this.effectiveDataLength();
-
-    let start = Math.floor(top / rowHeight) - buffer;
-    let end = Math.ceil((top + height) / rowHeight) + buffer;
-
-    start = Math.max(0, start);
-    end = Math.min(dataLength, end);
-
-    return { start, end };
-  });
-
-  protected visibleRows = computed(() => {
-    // depend on data source render changes
-    this._dsRenderTick();
-    this.columnDefs(); // depend on columns
-    this.data(); // depend on data
-    this.loaded(); // depend on loaded state to ensure re-calculation after loading
-    const pIndex = this.pageIndex();
-    const pSize = this.pageSize();
-    const { start, end } = this.visibleRange();
-    const dataSource = this.dataSource();
-
-    let data: T[];
+  protected readonly effectiveDataLength = computed(() => {
     if (this.rowModelType() === 'serverSide') {
-      data = dataSource.data;
-    } else if (this.withPagination()) {
-      data = dataSource.sortedData.slice(pIndex * pSize, (pIndex + 1) * pSize);
-    } else {
-      data = dataSource.sortedData;
+      this._dsRenderTick();
+      return this._dataSource.data.length;
     }
-
-    // For serverSide, if we are loading but have some data already, we might want to keep it or show a loader.
-    // The current logic in noFilteredResults handles the switch between table and empty state.
-    // We only clear rows here if we are NOT in serverSide and loading, or if we want to force empty.
-    if (this.rowModelType() !== 'serverSide' && (this._isLoading() || this._isFiltering()) && data.length === 0) {
-      data = [];
-    }
-
-    return data.slice(start, end).map((item, index) => ({
-      item,
-      key: this.getRowId()?.(item) ?? item,
-      index: start + index,
-      top: (start + index) * this.rowHeight(),
-      isLast: (start + index) === data.length - 1
-    }));
+    const count = this.clientRowCount();
+    return this.withPagination() ? Math.max(0, Math.min(this.pageSize(), count - this.pageOffset())) : count;
   });
+  protected readonly effectivePaginatorLength = computed(() =>
+    this.rowModelType() === 'serverSide' ? this._serverSideRowCount() : this.clientRowCount(),
+  );
+  protected readonly paginatorLengthKnown = computed(() =>
+    this.rowModelType() !== 'serverSide' || this._serverCountKnown(),
+  );
+
+  private readonly scrollRange = computed(() =>
+    verticalScrollRange(this.effectiveDataLength() * this.rowHeight(), this.viewportHeight()),
+  );
+  protected readonly spacerHeight = computed(() => this.scrollRange().spacerHeight);
+
+  protected readonly visibleRange = computed(() => {
+    const top = Math.min(this._scrollTop(), this.scrollRange().logicalMax);
+    const height = this.viewportHeight();
+    const rowHeight = this.rowHeight();
+    const buffer = Math.max(0, this.bufferRows());
+    return {
+      start: Math.max(0, Math.floor(top / rowHeight) - buffer),
+      end: Math.min(this.effectiveDataLength(), Math.ceil((top + height) / rowHeight) + buffer),
+    };
+  }, { equal: sameRange });
+
+  private readonly rowTranslation = computed(() =>
+    this.visibleRange().start * this.rowHeight() - Math.min(this._scrollTop(), this.scrollRange().logicalMax),
+  );
+  protected readonly pinnedTranslation = computed(() => `translate3d(0, ${this.rowTranslation()}px, 0)`);
+  protected readonly centerTranslation = computed(() => `translate3d(${-this._scrollLeft()}px, ${this.rowTranslation()}px, 0)`);
+  protected readonly headerTranslation = computed(() => `translate3d(${-this._scrollLeft()}px, 0, 0)`);
+
+  protected readonly visibleRows = computed(() => {
+    this._dsRenderTick();
+    this._refreshTrigger();
+    const { start, end } = this.visibleRange();
+    const length = this.effectiveDataLength();
+    return Array.from({ length: end - start }, (_, offset) => {
+      const index = start + offset;
+      const item = this.rowAt(index)!;
+      return {
+        item,
+        key: this.rowKey(item),
+        index,
+        top: offset * this.rowHeight(),
+        isLast: index === length - 1,
+      };
+    });
+  });
+
+  private columnarOrder(rows: ColumnarRows<T>): Uint32Array | undefined {
+    const query = this._columnarResult();
+    return query?.rows === rows ? query.result.indexes : undefined;
+  }
+
+  private rowAt(index: number, offset = this.pageOffset()): T | undefined {
+    if (this.rowModelType() === 'serverSide') return this._dataSource.data[index];
+    const position = index + offset;
+    if (index < 0 || position >= this.clientRowCount()) return undefined;
+    const rows = this._columnarRows();
+    if (!rows) return this._dataSource.sortedData[position];
+    return rows.at(this.columnarOrder(rows)?.[position] ?? position);
+  }
 
   displayedColumns = computed((): string[] => {
     const displayedColumns = this
@@ -788,12 +725,13 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
 
   private _syncEffect = effect(() => {
     const data = this.data();
+    const columnar = this._columnarRows();
     const search = this.search().trim().toLowerCase();
     const filters = this.normalizedFilters();
     const rowModelType = this.rowModelType();
     const refreshTriggerValue = this._refreshTrigger();
     untracked(() => this.beginRowModel(rowModelType));
-    if (rowModelType === 'serverSide') {
+    if (rowModelType === 'serverSide' || columnar) {
       return;
     }
     untracked(() => {
@@ -802,6 +740,47 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
         this._dataSource.filter = search;
       }
       this.emitLoadEnd(refreshTriggerValue);
+    });
+  });
+
+  private _previousColumnarRows: ColumnarRows<T> | null = null;
+  private readonly _columnarEffect = effect((onCleanup) => {
+    const rows = this._columnarRows();
+    if (rows !== this._previousColumnarRows) {
+      this._previousColumnarRows = rows;
+      this._columnarResult.set(null);
+      if (!rows && this.rowModelType() === 'clientSide') {
+        this.error.set(null);
+        this._internalLoading.set(false);
+      }
+    }
+    if (!rows) return;
+    const query = rows.query(this._debouncedSearch().trim().toLowerCase(), this.normalizedFilters(), this.sortState());
+    const refresh = this._refreshTrigger();
+    untracked(() => {
+      this.error.set(null);
+      const complete = (result: ColumnarQueryResult | null) => {
+        this._columnarResult.set(result ? { rows, result } : null);
+        this._internalLoading.set(false);
+        this.emitLoadEnd(refresh);
+      };
+      if (!query || !isPlatformBrowser(this._platformId)) {
+        complete(null);
+        return;
+      }
+
+      this._internalLoading.set(true);
+      const fail = (error: unknown) => {
+        this.error.set(error instanceof Error ? error.message : 'Could not query the columnar data');
+        this.loadError.emit(error);
+        this._internalLoading.set(false);
+        this.emitLoadEnd(refresh);
+      };
+      try {
+        onCleanup(runColumnarQuery(query, complete, fail));
+      } catch (error) {
+        fail(error);
+      }
     });
   });
 
@@ -941,7 +920,9 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
 
   private _debounceSearchEffect = effect((onCleanup) => {
     const search = this.search();
-    if (this.rowModelType() === 'clientSide') {
+    if (this._columnarRows()) {
+      this._isFiltering.set(false);
+    } else if (this.rowModelType() === 'clientSide') {
       this._isFiltering.set(true);
     }
     const timeout = setTimeout(() => {
@@ -967,7 +948,12 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   protected shouldRenderGrid = computed(() => this.loaded() || this._isLoading());
 
   protected injector = inject(Injector);
-  protected selection = new DataViewSelection<T>(row => this.getRowId()?.(row) ?? row);
+  protected selection = new DataViewSelection<T>(row => this.rowKey(row));
+
+  private rowKey(row: T): unknown {
+    return this.getRowId()?.(row) ?? (typeof row === 'object' && row !== null
+      ? this._columnarRowKeys.get(row) ?? row : row);
+  }
   private _selectionTick = signal(0);
   private _selectedScope: DataViewSelectionScope = 'filtered';
   private _selectedSearch = '';
@@ -1009,6 +995,7 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
       getSnapshot: (): DataViewState[] => {
         return this.getSnapshot();
       },
+      scrollToRow: index => this.scrollToRow(index),
       getSelection: () => this.getSelection(),
       setColumnFilter: (field, filter) => this.setColumnFilter(field, filter),
       clearFilters: () => this.clearFilters(),
@@ -1035,13 +1022,13 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   get noFilteredResults(): boolean {
     const dataSource = this.dataSource();
     const isClientSide = this.rowModelType() === 'clientSide';
-    const rawDataLength = isClientSide ? this.data().length : (dataSource.data?.length ?? 0);
+    const rawDataLength = isClientSide ? this.rawClientRowCount() : (dataSource.data?.length ?? 0);
     const currentlyEmpty = rawDataLength === 0;
 
     // During client-side filtering, immediately show empty state if filtered data is empty,
     // to avoid a short flash of an empty table before debounce takes effect.
     if (isClientSide && (this._isFiltering() || this.hasFilterValue)) {
-      const filteredEmpty = (dataSource.filteredData?.length ?? 0) === 0;
+      const filteredEmpty = this.clientRowCount() === 0;
       if (filteredEmpty) {
         return true;
       }
@@ -1073,12 +1060,10 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
     if (this.error()) return false;
     const dataSource = this.dataSource();
     const isClientSide = this.rowModelType() === 'clientSide';
-    const rawDataLength = isClientSide ? this.data().length : (dataSource.data?.length ?? 0);
     const dataLength = dataSource.data?.length ?? 0;
-    const filteredDataLength = dataSource.filteredData?.length ?? 0;
 
     if (isClientSide) {
-      return filteredDataLength === 0 && (this.hasFilterValue || this._isSorting());
+      return this.clientRowCount() === 0 && (this.hasFilterValue || this._isSorting());
     }
 
     if (this.rowModelType() === 'serverSide') {
@@ -1097,7 +1082,7 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
     if (this.error()) return false;
     const dataSource = this.dataSource();
     const isClientSide = this.rowModelType() === 'clientSide';
-    const rawDataLength = isClientSide ? this.data().length : (dataSource.data?.length ?? 0);
+    const rawDataLength = isClientSide ? this.rawClientRowCount() : (dataSource.data?.length ?? 0);
     const dataLength = dataSource.data?.length ?? 0;
 
     if (isClientSide) {
@@ -1139,7 +1124,7 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
       return null;
     }
 
-    if (!path.includes('.')) {
+    if (!path.includes('.') || this._columnarRowKeys.has(item)) {
       return item[path];
     }
 
@@ -1222,18 +1207,25 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
       }
     });
     let previousRowId = this.getRowId();
+    let previousColumnar: ColumnarRows<T> | null = null;
     effect(() => {
       const key = this.getRowId();
       const mode = this.rowSelection();
-      this._dsRenderTick();
-      const rows = this.rowModelType() === 'clientSide' ? this.data() : this.dataSource().data;
+      const columnar = this._columnarRows();
+      let rows: T[] | null = null;
+      if (!columnar) {
+        this._dsRenderTick();
+        rows = this.rowModelType() === 'clientSide' ? this.data() : this._dataSource.data;
+      }
       untracked(() => {
         let changed = false;
-        if (key !== previousRowId) { this.selection.clear(); changed = true; previousRowId = key; }
-        if (mode === 'single' && (this.selection.allMatching || this.selection.selected.length > 1)) {
+        if (columnar !== previousColumnar || key !== previousRowId) {
+          this.selection.clear(); changed = true; previousRowId = key; previousColumnar = columnar;
+        }
+        if (mode === 'single' && (this.selection.allMatching || this.selection.size > 1)) {
           const first = this.selection.selected[0]; this.selection.clear(); if (first) this.selection.select(first); changed = true;
         }
-        if (this.selection.reconcile(rows, this.rowModelType() === 'clientSide') || changed) this.emitSelection();
+        if ((rows && this.selection.hasValue() && this.selection.reconcile(rows, this.rowModelType() === 'clientSide')) || changed) this.emitSelection();
       });
     });
 
@@ -1253,66 +1245,40 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
 
       const centerEl = scrollbarArea.scrollableContentRef().nativeElement as HTMLElement;
 
-      // Set initial viewport dimensions to avoid 0 width after returning from empty state
-      const rect = centerEl.getBoundingClientRect();
-      this._viewportHeight.set(rect.height);
-      this._viewportWidth.set(rect.width);
-
-      // Attach scroll-sync
-      const scrollHandler = () => {
-        if (this._isDestroyed) return;
+      const measure = () => {
+        this.viewportHeight.set(centerEl.clientHeight);
+        this._viewportWidth.set(centerEl.clientWidth);
         this._syncScrolls(centerEl);
       };
-
-      this._ngZone.runOutsideAngular(() => {
-        centerEl.addEventListener('scroll', scrollHandler, { passive: true });
-      });
-
-      // Bind ResizeObserver with safe layout
-      const observer = new ResizeObserver((entries) => {
-        this._ngZone.runOutsideAngular(() => {
-          requestAnimationFrame(() => {
-            if (this._isDestroyed) return;
-            this._ngZone.run(() => {
-              try {
-                for (const entry of entries) {
-                  const { height, width } = entry.contentRect;
-                  // Use 1px threshold to prevent infinite loops due to subpixels
-                  if (Math.abs(this._viewportHeight() - height) > 1) {
-                    this._viewportHeight.set(height);
-                  }
-                  if (Math.abs(this._viewportWidth() - width) > 1) {
-                    this._viewportWidth.set(width);
-                  }
-                }
-              } catch {
-                // ignore, dimensions will be delivered on the next tick
-              }
-            });
-          });
+      untracked(measure);
+      const scrollHandler = () => this._syncScrolls(centerEl);
+      let resizeFrame = 0;
+      const observer = new ResizeObserver(() => {
+        if (resizeFrame) return;
+        resizeFrame = requestAnimationFrame(() => {
+          resizeFrame = 0;
+          measure();
         });
       });
-      observer.observe(centerEl);
-
-      // Synchronize transforms immediately after rebinding
-      this._lastScrollTop = centerEl.scrollTop;
-      this._lastScrollLeft = centerEl.scrollLeft;
-      this._syncTransforms();
-
+      this._ngZone.runOutsideAngular(() => {
+        centerEl.addEventListener('scroll', scrollHandler, { passive: true });
+        observer.observe(centerEl);
+      });
       onCleanup(() => {
-        try { centerEl.removeEventListener('scroll', scrollHandler as any); } catch {}
-        try { observer.disconnect(); } catch {}
+        centerEl.removeEventListener('scroll', scrollHandler);
+        observer.disconnect();
+        cancelAnimationFrame(resizeFrame);
       });
     });
 
     effect(() => {
       const sort = this._ngsSort();
       const state = this.sortState();
-      const dataSource = this.dataSource();
-      if (sort && dataSource && !this._isDestroyed && this.rowModelType() !== 'serverSide') {
+      const columnar = this._columnarRows();
+      if (sort && !this._isDestroyed && this.rowModelType() !== 'serverSide') {
         untracked(() => {
           sort.active.set(state.active); sort.direction.set(state.direction);
-          dataSource.sort = sort;
+          this._dataSource.sort = columnar ? null : sort;
         });
       }
     });
@@ -1427,57 +1393,32 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
     this._cdr.detectChanges();
   }
 
-  private _syncScrolls(source: HTMLElement) {
-    const scrollTop = source.scrollTop;
-    const scrollLeft = source.scrollLeft;
-
-    this._lastScrollTop = scrollTop;
-    this._lastScrollLeft = scrollLeft;
-
-    if (this._isDestroyed) return;
-
-    this._syncTransforms();
-
-    this._ngZone.run(() => {
-      this._scheduleVirtualUpdate(scrollTop);
-    });
+  private _syncScrolls(source: HTMLElement): void {
+    const physical = source.scrollTop;
+    const { physicalMax, logicalMax, scale } = this.scrollRange();
+    const anchor = this._scrollAnchor;
+    if (anchor?.physical !== physical || anchor.scale !== scale) this._scrollAnchor = null;
+    this._scrollTop.set(this._scrollAnchor?.logical ??
+      (physical >= physicalMax ? logicalMax : Math.min(logicalMax, physical * scale)));
+    this._scrollLeft.set(source.scrollLeft);
   }
 
-  private _scheduleVirtualUpdate(scrollTop: number): void {
-    const delta = Math.abs(this._scrollTop() - scrollTop);
-    const threshold = this.rowHeight() * (this.bufferRows() / 2);
-
-    if (delta >= threshold || scrollTop === 0 || scrollTop + this._viewportHeight() >= this.totalHeight()) {
-      this._scrollTop.set(scrollTop);
-      this._syncTransforms();
-    }
+  private setLogicalScrollTop(scroller: HTMLElement, offset: number): void {
+    const { logicalMax, scale } = this.scrollRange();
+    const logical = Math.max(0, Math.min(offset, logicalMax));
+    scroller.scrollTop = logical / scale;
+    // Preserve the exact logical position when the compressed scroll offset rounds to a pixel.
+    this._scrollAnchor = { physical: scroller.scrollTop, logical, scale };
+    this._scrollTop.set(logical);
   }
 
-  private _syncTransforms() {
-    const scrollTop = this._lastScrollTop;
-    const scrollLeft = this._lastScrollLeft;
-
-    const headerCenterInner = this._headerCenterInner()?.nativeElement;
-    if (headerCenterInner) {
-      headerCenterInner.style.transform = `translate3d(${-scrollLeft}px, 0, 0)`;
-    }
-
-    const bodyLeftContent = this._bodyLeftContent()?.nativeElement;
-    const bodyRightContent = this._bodyRightContent()?.nativeElement;
-    const bodyCenterContent = this._bodyCenterContent()?.nativeElement;
-
-    if (bodyLeftContent) {
-      bodyLeftContent.style.transform = `translate3d(0, ${-scrollTop}px, 0)`;
-    }
-    if (bodyRightContent) {
-      bodyRightContent.style.transform = `translate3d(0, ${-scrollTop}px, 0)`;
-    }
-    if (bodyCenterContent) {
-      bodyCenterContent.style.transform = `translate3d(${-scrollLeft}px, ${-scrollTop}px, 0)`;
-    }
-
-    // Sync hovered row if needed
-    this._syncHoverState();
+  /** Scrolls to a zero-based row in the current sorted/filtered page. */
+  scrollToRow(index: number): void {
+    const scroller = this._scrollbarArea()?.scrollableContentRef().nativeElement;
+    const count = this.effectiveDataLength();
+    if (!scroller || !count || !Number.isFinite(index)) return;
+    const row = Math.max(0, Math.min(Math.trunc(index), count - 1));
+    this.setLogicalScrollTop(scroller, row * this.rowHeight());
   }
 
   private _syncHoverState() {
@@ -1516,21 +1457,40 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
     return this.cellRenderersMap.get(cellRenderer);
   }
 
-  isAllSelected(): boolean {
+  private readonly headerSelection = computed(() => {
     this._selectionTick();
-    if (this.rowModelType() === 'serverSide' && this.selectionScope() !== 'page' && this.getRowId()) {
-      return this.selection.allMatching && this.selection.excluded.size === 0;
+    if (!this.selection.hasValue()) return { checked: false, partial: false };
+    const scope = this.selectionScope();
+    if (this.rowModelType() === 'serverSide' && scope !== 'page' && this.getRowId()) {
+      const checked = this.selection.allMatching && this.selection.excluded.size === 0;
+      return { checked, partial: !checked };
     }
-    const data = this.selectionRows(this.selectionScope());
-    return data.length > 0 && data.every(row => this.selection.isSelected(row));
+
+    const columnar = this._columnarRows();
+    const query = this._columnarResult();
+    let count: number;
+    let selected: number;
+    if (columnar && !(scope === 'page' && this.withPagination())) {
+      count = scope === 'all' ? columnar.length : this.clientRowCount();
+      const included = scope !== 'all' && query?.rows === columnar ? query.result.included : null;
+      selected = included ? this.selection.selected.filter(row => {
+        const index = this._columnarRowKeys.get(row as object);
+        return index !== undefined && !!(included[index >>> 3] & (1 << (index & 7)));
+      }).length : this.selection.size;
+    } else {
+      const rows = this.selectionRows(scope);
+      count = rows.length;
+      selected = rows.reduce((total, row) => total + Number(this.selection.isSelected(row)), 0);
+    }
+    return { checked: count > 0 && selected === count, partial: selected > 0 && selected < count };
+  });
+
+  isAllSelected(): boolean {
+    return this.headerSelection().checked;
   }
 
   protected isPartiallySelected(): boolean {
-    this._selectionTick();
-    if (this.rowModelType() === 'serverSide' && this.selectionScope() !== 'page' && this.getRowId()) return this.hasSelected() && !this.isAllSelected();
-    const rows = this.selectionRows(this.selectionScope());
-    const selected = rows.filter(row => this.selection.isSelected(row)).length;
-    return selected > 0 && selected < rows.length;
+    return this.headerSelection().partial;
   }
 
   toggleAllRows(): void {
@@ -1602,7 +1562,8 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   private resetScroll(): void {
     const scroller = this._scrollbarArea()?.scrollableContentRef().nativeElement;
     if (scroller) scroller.scrollTop = 0;
-    this._scrollTop.set(0); this._lastScrollTop = 0; this._syncTransforms();
+    this._scrollAnchor = null;
+    this._scrollTop.set(0);
     this.activeCell.update(cell => ({ ...cell, row: 0 })); this._selectionAnchor = 0;
   }
 
@@ -1673,8 +1634,9 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
     const pinOverrides: Record<string, { pinned: boolean; pinAlign: DataViewPinAlign }> = {};
     const widthOverrides: Record<string, DataViewColumnDef['width']> = {};
     const visibility: Record<string, boolean> = {};
+    const stateByField = new Map(state.map(column => [column.field, column]));
     this.columnDefs().forEach(col => {
-      const colState = state.find(s => s.field === col.field);
+      const colState = stateByField.get(col.field);
       if (colState) {
         visibility[col.field] = colState.visible !== false;
         if (colState.width !== undefined) {
@@ -1819,7 +1781,7 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   protected onSortChange(event: Sort): void {
     this.sortState.set(event);
     this.pageIndex.set(0); this.resetScroll();
-    if (this.rowModelType() !== 'serverSide') {
+    if (this.rowModelType() !== 'serverSide' && !this._columnarRows()) {
       this.dataSource().sort = this.ngsSort || null;
     }
     this.sortChange.emit(event);
@@ -1827,7 +1789,15 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
 
   private selectionRows(scope: DataViewSelectionScope): T[] {
     this._dsRenderTick();
-    if (this.rowModelType() === 'serverSide') return this.dataSource().data;
+    if (this.rowModelType() === 'serverSide') return this._dataSource.data;
+    const columnar = this._columnarRows();
+    if (columnar) {
+      if (scope === 'all') return Array.from({ length: columnar.length }, (_, index) => columnar.at(index));
+      const page = scope === 'page';
+      const count = page ? this.effectiveDataLength() : this.clientRowCount();
+      const offset = page ? this.pageOffset() : 0;
+      return Array.from({ length: count }, (_, index) => this.rowAt(index, offset)!);
+    }
     const rows = scope === 'all' ? this.data() : this.dataSource().sortedData;
     return scope === 'page' && this.withPagination()
       ? rows.slice(this.pageIndex() * this.pageSize(), (this.pageIndex() + 1) * this.pageSize()) : rows;
@@ -1856,7 +1826,7 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   }
 
   selectOne(row: T): void {
-    if (this.selection.selected.length === 1 && this.selection.isSelected(row)) {
+    if (this.selection.size === 1 && this.selection.isSelected(row)) {
       return;
     }
 
@@ -1958,9 +1928,9 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
 
   protected headerId(field: string): string { return `${this.gridId}-header-${this.columnIndex(field)}`; }
   protected cellId(row: number, field: string): string { return `${this.gridId}-row-${row}-cell-${this.columnIndex(field)}`; }
-  protected columnIndex(field: string): number { return this.logicalColumns().indexOf(field) + 1; }
-  protected rowOwnedCells(row: number): string { return this.logicalColumns().map(field => this.cellId(row, field)).join(' '); }
-  protected headerOwnedCells(): string { return this.logicalColumns().map(field => this.headerId(field)).join(' '); }
+  protected columnIndex(field: string): number { return this.columnIndexes().get(field) ?? 0; }
+  protected rowOwnedCells(row: number): string { return this.renderedColumns().map(field => this.cellId(row, field)).join(' '); }
+  protected headerOwnedCells(): string { return this.renderedColumns().map(field => this.headerId(field)).join(' '); }
   protected globalRowIndex(row: number): number { return row + (this.withPagination() || this.rowModelType() === 'serverSide' ? this.pageIndex() * this.pageSize() : 0); }
   protected isActiveCell(row: number, field: string): boolean {
     return this.activeCell().row === row && this.activeCell().column === this.columnIndex(field) - 1;
@@ -1977,7 +1947,7 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
     const active = this.activeCell(); let { row, column } = active;
     const length = this.effectiveDataLength(); if (!length) return;
     const maxCol = this.logicalColumns().length - 1;
-    const page = Math.max(1, Math.floor(this._viewportHeight() / this.rowHeight()));
+    const page = Math.max(1, Math.floor(this.viewportHeight() / this.rowHeight()));
     const rtl = this._doc.defaultView?.getComputedStyle(this._elRef.nativeElement).direction === 'rtl';
     switch (event.key) {
       case 'ArrowDown': row++; break;
@@ -1991,7 +1961,7 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
       case ' ': if (this.withSelection()) { this.selectKeyboardRange(row, event.shiftKey); event.preventDefault(); } return;
       case 'a': if ((event.ctrlKey || event.metaKey) && this.withSelection()) { this.selectAll(); event.preventDefault(); } return;
       case 'Escape': if (this.withSelection()) this.unselectAll(); return;
-      case 'Enter': { const record = this.pageRows()[row]; if (record) this.rowActivated.emit(record); return; }
+      case 'Enter': { const record = this.rowAt(row); if (record) this.rowActivated.emit(record); return; }
       default: return;
     }
     event.preventDefault(); row = Math.max(0, Math.min(row, length - 1)); column = Math.max(0, Math.min(column, maxCol));
@@ -1999,16 +1969,14 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
     if (event.shiftKey && this.withSelection() && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) this.selectKeyboardRange(row, true);
   }
 
-  private pageRows(): T[] {
-    if (this.rowModelType() === 'serverSide') return this.dataSource().data;
-    const data = this.dataSource().sortedData;
-    return this.withPagination() ? data.slice(this.pageIndex() * this.pageSize(), (this.pageIndex() + 1) * this.pageSize()) : data;
-  }
-
   private selectKeyboardRange(index: number, extend: boolean): void {
-    const rows = this.pageRows(); const record = rows[index]; if (!record) return;
+    const record = this.rowAt(index); if (!record) return;
     if (this.rowSelection() === 'single') { this.selection.clear(); this.selection.select(record); }
-    else if (extend) this.selection.selectRows(rows.slice(Math.min(this._selectionAnchor, index), Math.max(this._selectionAnchor, index) + 1));
+    else if (extend) {
+      const start = Math.min(this._selectionAnchor, index);
+      const end = Math.max(this._selectionAnchor, index);
+      this.selection.selectRows(Array.from({ length: end - start + 1 }, (_, offset) => this.rowAt(start + offset)!));
+    }
     else {
       this._selectionAnchor = index;
       if (this.selection.isSelected(record)) this.selection.deselect(record); else this.selection.select(record);
@@ -2018,22 +1986,30 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
 
   private revealActiveCell(): void {
     const scroller = this._scrollbarArea()?.scrollableContentRef().nativeElement; if (!scroller) return;
-    const active = this.activeCell(); const top = active.row * this.rowHeight();
-    const next = top < scroller.scrollTop ? top : top + this.rowHeight() > scroller.scrollTop + scroller.clientHeight ? top + this.rowHeight() - scroller.clientHeight : scroller.scrollTop;
-    scroller.scrollTop = Math.max(0, next); this._scrollTop.set(scroller.scrollTop); this._lastScrollTop = scroller.scrollTop;
-    const field = this.logicalColumns()[active.column];
-    if (this.centerColumns().some(c => c.field === field)) {
-      const header = this._doc.getElementById(this.headerId(field)); const viewport = this._headerCenter()?.nativeElement;
-      if (header && viewport) {
-        const cellRect = header.getBoundingClientRect(); const viewportRect = viewport.getBoundingClientRect();
-        if (cellRect.left < viewportRect.left) scroller.scrollLeft -= viewportRect.left - cellRect.left;
-        else if (cellRect.right > viewportRect.right) scroller.scrollLeft += cellRect.right - viewportRect.right;
-      }
+    const { row, column } = this.activeCell();
+    const top = row * this.rowHeight();
+    const height = this.viewportHeight();
+    const current = this._scrollTop();
+    if (top < current) this.setLogicalScrollTop(scroller, top);
+    else if (top + this.rowHeight() > current + height) {
+      this.setLogicalScrollTop(scroller, top + this.rowHeight() - height);
     }
-    this._lastScrollLeft = scroller.scrollLeft; this._syncTransforms();
+
+    const { offsets, fieldIndexes } = this.centerLayout();
+    const index = fieldIndexes.get(this.logicalColumns()[column]);
+    if (index === undefined) return;
+    const rtl = this._doc.defaultView?.getComputedStyle(scroller).direction === 'rtl';
+    const left = Math.abs(scroller.scrollLeft);
+    const width = this._viewportWidth();
+    const start = offsets[index];
+    const end = offsets[index + 1];
+    if (start < left || end - start > width) scroller.scrollLeft = rtl ? -start : start;
+    else if (end > left + width) scroller.scrollLeft = (rtl ? -1 : 1) * (end - width);
+    this._scrollLeft.set(scroller.scrollLeft);
   }
 
   protected columnPixelWidth(col: DataViewColumnDef): number {
+    if (!col.pinned) return Math.round(this.centerColumnWidth(col.field));
     const header = this._doc.getElementById(this.headerId(col.field));
     return Math.round(header?.getBoundingClientRect().width || parseFloat(String(col.width ?? this.minColumnWidth())));
   }

@@ -47,7 +47,7 @@
         }
 
         <!-- GRID HEADER -->
-        <div class="grid-header pinned top-0 z-20 flex overflow-hidden shrink-0 font-medium"
+        <div class="grid-header pinned top-0 z-20 overflow-hidden shrink-0 font-medium"
              role="row" aria-rowindex="1" [attr.aria-owns]="headerOwnedCells()"
              ngsSort
              [ngsSortActive]="sortState().active"
@@ -111,17 +111,14 @@
             </div>
           }
 
-          <div #headerCenter class="grid-header-center grow flex overflow-hidden">
-            <div #headerCenterInner class="flex header-inner" [style.width.px]="centerWidth()">
-              @for (col of centerColumns(); track col.field) {
-                <div class="header-cell flex items-center truncate relative"
+          <div class="grid-header-center">
+            <div class="header-inner" [style.width.px]="centerWidth()"
+                 [style.padding-inline-start.px]="centerWindowOffset()" [style.transform]="headerTranslation()">
+              @for (col of visibleCenterColumns(); track col.field) {
+                <div class="header-cell flex items-center truncate relative shrink-0"
                        [attr.id]="headerId(col.field)" role="columnheader" [attr.aria-labelledby]="headerId(col.field) + '-label'" [attr.aria-colindex]="columnIndex(col.field)"
                        [attr.aria-sort]="sortState().active === col.field && sortState().direction ? (sortState().direction === 'asc' ? 'ascending' : 'descending') : 'none'"
-                     [class.shrink-0]="!col.flex"
-                     [style.flex]="col.flex"
-                     [style.width]="col.width"
-                     [style.min-width]="col.width"
-                     [style.max-width]="col.width">
+                     [style.width.px]="centerColumnWidth(col.field)">
                     <div class="flex items-center grow truncate"
                          [ngs-sort-header]="col.field" [sortActionDescription]="'Sort by ' + col.name"
                          [disabled]="!col.sortable">
@@ -209,7 +206,7 @@
           }
         </div>
 
-        <div class="grid-body grow flex relative">
+        <div class="grid-body grow">
           @if (noFilteredResults) {
             <div class="grow flex items-center justify-center p-6" role="status" [attr.id]="gridId + '-empty'">
               <ng-container [ngTemplateOutlet]="emptyContent"/>
@@ -219,9 +216,9 @@
             <div #bodyLeft class="grid-body-left pinned-viewport shrink-0 overflow-hidden z-10 pinned left-0"
                  [ngStyle]="leftPinnedWidthStyles()">
               <div #bodyLeftCanvas class="pinned-canvas">
-                <div #bodyLeftContent class="pinned-content relative" [style.height.px]="totalHeight()">
+                <div class="pinned-content" [style.transform]="pinnedTranslation()">
                   @for (row of visibleRows(); track row.key) {
-                    <div class="grid-row flex absolute left-0 right-0 hover:bg-[var(--ngs-data-view-row-hover-bg)]"
+                    <div class="grid-row hover:bg-[var(--ngs-data-view-row-hover-bg)]"
                          [style.top.px]="row.top"
                          [style.height.px]="rowHeight()"
                          role="presentation" [attr.data-row-index]="row.index"
@@ -260,39 +257,38 @@
             </div>
           }
 
-          <div #bodyCenter class="grid-body-center grow overflow-hidden relative">
-            <ngs-scrollbar-area>
-              <div #bodyCenterContent class="rows-container">
-                @for (row of visibleRows(); track row.key) {
-                  <div class="grid-row flex absolute left-0 hover:bg-[var(--ngs-data-view-row-hover-bg)]"
-                       [style.top.px]="row.top"
-                       [style.height.px]="rowHeight()"
-                       [style.width.px]="centerWidth()"
-                       role="row" [attr.aria-rowindex]="globalRowIndex(row.index) + 2" [attr.aria-selected]="withSelection() ? isSelected(row.item) : null"
-                       [attr.aria-owns]="rowOwnedCells(row.index)" [attr.data-row-index]="row.index"
-                       [class.is-selected]="isSelected(row.item)"
-                       [class.is-hovered]="hoveredRowIndex() === row.index"
-                       [class.is-last]="row.isLast"
-                       (mouseenter)="hoveredRowIndex.set(row.index)"
-                       (mouseleave)="hoveredRowIndex.set(null)"
-                       (click)="selectRowByClick($event, row.item)">
-                    @for (col of centerColumns(); track col.field) {
-                      <div class="cell flex items-center truncate" role="gridcell" [attr.id]="cellId(row.index, col.field)"
-                             [attr.aria-colindex]="columnIndex(col.field)" [attr.aria-labelledby]="headerId(col.field) + '-label ' + cellId(row.index, col.field) + '-value'"
-                             [attr.data-column-field]="col.field" [class.is-active]="isActiveCell(row.index, col.field)"
-                             (click)="activateCell($event, row.index, col.field)"
-                           [class.shrink-0]="!col.flex"
-                           [style.flex]="col.flex"
-                           [style.width]="col.width"
-                           [style.min-width]="col.width"
-                           [style.max-width]="col.width">
-                        <ng-container *ngTemplateOutlet="cellContent; context: { row: row.item, col: col, index: row.index }"/>
-                      </div>
-                    }
-                  </div>
-                }
+          <div #bodyCenter class="grid-body-center">
+            <ngs-scrollbar-area [scrollSizeElement]="virtualSpacer">
+              <div class="rows-viewport" [style.--data-view-viewport-height.px]="viewportHeight()">
+                <div class="rows-container" [style.transform]="centerTranslation()">
+                  @for (row of visibleRows(); track row.key) {
+                    <div class="grid-row hover:bg-[var(--ngs-data-view-row-hover-bg)]"
+                         [style.top.px]="row.top"
+                         [style.height.px]="rowHeight()"
+                         [style.width.px]="centerWidth()"
+                         [style.padding-inline-start.px]="centerWindowOffset()"
+                         role="row" [attr.aria-rowindex]="globalRowIndex(row.index) + 2" [attr.aria-selected]="withSelection() ? isSelected(row.item) : null"
+                         [attr.aria-owns]="rowOwnedCells(row.index)" [attr.data-row-index]="row.index"
+                         [class.is-selected]="isSelected(row.item)"
+                         [class.is-hovered]="hoveredRowIndex() === row.index"
+                         [class.is-last]="row.isLast"
+                         (mouseenter)="hoveredRowIndex.set(row.index)"
+                         (mouseleave)="hoveredRowIndex.set(null)"
+                         (click)="selectRowByClick($event, row.item)">
+                      @for (col of visibleCenterColumns(); track col.field) {
+                        <div class="cell flex items-center truncate shrink-0" role="gridcell" [attr.id]="cellId(row.index, col.field)"
+                               [attr.aria-colindex]="columnIndex(col.field)" [attr.aria-labelledby]="headerId(col.field) + '-label ' + cellId(row.index, col.field) + '-value'"
+                               [attr.data-column-field]="col.field" [class.is-active]="isActiveCell(row.index, col.field)"
+                               (click)="activateCell($event, row.index, col.field)"
+                             [style.width.px]="centerColumnWidth(col.field)">
+                          <ng-container *ngTemplateOutlet="cellContent; context: { row: row.item, col: col, index: row.index }"/>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
               </div>
-              <div class="virtual-spacer relative" [style.height.px]="totalHeight()" [style.width.px]="centerWidth()"></div>
+              <div #virtualSpacer class="virtual-spacer" [style.height.px]="spacerHeight()" [style.width.px]="centerWidth()"></div>
             </ngs-scrollbar-area>
           </div>
 
@@ -300,9 +296,9 @@
             <div #bodyRight class="grid-body-right pinned-viewport shrink-0 overflow-hidden z-10 pinned right-0"
                  [ngStyle]="rightPinnedWidthStyles()">
               <div #bodyRightCanvas class="pinned-canvas">
-                <div #bodyRightContent class="pinned-content relative" [style.height.px]="totalHeight()">
+                <div class="pinned-content" [style.transform]="pinnedTranslation()">
                   @for (row of visibleRows(); track row.key) {
-                    <div class="grid-row flex absolute left-0 right-0 hover:bg-[var(--ngs-data-view-row-hover-bg)]"
+                    <div class="grid-row hover:bg-[var(--ngs-data-view-row-hover-bg)]"
                          [style.top.px]="row.top"
                          [style.height.px]="rowHeight()"
                          role="presentation" [attr.data-row-index]="row.index"

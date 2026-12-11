@@ -18,6 +18,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@ngstarter-ui/componen
 export class Overview {
   readonly items = [
     {
+      routerLink: 'large-datasets',
+      title: 'Large datasets',
+      description: 'Explore 1,000,000 rows and 16,384 columns with two-dimensional scrolling.'
+    },
+    {
       routerLink: 'basic-dataview',
       title: 'Basic data view',
       description: 'Simple tabular data presentation with essential features.'
