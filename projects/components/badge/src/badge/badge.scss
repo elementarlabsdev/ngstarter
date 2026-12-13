@@ -21,7 +21,7 @@
   justify-content: center;
   align-content: center;
   align-items: center;
-  border-radius: 16px;
+  border-radius: var(--ngs-radius-full);
   font-family: var(--font-sans), serif;
   font-size: var(--ngs-badge-font-size, 10px);
   font-weight: 600 !important;

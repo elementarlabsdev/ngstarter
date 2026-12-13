@@ -28,7 +28,7 @@
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  box-shadow: var(--ngs-brand-colors-color-shadow, rgba(50, 50, 93, 0.15) 0 2px 8px 0 inset);
+  box-shadow: var(--ngs-brand-colors-color-shadow, inset 0 0 0 1px color-mix(in srgb, var(--ngs-color-on-surface) 12%, transparent));
 
   &:hover {
     scale: 1.05;
@@ -39,7 +39,7 @@
   }
 
   &.is-selected {
-    outline: var(--ngs-brand-colors-selected-outline, none);
+    outline: var(--ngs-brand-colors-selected-outline, 2px solid var(--ngs-color-on-surface));
     outline-offset: var(--ngs-brand-colors-selected-outline-offset, 0);
     &:before {
       content: '';

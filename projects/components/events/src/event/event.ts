@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
   selector: 'ngs-event',
@@ -7,7 +7,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   styleUrl: './event.scss',
   host: {
     'class': 'ngs-event',
+    '[attr.data-tone]': 'tone()',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Event {}
+export class Event {
+  readonly tone = input<'info' | 'review' | 'success' | 'warning' | 'danger'>();
+}

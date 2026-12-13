@@ -25,8 +25,8 @@
           role="tab"
           ngsRipple
           [ngsRippleDisabled]="tab.disabled() || disableRipple()"
-          [id]="'ngs-tab-label-' + i"
-          [attr.aria-controls]="'ngs-tab-panel-' + i"
+          [id]="groupId + '-label-' + i"
+          [attr.aria-controls]="groupId + '-panel-' + i"
           [attr.aria-selected]="_selectedIndex === i"
           [attr.aria-disabled]="tab.disabled()"
           [attr.aria-label]="tab.ariaLabel()"
@@ -70,8 +70,8 @@
           [class.ngs-tab-group-leave-left]="_getLeaveAnimation(i) === 'ngs-tab-group-leave-left'"
           [class.ngs-tab-group-leave-right]="_getLeaveAnimation(i) === 'ngs-tab-group-leave-right'"
           role="tabpanel"
-          [id]="'ngs-tab-panel-' + i"
-          [attr.aria-labelledby]="'ngs-tab-label-' + i"
+          [id]="groupId + '-panel-' + i"
+          [attr.aria-labelledby]="groupId + '-label-' + i"
           [animate.enter]="_getEnterAnimation(i)"
           [animate.leave]="_getLeaveAnimation(i)"
         >

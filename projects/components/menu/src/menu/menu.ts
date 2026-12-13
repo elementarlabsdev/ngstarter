@@ -52,9 +52,21 @@ export class Menu implements OnDestroy {
   private readonly _panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly _scrollContent = viewChild<ElementRef<HTMLElement>>('scrollContent');
   private readonly _registeredItems = signal<MenuItem[]>([]);
-  private readonly _navigationItems = computed(() => this._registeredItems()
-    .slice().sort((a, b) => a.element.compareDocumentPosition(b.element) & Node.DOCUMENT_POSITION_PRECEDING ? 1 : -1)
-    .map(item => item._navigationItem));
+  private readonly _navigationItems = computed(() => {
+    // Projected items register before the overlay is attached. Disconnected
+    // siblings have no defined document order until the panel owns them.
+    const panel = this._panel()?.nativeElement;
+    if (!panel) return [];
+    return this._registeredItems()
+      .filter(item => panel.contains(item.element))
+      .sort((a, b) => {
+        const order = a.element.compareDocumentPosition(b.element);
+        if (order & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+        if (order & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+        return 0;
+      })
+      .map(item => item._navigationItem);
+  });
   private readonly _keyManager = createDropdownFocusKeyManager(this._navigationItems, inject(Injector), {
     skip: option => option.disabled || isDropdownItemHidden(option.item.element),
   });

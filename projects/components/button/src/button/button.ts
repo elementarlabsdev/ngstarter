@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { Ripple } from '@ngstarter-ui/components/core';
 
+export type ButtonSize = 'sm' | 'md' | 'lg';
 export type ButtonVariant = 'filled' | 'outlined' | 'text' | 'tonal' | '';
 
 @Component({
@@ -26,10 +27,12 @@ export type ButtonVariant = 'filled' | 'outlined' | 'text' | 'tonal' | '';
     'class': 'ngs-button',
     '[attr.disabled]': '((disabled() || loading()) && !disabledInteractive()) || null',
     '[class.ngs-button-disabled]': 'disabled() || loading()',
+    '[attr.aria-busy]': 'loading() || null',
+    '[attr.data-ngs-size]': 'size()',
     '[class.ngs-button-loading]': 'loading()',
     '[class.ngs-button-primary]': 'ngsButton() === "filled"',
     '[class.ngs-button-outlined]': 'ngsButton() === "outlined"',
-    '[class.ngs-button-text]': '(ngsButton() === "text" || ngsButton() === "") && ngsIconButton() !== undefined',
+    '[class.ngs-button-text]': 'ngsButton() === "text" || ngsButton() === ""',
     '[class.ngs-button-tonal]': 'ngsButton() === "tonal"',
     '[class.ngs-icon-button]': 'ngsIconButton() !== undefined',
     '[class.is-reverse]': 'reverse()',
@@ -45,8 +48,11 @@ export class Button {
   readonly elementRef = inject(ElementRef);
   readonly _ripple = inject(Ripple, { optional: true });
 
+  /** Omit to inherit the surrounding button height, including compact toolbars. */
+  readonly size = input<ButtonSize>();
   readonly ngsButton = input<ButtonVariant>('text');
   readonly ngsIconButton = input(undefined, { transform: booleanAttribute });
+  readonly loadingLabel = input<string>();
   readonly loading = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly disabledInteractive = input(false, { transform: booleanAttribute });

@@ -10,20 +10,20 @@
   --ngs-incidents-list-bg: var(--ngs-overlay-backdrop-bg);
   --ngs-incidents-list-gap: --spacing(5);
   --ngs-incidents-list-padding: --spacing(7) 0;
-  --ngs-incident-bg: white;
-  --ngs-incident-color: var(--ngs-color-neutral-700);
-  --ngs-incident-border-radius: var(--ngs-radius-md);
+  --ngs-incident-bg: var(--ngs-color-surface);
+  --ngs-incident-color: var(--ngs-color-on-surface);
+  --ngs-incident-border-radius: var(--ngs-card-radius);
   --ngs-incident-padding: --spacing(4) --spacing(6);
   --ngs-incident-gap: --spacing(6);
   --ngs-incident-border-start: --spacing(1) solid var(--ngs-color-warning);
-  --ngs-incident-close-color: var(--ngs-color-neutral-500);
+  --ngs-incident-close-color: var(--ngs-color-on-surface-variant);
   --ngs-incident-close-hover-color: var(--ngs-color-neutral-900);
   --ngs-incident-title-font-size: var(--ngs-font-size-sm);
-  --ngs-incident-title-font-weight: 500;
+  --ngs-incident-title-font-weight: 600;
   --ngs-incident-details-font-size: var(--ngs-font-size-sm);
-  --ngs-incident-details-color: var(--ngs-color-neutral-500);
+  --ngs-incident-details-color: var(--ngs-color-on-surface-variant);
   --ngs-incidents-title-font-size: var(--text-base);
-  --ngs-incidents-title-font-weight: 500;
+  --ngs-incidents-title-font-weight: 600;
   --ngs-incidents-description-font-size: var(--ngs-font-size-sm);
   --ngs-incidents-description-opacity: 80%;
 

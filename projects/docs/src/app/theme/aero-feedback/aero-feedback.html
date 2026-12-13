@@ -1,0 +1,122 @@
+<ngs-card class="top">
+  <ngs-card-header><h2 ngs-card-title>Alerts</h2></ngs-card-header>
+  <ngs-card-content class="stack">
+    @for (notice of notices; track notice.text) {
+      <ngs-alert [variant]="notice.tone">
+        <ngs-icon ngsAlertIcon [name]="notice.icon" />{{ notice.text }}
+        <button ngsAlertAction ngsAlertClose ngsIconButton size="sm" aria-label="Dismiss">
+          <ngs-icon name="aero:x" />
+        </button>
+      </ngs-alert>
+    }
+  </ngs-card-content>
+</ngs-card>
+<ngs-card class="top">
+  <ngs-card-header><h2 ngs-card-title>Loading & progress</h2></ngs-card-header>
+  <ngs-card-content>
+    <div class="row mb-[39px] mt-4 flex-wrap justify-between">
+      <div class="grid gap-[31px] ps-px pt-0.5">
+        @for (width of [1, 2]; track width) {
+          <div class="row gap-[21px]!">
+            <ngs-skeleton-circle class="size-[46px]" />
+            <div class="grid gap-3.5 pt-[3px]">
+              <ngs-skeleton class="h-[13px]" [class]="$first ? 'w-[232px]' : 'w-[187px]'" />
+              <ngs-skeleton class="h-2.5" [class]="$first ? 'w-36' : 'w-[122px]'" />
+            </div>
+          </div>
+        }
+      </div>
+      <div class="row gap-[45px]! pe-[29px] pb-3">
+        <ngs-progress-spinner diameter="34" /><ngs-icon
+          name="aero:loader"
+          class="size-[34px] text-primary motion-safe:animate-spin"
+        /><ngs-icon
+          name="aero:loader-pinwheel"
+          class="size-[34px] text-primary motion-safe:animate-spin"
+        />
+      </div>
+    </div>
+    <div class="row text-base justify-between border-t border-border pt-[30px] mb-[23px]">
+      Uploading assets<strong class="text-primary font-bold">64%</strong>
+    </div>
+    <ngs-progress-bar mode="determinate" [value]="64" aria-label="Uploading assets" />
+    <p class="caption mt-[30px]">32 of 50 files</p>
+  </ngs-card-content>
+</ngs-card>
+<ngs-card class="bottom">
+  <ngs-card-header><h2 ngs-card-title>Empty state</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-empty-state>
+      <ngs-empty-state-icon
+        ><ngs-icon name="aero:folder-search"
+      /></ngs-empty-state-icon>
+      <ngs-empty-state-title>{{
+        empty() ? 'No matching files' : '2 files found'
+      }}</ngs-empty-state-title>
+      <ngs-empty-state-content>{{
+        empty() ? 'Try a shorter search or clear your filters.' : 'Brief.pdf · Preview.png'
+      }}</ngs-empty-state-content>
+      <button ngsButton="outlined" (click)="empty.set(!empty())">
+        {{ empty() ? 'Clear filters' : 'Apply filters' }}
+      </button>
+    </ngs-empty-state>
+  </ngs-card-content>
+</ngs-card>
+<div class="bottom stack gap-6!">
+  <ngs-card class="cookie">
+    <ngs-card-header
+      ><h2 ngs-card-title>
+        <ngs-icon name="aero:cookie" class="text-primary" />Cookie settings
+      </h2></ngs-card-header
+    >
+    <ngs-card-content>
+      <p class="caption mb-[23px]">Allow analytics to help improve your experience?</p>
+      <div class="row">
+        @for (option of ['Essential only', 'Allow all']; track option) {
+          <button
+            [ngsButton]="consent() === option ? 'filled' : 'outlined'"
+            size="sm"
+            class="flex-1"
+            [attr.aria-pressed]="consent() === option"
+            (click)="consent.set(option)"
+          >
+            {{ option }}
+          </button>
+        }
+      </div>
+    </ngs-card-content>
+  </ngs-card>
+  <div role="status" class="row rounded-[18px] bg-on-surface text-surface px-7">
+    <ngs-icon name="aero:circle-check" />{{ archived() ? '3 files archived' : '3 files restored' }}
+    <button class="ms-auto" ngsButton (click)="archived.set(!archived())">
+      {{ archived() ? 'Undo' : 'Redo' }}
+    </button>
+  </div>
+  <ngs-announcement variant="informative"
+    ><div class="row">
+      <ngs-icon name="aero:megaphone" />A new dashboard is available<ngs-icon
+        name="aero:arrow-right"
+      /></div
+  ></ngs-announcement>
+</div>
+<ngs-card class="bottom">
+  <ngs-card-header
+    ><h2 ngs-card-title>
+      Notifications <ngs-chip tone="info" [showDot]="false" class="ms-auto">3</ngs-chip>
+    </h2></ngs-card-header
+  >
+  <ngs-card-content>
+    <ngs-notification-list [notifications]="notifications">
+      <ng-template ngsNotificationDef="activity" let-notification>
+        <ngs-notification [isUnread]="true">
+          <ngs-avatar ngsNotificationAvatar [image]="notification.avatar" />
+          <ngs-notification-message
+            ><strong class="block text-base font-bold">{{ notification.name }}</strong
+            ><span class="caption">{{ notification.message }}</span></ngs-notification-message
+          >
+          <ngs-notification-time>{{ notification.time }}</ngs-notification-time>
+        </ngs-notification>
+      </ng-template>
+    </ngs-notification-list>
+  </ngs-card-content>
+</ngs-card>

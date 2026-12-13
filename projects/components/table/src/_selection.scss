@@ -1,0 +1,54 @@
+@mixin checkbox-column {
+  &:has(> ngs-checkbox:only-child) {
+    width: var(--ngs-selection-column-width, 3.75rem);
+    min-width: var(--ngs-selection-column-width, 3.75rem);
+    padding-inline: var(--ngs-space-4);
+    text-align: center;
+    vertical-align: middle;
+
+    > ngs-checkbox {
+      vertical-align: middle;
+    }
+  }
+}
+
+@mixin row {
+  transition: background-color var(--ngs-motion-fast);
+
+  &:hover {
+    background: var(--ngs-state-hover-bg);
+  }
+
+  &.is-selected,
+  &[aria-selected="true"] {
+    // The fill belongs to the cells so the row cannot mask the rounded ends.
+    background: transparent;
+    color: var(--ngs-state-selected-color);
+  }
+}
+
+@mixin selected-cells {
+  background: var(--ngs-state-selected-bg);
+  border-block-color: transparent;
+
+  &:first-child {
+    border-start-start-radius: var(--ngs-selection-radius, var(--ngs-control-radius));
+    border-end-start-radius: var(--ngs-selection-radius, var(--ngs-control-radius));
+  }
+
+  &:last-child {
+    border-start-end-radius: var(--ngs-selection-radius, var(--ngs-control-radius));
+    border-end-end-radius: var(--ngs-selection-radius, var(--ngs-control-radius));
+  }
+}
+@mixin header-cells {
+  &:first-child {
+    border-start-start-radius: var(--ngs-table-header-radius, 0);
+    border-end-start-radius: var(--ngs-table-header-radius, 0);
+  }
+
+  &:last-child {
+    border-start-end-radius: var(--ngs-table-header-radius, 0);
+    border-end-end-radius: var(--ngs-table-header-radius, 0);
+  }
+}

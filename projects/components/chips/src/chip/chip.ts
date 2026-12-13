@@ -9,6 +9,8 @@ import {
 } from '@angular/core';
 import { AutoFocusDirective } from '@ngstarter-ui/components/core';
 
+export type ChipTone = 'review' | 'info' | 'success' | 'warning' | 'danger' | 'neutral';
+
 @Component({
   selector: 'ngs-chip',
   exportAs: 'ngsChip',
@@ -21,6 +23,8 @@ import { AutoFocusDirective } from '@ngstarter-ui/components/core';
   host: {
     'class': 'ngs-chip',
     '[class.ngs-chip-disabled]': 'disabled()',
+    '[class.ngs-chip-with-dot]': 'tone() && showDot()',
+    '[attr.data-ngs-tone]': 'tone()',
     '[attr.appearance]': 'appearance()',
     '[attr.aria-disabled]': 'disabled()',
   },
@@ -29,6 +33,9 @@ export class Chip {
   readonly _elementRef = inject(ElementRef);
   protected _editing = false;
 
+  /** A compact, labeled status with a leading indicator. */
+  readonly tone = input<ChipTone>();
+  readonly showDot = input(true, { transform: booleanAttribute });
   appearance = input<string>('filled');
   disabled = input(false, { transform: booleanAttribute });
   value = input<any>(undefined);

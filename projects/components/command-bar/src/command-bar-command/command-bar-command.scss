@@ -11,7 +11,7 @@
   gap: var(--ngs-command-bar-command-gap);
   color: var(--ngs-command-bar-command-color);
   user-select: none;
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--ngs-control-radius);
   height: var(--ngs-command-bar-command-height);
 
   &:hover {

@@ -2,16 +2,15 @@
 
 :host {
   --ngs-avatar-font-weight: 500;
-  --ngs-avatar-size: --spacing(10);
   --ngs-avatar-border-radius: calc(infinity * 1px);
   --ngs-avatar-bg: var(--ngs-color-success);
-  --ngs-avatar-color: white;
+  --ngs-avatar-color: var(--ngs-color-on-success);
   --ngs-avatar-inner-border: inset 0 0 2px var(--ngs-color-border);
-  --ngs-avatar-total-font-size: var(--ngs-font-size-xs);
+  --ngs-avatar-total-font-size: clamp(0.75rem, calc(var(--ngs-avatar-size, 2.5rem) / 3), 1.25rem);
   --ngs-avatar-total-font-weight: 500;
-  --ngs-avatar-total-color: white;
-  --ngs-avatar-total-bg: var(--ngs-color-neutral-700);
-  --ngs-avatar-total-hover-bg: var(--ngs-color-neutral-600);
+  --ngs-avatar-total-color: var(--ngs-color-on-primary-container);
+  --ngs-avatar-total-bg: var(--ngs-color-primary-container);
+  --ngs-avatar-total-hover-bg: var(--ngs-state-selected-bg);
 
   background: var(--ngs-avatar-total-bg);
   font-size: var(--ngs-avatar-total-font-size);
@@ -29,14 +28,9 @@
 }
 
 :host:not([class*="w-"]):not([class*="size-"]) {
-  width: var(--ngs-avatar-size);
+  width: var(--ngs-avatar-size, 2.5rem);
 }
 
 :host:not([class*="h-"]):not([class*="size-"]) {
-  height: var(--ngs-avatar-size);
-}
-
-:host-context(html.dark) {
-  --ngs-avatar-group-item-border: 0.125rem solid var(--ngs-color-neutral-950);
-  --ngs-avatar-presence-indicator-outline: var(--ngs-color-neutral-950) solid 2px;
+  height: var(--ngs-avatar-size, 2.5rem);
 }

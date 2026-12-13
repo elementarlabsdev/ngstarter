@@ -1,12 +1,12 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-data-view-header-height: 48px;
-  --ngs-data-view-selection-column-width: 48px;
-  --ngs-data-view-header-bg: var(--ngs-color-surface-container-low, #f8fafc);
-  --ngs-data-view-body-bg: var(--ngs-color-background);
-  --ngs-data-view-row-bg: var(--ngs-color-background);
-  --ngs-data-view-row-hover-bg: var(--ngs-color-surface-container-low, #f8fafc);
+  --ngs-data-view-header-height: var(--ngs-table-header-row-height);
+  --ngs-data-view-selection-column-width: var(--ngs-selection-column-width, 60px);
+  --ngs-data-view-header-bg: var(--ngs-table-header-bg);
+  --ngs-data-view-body-bg: var(--ngs-table-bg);
+  --ngs-data-view-row-bg: var(--ngs-table-row-bg);
+  --ngs-data-view-row-hover-bg: var(--ngs-state-hover-bg);
   --ngs-data-view-hl-header-row-bg: var(--ngs-color-surface-container);
   --ngs-data-view-border-color: var(--ngs-color-border);
   --ngs-data-view-bg: transparent;
@@ -15,7 +15,8 @@
   --ngs-table-background: var(--ngs-data-view-bg);
   --ngs-table-header-cell-background: var(--ngs-data-view-header-bg);
   --ngs-data-view-radius: var(--ngs-radius-xl);
-  --ngs-data-view-root-border: 1px solid var(--ngs-data-view-border-color);
+  --ngs-data-view-root-border: var(--ngs-data-surface-border, 1px solid var(--ngs-data-view-border-color));
+  --ngs-data-view-shadow: var(--ngs-data-surface-shadow, none);
   --ngs-data-view-cell-padding: 0 --spacing(4);
 }
 
@@ -39,6 +40,7 @@
 :host {
   &.embedded {
     --ngs-data-view-radius: 0;
+    --ngs-data-view-shadow: none;
     --ngs-data-view-root-border: none;
   }
 
@@ -81,6 +83,9 @@
   background-color: var(--ngs-data-view-body-bg);
   border: var(--ngs-data-view-root-border);
   border-radius: var(--ngs-data-view-radius);
+  border-start-start-radius: var(--ngs-table-header-radius, var(--ngs-data-view-radius));
+  border-start-end-radius: var(--ngs-table-header-radius, var(--ngs-data-view-radius));
+  box-shadow: var(--ngs-data-view-shadow);
   min-height: inherit;
   flex: 1 1 auto;
 }
@@ -145,7 +150,8 @@ ngs-form-field.view-selector {
     min-width: 40px; // Ensure columns don't collapse to 0 in SSR
 
     &.cell-selection {
-      padding: 0 --spacing(2);
+      padding: 0;
+      border-inline-end: 0;
       width: var(--ngs-data-view-selection-column-width);
       min-width: var(--ngs-data-view-selection-column-width);
     }
@@ -171,15 +177,18 @@ ngs-form-field.view-selector {
   display: flex;
   user-select: text;
   background-color: var(--ngs-data-view-header-bg);
-  color: var(--ngs-color-on-background);
-  font-size: 0.875rem;
+  color: var(--ngs-table-header-cell-color);
+  font-size: var(--ngs-table-header-cell-font-size);
+  font-weight: var(--ngs-table-header-cell-font-weight);
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid var(--ngs-data-view-border-color);
+  border-radius: var(--ngs-table-header-radius, 0);
+  border-bottom: var(--ngs-table-header-divider, 1px solid var(--ngs-data-view-border-color));
 
   .header-cell {
     height: var(--ngs-data-view-header-height);
+    .column-label { padding-block-end: var(--ngs-table-header-label-inset, 0px); }
     position: relative;
 
     .col-resize-handle {
@@ -236,9 +245,11 @@ ngs-form-field.view-selector {
 }
 
 .grid-body {
+  margin-block-start: var(--ngs-data-view-header-gap, 0px);
   display: flex;
   position: relative;
-  font-size: 0.875rem;
+  font-size: var(--ngs-table-cell-font-size);
+  font-variant-numeric: tabular-nums;
   overflow: hidden;
   flex: 1 1 auto;
   min-height: 100px;
@@ -256,23 +267,58 @@ ngs-form-field.view-selector {
     background-color: var(--ngs-data-view-row-bg);
     box-sizing: border-box;
     color: var(--ngs-color-on-background);
-    border-bottom: 1px solid var(--ngs-data-view-border-color);
+    // Reserve the same space in every pane, even when a selection hides the line.
+    border-bottom: 1px solid transparent;
+
+    &:not(.is-selected) + .grid-row:not(.is-selected)::before {
+      content: '';
+    }
+    &::before {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      border-block-start: 1px solid var(--ngs-data-view-border-color);
+      pointer-events: none;
+    }
 
     &.is-last {
       border-bottom: none;
     }
 
     &.is-selected {
-      background-color: color-mix(in srgb, var(--ngs-color-primary) 10%, transparent);
+      background-color: var(--ngs-state-selected-bg);
+      color: var(--ngs-state-selected-color);
+      // Keep the virtual scroll pitch fixed while insetting the selection fill.
+      border-block: var(--ngs-data-view-selection-inset, 0) solid transparent;
+      background-clip: padding-box;
 
       &:hover, &.is-hovered {
-        background-color: color-mix(in srgb, var(--ngs-color-primary) 20%, transparent);
+        background-color: color-mix(in srgb, var(--ngs-color-primary) 7%, var(--ngs-state-selected-bg));
       }
     }
 
     &:hover, &.is-hovered {
       background-color: var(--ngs-data-view-row-hover-bg);
     }
+  }
+
+  // Only the outside edges get an inset. The line meets across pinned panes.
+  > :is(.grid-body-left, .grid-body-center):first-child .grid-row::before {
+    inset-inline-start: var(--ngs-data-view-divider-inset, 0px);
+  }
+  > :is(.grid-body-center, .grid-body-right):last-child .grid-row::before {
+    inset-inline-end: var(--ngs-data-view-divider-inset, 0px);
+  }
+
+  // The virtual row can span three synchronized viewports. Round only its outer ends.
+  > :is(.grid-body-left, .grid-body-center):first-child .grid-row.is-selected {
+    border-start-start-radius: var(--ngs-selection-radius, var(--ngs-control-radius));
+    border-end-start-radius: var(--ngs-selection-radius, var(--ngs-control-radius));
+  }
+
+  > :is(.grid-body-center, .grid-body-right):last-child .grid-row.is-selected {
+    border-start-end-radius: var(--ngs-selection-radius, var(--ngs-control-radius));
+    border-end-end-radius: var(--ngs-selection-radius, var(--ngs-control-radius));
   }
 
   .grid-body-left, .grid-body-right {

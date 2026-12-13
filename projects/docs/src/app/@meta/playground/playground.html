@@ -1,7 +1,7 @@
 <div class="mt-6" [style.min-height.px]="fullscreenMode() ? inlineHeight() : null">
   <div #previewFrame class="playground-frame group/playground relative overflow-hidden rounded-xl border border-border bg-surface-container-lowest shadow-xs"
        [class.playground-expanded]="fullscreenMode() !== null">
-    <div class="playground-preview p-7">
+    <div class="playground-preview not-prose p-7 text-on-surface">
       <ng-content/>
     </div>
 
@@ -73,7 +73,6 @@
               } @else {
                 <ngs-code-highlighter #sourceHighlighter class="h-full" [code]="code || ''"
                                       [language]="language"
-                                      theme="github-light"
                                       disableOverflow/>
               }
             </ngs-scrollbar-area>

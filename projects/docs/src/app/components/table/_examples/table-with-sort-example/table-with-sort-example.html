@@ -1,8 +1,8 @@
-<div class="border border-border rounded-xl overflow-hidden">
+<div class="rounded-3xl bg-surface shadow-sm overflow-hidden">
   <table ngs-table [dataSource]="dataSource" ngsSort (ngsSortChange)="announceSortChange($event)" class="">
     <!-- Position Column -->
     <ng-container ngsColumnDef="position">
-      <th ngs-header-cell *ngsHeaderCellDef ngs-sort-header="position" sortActionDescription="Sort by number" class="text-neutral-500 dark:text-neutral-400">
+      <th ngs-header-cell *ngsHeaderCellDef ngs-sort-header="position" sortActionDescription="Sort by number" class="text-on-surface-variant">
         No.
       </th>
       <td ngs-cell *ngsCellDef="let element"> {{element.position}} </td>
@@ -10,7 +10,7 @@
 
     <!-- Name Column -->
     <ng-container ngsColumnDef="name">
-      <th ngs-header-cell *ngsHeaderCellDef ngs-sort-header="name" sortActionDescription="Sort by name" class="text-neutral-500 dark:text-neutral-400">
+      <th ngs-header-cell *ngsHeaderCellDef ngs-sort-header="name" sortActionDescription="Sort by name" class="text-on-surface-variant">
         Name
       </th>
       <td ngs-cell *ngsCellDef="let element"> {{element.name}} </td>
@@ -18,7 +18,7 @@
 
     <!-- Weight Column -->
     <ng-container ngsColumnDef="weight">
-      <th ngs-header-cell *ngsHeaderCellDef ngs-sort-header="weight" sortActionDescription="Sort by weight" class="text-neutral-500 dark:text-neutral-400">
+      <th ngs-header-cell *ngsHeaderCellDef ngs-sort-header="weight" sortActionDescription="Sort by weight" class="text-on-surface-variant">
         Weight
       </th>
       <td ngs-cell *ngsCellDef="let element"> {{element.weight}} </td>
@@ -26,7 +26,7 @@
 
     <!-- Symbol Column -->
     <ng-container ngsColumnDef="symbol">
-      <th ngs-header-cell *ngsHeaderCellDef ngs-sort-header="symbol" sortActionDescription="Sort by symbol" class="text-neutral-500 dark:text-neutral-400">
+      <th ngs-header-cell *ngsHeaderCellDef ngs-sort-header="symbol" sortActionDescription="Sort by symbol" class="text-on-surface-variant">
         Symbol
       </th>
       <td ngs-cell *ngsCellDef="let element"> {{element.symbol}} </td>

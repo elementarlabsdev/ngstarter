@@ -2,7 +2,7 @@
   --ngs-split-gutter-size: 5px;
   --ngs-split-handle-size: 10px;
   --ngs-split-handle-offset: calc((var(--ngs-split-handle-size) - var(--ngs-split-gutter-size)) * 0.5);
-  --ngs-split-gutter-bg: var(--ngs-color-surface-container-high);
+  --ngs-split-gutter-bg: var(--ngs-color-border);
   --ngs-split-gutter-hover-bg: var(--ngs-color-primary);
 
   display: flex;

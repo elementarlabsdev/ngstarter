@@ -7,6 +7,7 @@ import {
   ElementRef,
   inject,
   input,
+  linkedSignal,
   OnDestroy,
   signal,
   viewChild,
@@ -16,6 +17,7 @@ import videojs from 'video.js';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Icon } from '@ngstarter-ui/components/icon';
 import { Button } from '@ngstarter-ui/components/button';
+import { Menu, MenuItem, MenuTrigger } from '@ngstarter-ui/components/menu';
 import { Slider, SliderThumb } from '@ngstarter-ui/components/slider';
 import { ProgressSpinner } from '@ngstarter-ui/components/spinner';
 import { fromEvent, Subject } from 'rxjs';
@@ -34,6 +36,9 @@ export type VideoPlayerOrientation = 'landscape' | 'portrait' | 'square' | strin
     Button,
     Slider,
     SliderThumb,
+    Menu,
+    MenuItem,
+    MenuTrigger,
     ProgressSpinner
   ],
   templateUrl: './video-player.html',
@@ -61,6 +66,13 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
   autoPlay = input(false, {
     transform: booleanAttribute
   });
+  readonly showControlsOnStart = input(false, { transform: booleanAttribute });
+
+  protected formatTime(seconds: number): string {
+    const time = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+    return String(Math.floor(time / 60)).padStart(2, '0') + ':' + String(time % 60).padStart(2, '0');
+  }
+
   showPlayButton = input(true, {
     transform: booleanAttribute
   });
@@ -84,6 +96,20 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
   });
 
   videoContainer = viewChild.required<ElementRef<HTMLDivElement>>('videoContainer');
+  protected readonly playbackSpeed = signal(1);
+
+  protected setPlaybackSpeed(rate: number): void {
+    if (this.player) {
+      this.player.playbackRate(rate);
+    } else if (this.videoElement) {
+      this.videoElement.defaultPlaybackRate = rate;
+      this.videoElement.playbackRate = rate;
+    } else {
+      return;
+    }
+    this.playbackSpeed.set(rate);
+  }
+
   private videoElement: HTMLVideoElement | null = null;
   loaded = signal(false);
   isLoading = computed(() => !this.loaded() && !this.error());
@@ -91,6 +117,8 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
   isPaused = computed(() => !this.isPlaying());
   hasStarted = signal(false);
   currentTime = signal(0);
+  private readonly seekSlider = viewChild(Slider);
+  protected readonly scrubbing = linkedSignal({ source: this.seekSlider, computation: () => false });
   duration = signal(0);
   volume = signal(1);
   isMuted = signal(false);
@@ -183,24 +211,18 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
   };
 
   private onTimeUpdate = () => {
-    if (this.player) {
-      const time = this.player.currentTime();
-      this.currentTime.set(time);
-      if (time > 0.1 && !this.hasStarted()) {
-        this.hasStarted.set(true);
-      }
-      return;
-    }
-    if (this.videoElement) {
-      const time = this.videoElement.currentTime;
-      this.currentTime.set(time);
-      if (time > 0.1 && !this.hasStarted()) {
-        this.hasStarted.set(true);
-      }
-    }
+    // While scrubbing, the thumb owns the timeline even between pointer moves.
+    if (this.scrubbing() || this.videoElement?.seeking) return;
+    const time = this.player?.currentTime() ?? this.videoElement?.currentTime;
+    if (!Number.isFinite(time)) return;
+    this.currentTime.set(time);
+    if (time > 0.1) this.hasStarted.set(true);
   };
 
   private onLoadedMetadata = () => {
+    if (this.playbackSpeed() !== 1) {
+      this.setPlaybackSpeed(this.playbackSpeed());
+    }
     if (this.player) {
       this.duration.set(this.player.duration());
       return;
@@ -413,15 +435,34 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
     }
   }
 
-  seek(event: any) {
-    if (this.error()) {
-      return;
+  protected captureSeekPointer(event: PointerEvent): void {
+    // Releasing over the video must still send the click to the controls.
+    if (event.isPrimary && event.button === 0) {
+      (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
     }
+  }
 
+  protected setScrubbing(dragging: boolean): void {
+    this.scrubbing.set(dragging);
+    // Playback can advance while the pointer rests at the selected position.
+    if (!dragging && this.videoElement && !this.videoElement.seeking &&
+        Math.abs(this.videoElement.currentTime - this.currentTime()) > 0.05) {
+      this.seek(this.currentTime());
+    }
+  }
+
+  seek(position: number | Event): void {
+    if (this.error()) return;
+    const seconds = typeof position === 'number'
+      ? position
+      : Number((position.target as HTMLInputElement | null)?.value);
+    if (!Number.isFinite(seconds)) return;
+
+    this.currentTime.set(seconds);
     if (this.player) {
-      this.player.currentTime(event.target.value);
+      this.player.currentTime(seconds);
     } else if (this.videoElement) {
-      this.videoElement.currentTime = event.target.value;
+      this.videoElement.currentTime = seconds;
     }
   }
 

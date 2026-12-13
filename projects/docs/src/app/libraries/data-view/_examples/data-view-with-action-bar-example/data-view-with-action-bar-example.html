@@ -1,7 +1,8 @@
 <ngs-data-view [columnDefs]="columnDefs"
                [data]="data"
                hoverRows
-               class="h-[300px]">
+               autoHeight
+               class="h-[306px]">
   <ngs-data-view-action-bar #dataViewActionBar="ngsDataViewActionBar"
                             *ngsDataViewActionBar="let row; width: 160">
     <button ngsButton="outlined" (click)="share(row)">Edit</button>

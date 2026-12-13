@@ -1,16 +1,66 @@
 @reference 'tailwindcss';
 
 :host {
-  border: 1px solid var(--ngs-color-border);
+  --_stroke: var(--ngs-choice-card-outline, var(--ngs-color-border));
+  --_half-stroke: var(--ngs-choice-card-half-stroke, 0px);
+  border: 1px solid var(--ngs-choice-card-frame, var(--_stroke));
+
+  // Keep the label and radio in place as the stroke grows on selection.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: 0 0 0 var(--_half-stroke) var(--_stroke),
+      inset 0 0 0 var(--_half-stroke) var(--_stroke);
+    transition: var(--ngs-radio-card-transition);
+  }
+
+  @media (forced-colors: active) {
+    border-color: ButtonText;
+    &.is-selected { border-color: Highlight; }
+  }
   border-radius: var(--ngs-radio-card-border-radius);
   padding: var(--ngs-radio-card-padding);
+  padding-block: var(--ngs-choice-card-padding-block, var(--ngs-radio-card-padding));
+  min-height: var(--ngs-choice-card-min-height, auto);
+  line-height: var(--ngs-content-line-height, inherit);
   cursor: pointer;
   transition: var(--ngs-radio-card-transition);
-  outline: none;
+  background: var(--ngs-color-surface);
+
+  &:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: 2px;
+  }
+
   display: flex;
   flex-direction: column;
   gap: --spacing(1);
   position: relative;
+  justify-content: center;
+  padding-inline-end: calc(var(--ngs-radio-card-padding) + var(--ngs-radio-size, 20px) + 8px);
+}
+
+:host:has(.leading-icon:not(:empty)) {
+  padding-inline-start: calc(var(--ngs-radio-card-padding) + var(--ngs-choice-card-icon-size, 1.5rem) + var(--ngs-choice-card-icon-gap, 1rem));
+}
+
+.leading-icon {
+  position: absolute;
+  display: flex;
+  inset-inline-start: var(--ngs-radio-card-padding);
+  --ngs-icon-size: var(--ngs-choice-card-icon-size, 1.5rem);
+  --ngs-icon-color: var(--ngs-color-on-surface-variant);
+
+  &:empty {
+    display: none;
+  }
+}
+
+:host(.is-selected) .leading-icon {
+  --ngs-icon-color: var(--ngs-color-primary);
 }
 
 .header {
@@ -19,13 +69,20 @@
 }
 
 :host {
-  &:not(.disabled):hover {
-    border-color: var(--ngs-radio-card-color-border-hover);
+  &:not(.is-disabled):hover {
+    --_stroke: var(--ngs-radio-card-color-border-hover);
   }
 
   &.is-selected {
-    border-color: var(--ngs-radio-card-color-selected-border);
+    --_stroke: var(--ngs-radio-card-color-selected-border);
+    --_half-stroke: calc(var(--ngs-choice-card-stroke, 0px) / 2);
+    @media (max-resolution: 1dppx) {
+      @supports (width: round(up, 0.8px, 1px)) {
+        --_half-stroke: round(up, calc(var(--ngs-choice-card-stroke, 0px) / 2), 1px);
+      }
+    }
     background: var(--ngs-radio-card-color-selected-bg);
+    box-shadow: var(--ngs-choice-card-selected-shadow, none);
   }
 
   &.is-disabled {
@@ -36,7 +93,9 @@
 }
 
 .button {
+  display: flex;
   position: absolute;
-  top: --spacing(1.5);
-  right: --spacing(1);
+  top: 50%;
+  transform: translateY(-50%);
+  inset-inline-end: var(--ngs-radio-card-padding);
 }

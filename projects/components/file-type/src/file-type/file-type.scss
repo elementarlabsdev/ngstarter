@@ -1,7 +1,7 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-file-type-size: --spacing(10);
+  --ngs-file-type-size: var(--ngs-control-height-md);
 
   display: inline-flex;
   flex: none;

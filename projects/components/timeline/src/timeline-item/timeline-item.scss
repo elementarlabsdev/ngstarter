@@ -32,7 +32,7 @@
     left: 50%;
     transform: translateX(-50%);
     bottom: calc(var(--ngs-timeline-indicator-offset) * -1);
-    width: 1px;
+    width: var(--ngs-timeline-line-width, 1px);
   }
 }
 

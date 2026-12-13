@@ -62,6 +62,8 @@ export class ScrollbarArea {
   readonly scrollThumbXRef = viewChild.required<ElementRef<HTMLElement>>('scrollThumbX');
 
   readonly scrollbarWidth = input<string>('8px');
+  /** Reveal auto-hidden thumbs when the pointer enters the viewport, even before scrolling. */
+  readonly showOnHover = input(true, { transform: booleanAttribute });
   readonly autoHide = input(true, { transform: booleanAttribute });
   readonly absolute = input(true, { transform: booleanAttribute });
   /** An element that defines the scroll extent of virtualized content. */
@@ -367,6 +369,7 @@ export class ScrollbarArea {
 
     const hostEnter$ = fromEvent<MouseEvent>(hostElement, 'mouseenter').pipe(
       tap(() => this.zone.run(() => {
+        if (!untracked(this.showOnHover)) return;
         this.isHovering.set(true);
         if (untracked(this.autoHide)) this.showDueToActivity.set(true);
       }))

@@ -265,7 +265,7 @@ button[ngsIconButton].is-disabled {
 }
 
 .page-thumbnail {
-  --ngs-button-border-radius: --spacing(3);
+  --ngs-button-border-radius: var(--ngs-control-radius);
   --ngs-button-content-gap: 0;
   --ngs-button-height: auto;
   --ngs-button-padding: 0;
@@ -280,7 +280,7 @@ button[ngsIconButton].is-disabled {
   justify-content: flex-start;
   gap: 0;
   border: 0;
-  border-radius: --spacing(3);
+  border-radius: var(--ngs-control-radius);
   background: transparent;
   color: var(--ngs-color-on-surface-variant);
   cursor: pointer;
@@ -325,7 +325,7 @@ button[ngsIconButton].is-disabled {
   justify-content: center;
   overflow: hidden;
   border: 1px solid var(--ngs-color-border);
-  border-radius: --spacing(1);
+  border-radius: var(--ngs-radius-xs);
   background: var(--ngs-color-surface);
   box-shadow: var(--ngs-shadow-xs);
 }
@@ -544,7 +544,7 @@ button[ngsIconButton].is-disabled {
   justify-content: flex-start;
   gap: --spacing(1);
   border: 1px solid var(--ngs-color-primary);
-  border-radius: --spacing(1);
+  border-radius: var(--ngs-radius-xs);
   margin: 0;
   appearance: none;
   background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
@@ -634,7 +634,7 @@ button[ngsIconButton].is-disabled {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--ngs-color-border);
-  border-radius: --spacing(1);
+  border-radius: var(--ngs-radius-xs);
   background: var(--ngs-color-surface);
   box-shadow: var(--ngs-shadow-lg);
   opacity: 0.9;
@@ -698,7 +698,7 @@ button[ngsIconButton].is-disabled {
 
 .overlay-slot-comment {
   border-color: var(--ngs-color-border);
-  border-radius: 999px;
+  border-radius: var(--ngs-radius-full);
   background: var(--ngs-color-surface);
   color: var(--ngs-color-on-surface-variant);
   box-shadow: var(--ngs-shadow-sm);

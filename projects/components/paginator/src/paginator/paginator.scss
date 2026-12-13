@@ -2,7 +2,7 @@
 
 :host {
   --ngs-paginator-container-background: transparent;
-  --ngs-paginator-container-text-color: var(--ngs-color-on-surface);
+  --ngs-paginator-container-text-color: var(--ngs-color-on-surface-variant);
   --ngs-paginator-container-text-font: var(--font-sans);
   --ngs-paginator-container-text-line-height: inherit;
   --ngs-paginator-container-text-size: var(--ngs-font-size-sm);
@@ -13,20 +13,23 @@
   --ngs-paginator-range-label-margin: 0 --spacing(5) 0 --spacing(4);
 
   display: block;
+  min-inline-size: 0;
 }
 
-ngs-form-field {
-  --ngs-form-field-container-min-height: auto;
+// Inline size containment would collapse a content-sized paginator in a flex footer.
+:host(:has(> .numbered)) {
+  container-type: inline-size;
+  inline-size: 100%;
 }
 
 .ngs-paginator-container {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding: 0 8px;
+  padding: var(--ngs-space-2);
   flex-wrap: wrap-reverse;
-  min-height: 40px;
-  background: var(--ngs-paginator-container-background-color);
+  min-height: var(--ngs-control-height-md);
+  background: var(--ngs-paginator-container-background-color, var(--ngs-paginator-container-background));
   color: var(--ngs-paginator-container-text-color);
   line-height: var(--ngs-paginator-container-text-line-height);
   font-size: var(--ngs-paginator-container-text-size);
@@ -47,50 +50,95 @@ ngs-form-field {
 :host .ngs-paginator-page-size-select {
   margin: 0 4px;
   width: 78px;
-  // --ngs-form-field-container-min-height: --spacing(10) !important;
-  --ngs-form-field-infix-padding-top: 0 !important;
-  --ngs-form-field-infix-padding-bottom: 0 !important;
-  // --ngs-form-field-infix-min-height: --spacing(10) !important;
-
-  // We need to override the material form field styles to make it more compact
-  ::ng-deep {
-    .ngs-form-field-container {
-      padding: 0 6px 0 12px !important;
-      height: --spacing(10) !important;
-      min-height: --spacing(10) !important;
-      box-sizing: border-box !important;
-    }
-
-    .ngs-form-field-infix {
-      padding: 0 !important;
-      height: --spacing(10) !important;
-      min-height: --spacing(10) !important;
-      box-sizing: border-box !important;
-    }
-
-    .ngs-select {
-      height: --spacing(10) !important;
-      min-height: --spacing(10) !important;
-      min-width: 0 !important;
-      --ngs-select-min-width: 0 !important;
-    }
-
-    .ngs-select-arrow-wrapper {
-      padding-inline-end: 2px;
-    }
-  }
+  --ngs-field-height: var(--ngs-control-height-sm);
+  --ngs-form-field-infix-padding-top: 0;
+  --ngs-form-field-infix-padding-bottom: 0;
+  --ngs-form-field-padding-x: var(--ngs-space-2);
 }
 
 .ngs-paginator-range-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .ngs-paginator-range-label {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   margin: var(--ngs-paginator-range-label-margin);
 }
 
 .ngs-paginator-navigation {
+  gap: var(--ngs-space-1);
   display: flex;
   align-items: center;
+}
+
+.ngs-paginator-page {
+  --ngs-button-padding-x: 0;
+  min-width: var(--ngs-control-height-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.numbered {
+  row-gap: var(--ngs-space-2);
+  justify-content: flex-start;
+  padding-inline-start: 0;
+  font-weight: 600;
+
+  .visually-hidden {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .ngs-paginator-range-actions { display: contents; }
+  .ngs-paginator-range-label {
+    order: -1;
+    margin: 0;
+    min-width: 7.625rem;
+    padding-block-end: 2px;
+  }
+  .ngs-paginator-page-size { margin-inline-end: auto; }
+  .ngs-paginator-page-size-select {
+    width: 109px;
+    color: var(--ngs-color-on-surface);
+    --ngs-form-field-padding-x: 1.125rem;
+    --ngs-field-font-size: 0.875rem;
+    --ngs-field-value-weight: 700;
+    --ngs-form-field-color: var(--ngs-color-on-surface);
+    --ngs-form-field-bg: var(--ngs-color-surface);
+    --ngs-form-field-border-radius: var(--ngs-radius-sm);
+    --ngs-form-field-no-label-padding-y: var(--ngs-space-1);
+    --ngs-form-field-container-min-height: var(--ngs-control-height-sm);
+    border-radius: var(--ngs-radius-sm);
+    outline: 1px solid var(--ngs-color-outline-variant);
+  }
+  .ngs-paginator-navigation {
+    margin-inline-start: auto;
+    flex-wrap: wrap;
+    gap: var(--ngs-space-2-5, 0.625rem);
+  }
+  .page-gap { color: var(--ngs-color-primary); font-weight: 700; text-align: center; width: var(--ngs-control-height-sm); }
+  .ngs-paginator-page {
+    --ngs-button-text-color: var(--ngs-color-primary);
+    padding-inline: 0;
+    width: var(--ngs-control-height-sm);
+  }
+  button[ngsIconButton] {
+    border: 1px solid var(--ngs-color-outline-variant);
+    border-radius: var(--ngs-radius-sm);
+  }
+}
+
+@container (width < 410px) {
+  .numbered .ngs-paginator-navigation { gap: 2px; }
+  .numbered .ngs-paginator-page,
+  .numbered .page-gap {
+    min-width: 0;
+    width: 1.75rem;
+  }
 }

@@ -116,6 +116,7 @@ import { SnackBar } from '@ngstarter-ui/components/snack-bar';
   styleUrl: './content-builder.component.scss',
   host: {
     'class': 'ngs-content-editor-builder',
+    '[class.is-compact]': 'compact()',
     '[class.is-block-dragging]': '_blockDragging()',
     '[class.is-selection-of-blocks-active]': 'isSelectionOfBlocksActive()',
     '[class.select-none]': 'isSelectionOfBlocksActive()',
@@ -135,6 +136,7 @@ export class ContentBuilderComponent implements OnInit, AfterViewInit, OnDestroy
   private readonly snackBar = inject(SnackBar);
   private readonly destroyRef = inject(DestroyRef);
   readonly config = input<ContentEditorConfig>({});
+  readonly compact = input(false);
   /** One insertion menu shared by root controls, nested collections and custom blocks. */
   readonly conversionMenu = viewChild.required<Menu>('conversionMenu');
   readonly conversionTypes = CONTENT_EDITOR_CONVERTIBLE_BLOCKS;
@@ -673,7 +675,8 @@ export class ContentBuilderComponent implements OnInit, AfterViewInit, OnDestroy
     this.configureDraft();
     const document = this._getDraftContent() ?? this.lastInput;
     const last = document.blocks.at(-1);
-    const blocks = last && (last.type !== 'paragraph' || contentEditorText(last.content).length > 0)
+    // Compact editors already provide an explicit insertion button after the last block.
+    const blocks = !this.compact() && last && (last.type !== 'paragraph' || contentEditorText(last.content).length > 0)
       ? [...document.blocks, { id: uuid(), type: 'paragraph', content: [createNgsHeadlessEditorText()] }]
       : document.blocks;
     this._store.setBlocks({ version: 1, blocks });
@@ -850,7 +853,7 @@ export class ContentBuilderComponent implements OnInit, AfterViewInit, OnDestroy
 
     this._store.addBlock(newBlock, index);
 
-    if (isLastIndex && this._content()[index].type !== 'paragraph') {
+    if (!this.compact() && isLastIndex && this._content()[index].type !== 'paragraph') {
       this.appendBlock('paragraph', false);
     }
 

@@ -1,0 +1,68 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.directory {
+  --ngs-card-title-font-size: 21px;
+  --ngs-card-padding: 28px;
+  --ngs-card-header-gap: 22px;
+  ngs-card-header {
+    padding-block: 25px 27px;
+  }
+  ngs-card-header p {
+    padding-top: 3px;
+    span { margin-inline: 11px; }
+  }
+  margin-bottom: 48px;
+  ngs-card-content {
+    display: block;
+    columns: 5;
+    column-gap: 32px;
+    column-rule: 1px solid var(--ngs-color-border);
+  }
+  a {
+    display: flex;
+    gap: 0;
+    span {
+      flex: 0 0 34px;
+      padding-bottom: 2px;
+    }
+    align-items: center;
+    break-inside: avoid;
+    font-size: 15px;
+    letter-spacing: -0.02px;
+    font-weight: 600;
+    min-height: 28px;
+    &:hover {
+      color: var(--ngs-color-primary);
+    }
+  }
+}
+@container (width <1280px) {
+  .directory ngs-card-content {
+    columns: 4;
+  }
+}
+@container (width <1020px) {
+  .directory ngs-card-content {
+    columns: 3;
+  }
+}
+@container (width <790px) {
+  .directory ngs-card-content {
+    columns: 2;
+  }
+}
+@container (width <540px) {
+  .directory ngs-card-content {
+    columns: 1;
+  }
+}
+@container (width >= 1400px) {
+  .directory ngs-card-content {
+    column-gap: 17px;
+    padding-inline: 21px 35px;
+    a { margin-inline-start: 7px; }
+  }
+}

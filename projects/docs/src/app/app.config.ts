@@ -29,6 +29,7 @@ export const appConfig: ApplicationConfig = {
     { provide: OverlayContainer, useClass: FullscreenOverlayContainer },
     ColorSchemeStore,
     provideBrowserGlobalErrorListeners(),
+    provideAppInitializer(() => import('./docs-icons').then(({ registerDocsIcons }) => registerDocsIcons())),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(
       routes,

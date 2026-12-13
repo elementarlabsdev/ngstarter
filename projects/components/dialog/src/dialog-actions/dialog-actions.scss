@@ -1,16 +1,13 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-dialog-actions-padding: --spacing(4) --spacing(6);
-  --ngs-dialog-actions-gap: --spacing(3);
-
   display: flex;
   flex-wrap: wrap;
-  min-height: var(--ngs-control-height-lg);
+  min-height: var(--ngs-control-height-md);
   align-items: center;
   box-sizing: content-box;
-  gap: var(--ngs-dialog-actions-gap);
-  padding: var(--ngs-dialog-actions-padding);
+  gap: var(--ngs-dialog-actions-gap, --spacing(3));
+  padding: var(--ngs-dialog-actions-padding, --spacing(4) --spacing(6));
   flex: none;
 
   &.ngs-dialog-actions-align-center {

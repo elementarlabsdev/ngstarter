@@ -38,6 +38,7 @@ export class Carousel {
   fade = input(false, {
     transform: booleanAttribute
   });
+  readonly initialIndex = input(0);
   snapToCenter = input<boolean>(true);
   snapDebounceTime = input<number>(50);
   snapDuration = input<number>(300);

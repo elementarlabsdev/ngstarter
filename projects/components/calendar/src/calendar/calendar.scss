@@ -6,7 +6,7 @@
   --ngs-calendar-day-min-height: --spacing(12);
   --ngs-calendar-day-radius: var(--ngs-radius-md);
   --ngs-calendar-day-bg: transparent;
-  --ngs-calendar-day-hover-bg: var(--ngs-color-surface-container);
+  --ngs-calendar-day-hover-bg: var(--ngs-state-hover-bg);
   --ngs-calendar-day-selected-bg: var(--ngs-color-primary);
   --ngs-calendar-day-selected-color: var(--ngs-color-on-primary);
   --ngs-calendar-day-today-outline: 1px solid var(--ngs-color-primary);
@@ -44,7 +44,7 @@
   min-width: 0;
   overflow: hidden;
   color: var(--ngs-color-on-surface);
-  font-size: var(--ngs-font-size-lg);
+  font-size: var(--ngs-font-size-xl);
   font-weight: 600;
   text-align: center;
   text-overflow: ellipsis;
@@ -148,6 +148,7 @@
 }
 
 .ngs-calendar-day-number {
+  padding-block-end: var(--ngs-calendar-number-inset, 0px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -239,5 +240,63 @@
 
   .ngs-calendar-event-title {
     background: color-mix(in srgb, currentColor, transparent 84%);
+  }
+}
+
+:host.ngs-calendar-compact {
+  --ngs-calendar-gap: 0.375rem;
+  --ngs-calendar-day-min-height: 2.25rem;
+  --ngs-calendar-day-radius: 0.75rem;
+  --ngs-calendar-day-muted-color: var(--ngs-color-outline);
+  --ngs-button-height: 2.25rem;
+  --ngs-icon-size: 1.125rem;
+
+  .ngs-calendar-header {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    margin-block-end: 0.75rem;
+    margin-inline-end: -0.4375rem;
+    --ngs-calendar-header-gap: 0.375rem;
+  }
+
+  .ngs-calendar-period {
+    order: -1;
+    padding-block-end: 4px;
+    text-align: start;
+    padding-inline-start: 0.125rem;
+    font-size: var(--ngs-calendar-period-size, 1.125rem);
+    font-weight: var(--ngs-calendar-period-weight, 800);
+  }
+
+  .ngs-calendar-weekday {
+    padding-block-end: 0.375rem;
+    text-transform: none;
+    font-size: var(--ngs-calendar-weekday-size, 0.8125rem);
+    font-weight: var(--ngs-calendar-weekday-weight, 700);
+  }
+
+  .ngs-calendar-weekdays, .ngs-calendar-grid {
+    column-gap: 0;
+  }
+
+  button.ngs-calendar-day {
+    justify-content: center;
+    justify-self: center;
+    max-width: 2.25rem;
+    font-weight: 600;
+    --ngs-button-padding: 0;
+  }
+
+  button.ngs-calendar-day-selected {
+    font-weight: var(--ngs-calendar-selected-weight, 700);
+  }
+
+  .ngs-calendar-event-marker {
+    width: var(--ngs-calendar-compact-marker-size, 0.375rem);
+    height: var(--ngs-calendar-compact-marker-size, 0.375rem);
+  }
+
+  .ngs-calendar-event-markers {
+    position: absolute;
+    bottom: 1px;
   }
 }

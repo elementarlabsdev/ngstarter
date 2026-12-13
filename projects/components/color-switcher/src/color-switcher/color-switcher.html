@@ -1,6 +1,8 @@
 @for (color of colors(); track color) {
   <button class="color"
           type="button"
+          [attr.aria-label]="color"
+          [attr.aria-pressed]="currentColor() === color"
           [style.--color]="color"
           [class.is-selected]="currentColor() === color"
           [disabled]="disabled()"

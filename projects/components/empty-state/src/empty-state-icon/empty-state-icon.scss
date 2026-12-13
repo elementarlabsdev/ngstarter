@@ -4,16 +4,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: --spacing(8);
-  width: --spacing(40);
-  height: --spacing(40);
-  background: var(--ngs-color-surface-container);
+  width: var(--ngs-empty-state-icon-container-size, 10rem);
+  height: var(--ngs-empty-state-icon-container-size, 10rem);
+  background: var(--ngs-empty-state-icon-bg, var(--ngs-color-surface-container));
+  color: var(--ngs-empty-state-icon-color, inherit);
   border-radius: calc(infinity * 1px);
   margin-bottom: --spacing(6);
 }
 
 :host ::ng-deep {
   ngs-icon {
-    --ngs-icon-size: --spacing(20);
+    --ngs-icon-size: var(--ngs-empty-state-icon-size, 5rem);
   }
 }

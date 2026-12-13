@@ -20,6 +20,7 @@ import {
 import { toObservable } from '@angular/core/rxjs-interop';
 import { Tab } from '../tab/tab';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { _IdGenerator } from '@angular/cdk/a11y';
 import { PortalModule } from '@angular/cdk/portal';
 import { Ripple } from '@ngstarter-ui/components/core';
 import { Subscription, fromEvent, debounceTime } from 'rxjs';
@@ -43,6 +44,7 @@ export interface TabChangeEvent {
   }
 })
 export class TabGroup implements AfterViewInit, OnDestroy {
+  protected readonly groupId = inject(_IdGenerator).getId('ngs-tab-group-');
   private _viewContainerRef = inject(ViewContainerRef);
   private _cdr = inject(ChangeDetectorRef);
   private _platformId = inject(PLATFORM_ID);

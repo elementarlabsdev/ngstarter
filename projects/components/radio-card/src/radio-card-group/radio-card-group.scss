@@ -1,16 +1,16 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-radio-card-group-gap: --spacing(5);
-  --ngs-radio-card-border-radius: var(--ngs-radius-xl);
+  --ngs-radio-card-group-gap: var(--ngs-choice-card-gap, --spacing(5));
+  --ngs-radio-card-border-radius: var(--ngs-choice-card-radius, var(--ngs-radius-xl));
   --ngs-radio-card-padding: --spacing(5);
-  --ngs-radio-card-transition: all 0.2s ease-in-out;
+  --ngs-radio-card-transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
   --ngs-radio-card-color-border-hover: var(--ngs-color-primary);
   --ngs-radio-card-color-selected-border: var(--ngs-color-primary);
-  --ngs-radio-card-color-selected-bg: var(--ngs-color-primary-100);
+  --ngs-radio-card-color-selected-bg: var(--ngs-state-selected-bg);
   --ngs-radio-card-content-font-size: var(--ngs-font-size-sm);
-  --ngs-radio-card-content-color: var(--ngs-color-neutral-600);
-  --ngs-radio-card-title-font-size: var(--ngs-font-size-sm);
+  --ngs-radio-card-content-color: var(--ngs-color-on-surface-variant);
+  --ngs-radio-card-title-font-size: var(--ngs-choice-card-title-size, var(--ngs-font-size-md));
   --ngs-radio-card-title-gap: --spacing(1.5);
 
   display: grid;

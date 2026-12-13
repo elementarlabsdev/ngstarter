@@ -14,6 +14,8 @@
             <td
               class="ngs-calendar-cell"
               [class.ngs-calendar-cell-selected]="day.selected"
+              [class.ngs-calendar-cell-marked]="day.marked"
+              [attr.aria-disabled]="day.date == null ? 'true' : null"
               [class.ngs-calendar-cell-today]="day.current"
               [class.ngs-calendar-cell-empty]="!day.date"
               [class.ngs-calendar-cell-in-range]="day.inRange"

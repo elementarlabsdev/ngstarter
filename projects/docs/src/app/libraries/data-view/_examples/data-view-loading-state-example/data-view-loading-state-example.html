@@ -1,7 +1,8 @@
 <ngs-data-view [columnDefs]="columnDefs"
                [data]="data"
                [loading]="true"
-               class="h-[300px]">
+               autoHeight
+               class="h-[306px]">
   <ngs-data-view-action-bar *ngsDataViewActionBar="let row">
     <button ngsButton="outlined">Edit</button>
     <button ngsIconButton>

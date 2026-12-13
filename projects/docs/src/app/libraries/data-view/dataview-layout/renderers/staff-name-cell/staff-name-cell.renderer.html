@@ -1,9 +1,4 @@
-<!--<span class="staff-name-cell">-->
-<!--  <ngs-avatar [key]="element()?.name" appearance="initials" class="staff-name-avatar"/>-->
-<!--  <span class="staff-name-text">{{ element()?.name }}</span>-->
-<!--</span>-->
-
-<ngs-chip>
-  <ngs-avatar [key]="$safeNavigationMigration(element()?.name)" appearance="initials" ngsChipAvatar/>
-  {{ element()?.name }}
-</ngs-chip>
+@if (element(); as member) {
+  <ngs-avatar [key]="member.name" appearance="initials" class="size-9"/>
+  <span class="truncate">{{ member.name }}</span>
+}

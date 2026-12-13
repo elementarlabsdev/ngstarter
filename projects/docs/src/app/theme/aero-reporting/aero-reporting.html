@@ -1,0 +1,122 @@
+<ngs-card class="full board">
+  <ngs-card-header>
+    <div class="row w-full flex-wrap">
+      <h2 ngs-card-title class="me-auto">Launch board</h2>
+      <ngs-segmented [(value)]="view" aria-label="Tasks view">
+        @for (option of ['List', 'Board', 'Calendar']; track option) {
+          <button ngs-segmented-button [value]="option">{{ option }}</button>
+        }
+      </ngs-segmented>
+      <button ngsButton="filled" (click)="add(0)"><ngs-icon name="aero:plus" />Add task</button>
+    </div>
+  </ngs-card-header>
+  <ngs-card-content>
+    @if (editing(); as target) {
+      <form class="row mb-4" (submit)="$event.preventDefault(); save(title.value)">
+        <ngs-form-field subscriptHiddenIfEmpty
+          ><input ngsInput #title aria-label="Title" [value]="target.name" placeholder="Task name"
+        /></ngs-form-field>
+        <button ngsButton="filled">Save</button>
+        <button ngsButton type="button" (click)="editing.set(null)">Cancel</button>
+      </form>
+    }
+    @switch (view()) {
+      @case ('Board') {
+        <ngs-kanban-board
+          [columns]="columns()"
+          (columnItemAdd)="add($event.id)"
+          (itemClick)="edit($event)"
+          (columnEdit)="edit($event)"
+          (columnDelete)="remove($event.index)"
+        >
+          <ng-template ngsKanbanItemDef let-item>
+            <div class="row justify-between">
+              <strong class="text-[17px] font-bold">{{ item.name }}</strong
+              ><ngs-icon name="aero:ellipsis" class="size-[19px] me-0.5" />
+            </div>
+            <div class="row mt-7 pb-[7.5px]">
+              <div class="w-[140px] max-w-[40%]"><ngs-chip [tone]="item.tone" [showDot]="false">{{ item.team }}</ngs-chip></div>
+              <ngs-icon name="aero:message-square" class="size-4" /><span class="caption">{{
+                item.position
+              }}</span>
+              <ngs-avatar-group class="ms-auto">
+                @for (face of item.users; track face) {
+                  <ngs-avatar [image]="face" />
+                }
+              </ngs-avatar-group>
+            </div>
+          </ng-template>
+        </ngs-kanban-board>
+      }
+      @case ('Calendar') {
+        <ngs-calendar compact [startAt]="launch" [events]="events" class="mx-auto max-w-sm" />
+      }
+      @default {
+        <ngs-list>
+          @for (column of columns(); track column.id) {
+            @for (task of column.items; track task) {
+              <ngs-list-item (click)="edit(task)"
+                ><span ngsListItemTitle>{{ column.name }} · {{ task.name }}</span></ngs-list-item
+              >
+            }
+          }
+        </ngs-list>
+      }
+    }
+  </ngs-card-content>
+</ngs-card>
+<ngs-card>
+  <ngs-card-header><h2 ngs-card-title>Activity</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-timeline>
+      @for (item of activity; track item[0]) {
+        <ngs-timeline-item>
+          <ng-template ngsTimelineItemIndicator>
+            <span class="activity-icon"
+              ><ngs-icon
+                class="size-[18px]"
+                [name]="['aero:folder-plus', 'aero:users', 'aero:globe'][$index]"
+            /></span>
+          </ng-template>
+          <ngs-timeline-title>{{ item[0] }}</ngs-timeline-title
+          ><ngs-timeline-description
+            >{{ item[1] }}&#160;&#160;&#160;/&#160;&#160;&#160;Dec {{ 10 + $index }}</ngs-timeline-description
+          ></ngs-timeline-item
+        >
+      }
+    </ngs-timeline>
+  </ngs-card-content>
+</ngs-card>
+<ngs-card class="completion">
+  <ngs-card-header><h2 ngs-card-title>Completion</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-gauge class="mx-auto" value="78" arc="260" strokeWidth="10">
+      <ngs-gauge-value
+        ><strong class="block text-4xl font-extrabold">78%</strong
+        ><span class="caption block mt-3 text-[15px]!">of target</span></ngs-gauge-value
+      >
+    </ngs-gauge>
+    <p class="text-center font-bold text-on-surface-variant">39 of 50 tasks complete</p>
+  </ngs-card-content>
+</ngs-card>
+<ngs-card>
+  <ngs-card-header
+    ><h2 ngs-card-title>
+      Weekly activity <ngs-chip tone="success" class="ms-auto" [showDot]="false"><ngs-icon name="aero:trending-up" />+18%</ngs-chip>
+    </h2></ngs-card-header
+  >
+  <ngs-card-content>
+    <ngs-mchart-bar
+      [emphasizedIndex]="5"
+      [data]="[52, 97, 83, 134, 110, 165, 97]"
+      responsive
+      radius="10"
+      gap="0.382"
+    />
+    <div class="grid grid-cols-7 -ms-1 text-center mt-[18px] caption font-bold!">
+      @for (day of 'MTWTFSS'; track $index) {
+        <span>{{ day }}</span>
+      }
+    </div>
+  </ngs-card-content>
+</ngs-card>

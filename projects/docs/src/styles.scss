@@ -10,27 +10,10 @@ code.code {
   div:has(> table.ngs-table, > table.ngs-native-table) {
     margin-block: 1.5rem;
     overflow-x: auto;
-    border: 1px solid var(--ngs-color-border);
-    border-radius: var(--ngs-radius-lg);
-    background: var(--ngs-table-bg);
-    box-shadow: var(--ngs-shadow-sm);
   }
 
   table.ngs-table,
   table.ngs-native-table {
-    --ngs-table-bg: var(--ngs-color-surface);
-    --ngs-table-background: var(--ngs-table-bg);
-    --ngs-table-header-bg: var(--ngs-color-surface-container-low);
-    --ngs-table-row-bg: var(--ngs-color-surface);
-    --ngs-table-border-color: var(--ngs-color-border);
-    --ngs-table-header-color: var(--ngs-color-on-surface-variant);
-    --ngs-table-cell-padding: 0.875rem 1rem;
-    --ngs-table-row-height: 3.25rem;
-    --ngs-table-header-row-height: 3rem;
-    --ngs-table-cell-font-size: 0.875rem;
-    --ngs-table-header-cell-font-size: 0.75rem;
-    --ngs-table-header-cell-font-weight: 700;
-
     margin-block: 0;
   }
 

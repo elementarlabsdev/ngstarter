@@ -87,6 +87,9 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
     transform: booleanAttribute
   });
   curve = input<MchartLineCurveType>('linear');
+  /** Preserve numeric distances between samples instead of spacing categories evenly. */
+  readonly xScale = input<'point' | 'linear'>('point');
+  readonly yDomain = input<readonly [number, number] | null>(null);
   xAccessor = input((d: any, i: number) => i);
   yAccessor = input((d: any) => d);
   compact = input(false, {
@@ -111,11 +114,13 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
       this._currentTooltipPosition = this.tooltipPosition();
     });
     effect(() => {
-      if (!this._initialized) {
-        return;
-      }
-
-      this._render();
+      // Track data changes even when the first check precedes measurement.
+      this.data();
+      this.xAccessor();
+      this.yAccessor();
+      this.xScale();
+      this.yDomain();
+      if (this._initialized) this._setupData(true);
     });
   }
 
@@ -184,25 +189,19 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
 
     const xAccessor = this.xAccessor();
     const yAccessor = this.yAccessor();
-    const xDomain = this.data().map((d: any, i: number) => xAccessor(d, i)) as any;
-
-    if (!this._xScale) {
-      this._xScale = scalePoint().domain(xDomain);
+    const xDomain = this.data().map(xAccessor);
+    if (this.xScale() === 'linear' && xDomain.length && xDomain.every(Number.isFinite)) {
+      this._xScale = scaleLinear().domain([min(xDomain)!, max(xDomain)!]);
+    } else {
+      this._xScale = scalePoint<number>().domain(xDomain);
     }
-
     this._xScale.range([markerDotSize, this._innerWidth - markerDotSize]);
 
-    const yDomain = [
-      this.compact() ? min(this.data().map(d => yAccessor(d))) : 0,
-      max(this.data().map(d => yAccessor(d)))
-    ];
-
-    if (!this._yScale) {
-      this._yScale = scaleLinear()
-        .domain(yDomain)
-      ;
-    }
-
+    const values = this.data().map(value => yAccessor(value));
+    this._yScale = scaleLinear().domain(this.yDomain() ?? [
+      this.compact() ? min(values) ?? 0 : 0,
+      max(values) ?? 1,
+    ]);
     this._yScale.range([this._innerHeight - markerDotSize, markerDotSize])
 
     if (this.showArea()) {
@@ -226,7 +225,7 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
           this._area.attr('fill', `url(#${this.gradientId})`);
         }
       } else {
-        this._area.attr('d', areaGenerator);
+        this._area.datum(this.data()).attr('d', areaGenerator);
       }
     }
 
@@ -245,7 +244,9 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
         .attr('stroke-width', this.strokeWidth())
       ;
     } else {
-      this._line.attr('d', lineGenerator.curve(this._curveMap[this.curve()]))
+      this._line.datum(this.data())
+        .attr('stroke-width', this.strokeWidth())
+        .attr('d', lineGenerator.curve(this._curveMap[this.curve()]));
     }
 
     if (isUpdate) {
@@ -289,35 +290,41 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
           const oldXPosition = +markerDot.attr('cx');
           const pointerCoords = pointer(e, this._svg.node());
           const [posX, posY] = pointerCoords;
-          let visible = true;
-
-          if (posX < this.markerDotSize() || posY < this.markerDotSize() || posX > this._hostWidth || posY > this._hostHeight) {
-            visible = false;
+          const data = this.data();
+          const visible = posX >= 0 && posY >= 0 && posX <= this._hostWidth && posY <= this._hostHeight
+            && (this._elementRef.nativeElement.contains(target) || target.closest('.ngs-mchart-tooltip-overlay'));
+          if (!visible || !data.length) {
             this._overlayRef?.detach();
+            if (this.tooltip()) this._setTooltipInVisible();
             markerLine.attr('opacity', 0);
             markerDot.attr('opacity', 0);
+            return;
+          }
+          if (this.showMarkers()) {
+            markerLine.attr('opacity', 1);
+            markerDot.attr('opacity', 1);
+          }
+          const getX = this.xAccessor();
+          const first = this._xScale(getX(data[0], 0));
+          let index = 0;
+          if (this._xScale.step) {
+            const nearest = Math.round((posX - first) / this._xScale.step());
+            index = Math.max(0, Math.min(nearest, data.length - 1));
           } else {
-            if (target.closest('.ngs-mchart-line') ||
-              target.classList.contains('ngs-mchart-tooltip-overlay') ||
-              target.closest('.ngs-mchart-tooltip-overlay')
-            ) {
-              if (this.showMarkers()) {
-                markerLine.attr('opacity', 1);
-                markerDot.attr('opacity', 1);
+            let nearest = Math.abs(posX - first);
+            for (let i = 1; i < data.length; i++) {
+              const distance = Math.abs(posX - this._xScale(getX(data[i], i)));
+              if (distance < nearest) {
+                index = i;
+                nearest = distance;
               }
-            } else {
-              visible = false;
-              this._overlayRef?.detach();
             }
           }
-
-          const eachBand = this._xScale.step();
-          const index = Math.round((posX / eachBand));
-          const dataValue = this.data()[index];
-          label = this.labels()[index] ? this.labels()[index] : xAccessor(index, index);
-          value = yAccessor(dataValue);
-          x = this._xScale(xAccessor(index, index));
-          y = this._yScale(yAccessor(dataValue));
+          const position = getX(data[index], index);
+          label = this.labels()[index] ?? position;
+          value = this.yAccessor()(data[index]);
+          x = this._xScale(position);
+          y = this._yScale(value);
           markerLine
             .attr('x1', x)
             .attr('x2', x)
@@ -336,27 +343,12 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
 
             this._setTooltipPositionByEvent(e);
 
-            if (visible) {
-              this._setTooltipVisible();
-
-              if (!this._overlayRef?.hasAttached()) {
-                this._showTooltip({
-                  label,
-                  value
-                });
-              } else {
-                if (oldXPosition !== x) {
-                  this._showTooltip({
-                    label,
-                    value
-                  });
-                } else {
-                  this._overlayRef.updatePositionStrategy(this._getOverlayPositionStrategy());
-                  this._overlayRef.updatePosition();
-                }
-              }
+            this._setTooltipVisible();
+            if (!this._overlayRef?.hasAttached() || oldXPosition !== x) {
+              this._showTooltip({ label, value });
             } else {
-              this._setTooltipInVisible();
+              this._overlayRef.updatePositionStrategy(this._getOverlayPositionStrategy());
+              this._overlayRef.updatePosition();
             }
           }
         })

@@ -20,6 +20,12 @@
   align-items: center;
   width: 100%;
   text-align: inherit;
+  border-radius: var(--ngs-radius-xs);
+
+  &:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: 2px;
+  }
   justify-content: inherit;
   user-select: text;
 }
@@ -28,9 +34,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-left: --spacing(0.5);
+  margin-inline-start: var(--ngs-sort-arrow-gap, var(--ngs-space-2));
+  color: var(--ngs-color-primary);
   opacity: 0;
-  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform var(--ngs-motion-standard) cubic-bezier(0.4, 0, 0.2, 1), opacity var(--ngs-motion-standard) cubic-bezier(0.4, 0, 0.2, 1);
 
   &.ngs-sort-header-arrow-asc {
     opacity: 1;
@@ -54,9 +61,13 @@
 }
 
 .ngs-sort-header-arrow-svg {
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
+  width: var(--ngs-sort-arrow-size, 1rem);
+  height: var(--ngs-sort-arrow-size, 1rem);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 :host.ngs-sort-header-disabled {

@@ -237,7 +237,8 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   });
   private readonly _columnarResult = signal<{ rows: ColumnarRows<T>; result: ColumnarQueryResult } | null>(null);
   datasource = input<DataViewDatasource | null>(null);
-  rowHeight = input(this._config?.rowHeight ?? 50, { transform: (v: any) => parseInt(v, 10) || this._config?.rowHeight || 50 });
+  private readonly defaultRowHeight = this._config?.rowHeight ?? 50;
+  rowHeight = input(this.defaultRowHeight, { transform: (v: any) => parseInt(v, 10) || this.defaultRowHeight });
   headerHeight = input(this._config?.headerHeight ?? 50, { transform: (v: any) => parseInt(v, 10) || this._config?.headerHeight || 50 });
   bufferRows = input(this._config?.bufferRows ?? 10, { transform: (v: any) => parseInt(v, 10) || this._config?.bufferRows || 10 });
   withSelection = input(false, {
@@ -273,7 +274,7 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   getRowId = input<((row: T) => DataViewRowId) | null>(null);
   selectionScope = input<DataViewSelectionScope>('filtered');
   allowSingleRowSelectionByClick = input(this._config?.allowSingleRowSelectionByClick ?? false, { transform: booleanAttribute });
-  selectionWidth = input(this._config?.selectionWidth ?? 52, { transform: (v: any) => parseInt(v, 10) || this._config?.selectionWidth || 52 });
+  selectionWidth = input(this._config?.selectionWidth ?? 60, { transform: (v: any) => parseInt(v, 10) || this._config?.selectionWidth || 60 });
   minColumnWidth = input(this._config?.minColumnWidth ?? 50, { transform: (v: any) => parseInt(v, 10) || this._config?.minColumnWidth || 40 });
 
   private _scrollAnchor: { physical: number; logical: number; scale: number } | null = null;

@@ -37,6 +37,16 @@ describe('Calendar', () => {
     await fixture.whenStable();
   });
 
+  it('fits the actual weeks of the month in compact mode', () => {
+    fixture.componentRef.setInput('firstDayOfWeek', 1);
+    fixture.componentRef.setInput('compact', true);
+    for (const [month, days] of [[1, 28], [11, 35], [4, 42]]) {
+      fixture.componentRef.setInput('startAt', new Date(2021, month, 1));
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelectorAll('[role=gridcell]').length).toBe(days);
+    }
+  });
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });

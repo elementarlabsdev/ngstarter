@@ -53,7 +53,8 @@ import { FormField } from '@ngstarter-ui/components/form-field';
   styleUrl: './filter-builder.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
   host: {
-    'class': 'ngs-filter-builder'
+    'class': 'ngs-filter-builder',
+    '[class.is-rows]': 'appearance() === "rows"'
   },
 })
 export class FilterBuilder implements OnInit, AfterViewInit {
@@ -67,6 +68,7 @@ export class FilterBuilder implements OnInit, AfterViewInit {
     '_resetNumberValue': this._resetNumberValue,
   };
 
+  readonly appearance = input<'grouped' | 'rows'>('grouped');
   value = input<FilterBuilderGroup[]>([]);
   fieldDefs = input<FilterBuilderFieldDef[]>([]);
   categories = input([]);
@@ -129,7 +131,7 @@ export class FilterBuilder implements OnInit, AfterViewInit {
     const value = !targetGroup ? this._value : targetGroup.value;
     value.push(
       {
-        value: [this.fieldDefs()[0].dataField, this._operations[0].id, '']
+        value: [this.fieldDefs()[0].dataField, this.fieldDefs()[0].filterOperations?.[0] ?? this._operations[0].id, '']
       }
     );
   }
@@ -160,7 +162,7 @@ export class FilterBuilder implements OnInit, AfterViewInit {
   selectConditionField(item: FilterBuilderCondition, field: FilterBuilderFieldDef): void {
     let allowedTypes = this._operationAllowedTypesMap.get(field.dataType) as string[];
     item['value'][0] = field.dataField;
-    item['value'][1] = allowedTypes[0];
+    item['value'][1] = field.filterOperations?.find(id => allowedTypes.includes(id)) ?? allowedTypes[0];
     this._resetValue(field, item);
     this.editItem = undefined;
     this._emitChangeEvent();
@@ -206,7 +208,7 @@ export class FilterBuilder implements OnInit, AfterViewInit {
       throw new Error('There are not operations for the datatype: ' + fieldDef.dataType);
     }
 
-    return allowedTypes.includes(operationId);
+    return allowedTypes.includes(operationId) && (!fieldDef.filterOperations?.length || fieldDef.filterOperations.includes(operationId));
   }
 
   modifyValue(item: FilterBuilderCondition): void {

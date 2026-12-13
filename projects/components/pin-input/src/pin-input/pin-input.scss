@@ -1,13 +1,18 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-pin-input-width: var(--ngs-field-height, var(--ngs-field-container-height));
-  --ngs-pin-gap: --spacing(4);
+  --ngs-pin-input-width: var(--ngs-pin-width, var(--ngs-field-container-height));
+  --ngs-pin-gap: var(--ngs-pin-spacing, var(--ngs-control-gap));
+  --ngs-field-font-size: var(--ngs-pin-size, var(--ngs-font-size-lg));
+  --ngs-field-value-weight: var(--ngs-pin-weight, 600);
+  --ngs-field-padding-x: 0px;
+  font-variant-numeric: tabular-nums;
   --ngs-form-field-input-text-align: center;
   --ngs-form-field-width: var(--ngs-pin-input-width);
 
   display: block;
   width: max-content;
+  max-width: 100%;
 }
 
 .inputs {
@@ -16,6 +21,8 @@
   gap: var(--ngs-pin-gap);
 }
 
-.input {
-  flex: none;
+ngs-form-field {
+  --ngs-field-container-height: var(--ngs-pin-height, var(--ngs-pin-input-width));
+  --ngs-field-infix-height: var(--ngs-field-container-height);
+  min-width: 0;
 }

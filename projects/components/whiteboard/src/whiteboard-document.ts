@@ -33,9 +33,11 @@ export function parseWhiteboardDocument(json: string): WhiteboardDocument {
         (e['opacity'] as number) < 0 || (e['opacity'] as number) > 1 ||
         typeof e['stroke'] !== 'string' || typeof e['fill'] !== 'string' ||
         !['solid', 'dashed', 'dotted'].includes(e['lineStyle'] as string) ||
+        (e['cornerRadius'] !== undefined && (!finite('cornerRadius') || (e['cornerRadius'] as number) < 0)) ||
         ['rotation', 'scaleX', 'scaleY'].some(key => e[key] !== undefined && !finite(key)) ||
         ['scaleX', 'scaleY'].some(key => e[key] !== undefined && (e[key] as number) <= 0) ||
         (e['text'] !== undefined && typeof e['text'] !== 'string') ||
+        (e['fontWeight'] !== undefined && (!finite('fontWeight') || (e['fontWeight'] as number) < 1 || (e['fontWeight'] as number) > 1000)) ||
         (e['fontFamily'] !== undefined && typeof e['fontFamily'] !== 'string') ||
         (e['textAlign'] !== undefined && !['left', 'center', 'right'].includes(e['textAlign'] as string))) {
       throw new Error('Invalid whiteboard element.');
@@ -69,6 +71,7 @@ export function parseWhiteboardDocument(json: string): WhiteboardDocument {
       stroke: e['stroke'], fill: e['fill'], strokeWidth: e['strokeWidth'] as number,
       opacity: e['opacity'] as number, lineStyle: e['lineStyle'] as WhiteboardElement['lineStyle'],
       fontSize: e['fontSize'] as number,
+      ...(e['cornerRadius'] === undefined ? {} : { cornerRadius: e['cornerRadius'] as number }),
       rotation: e['rotation'] as number | undefined,
       scaleX: e['scaleX'] as number | undefined, scaleY: e['scaleY'] as number | undefined,
       ...(path ? { points: [...e['points'] as number[]] } : {}),
@@ -77,6 +80,7 @@ export function parseWhiteboardDocument(json: string): WhiteboardDocument {
       ...(endBinding ? { endBinding } : {}),
       ...(e['text'] === undefined ? {} : { text: e['text'] as string }),
       ...(e['pressures'] === undefined ? {} : { pressures: [...e['pressures'] as number[]] }),
+      ...(e['fontWeight'] === undefined ? {} : { fontWeight: e['fontWeight'] as number }),
       ...(e['fontFamily'] === undefined ? {} : { fontFamily: e['fontFamily'] as string }),
       ...(e['textAlign'] === undefined ? {} : { textAlign: e['textAlign'] as WhiteboardElement['textAlign'] }),
     };

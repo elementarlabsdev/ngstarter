@@ -2,17 +2,17 @@
 @reference '../../../styles/_common.scss';
 
 :host {
-  --ngs-breadcrumbs-gap: --spacing(2.5);
+  --ngs-breadcrumbs-gap: --spacing(4);
   --ngs-breadcrumbs-item-font-size: var(--ngs-font-size-sm);
-  --ngs-breadcrumbs-item-color: var(--ngs-color-secondary);
+  --ngs-breadcrumbs-item-color: var(--ngs-color-on-surface-variant);
   --ngs-breadcrumbs-item-hover-color: var(--ngs-color-primary);
-  --ngs-breadcrumbs-active-item-color: var(--ngs-color-primary);
-  --ngs-breadcrumbs-item-font-weight: 400;
-  --ngs-breadcrumbs-separator-color: var(--ngs-color-neutral-400);
+  --ngs-breadcrumbs-active-item-color: var(--ngs-color-on-surface);
+  --ngs-breadcrumbs-item-font-weight: 600;
+  --ngs-breadcrumbs-separator-color: var(--ngs-color-outline);
   --ngs-breadcrumbs-separator-font-size: var(--ngs-font-size-md);
   --ngs-breadcrumbs-separator-position-top: 1px;
-  --ngs-breadcrumbs-title-color: var(--ngs-color-neutral-800);
-  --ngs-breadcrumbs-title-font-size: var(--ngs-font-size-xs);
+  --ngs-breadcrumbs-title-color: var(--ngs-color-on-surface);
+  --ngs-breadcrumbs-title-font-size: var(--ngs-font-size-sm);
 
   display: flex;
   align-items: center;

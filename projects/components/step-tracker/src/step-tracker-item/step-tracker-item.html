@@ -1,6 +1,6 @@
 <div class="indicator-column" aria-hidden="true">
   <div class="indicator">
-    <span class="indicator-number"></span>
+    <span class="indicator-number"><ng-content select="[ngsStepTrackerIcon]" /></span>
     <span class="indicator-check">
       @if (completedIconTemplate()) {
         <ng-container [ngTemplateOutlet]="completedIconTemplate()"/>

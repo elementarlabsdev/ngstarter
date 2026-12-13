@@ -1,8 +1,9 @@
 import {
-  Component, input,
+  Component,
+  input,
   numberAttribute,
-  OnInit,
-  ChangeDetectionStrategy
+  computed,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 
 @Component({
@@ -10,31 +11,29 @@ import {
   exportAs: 'ngsGauge',
   templateUrl: './gauge.html',
   styleUrl: './gauge.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    'class': 'ngs-gauge'
-  }
+    class: 'ngs-gauge',
+  },
 })
-export class Gauge implements OnInit {
+export class Gauge {
   value = input(0, {
-    transform: numberAttribute
+    transform: numberAttribute,
   });
   strokeWidth = input(10, {
-    transform: numberAttribute
+    transform: numberAttribute,
   });
   radius = input(50, {
-    transform: numberAttribute
+    transform: numberAttribute,
   });
 
-  protected strokeDasharray: string;
-  protected initialOffset: number;
-  protected strokeDashoffset: number;
-
-  ngOnInit() {
-    const circumference = 2 * Math.PI * this.radius();
-    const valueInCircumference = (this.value() / 100) * circumference;
-    this.strokeDasharray = `${circumference} ${circumference}`;
-    this.initialOffset = circumference;
-    this.strokeDashoffset = this.initialOffset - valueInCircumference;
-  }
+  /** The visible arc in degrees. A partial arc leaves a centered gap at the bottom. */
+  readonly arc = input(360, { transform: numberAttribute });
+  protected readonly sweep = computed(() => Math.max(0, Math.min(360, this.arc())));
+  protected readonly rotation = computed(() =>
+    this.sweep() === 360 ? -90 : 270 - this.sweep() / 2,
+  );
+  protected readonly filled = computed(
+    () => (this.sweep() * Math.max(0, Math.min(100, this.value()))) / 100,
+  );
 }

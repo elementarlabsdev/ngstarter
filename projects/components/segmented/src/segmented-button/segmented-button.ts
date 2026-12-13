@@ -20,6 +20,8 @@ import { Ripple } from '@ngstarter-ui/components/core';
   changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     'class': 'ngs-segmented-button',
+    '[attr.aria-pressed]': '_isSelected',
+    '[attr.aria-disabled]': 'disabled() || null',
     '[class.icon-only]': 'iconOnly()',
     '[class.is-selected]': '_isSelected',
     '[class.is-disabled]': 'disabled() || null',
@@ -48,6 +50,6 @@ export class SegmentedButton {
   }
 
   protected _handleClick() {
-    this._segmented.api.select(this.value());
+    if (!this.disabled()) this._segmented.api.select(this.value());
   }
 }

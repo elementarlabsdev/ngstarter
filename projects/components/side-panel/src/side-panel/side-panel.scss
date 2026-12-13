@@ -4,10 +4,10 @@
   --ngs-side-panel-button-strip-width: --spacing(14);
   --ngs-side-panel-content-width: 320px;
   --ngs-side-panel-offset-y: 0;
-  --ngs-side-panel-content-bg: none;
-  --ngs-side-panel-transition-timing: 0.2s;
+  --ngs-side-panel-content-bg: var(--ngs-color-surface);
+  --ngs-side-panel-transition-timing: var(--ngs-motion-standard);
   --ngs-side-panel-button-active-bg: var(--ngs-nav-item-active-bg);
-  --ngs-side-panel-button-active-color: var(--ngs-nav-item-active-color);
+  --ngs-side-panel-button-active-color: var(--ngs-nav-item-active-icon-color);
 
   display: block;
   position: relative;

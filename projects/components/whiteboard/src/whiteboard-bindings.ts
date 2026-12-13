@@ -38,8 +38,9 @@ function outlineDistance(block: WhiteboardElement, x: number, y: number): number
   return Math.max(Math.abs(x), Math.abs(y));
 }
 
-function cornerRadius(block: WhiteboardElement): number {
-  return Math.min(block.type === 'note' ? 4 : 8, block.width / 2, block.height / 2);
+export function cornerRadius(block: WhiteboardElement): number {
+  const radius = block.cornerRadius ?? (block.type === 'note' ? 4 : 8);
+  return Math.max(0, Math.min(radius, block.width / 2, block.height / 2));
 }
 
 function outlineAnchor(block: WhiteboardElement, x: number, y: number): WhiteboardBinding {

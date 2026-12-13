@@ -2,21 +2,13 @@
 
 :host {
   --ngs-suggestions-bg: var(--ngs-color-surface-container-lowest);
-  --ngs-suggestion-block-heading-color: var(--ngs-color-on-surface);
-  --ngs-suggestion-block-font-size: var(--ngs-font-size-xs);
+  --ngs-suggestion-block-heading-color: var(--ngs-color-on-surface-variant);
+  --ngs-suggestion-block-font-size: var(--ngs-font-size-sm);
   --ngs-suggestion-block-font-weight: 600;
-  --ngs-suggestion-block-content-padding: --spacing(2) 0;
   --ngs-suggestion-height: --spacing(11);
-  --ngs-suggestion-padding: 0 --spacing(2);
-  --ngs-suggestion-hover-bg: var(--ngs-color-surface-container-low);
-  --ngs-suggestion-border-radius: calc(infinity * 1px);
+  --ngs-suggestion-hover-bg: var(--ngs-state-selected-bg);
 
   display: block;
   overflow-y: auto;
   background: var(--ngs-suggestions-bg);
-}
-
-:host-context(html.dark) {
-  --ngs-suggestions-bg: var(--ngs-color-surface-container-high);
-  --ngs-suggestion-hover-bg: var(--ngs-color-surface-bright);
 }

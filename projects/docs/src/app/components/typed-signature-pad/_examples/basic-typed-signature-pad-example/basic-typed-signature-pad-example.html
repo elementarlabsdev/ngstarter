@@ -8,7 +8,7 @@
 @if (signature(); as typedSignature) {
   <div class="mt-10 flex flex-col gap-3">
     <img class="max-h-24 w-fit" [src]="typedSignature.dataUrl" alt="">
-    <p class="text-sm text-neutral-600">
+    <p class="text-sm text-on-surface-variant">
       {{ typedSignature.value }} - {{ typedSignature.color }}
     </p>
   </div>

@@ -660,6 +660,18 @@ describe('Select', () => {
     expect(component.closed()).toBe(1);
   });
 
+  it('mirrors the local theme into the panel and releases the pane on close', async () => {
+    const fixture = await createHost(SingleSelectHost);
+    fixture.nativeElement.style.setProperty('--ngs-color-surface', '#111d35');
+    openSelect(fixture);
+
+    const pane = getOverlayRoot().querySelector<HTMLElement>('.cdk-overlay-pane')!;
+    expect(pane.style.getPropertyValue('--ngs-color-surface').trim()).toBe('#111d35');
+    getSelect(fixture).close();
+    fixture.detectChanges();
+    expect(pane.style.getPropertyValue('--ngs-color-surface')).toBe('');
+  });
+
   it('does not open while disabled from the disabled input', async () => {
     const fixture = await createHost(DisabledInputHost);
     const component = fixture.componentInstance;

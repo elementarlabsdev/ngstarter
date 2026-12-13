@@ -8,11 +8,17 @@
   color: var(--ngs-suggestion-block-heading-color);
   font-size: var(--ngs-suggestion-block-font-size);
   font-weight: var(--ngs-suggestion-block-font-weight);
-  padding: var(--ngs-suggestion-padding);
+  padding: var(--ngs-suggestion-heading-padding, var(--ngs-suggestion-padding));
 }
 
 .content {
   padding: var(--ngs-suggestion-block-content-padding);
+
+  &:not(.is-inline) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ngs-suggestion-row-gap, 0px);
+  }
 
   &.is-inline {
     display: flex;

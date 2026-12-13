@@ -177,3 +177,31 @@
   transition: none !important;
   animation: none !important;
 }
+:host(.tiles) {
+  --ngs-digit-roller-min-digit-width: 1.68em;
+  --ngs-digit-roller-mask-height: 0.9em;
+  // Clip the moving digits within their tiles without fading the tile backgrounds.
+  .ngs-digit-roller__number { mask-image: none; }
+  .ngs-digit-roller__digit { overflow: hidden; }
+  .ngs-digit-roller__section { gap: var(--ngs-digit-roller-tile-gap, 0.22em); }
+  .ngs-digit-roller__digit, .ngs-digit-roller__literal, .ngs-digit-roller__separator {
+    border-radius: var(--ngs-radius-md);
+    background: var(--ngs-color-surface-container-low);
+  }
+  .ngs-digit-roller__digit.is-highlighted {
+    color: var(--ngs-color-primary);
+    background: var(--ngs-color-primary-container);
+  }
+  .ngs-digit-roller__literal, .ngs-digit-roller__separator {
+    min-width: var(--ngs-digit-roller-min-digit-width);
+    text-align: center;
+  }
+  .ngs-digit-roller__digit-number,
+  .ngs-digit-roller__literal,
+  .ngs-digit-roller__separator {
+    // Balance the font baseline without changing the height of a rolling step.
+    --_tile-offset: min(var(--ngs-digit-roller-tile-optical-offset, 0px), var(--_ngs-digit-roller-half-mask-height));
+    padding-block: calc(var(--_ngs-digit-roller-half-mask-height) - var(--_tile-offset))
+      calc(var(--_ngs-digit-roller-half-mask-height) + var(--_tile-offset));
+  }
+}

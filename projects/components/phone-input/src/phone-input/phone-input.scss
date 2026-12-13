@@ -1,7 +1,7 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-phone-input-color: var(--ngs-color-neutral-600);
+  --ngs-phone-input-color: var(--ngs-color-on-surface-variant);
   --ngs-phone-input-opacity: 0;
 
   @media print {
@@ -83,7 +83,34 @@
   color: var(--ngs-phone-input-color);
   padding-right: 0;
 }
+// Keep one keyboard target for the country code and the trailing chevron.
+// The editable number occupies the middle track above the trigger.
+:host.selector-end {
+  --ngs-phone-input-flag-display: none;
+  --ngs-phone-input-color: var(--ngs-color-on-surface);
+}
 
-:host-context(html.dark) {
-  --ngs-phone-input-color: var(--ngs-color-neutral-500);
+:host.selector-end .phone-input-container {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+:host.selector-end .country-selector {
+  grid-area: 1 / 1 / 2 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding-inline-end: 0;
+
+  ngs-icon {
+    grid-column: -2;
+    margin-inline-start: 0;
+  }
+}
+
+:host.selector-end input {
+  grid-area: 1 / 2;
+  min-width: 0;
+  width: 100%;
+  padding-inline-start: var(--ngs-space-3);
+  z-index: 1;
 }

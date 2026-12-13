@@ -98,6 +98,9 @@ export class Paginator implements OnInit, OnDestroy {
   }
   private _pageSizeOptions: number[] = [];
 
+  /** Show up to three page numbers when the total is known. */
+  readonly showPageNumbers = input(false, { transform: booleanAttribute });
+
   /** Whether to hide the page size selection UI from the user. */
   hidePageSize = input(false, { transform: booleanAttribute });
 
@@ -231,6 +234,24 @@ export class Paginator implements OnInit, OnDestroy {
     }
 
     return Math.ceil(this.length / this.pageSize);
+  }
+
+  protected pageNumbers(): number[] {
+    const count = this.getNumberOfPages();
+    if (count <= 6) return Array.from({ length: count }, (_, i) => i);
+    const last = count - 1;
+    // Negative keys keep the two non-interactive gaps distinct in the template.
+    if (this.pageIndex < 3) return [0, 1, 2, 3, -1, last];
+    if (this.pageIndex > last - 3) return [0, -1, last - 3, last - 2, last - 1, last];
+    return [0, -1, this.pageIndex - 1, this.pageIndex, this.pageIndex + 1, -2, last];
+  }
+
+  protected goToPage(index: number): void {
+    if (this.disabled() || !this.lengthKnown || index === this.pageIndex ||
+        index < 0 || index >= this.getNumberOfPages()) return;
+    const previous = this.pageIndex;
+    this._pageIndex = index;
+    this._emitPageEvent(previous);
   }
 
   protected rangeLabel(): string {

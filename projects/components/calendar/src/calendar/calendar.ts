@@ -55,6 +55,7 @@ interface CalendarCell {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'ngs-calendar',
+    '[class.ngs-calendar-compact]': 'compact()',
   },
 })
 export class Calendar {
@@ -66,6 +67,8 @@ export class Calendar {
   readonly locale = input<string | undefined>(undefined);
   readonly firstDayOfWeek = input(0, { transform: numberAttribute });
   readonly showAdjacentDays = input(true, { transform: booleanAttribute });
+  /** Display only the weeks of the active month, with short weekday labels. */
+  readonly compact = input(false, { transform: booleanAttribute });
   readonly showTodayButton = input(true, { transform: booleanAttribute });
   readonly showEventTitles = input(false, { transform: booleanAttribute });
 
@@ -93,7 +96,8 @@ export class Calendar {
 
     for (let index = 0; index < 7; index++) {
       const date = new Date(2024, 0, 7 + weekStart + index);
-      labels.push(formatter.format(date));
+      const label = formatter.format(date);
+      labels.push(this.compact() ? [...label].slice(0, 2).join('') : label);
     }
 
     return labels;
@@ -113,7 +117,9 @@ export class Calendar {
     const eventMap = this.eventsByDate();
     const cells: CalendarCell[] = [];
 
-    for (let index = 0; index < 42; index++) {
+    const lastDay = this.addDays(this.addMonths(monthStart, 1), -1);
+    const count = this.compact() ? Math.ceil((firstDayOffset + lastDay.getDate()) / 7) * 7 : 42;
+    for (let index = 0; index < count; index++) {
       const date = this.addDays(gridStart, index);
       const inCurrentMonth = this.sameMonth(date, activeMonth);
       const events = eventMap.get(this.dateKey(date)) ?? [];

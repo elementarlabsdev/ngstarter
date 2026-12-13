@@ -91,6 +91,21 @@ describe('NgsHeadlessEditorSurface', () => {
     expect(getNgsHeadlessEditorDocumentText(fixture.componentInstance.editor.document())).toBe('A');
   });
 
+  it('preserves the caret across several keystrokes before the next render', () => {
+    const surface = fixture.nativeElement.querySelector('[ngsHeadlessEditorSurface]') as HTMLElement;
+    surface.focus();
+    document.getSelection()?.collapse(surface.querySelector('p'), 0);
+    for (const key of 'Ready') {
+      surface.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      surface.dispatchEvent(new InputEvent('beforeinput', {
+        bubbles: true, cancelable: true, inputType: 'insertText', data: key
+      }));
+    }
+    fixture.detectChanges();
+    expect(getNgsHeadlessEditorDocumentText(fixture.componentInstance.editor.document())).toBe('Ready');
+    expect(document.getSelection()?.focusOffset).toBe(5);
+  });
+
   it('pastes plain text through the JSON model', () => {
     const surface = fixture.nativeElement.querySelector('[ngsHeadlessEditorSurface]') as HTMLElement;
     const paragraph = surface.querySelector('p') as HTMLElement;

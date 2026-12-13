@@ -18,7 +18,8 @@
                [data]="data"
                withSelection
                [rowSelection]="selectionMode"
-               class="h-[300px]"
+               autoHeight
+               class="h-[306px]"
                (rowSelectionChanged)="rowSelectionChanged($event)"
                (selectionChanged)="selectionChanged($event)"
                (allRowsSelectionChanged)="allRowsSelectionChanged($event)" />

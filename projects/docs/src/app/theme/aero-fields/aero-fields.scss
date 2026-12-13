@@ -1,0 +1,83 @@
+@use '../aero-sheet';
+:host {
+  grid-template-rows: minmax(840px, auto);
+  --ngs-card-header-gap: 24px;
+}
+.fields > ngs-form-field {
+  display: flex;
+  flex-direction: column;
+  min-height: 115px;
+}
+.fields > ngs-form-field:last-child {
+  min-height: 0;
+}
+.fields > ngs-form-field:has(+ button) {
+  min-height: 110px;
+}
+.fields > ngs-form-field:has(+ .strength) {
+  min-height: 88px;
+}
+.strength {
+  display: block;
+  margin-bottom: 11px;
+}
+:host ::ng-deep .preview-pin ngs-form-field:nth-child(4) .ngs-form-field-container {
+  background: var(--ngs-field-focus-bg);
+  box-shadow:
+    inset 0 0 0 var(--ngs-field-focus-inset) var(--ngs-color-primary),
+    0 0 0 calc(var(--ngs-field-focus-width) - var(--ngs-field-focus-inset)) var(--ngs-color-primary),
+    0 0 0 var(--ngs-field-focus-halo) var(--ngs-state-selected-bg);
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 30% auto 30% 50%;
+    width: 2px;
+    background: var(--ngs-color-primary);
+  }
+}
+.fields ngs-form-field:has(textarea) {
+  --ngs-form-field-input-height: 100px;
+  --ngs-field-label-offset: -2px;
+}
+.fields textarea[ngsInput] {
+  height: 100px;
+  resize: none;
+}
+
+@container (width >= 1120px) {
+  .fields {
+    padding-inline: 28px;
+  }
+}
+.fields > ngs-form-field:has(+ .relative) {
+  min-height: 118px;
+}
+.fields > ngs-form-field:has(ngs-phone-input) {
+  min-height: 126px;
+}
+.fields .caption.absolute {
+  bottom: 13px;
+  font-size: 13px;
+}
+.fields [ngsTextSuffix] {
+  font: 700 14px/20px var(--ngs-font-family-base);
+  padding-inline-end: 4px;
+  padding-block-end: 2px;
+}
+:host ::ng-deep .preview-caret .ngs-form-field-container::after {
+  content: '';
+  position: absolute;
+  inset: 14px auto 14px 126px;
+  width: 1.6px;
+  background: var(--ngs-color-primary);
+  pointer-events: none;
+}
+.text-success {
+  color: var(--ngs-color-on-success-container);
+}
+.text-danger {
+  color: var(--ngs-color-on-danger-container);
+}
+.fields ngs-form-field:has([ngsTextPrefix]) {
+  --ngs-form-field-affix-gap: 6px;
+}

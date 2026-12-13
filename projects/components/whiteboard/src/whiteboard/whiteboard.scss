@@ -4,7 +4,7 @@
   --ngs-whiteboard-bg: var(--ngs-color-surface, #ffffff);
   --ngs-whiteboard-grid-color: color-mix(in srgb, var(--ngs-color-primary) 16%, transparent);
   --ngs-whiteboard-panel-bg: var(--ngs-color-surface, #ffffff);
-  --ngs-whiteboard-panel-shadow: 0 2px 5px color-mix(in srgb, var(--ngs-color-on-surface) 4%, transparent), 0 6px 18px color-mix(in srgb, var(--ngs-color-on-surface) 4%, transparent);
+  --ngs-whiteboard-panel-shadow: var(--ngs-card-raised-shadow);
   display: block;
   position: relative;
   isolation: isolate;
@@ -14,7 +14,7 @@
   background: var(--ngs-whiteboard-bg);
   color: var(--ngs-color-on-surface);
   font-family: var(--ngs-font-family-base);
-  border: 1px solid var(--ngs-color-border);
+  border: var(--ngs-whiteboard-border-width, 1px) solid var(--ngs-color-border);
   border-radius: var(--ngs-radius-lg);
 }
 
@@ -69,7 +69,7 @@ ngs-toolbar { --ngs-toolbar-gap: 0; }
 
 ngs-button-toggle-group {
   --ngs-button-toggle-button-height: --spacing(14);
-  --ngs-button-toggle-button-border-radius: --spacing(2.5);
+  --ngs-button-toggle-button-border-radius: var(--ngs-radius-sm);
   --ngs-button-toggle-group-bg: transparent;
   --ngs-button-toggle-group-border-width: 0;
   --ngs-button-toggle-group-padding: 0;
@@ -83,7 +83,6 @@ ngs-card.properties-panel {
   --ngs-card-radius: --spacing(3.5);
   --ngs-card-shadow: var(--ngs-whiteboard-panel-shadow);
   --ngs-card-bg: var(--ngs-whiteboard-panel-bg);
-  --ngs-card-border-color: color-mix(in srgb, var(--ngs-color-border) 70%, transparent);
   max-height: calc(100% - --spacing(64));
 }
 
@@ -181,7 +180,6 @@ button[ngsButton].zoom-value { --ngs-button-padding: 0 --spacing(2); --ngs-butto
 
 .tool-shortcut {
   color: var(--ngs-color-on-surface-variant);
-  color: oklch(from var(--ngs-color-on-surface-variant) l 0 0);
 }
 
 // The cursor path sits right of center inside its SVG viewBox.

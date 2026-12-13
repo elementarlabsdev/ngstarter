@@ -44,7 +44,7 @@ export class Api {
       name: 'theme',
       description: 'The Shiki theme to use.',
       type: 'string',
-      default: 'github-light'
+      default: 'aero-dark'
     },
     {
       name: 'title',

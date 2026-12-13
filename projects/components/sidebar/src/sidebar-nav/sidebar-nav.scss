@@ -5,6 +5,7 @@
   flex-grow: 1;
   overflow-x: hidden;
   overflow-y: auto;
+  overflow-anchor: none;
   display: flex;
   flex-direction: column;
   gap: var(--ngs-sidebar-nav-items-gap);

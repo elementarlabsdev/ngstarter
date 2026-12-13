@@ -36,6 +36,7 @@
       [disabled]="sendDisabled()"
       [loading]="loading()"
       (click)="send($event)">
+      <ng-content select="[ngsCommentSendIcon]" />
       {{ sendLabel() }}
     </button>
   </div>

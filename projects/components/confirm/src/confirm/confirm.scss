@@ -2,5 +2,8 @@
 
 :host {
   display: block;
-  width: 500px;
+  width: min(100%, 536px);
+  color: var(--ngs-color-on-surface-variant);
 }
+[ngs-dialog-title] { color: var(--ngs-color-on-surface); }
+ngs-dialog-actions button { min-width: min(30%, 125px); }

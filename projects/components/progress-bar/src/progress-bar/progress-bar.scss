@@ -1,14 +1,14 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-progress-bar-height: 4px;
-  --ngs-progress-bar-track-color: var(--ngs-color-surface-container-highest);
+  border-radius: var(--ngs-radius-full);
+  --ngs-progress-bar-track-color: var(--ngs-color-surface-container-low);
   --ngs-progress-bar-indicator-color: var(--ngs-color-primary);
   --ngs-progress-bar-animation-multiplier: 1;
 
   display: block;
   position: relative;
-  height: var(--ngs-progress-bar-height);
+  height: var(--ngs-progress-bar-height, 4px);
   overflow: hidden;
   width: 100%;
   transform: translateZ(0);
@@ -20,9 +20,9 @@
 }
 
 :host[mode='buffer'] .ngs-progress-bar-track {
-  background-image: radial-gradient(circle, var(--ngs-progress-bar-track-color) calc(var(--ngs-progress-bar-height) / 2), transparent 0);
+  background-image: radial-gradient(circle, var(--ngs-progress-bar-track-color) calc(var(--ngs-progress-bar-height, 4px) / 2), transparent 0);
   background-repeat: repeat-x;
-  background-size: calc(calc(var(--ngs-progress-bar-height) / 2) * 5) var(--ngs-progress-bar-height);
+  background-size: calc(calc(var(--ngs-progress-bar-height, 4px) / 2) * 5) var(--ngs-progress-bar-height, 4px);
   background-position: left;
   flex: auto;
   transform: rotate(180deg);
@@ -63,6 +63,7 @@
   position: absolute;
   width: 100%;
   height: 100%;
+  border-radius: var(--ngs-radius-full);
   background: var(--ngs-progress-bar-indicator-color);
 }
 
@@ -125,6 +126,6 @@
 
 @keyframes ngs-linear-progress-buffering {
   to {
-    background-position: calc(calc(var(--ngs-progress-bar-height) / 2) * -5) 0;
+    background-position: calc(calc(var(--ngs-progress-bar-height, 4px) / 2) * -5) 0;
   }
 }

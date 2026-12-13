@@ -73,6 +73,7 @@ export class KanbanBoard<T extends KanbanColumn<K>, K extends KanbanItem> implem
   readonly columnEdit = output<T>();
   readonly columnDelete = output<{ column: T, index: number }>();
   readonly itemAdd = output<void>();
+  readonly columnItemAdd = output<T>();
   readonly itemClick = output<K>();
   readonly itemDropped = output<CdkDragDrop<K[]>>();
   readonly itemSorted = output<KanbanItemSortedEvent>();

@@ -59,8 +59,10 @@
 }
 
 .ngs-grid-item-content:not(.plain) {
-  border: 1px solid var(--ngs-color-border);
-  border-radius: var(--ngs-radius-xl);
+  background: var(--ngs-card-bg);
+  border: var(--ngs-data-surface-border);
+  border-radius: var(--ngs-card-radius);
+  box-shadow: var(--ngs-data-surface-shadow);
 }
 
 .skeleton {

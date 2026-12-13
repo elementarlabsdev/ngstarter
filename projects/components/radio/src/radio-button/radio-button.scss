@@ -1,10 +1,10 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-radio-button-size: 20px;
-  --ngs-radio-button-inner-circle-size: 10px;
-  --ngs-radio-button-border-width: 1px;
-  --ngs-radio-button-unchecked-color: var(--ngs-field-border-color);
+  --ngs-radio-button-size: var(--ngs-checkbox-size, 20px);
+  --ngs-radio-button-inner-circle-size: var(--ngs-radio-dot-size, 55%);
+  --ngs-radio-button-border-width: var(--ngs-choice-stroke, 1px);
+  --ngs-radio-button-unchecked-color: var(--ngs-color-outline);
   --ngs-radio-button-checked-color: var(--ngs-color-primary);
   --ngs-radio-button-disabled-color: var(--ngs-color-on-surface-variant);
   --ngs-radio-button-label-color: var(--ngs-color-on-surface);
@@ -43,10 +43,9 @@
 
 .ngs-radio-button-input {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0;
   cursor: inherit;
   z-index: 1;
@@ -63,7 +62,7 @@
   border-style: solid;
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 200ms;
+  transition-duration: var(--ngs-motion-fast);
   border-width: var(--ngs-radio-button-border-width);
   border-color: var(--ngs-radio-button-unchecked-color);
   box-sizing: border-box;
@@ -76,7 +75,7 @@
   border-radius: 9999px;
   transition-property: transform;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 200ms;
+  transition-duration: var(--ngs-motion-fast);
   transform: translate(-50%, -50%) scale(0);
   transform-origin: center;
   width: var(--ngs-radio-button-inner-circle-size);
@@ -84,18 +83,39 @@
   background: var(--ngs-radio-button-checked-color);
 }
 
+:host:not(.ngs-radio-button-checked, .ngs-radio-button-disabled, :hover) .ngs-radio-button-outer-circle {
+  border-width: min(1px, var(--ngs-radio-button-border-width));
+  background: var(--ngs-choice-surface, transparent);
+  box-shadow: 0 0 0 max(0px, calc(var(--ngs-radio-button-border-width) - 1px)) var(--ngs-radio-button-unchecked-color);
+}
+
 :host.ngs-radio-button-checked .ngs-radio-button-outer-circle {
   border-color: var(--ngs-radio-button-checked-color);
+  background: var(--ngs-radio-selected-bg, var(--ngs-color-surface));
 }
 
 :host.ngs-radio-button-checked .ngs-radio-button-inner-circle {
+  background: var(--ngs-radio-dot-color, var(--ngs-radio-button-checked-color));
   transform: translate(-50%, -50%) scale(1);
 }
 
 .ngs-radio-button-label-content {
+  font-size: var(--ngs-choice-label-size, inherit);
+  font-weight: var(--ngs-choice-label-weight, inherit);
+  line-height: var(--ngs-content-line-height, inherit);
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 200ms;
-  padding-left: var(--ngs-radio-button-gap);
+  transition-duration: var(--ngs-motion-fast);
+  &:not(:empty) { padding-inline-start: var(--ngs-radio-button-gap); }
   color: var(--ngs-radio-button-label-color);
+}
+
+.ngs-radio-button-input:focus-visible + .ngs-radio-button-outer-circle {
+  outline: 2px solid var(--ngs-state-focus-ring);
+  outline-offset: 2px;
+}
+
+:host:not(.ngs-radio-button-disabled):hover .ngs-radio-button-outer-circle {
+  border-color: var(--ngs-radio-button-checked-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ngs-radio-button-checked-color) 12%, transparent);
 }

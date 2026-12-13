@@ -1,8 +1,8 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-gauge-value-color: var(--ngs-color-neutral-700);
-  --ngs-gauge-bg: var(--ngs-color-neutral-300);
+  --ngs-gauge-value-color: var(--ngs-color-on-surface);
+  --ngs-gauge-bg: var(--ngs-color-surface-container-highest);
   --ngs-gauge-fill: var(--ngs-color-primary);
   --ngs-gauge-size: --spacing(20);
 
@@ -14,11 +14,11 @@
   flex: none;
   user-select: none;
 
-  &:not([class*="w-"]):not([class*="size-"]) {
+  &:not([class*='w-']):not([class*='size-']) {
     width: var(--ngs-gauge-size);
   }
 
-  &:not([class*="h-"]):not([class*="size-"]) {
+  &:not([class*='h-']):not([class*='size-']) {
     height: var(--ngs-gauge-size);
   }
 }
@@ -28,18 +28,11 @@
 }
 
 .fill {
-  transition: stroke-dasharray 1s ease 0s, stroke 1s ease 0s;
-  animation: ngs-gauge-fill 1s ease forwards;
-  color: var(--ngs-gauge-fill);
-}
-
-@keyframes ngs-gauge-fill {
-  from {
-    stroke-dashoffset: 332;
+  transition:
+    stroke-dasharray 1s ease 0s,
+    stroke 1s ease 0s;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
-}
-
-:host-context(html.dark) {
-  --ngs-gauge-value-color: var(--ngs-color-neutral-300);
-  --ngs-gauge-bg: var(--ngs-color-neutral-600);
+  color: var(--ngs-gauge-fill);
 }

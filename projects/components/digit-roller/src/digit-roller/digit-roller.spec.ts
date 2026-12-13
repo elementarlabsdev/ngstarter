@@ -10,6 +10,7 @@ import { DigitRoller } from './digit-roller';
   template: `
     <ngs-digit-roller
       [value]="value()"
+      [highlightedPlace]="place()"
       [format]="format()"
       [locales]="locales()"
       [prefix]="prefix()"
@@ -19,6 +20,7 @@ import { DigitRoller } from './digit-roller';
   `,
 })
 class DigitRollerHost {
+  place = signal<number | null>(null);
   value = signal(1234);
   format = signal<Intl.NumberFormatOptions>({});
   locales = signal<string | string[] | undefined>('en-US');
@@ -47,6 +49,19 @@ describe('DigitRoller', () => {
     expect(srText(fixture)).toBe('1,234');
     expect(integerDigitValues(fixture)).toEqual(['1', '2', '3', '4']);
     expect(integerSeparatorValues(fixture)).toEqual([',']);
+  });
+
+  it('keeps the highlighted place relative to the units digit across thousands separators', async () => {
+    const fixture = await createFixture({ value: 24980, animated: false });
+    const highlighted = () => rollerHost(fixture).querySelector('.is-highlighted');
+    expect(highlighted()).toBeNull();
+    fixture.componentInstance.place.set(1);
+    fixture.detectChanges();
+    expect(highlighted()?.getAttribute('data-key')).toBe('i1');
+    fixture.componentInstance.value.set(7);
+    fixture.detectChanges();
+    expect(highlighted()).toBeNull();
+    expect(srText(fixture)).toBe('7');
   });
 
   it('renders prefix and suffix as literal parts without changing the formatted plain text', async () => {

@@ -144,7 +144,7 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
     width: 700,
     height: 400
   });
-  defaultFont = input<string>('Inter');
+  defaultFont = input<string>(ImageDesignerService.defaultFontFamily);
   scale = input(1);
   minScale = input(0.1);
   maxScale = input(3);
@@ -871,7 +871,7 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
       text: 'Add a heading',
       fontSize: 40,
       fontWeight: 'bold',
-      fontFamily: 'Inter',
+      fontFamily: this.defaultFont(),
       name: 'Heading',
       align: 'center',
       x,
@@ -888,7 +888,7 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
       text: 'Add a subheading',
       fontSize: 24,
       fontWeight: '600',
-      fontFamily: 'Inter',
+      fontFamily: this.defaultFont(),
       name: 'Subheading',
       align: 'center',
       x,
@@ -904,7 +904,7 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
       type: 'text',
       text: 'Add body text',
       fontSize: 16,
-      fontFamily: 'Inter',
+      fontFamily: this.defaultFont(),
       name: 'Body text',
       align: 'center',
       x,

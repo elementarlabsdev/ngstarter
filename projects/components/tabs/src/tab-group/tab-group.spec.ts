@@ -121,8 +121,20 @@ describe('TabGroup', () => {
     expect(labels[1].getAttribute('tabindex')).toBe('-1');
     expect(panels.length).toBe(1);
     expect(panels[0].getAttribute('role')).toBe('tabpanel');
+    expect(labels[0].getAttribute('aria-controls')).toBe(panels[0].id);
+    expect(panels[0].getAttribute('aria-labelledby')).toBe(labels[0].id);
     expect(panels[0].textContent).toContain('First content');
     expect(host.querySelector('ngs-tab-group')?.classList.contains('ngs-tab-group-inverted')).toBe(false);
+  });
+
+  it('keeps tab and panel IDs unique when groups appear side by side', async () => {
+    const first = await createFixture(BasicTabsHost);
+    const second = TestBed.createComponent(BasicTabsHost);
+    second.detectChanges();
+    await settle(second);
+
+    expect(tabLabels(first)[0].id).not.toBe(tabLabels(second)[0].id);
+    expect(tabPanels(first)[0].id).not.toBe(tabPanels(second)[0].id);
   });
 
   it('selects tabs from header clicks and emits selected index and tab change events', async () => {

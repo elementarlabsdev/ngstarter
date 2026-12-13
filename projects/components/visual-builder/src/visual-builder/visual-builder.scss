@@ -1,0 +1,71 @@
+:host {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-height: var(--ngs-builder-height, 25.625rem);
+  border-radius: var(--ngs-radius-lg);
+  background-color: var(--ngs-color-surface-container-low);
+  background-image: radial-gradient(circle, var(--ngs-color-outline-variant) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  padding: var(--ngs-builder-padding, var(--ngs-space-4));
+}
+:host.is-preview {
+  background-image: none;
+}
+.canvas {
+  width: min(100%, var(--ngs-builder-canvas-width, 29.125rem));
+  padding: var(--ngs-builder-canvas-padding, var(--ngs-space-6));
+  background: var(--ngs-color-surface);
+  border-radius: var(--ngs-builder-canvas-radius, var(--ngs-radius-lg));
+  box-shadow: var(--ngs-card-raised-shadow);
+}
+.placeholder {
+  display: grid;
+  gap: var(--ngs-space-4);
+}
+.placeholder span {
+  height: var(--ngs-field-container-height);
+  background: var(--ngs-field-bg);
+  border-radius: var(--ngs-field-radius);
+}
+.placeholder span:first-child {
+  width: 50%;
+  height: 1.25rem;
+}
+:host:not(.is-preview)
+  .canvas
+  ::ng-deep
+  [ngsBuilderItem]:is(:focus-within, [data-selected='true']) {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    --_stroke: calc(var(--ngs-builder-selection-stroke, 1.5px) / 2);
+    inset: var(--ngs-builder-selection-inset, -7px -12px);
+    box-shadow: 0 0 0 var(--_stroke) var(--ngs-color-primary),
+      inset 0 0 0 var(--_stroke) var(--ngs-color-primary);
+    @media (forced-colors: active) {
+      outline: 2px solid Highlight;
+    }
+    border-radius: 10px;
+    pointer-events: none;
+  }
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: var(--ngs-builder-selection-inset, -7px -12px);
+    margin: -4px;
+    background: linear-gradient(var(--ngs-color-surface) 0 0) 1px 1px,
+      linear-gradient(var(--ngs-color-surface) 0 0) right 1px top 1px,
+      linear-gradient(var(--ngs-color-surface) 0 0) left 1px bottom 1px,
+      linear-gradient(var(--ngs-color-surface) 0 0) right 1px bottom 1px,
+      linear-gradient(var(--ngs-color-primary) 0 0) left top,
+      linear-gradient(var(--ngs-color-primary) 0 0) right top,
+      linear-gradient(var(--ngs-color-primary) 0 0) left bottom,
+      linear-gradient(var(--ngs-color-primary) 0 0) right bottom;
+    background-size: 6px 6px, 6px 6px, 6px 6px, 6px 6px, 8px 8px, 8px 8px, 8px 8px, 8px 8px;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+}

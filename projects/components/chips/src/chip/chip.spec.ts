@@ -7,7 +7,7 @@ import { ChipAvatar } from '../chip-avatar';
 import { ChipControl } from '../chip-control';
 import { ChipRemove } from '../chip-remove';
 import { ChipShape } from '../chip-shape';
-import { Chip } from './chip';
+import { Chip, ChipTone } from './chip';
 
 @Component({
   imports: [Chip, ChipAvatar, ChipControl, ChipRemove, ChipShape],
@@ -15,6 +15,7 @@ import { Chip } from './chip';
     @if (visible()) {
       <ngs-chip
         [appearance]="appearance()"
+        [tone]="tone()"
         [disabled]="disabled()"
         [value]="value()"
         (removed)="removed.set([...removed(), $event.chip])"
@@ -31,6 +32,7 @@ import { Chip } from './chip';
 })
 class ChipHost {
   readonly visible = signal(true);
+  readonly tone = signal<ChipTone | undefined>(undefined);
   readonly appearance = signal('outlined');
   readonly disabled = signal(false);
   readonly value = signal<any>({ id: 1 });
@@ -61,6 +63,15 @@ describe('Chip', () => {
     expect(chip.querySelector('.ngs-chip-label .projected-label')?.textContent?.trim()).toBe('Lemon');
     expect(chip.querySelector('.controls .projected-control')).toBeTruthy();
     expect(chip.querySelector('.controls .projected-remove')).toBeTruthy();
+  });
+
+  it('applies a status tone without replacing projected content', () => {
+    const chip = fixture.nativeElement.querySelector('ngs-chip') as HTMLElement;
+    expect(chip.hasAttribute('data-ngs-tone')).toBe(false);
+    fixture.componentInstance.tone.set('review');
+    fixture.detectChanges();
+    expect(chip.getAttribute('data-ngs-tone')).toBe('review');
+    expect(chip.querySelector('.projected-label')?.textContent).toBe('Lemon');
   });
 
   it('exposes the input value through the component instance', () => {

@@ -2,15 +2,14 @@
 
 :host {
   display: block;
-  padding: 4px 10px;
+  padding: var(--ngs-space-1) var(--ngs-space-2);
   position: relative;
   transition: border-color 0.15s cubic-bezier(0.25, 0.8, 0.25, 1);
   border: var(--ngs-form-field-outlined-outline-width, 1px) solid transparent;
   outline: none;
   border-radius: var(--ngs-field-radius);
   cursor: text;
-  margin-left: -10px;
-  margin-right: -10px;
+  margin-inline: calc(-1 * var(--ngs-space-2));
   word-wrap: break-word;
 
   &:hover {
@@ -24,7 +23,8 @@
 
   &.focused {
     border-color: var(--ngs-color-primary);
-    outline: 1px solid var(--ngs-color-primary);
+    background: var(--ngs-field-focus-bg);
+    outline: var(--ngs-field-focus-halo) solid color-mix(in srgb, var(--ngs-color-primary) 14%, transparent);
   }
 
   &:empty {

@@ -9,6 +9,7 @@ import {
 } from '../../types';
 import { ImageResizer, ImageResizerImageDirective } from '@ngstarter-ui/components/image-resizer';
 import { FormField, Label } from '@ngstarter-ui/components/form-field';
+import { Button } from '@ngstarter-ui/components/button';
 import { Input } from '@ngstarter-ui/components/input';
 import { FormsModule } from '@angular/forms';
 
@@ -20,6 +21,7 @@ import { FormsModule } from '@angular/forms';
     UploadTriggerDirective,
     ImageResizer,
     FormField,
+    Button,
     Input,
     FormsModule,
     ImageResizerImageDirective,
@@ -41,6 +43,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class ImageBlockComponent extends ContentEditorUploadBlockBase<ContentEditorImageContent, ContentEditorImageBlockSettings> implements OnInit {
 
+  protected readonly editingAlt = signal(false);
   protected _src = signal<string>('');
   protected _alt = model<string>('');
   protected _settings = model<ContentEditorImageBlockSettings>({});

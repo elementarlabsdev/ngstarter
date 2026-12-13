@@ -20,6 +20,60 @@ class BoundDocumentHost {
   readonly builder = viewChild.required(ContentBuilderComponent);
 }
 
+describe('Compact content builder', () => {
+  it('uses the root layout for image descriptions inside grid cells', async () => {
+    TestBed.configureTestingModule({ imports: [ContentBuilderComponent] });
+    const fixture = TestBed.createComponent(ContentBuilderComponent);
+    fixture.componentRef.setInput('persistDraft', false);
+    fixture.componentRef.setInput('content', { version: 1, blocks: [
+      { id: 'heading', type: 'heading', content: [createNgsHeadlessEditorText('Notes')] },
+      { id: 'grid', type: 'grid', content: { cells: [
+        { id: 'cell', blocks: [{
+          id: 'image', type: 'image', attrs: { settings: {} },
+          content: { src: 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=', alt: 'Room' },
+        }] },
+      ] } },
+    ] });
+    fixture.autoDetectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const image = 'ngs-content-editor-grid-block ngs-image-block';
+    const field = () => root.querySelector<HTMLInputElement>(image + ' ngs-form-field input');
+    await expect.poll(() => field()?.value).toBe('Room');
+    expect(root.querySelector('ngs-heading-block')?.textContent).toContain('Notes');
+
+    fixture.componentRef.setInput('compact', true);
+    await fixture.whenStable();
+    expect(field()).toBeNull();
+    const toggle = () => root.querySelector<HTMLButtonElement>(image + ' button[aria-expanded="false"]');
+    await expect.poll(() => toggle()?.textContent?.trim()).toBe('Alt text');
+    toggle()!.click();
+    await expect.poll(() => field()?.value).toBe('Room');
+  });
+
+
+  it('keeps authored paragraphs and provides one insertion action after the last block', async () => {
+    TestBed.configureTestingModule({ imports: [ContentBuilderComponent] });
+    const fixture = TestBed.createComponent(ContentBuilderComponent);
+    fixture.componentRef.setInput('compact', true);
+    fixture.componentRef.setInput('persistDraft', false);
+    fixture.componentRef.setInput('content', {
+      version: 1,
+      blocks: [
+        { id: 'blank', type: 'paragraph', content: [createNgsHeadlessEditorText()] },
+        { id: 'heading', type: 'heading', content: [createNgsHeadlessEditorText('Notes')] },
+      ],
+    });
+    fixture.autoDetectChanges();
+    await fixture.whenStable();
+    const builder = fixture.componentInstance;
+    expect(builder.getData().blocks.map(block => block.id)).toEqual(['blank', 'heading']);
+    builder.insertBlock('heading', 2, { level: 2 }, false, [createNgsHeadlessEditorText('Review')]);
+    await fixture.whenStable();
+    expect(builder.getData().blocks.map(block => block.type)).toEqual(['paragraph', 'heading', 'heading']);
+    expect(fixture.nativeElement.querySelectorAll('.insert-block')).toHaveLength(1);
+  });
+});
+
 describe('Content builder with a headless document', () => {
   let fixture: ComponentFixture<ContentBuilderComponent>;
   beforeEach(async () => {

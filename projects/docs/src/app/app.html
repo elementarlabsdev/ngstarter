@@ -11,30 +11,24 @@
   </ngs-layout-topbar>
   <ngs-layout-content>
     <ngs-sidenav-container autosize autoFocus hasBackdrop="false">
-      @if (!standaloneWhiteboard()) {
-      <ngs-sidenav #sidenav
-                   [(opened)]="opened"
+      @if (!standaloneDemo()) {
+      <ngs-sidenav #sidenav [(opened)]="opened"
+                   adaptiveBreakpoint="(max-width: 1190px)"
                    [mode]="sidebarExpanded() ? 'side' : 'over'"
-                   [collapsed]="!sidebarExpanded()"
-                   (openedChange)="onSidebarOpenedChange($event)"
-                   class="border-e border-border bg-surface-container-low">
+                   [collapsed]="!sidebarExpanded() && !sidenav.isMobile()"
+                   class="docs-sidebar">
         <ngs-sidebar>
-          <ngs-sidebar-header block class="h-18 border-b border-border">
-            <div class="h-full flex items-center justify-center" *ngsSidenavCollapsed>
-              <a routerLink="/" ngs-logo>
-                <ngs-logo-shape/>
-              </a>
-            </div>
-            <div class="ps-5 pe-4 h-full flex items-center justify-between" *ngsSidenavExpanded>
-              <a routerLink="/" ngs-logo>
-                <span class="brand-wordmark w-[150px] mb-0.5" role="img" aria-label="NGSTARTER UI"></span>
-                <ngs-logo-description>Angular UI Kit <sup class="text-2xs text-red-500 font-bold">Alpha</sup>
-                </ngs-logo-description>
-              </a>
-              @if (!sidenav.isMobile()) {
-                <ngs-slide-toggle [(ngModel)]="sidebarExpanded" id="collapse-sidebar"/>
-              }
-            </div>
+          <ngs-sidebar-header>
+            <a routerLink="/" ngs-logo aria-label="NgStarter UI">
+              <span class="wordmark">
+                <span class="brand" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span *ngsSidenavExpanded>NgStarter <b>UI</b></span>
+              </span>
+            </a>
+            <button ngsIconButton size="sm" id="collapse-sidebar" (click)="toggleSidebar()"
+                    [attr.aria-label]="sidenav.isMobile() ? 'Close menu' : sidebarExpanded() ? 'Collapse sidebar' : 'Expand sidebar'">
+              <ngs-icon [name]="sidenav.isMobile() ? 'aero:x' : sidebarExpanded() ? 'aero:panel-left-close' : 'aero:panel-left-open'" />
+            </button>
           </ngs-sidebar-header>
           <ngs-sidebar-body>
             <ngs-scrollbar-area>
@@ -42,13 +36,9 @@
                                [dataSource]="navItems"
                                autoScrollToActiveItem>
                 <ng-container *ngsSidebarNavItemDef="'link'; let navItem">
-                  <a ngs-sidebar-nav-item [routerLink]="navItem.link" [key]="navItem.key">
+                  <a ngs-sidebar-nav-item [routerLink]="navItem.link" [key]="navItem.key" [attr.aria-label]="navItem.name">
                     @if (navItem.icon) {
-                      <ngs-icon [name]="navItem.icon" ngsSidebarNavItemIcon/>
-                    }
-
-                    @if (navItem.badge) {
-                      <ng-container ngsSidebarNavItemBadge>{{ navItem.badge }}</ng-container>
+                      <ngs-icon [name]="navItem.icon" ngsSidebarNavItemIcon />
                     }
                     {{ navItem.name }}
                   </a>
@@ -60,15 +50,12 @@
 
                 <ng-container *ngsSidebarNavItemDef="'group'; let navItem">
                   <ngs-sidebar-nav-group>
-                    <ngs-sidebar-nav-group-toggle>
+                    <ngs-sidebar-nav-group-toggle [attr.aria-label]="navItem.name">
                       @if (navItem.icon) {
-                        <ngs-icon [name]="navItem.icon" ngsSidebarNavItemIcon/>
-                      }
-                      @if (navItem.badge) {
-                        <ng-container ngsSidebarNavItemBadge>{{ navItem.badge }}</ng-container>
+                        <ngs-icon [name]="navItem.icon" ngsSidebarNavItemIcon />
                       }
                       {{ navItem.name }}
-                      <ngs-icon name="fluent:chevron-down-24-regular" class="size-4" ngsSidebarNavGroupToggleIcon/>
+                      <ngs-icon name="aero:chevron-right" class="size-4" ngsSidebarNavGroupToggleIcon/>
                     </ngs-sidebar-nav-group-toggle>
                     <ngs-sidebar-nav-group-menu [dataSource]="navItem.children">
                       <ng-container *ngsSidebarNavItemDef="let child">
@@ -83,6 +70,10 @@
                   <ngs-sidebar-nav-item>{{ navItem.name }}</ngs-sidebar-nav-item>
                 </ng-container>
               </ngs-sidebar-nav>
+              <div class="project-links" *ngsSidenavExpanded>
+                <a href="https://ngstarter.com">Home</a>
+                <a href="https://www.npmjs.com/package/@ngstarter-ui/components" target="_blank" rel="noopener noreferrer">npm</a>
+              </div>
             </ngs-scrollbar-area>
           </ngs-sidebar-body>
         </ngs-sidebar>
@@ -90,52 +81,37 @@
       }
       <ngs-sidenav-content>
         <ngs-layout>
-          @if (!standaloneWhiteboard()) {
-          <ngs-layout-header class="h-18 border-b border-border bg-background">
-            <ngs-toolbar class="h-full gap-3 ps-4 pe-4 md:pe-6">
-              <button ngsIconButton (click)="docsSidenav()?.toggle()">
-                <ngs-icon name="fluent:navigation-24-regular"/>
+          @if (!standaloneDemo()) {
+          <ngs-layout-header class="docs-header">
+            <ngs-toolbar>
+              <button ngsIconButton aria-label="Toggle navigation" class="menu-toggle" (click)="toggleSidebar()">
+                <ngs-icon name="aero:menu" />
               </button>
+              <a routerLink="/" class="wordmark mobile">
+                <span class="brand" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>NgStarter <b>UI</b></span>
+              </a>
+              <div class="path">
+                <a routerLink="/">Documentation</a>
+                @if (activeTitle !== 'Documentation') {
+                  <ngs-icon name="aero:chevron-right" class="size-4" />
+                  <span>{{ activeTitle }}</span>
+                }
+              </div>
+              <ngs-toolbar-spacer/>
               <ngs-toolbar-nav>
-                <a ngs-toolbar-nav-link href="https://ngstarter.com">Home</a>
                 <a ngs-toolbar-nav-link href="https://ngstarter.com/templates" target="_blank" rel="noopener noreferrer">Templates</a>
                 <a ngs-toolbar-nav-link href="https://ngstarter.com/license" target="_blank" rel="noopener noreferrer">License</a>
+                <a ngs-toolbar-nav-link href="https://github.com/elementarlabsdev/ngstarter" target="_blank" rel="noopener noreferrer">
+                  GitHub <ngs-icon class="ms-2 size-4" name="aero:arrow-up-right" />
+                </a>
               </ngs-toolbar-nav>
-              <ngs-toolbar-spacer/>
-              <ngs-toolbar-item class="flex items-center gap-3">
-                <a ngs-toolbar-nav-link class="p-0!"
-                   href="https://github.com/elementarlabsdev/ngstarter"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  <img src="https://img.shields.io/badge/github-repo-blue?logo=github"
-                       alt="GitHub repository" class="h-5 max-w-none">
-                </a>
-                <img src="https://img.shields.io/github/stars/elementarlabsdev/ngstarter?style=social"
-                     alt="GitHub stars" class="h-5 max-w-none">
-                <img src="https://img.shields.io/github/forks/elementarlabsdev/ngstarter?style=social"
-                     alt="GitHub forks" class="h-5 max-w-none">
-                <a ngs-toolbar-nav-link class="p-0!"
-                   href="https://www.npmjs.com/package/@ngstarter-ui/components"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  <img src="https://img.shields.io/npm/v/@ngstarter-ui/components"
-                       alt="NgStarter UI npm version" class="h-5 max-w-none">
-                </a>
-                <a ngs-toolbar-nav-link class="p-0!"
-                   href="https://www.npmjs.com/package/@ngstarter-ui/components"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  <img src="https://img.shields.io/npm/dm/@ngstarter-ui/components"
-                       alt="NgStarter UI npm downloads per month" class="h-5 max-w-none">
-                </a>
-              </ngs-toolbar-item>
-              <ngs-toolbar-item class="flex items-center gap-2">
+              <ngs-toolbar-item>
                 <ngs-color-scheme-switcher ngsTooltip="Color Theme"
                                            ngsSoundEffect
                                            (colorSchemeChanged)="onColorSchemeChanged($event)">
-                  <ngs-icon name="fluent:weather-sunny-24-regular" *ngsColorSchemeLight/>
-                  <ngs-icon name="fluent:weather-moon-24-regular" *ngsColorSchemeDark/>
-                  <ngs-icon name="fluent:desktop-24-regular" *ngsColorSchemeAuto/>
+                  <ngs-icon name="aero:sun" *ngsColorSchemeLight/>
+                  <ngs-icon name="aero:moon" *ngsColorSchemeDark/>
                 </ngs-color-scheme-switcher>
               </ngs-toolbar-item>
             </ngs-toolbar>

@@ -30,6 +30,12 @@ import {
 export class Api {
   properties = [
     {
+      name: 'size',
+      description: 'Control height and icon scale. Omit to inherit the surrounding size.',
+      type: "'sm' | 'md' | 'lg'",
+      default: 'undefined'
+    },
+    {
       name: 'ngsButton',
       description: 'The variant of the button',
       type: 'ButtonVariant',

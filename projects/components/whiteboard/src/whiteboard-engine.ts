@@ -2,7 +2,7 @@ import Konva from 'konva';
 import { v7 as uuid } from 'uuid';
 import {
   bindingKey, connectorBendPoint, connectorEndPoint, connectorEnds, connectorPath, findBinding,
-  isConnector, isConnectorObscured, resolveBindings, resolveConnector, setConnectorBend, setConnectorEnds,
+  cornerRadius, isConnector, isConnectorObscured, resolveBindings, resolveConnector, setConnectorBend, setConnectorEnds,
 } from './whiteboard-bindings';
 import type { ConnectorEnd } from './whiteboard-bindings';
 import { WhiteboardHistory, zoomWhiteboardAt } from './whiteboard-document';
@@ -363,6 +363,7 @@ export class WhiteboardEngine {
     return new Konva.Text({
       x: noteTextPadding, y: noteTextPadding, width: Math.max(1, note.width - 2 * noteTextPadding),
       text: note.text ?? '', fontSize: note.fontSize, fontFamily: note.fontFamily ?? whiteboardFontFamily,
+      fontStyle: note.fontWeight?.toString() ?? 'normal',
       align: note.textAlign ?? 'left', fill: note.stroke, lineHeight: textLineHeight, wrap: 'word',
     });
   }
@@ -370,6 +371,7 @@ export class WhiteboardEngine {
     const rectangle = element.type === 'rectangle';
     return new Konva.Text({
       width: element.width || undefined, text: element.text ?? '', fontSize: element.fontSize,
+      fontStyle: element.fontWeight?.toString() ?? 'normal',
       fontFamily: element.fontFamily ?? whiteboardFontFamily, align: element.textAlign ?? (rectangle ? 'center' : 'left'),
       fill: element.stroke, lineHeight: rectangle ? 1 : textLineHeight,
     });
@@ -400,7 +402,7 @@ export class WhiteboardEngine {
       lineCap: 'round' as const, lineJoin: 'round' as const, hitStrokeWidth: Math.max(12, e.strokeWidth) };
     switch (e.type) {
       case 'rectangle':
-        group.add(new Konva.Rect({ ...attrs, width: e.width, height: e.height, cornerRadius: 8 }));
+        group.add(new Konva.Rect({ ...attrs, width: e.width, height: e.height, cornerRadius: cornerRadius(e) }));
         if (e.text) group.add(this.createTextLabel(e).height(e.height).verticalAlign('middle'));
         break;
       case 'diamond': group.add(new Konva.Line({ ...attrs, points: [e.width / 2, 0, e.width, e.height / 2, e.width / 2, e.height, 0, e.height / 2], closed: true })); break;
@@ -412,7 +414,7 @@ export class WhiteboardEngine {
         else group.add(new Konva.Line({ ...attrs, fill: undefined, points: [...e.points ?? []], tension: 0.3 }));
         break;
       case 'note':
-        group.add(new Konva.Rect({ fill: e.fill, width: e.width, height: e.height, cornerRadius: 4 }));
+        group.add(new Konva.Rect({ fill: e.fill, width: e.width, height: e.height, cornerRadius: cornerRadius(e) }));
         group.add(this.createNoteText(e).height(Math.max(0, e.height - 2 * noteTextPadding)));
         break;
       case 'text': group.add(this.createTextLabel(e)); break;

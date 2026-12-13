@@ -50,6 +50,7 @@
   &:last-child {
     cursor: auto;
     color: var(--ngs-breadcrumbs-active-item-color);
+    font-weight: var(--ngs-breadcrumbs-active-item-font-weight, 700);
   }
 }
 

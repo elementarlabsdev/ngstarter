@@ -47,6 +47,7 @@
   cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
   (backdropClick)="close()"
   (positionChange)="_onPositionChange($event)"
+  (attach)="_bindPanelTheme()"
   (detach)="close()"
 >
   <div class="ngs-select-panel-wrapper">

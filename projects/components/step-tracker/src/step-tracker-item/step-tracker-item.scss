@@ -9,6 +9,7 @@
 }
 
 .indicator-column {
+  padding-block-start: var(--ngs-step-tracker-indicator-inset, 0px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -32,7 +33,9 @@
 }
 
 .indicator-number {
-  &::before {
+  display: grid;
+  place-items: center;
+  &:empty::before {
     content: counter(ngs-step-tracker-item);
   }
 }
@@ -51,7 +54,7 @@
 
 .indicator-check {
   ngs-icon {
-    --ngs-icon-size: calc(var(--ngs-step-tracker-indicator-size) - 10px);
+    --ngs-icon-size: var(--ngs-step-tracker-check-size, calc(var(--ngs-step-tracker-indicator-size) - 10px));
   }
 }
 
@@ -73,8 +76,8 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: --spacing(1);
-  padding: 4px 0 --spacing(6);
+  gap: calc(--spacing(1) + var(--ngs-step-tracker-label-inset, 0px));
+  padding: calc(4px - var(--ngs-step-tracker-label-inset, 0px)) 0 --spacing(6);
 }
 
 :host:last-child {
@@ -105,9 +108,9 @@
 
 :host.ngs-step-tracker-item-current .indicator {
   background: var(--ngs-step-tracker-current-bg);
-  border: 2px solid var(--ngs-step-tracker-current-border);
+  border: var(--ngs-tracker-active-stroke, 2px) solid var(--ngs-step-tracker-current-border);
   color: var(--ngs-step-tracker-current-color);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ngs-step-tracker-current-border), transparent 82%);
+  box-shadow: var(--ngs-tracker-active-shadow, 0 0 0 2px color-mix(in srgb, var(--ngs-step-tracker-current-border), transparent 82%));
 }
 
 :host.ngs-step-tracker-item-current .connector {
@@ -198,4 +201,7 @@
 
 :host-context(.ngs-step-tracker-horizontal):last-child .connector {
   display: none;
+}
+:host-context(.ngs-step-tracker-vertical) .connector {
+  margin-block-end: calc(var(--ngs-step-tracker-connector-gap) - var(--ngs-step-tracker-indicator-inset, 0px));
 }

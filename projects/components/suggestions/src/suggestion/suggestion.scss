@@ -4,12 +4,14 @@
   display: flex;
   align-items: center;
   width: 100%;
-  gap: --spacing(2.5);
+  gap: var(--ngs-suggestion-item-gap, --spacing(2.5));
+  font-weight: var(--ngs-suggestion-font-weight, inherit);
   height: var(--ngs-suggestion-height);
   padding: var(--ngs-suggestion-padding);
   border-radius: var(--ngs-suggestion-border-radius);
 
-  &:hover {
+  &:hover, &:focus-visible, &[aria-current=true] {
+    color: var(--ngs-color-primary);
     background: var(--ngs-suggestion-hover-bg);
     cursor: pointer;
   }
@@ -35,8 +37,10 @@
 }
 
 .content {
+  min-width: 0;
+  flex: 1;
   display: flex;
   align-items: center;
   gap: --spacing(2.5);
-  font-size: var(--ngs-font-size-sm);
+  font-size: var(--ngs-control-text-size, var(--ngs-font-size-sm));
 }

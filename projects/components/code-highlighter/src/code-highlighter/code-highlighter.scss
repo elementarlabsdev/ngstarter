@@ -2,11 +2,11 @@
 @reference '../../../styles/_common.scss';
 
 :host {
-  --ngs-code-highlighter-bg: var(--ngs-color-surface-container, #f6f8fa);
+  --ngs-code-highlighter-bg: var(--ngs-color-surface-container-low, #f6f8fa);
   --ngs-code-highlighter-padding: --spacing(5);
   --ngs-code-highlighter-margin: --spacing(5);
   --ngs-code-highlighter-title-padding: --spacing(2) --spacing(3) --spacing(1) --spacing(3);
-  --ngs-code-highlighter-title-color: var(--ngs-color-neutral-500);
+  --ngs-code-highlighter-title-color: var(--ngs-color-on-surface-variant);
 
   display: block;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -20,7 +20,11 @@ figcaption {
   border-radius: inherit;
   border-end-start-radius: 0;
   border-end-end-radius: 0;
-  font-size: var(--ngs-font-size-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--ngs-font-family-base);
+  font-size: var(--ngs-font-size-sm);
   font-weight: 500;
   padding: var(--ngs-code-highlighter-title-padding);
   background: var(--ngs-code-highlighter-bg);
@@ -35,7 +39,7 @@ figcaption {
     right: 0;
     bottom: -1px;
     height: 1px;
-    background: var(--ngs-code-highlighter-bg);
+    background: var(--ngs-color-border);
   }
 }
 
@@ -117,7 +121,7 @@ figcaption {
   button {
     color: inherit;
 
-    ngs-icon.text-green-500 {
+    ngs-icon.text-positive {
       color: var(--ngs-color-success) !important;
     }
   }
@@ -142,4 +146,66 @@ figcaption + .content {
 
 :host {
   &.loading { opacity: 0.6; }
+}
+figcaption button { color: inherit; --ngs-icon-color: currentColor; }
+:host(.with-line-numbers) ::ng-deep pre code {
+  counter-reset: code-line;
+  .line:not(.diff)::before {
+    display: inline-block;
+    counter-increment: code-line;
+    content: counter(code-line);
+    width: var(--ngs-code-highlighter-gutter-width, 2.5em);
+    color: var(--ngs-code-highlighter-gutter-color, color-mix(in srgb, currentColor 65%, transparent));
+    user-select: none;
+    font-variant-numeric: tabular-nums;
+  }
+}
+:host(.ngs-code-aero) {
+  --ngs-code-highlighter-bg: var(--ngs-code-panel-bg, #0b1429);
+  --ngs-code-highlighter-title-color: var(--ngs-code-panel-title, #c9d7f9);
+  --ngs-code-highlighter-title-padding: 1.125rem 0.875rem 0.75rem 1.75rem;
+  --ngs-code-highlighter-gutter-color: var(--ngs-code-panel-muted, #879abd);
+  --ngs-code-highlighter-gutter-width: 1.8125rem;
+
+  border-radius: var(--ngs-code-panel-radius, 1.0625rem);
+  color: var(--ngs-code-highlighter-title-color);
+  background: var(--ngs-code-highlighter-bg);
+  --ngs-icon-color: currentColor;
+
+  figure { border-radius: inherit; }
+
+  figcaption {
+    font: var(--ngs-type-control, 700 0.9375rem/1.25rem var(--ngs-font-family-base));
+
+    button ngs-icon {
+      --ngs-icon-size: 1.25rem;
+    }
+
+    &::after {
+      inset-inline: 1.1875rem;
+      background: var(--ngs-code-panel-divider, #253455);
+    }
+  }
+
+  .content button { --ngs-button-text-color: var(--ngs-code-highlighter-title-color); }
+}
+
+:host(.ngs-code-aero) ::ng-deep pre {
+  font-size: var(--ngs-font-size-md);
+  line-height: 1.8125rem;
+  padding-block: 1.0625rem 1.1875rem;
+
+  code {
+    font-family: var(--ngs-font-family-base);
+    font-weight: 600;
+  }
+
+  .line {
+    padding-inline-start: var(--ngs-code-highlighter-gutter-width);
+
+    &::before {
+      font-size: var(--ngs-font-size-sm);
+      font-weight: 500;
+    }
+  }
 }

@@ -93,6 +93,7 @@ export class CurrencySelect
   readonly required = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
 
+  readonly displayWith = input<(code: string) => string>();
   showCountryName = input(false, {
     transform: booleanAttribute
   });

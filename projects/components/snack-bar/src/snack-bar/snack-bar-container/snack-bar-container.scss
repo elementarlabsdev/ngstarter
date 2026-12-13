@@ -1,7 +1,7 @@
 @reference 'tailwindcss';
 
 .snack-bar-container {
-  border-radius: 4px;
+  border-radius: var(--ngs-radius-lg);
   box-sizing: border-box;
   display: block;
   margin: --spacing(5);

@@ -12,6 +12,8 @@
     class="slider-handle"
     [style.left]="handleLeftStyle()"
     role="slider"
+    tabindex="0"
+    (keydown)="onHandleKeydown($event)"
     aria-orientation="horizontal"
     [attr.aria-valuenow]="sliderPosition()"
     aria-valuemin="0"
@@ -19,8 +21,10 @@
     [attr.aria-label]="'Image comparison slider control'">
     <div class="handle-line"></div>
     <div class="handle-grip">
-      <ngs-icon name="fluent:chevron-left-24-regular"/>
-      <ngs-icon name="fluent:chevron-right-24-regular"/>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+           stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m8 7-5 5 5 5m8-10 5 5-5 5"/>
+      </svg>
     </div>
   </div>
 </div>

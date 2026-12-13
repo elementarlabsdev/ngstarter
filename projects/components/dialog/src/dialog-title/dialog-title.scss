@@ -7,11 +7,7 @@
   padding: var(--ngs-dialog-headline-padding, var(--ngs-dialog-header-padding));
   flex: none;
 
-  &::before {
-    display: inline-block;
-    width: 0;
-    height: 40px;
-    content: '';
-    vertical-align: 0;
-  }
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }

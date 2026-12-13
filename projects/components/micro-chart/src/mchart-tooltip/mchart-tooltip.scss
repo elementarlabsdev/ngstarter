@@ -3,9 +3,10 @@
 :host {
   display: block;
   width: max-content;
-  box-shadow: var(--ngs-shadow-sm);
+  box-shadow: var(--ngs-dropdown-shadow);
   border-radius: var(--ngs-radius-lg);
-  background: white;
+  background: var(--ngs-dropdown-bg);
+  color: var(--ngs-color-on-surface);
   font-size: var(--ngs-font-size-xs);
   overflow: hidden;
 }
@@ -20,9 +21,4 @@
   &:empty {
     display: none;
   }
-}
-
-:host-context(html.dark) {
-  background: var(--ngs-color-tertiary-200);
-  color: var(--ngs-color-neutral-800);
 }

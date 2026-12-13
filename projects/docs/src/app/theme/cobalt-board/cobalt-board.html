@@ -1,0 +1,331 @@
+<div #board class="grid grid-cols-1 gap-5" [class]="overview() || section() === 'data' ? '@min-[780px]:grid-cols-2 @min-[1140px]:grid-cols-3' : ''">
+  @if (overview() || section() === 'controls') {
+    <ngs-card>
+      <ngs-card-header><ngs-card-title>Buttons</ngs-card-title></ngs-card-header>
+      <ngs-card-content class="flex! flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button ngsButton="filled" (click)="create.emit()"><ngs-icon name="fluent:add-24-regular"/>New deal</button>
+          <button ngsButton="tonal" (click)="saved.set(true)">{{ saved() ? 'Saved' : 'Save' }}</button>
+          <button ngsButton="outlined" (click)="saved.set(false)">Cancel</button>
+          <button ngsButton="text" (click)="dealTitle.focus()">Edit</button>
+          <button ngsIconButton ngsButton="outlined" ngsTooltip="More actions" aria-label="More actions" [ngsMenuTriggerFor]="more">
+            <ngs-icon name="fluent:options-24-regular"/>
+          </button>
+          <ngs-menu #more="ngsMenu" [themeSource]="board">
+            <button ngs-menu-item (click)="create.emit()"><ngs-icon name="fluent:add-24-regular"/>New deal</button>
+            <a ngs-menu-item [routerLink]="[]" [queryParams]="{section: 'deals'}">View deals</a>
+          </ngs-menu>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          @for (size of sizes; track size) {
+            <button [ngsButton]="size === 'lg' ? 'filled' : 'tonal'" [size]="size" (click)="create.emit()">
+              <ngs-icon name="fluent:add-24-regular"/>Create
+            </button>
+          }
+          <button ngsButton="filled" disabled>Disabled</button>
+          <button ngsIconButton ngsButton="filled" aria-label="Saving" loading></button>
+        </div>
+      </ngs-card-content>
+    </ngs-card>
+
+    <ngs-card>
+      <ngs-card-header><ngs-card-title>Form fields</ngs-card-title></ngs-card-header>
+      <ngs-card-content class="grid! gap-x-5 gap-y-3" [class]="overview() ? '' : '@min-[520px]:grid-cols-2'">
+        <ngs-form-field subscriptHiddenIfEmpty labelMode="external">
+          <ngs-label>Search</ngs-label>
+          <ngs-icon ngsIconPrefix name="fluent:search-24-regular"/>
+          <input ngsInput type="search" placeholder="Search deals" #searchInput (input)="search.set(searchInput.value)" [value]="search()">
+        </ngs-form-field>
+        <ngs-form-field subscriptHiddenIfEmpty labelMode="external">
+          <ngs-label>Owner</ngs-label>
+          <ngs-select [value]="owner()" (valueChange)="owner.set($event)">
+            <ngs-select-trigger>
+              <span class="flex items-center gap-2">
+                <ngs-avatar class="size-6" [image]="'assets/avatars/cobalt-' + people[owner()].image + '.jpg'"/>
+                {{ people[owner()].name }}
+              </span>
+            </ngs-select-trigger>
+            @for (person of people; track person.image; let index = $index) {
+              <ngs-option [value]="index">{{ person.name }}</ngs-option>
+            }
+          </ngs-select>
+        </ngs-form-field>
+        <ngs-form-field subscriptHiddenIfEmpty labelMode="external">
+          <ngs-label>Name</ngs-label>
+          <input #dealTitle ngsInput [value]="draft()" (input)="draft.set(dealTitle.value); saved.set(false)">
+        </ngs-form-field>
+        <ngs-form-field labelMode="external">
+          <ngs-label>Email</ngs-label>
+          <input #address ngsInput type="email" required [value]="email()" (input)="email.set(address.value)" [errorStateMatcher]="emailMatcher">
+          <ngs-error>Enter a valid email</ngs-error>
+          <ngs-hint>Ready to invite</ngs-hint>
+        </ngs-form-field>
+        <ngs-form-field labelMode="external" subscriptHiddenIfEmpty class="col-span-full">
+          <ngs-label>Amount</ngs-label>
+          <span ngsTextPrefix class="me-2">$</span>
+          <ngs-number-input hideControls aria-label="Amount" min="0" [(value)]="amount"/>
+          <span ngsTextSuffix class="border-s border-border ps-3">USD</span>
+        </ngs-form-field>
+      </ngs-card-content>
+    </ngs-card>
+
+    <ngs-card>
+      <ngs-card-header><ngs-card-title>Selection</ngs-card-title></ngs-card-header>
+      <ngs-card-content class="flex! flex-col justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <ngs-checkbox [(checked)]="notifyEmail">Email</ngs-checkbox>
+          <ngs-checkbox [(checked)]="notifySms">SMS</ngs-checkbox>
+          <ngs-checkbox [checked]="notifyEmail() && notifySms()" [indeterminate]="notifyEmail() !== notifySms()"
+                        (checkedChange)="notifyEmail.set($event); notifySms.set($event)">All</ngs-checkbox>
+          <ngs-checkbox disabled>Disabled</ngs-checkbox>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <ngs-radio-group class="flex! flex-wrap gap-8 @min-[580px]:gap-14" aria-label="Visibility" value="team">
+            <ngs-radio-button value="team">Team</ngs-radio-button>
+            <ngs-radio-button value="private">Private</ngs-radio-button>
+          </ngs-radio-group>
+          <ngs-slide-toggle [checked]="true">Alerts</ngs-slide-toggle>
+          <ngs-slide-toggle>Digest</ngs-slide-toggle>
+        </div>
+        <div class="flex flex-wrap items-center gap-5">
+          <ngs-segmented [(value)]="view" aria-label="Report period">
+            @for (period of ['Day', 'Week', 'Month']; track period) {
+              <button ngs-segmented-button [value]="period">{{ period }}</button>
+            }
+          </ngs-segmented>
+          <div class="flex min-w-40 grow items-center gap-3">
+            <ngs-slider><input ngsSliderThumb aria-label="Adjust level" [(value)]="progress"></ngs-slider>
+            <span class="tabular-nums">{{ progress() }}%</span>
+          </div>
+        </div>
+      </ngs-card-content>
+    </ngs-card>
+  }
+  @if (section() === 'data') {
+    <ngs-card class="col-span-full">
+      <ngs-card-header>
+        <ngs-card-title>Team access</ngs-card-title>
+        <ngs-card-aside>
+          <button ngsButton="tonal" size="sm" (click)="directoryView.api.unselectAll()">Clear selection</button>
+        </ngs-card-aside>
+      </ngs-card-header>
+      <ngs-card-content>
+        <ngs-data-view #directoryView="ngsDataView" ariaLabel="Team access" embedded withSelection autoHeight
+                       [columnDefs]="directoryColumns" [data]="directory"/>
+      </ngs-card-content>
+    </ngs-card>
+  }
+  @if (overview() || section() === 'data') {
+    <ngs-card>
+      <ngs-card-header><ngs-card-title>People & status</ngs-card-title></ngs-card-header>
+      <ngs-card-content>
+        <div class="flex flex-col gap-3.5">
+          @for (person of matching().slice(0, 3); track person.image) {
+            <div class="flex items-center gap-3">
+              <ngs-avatar [image]="'assets/avatars/cobalt-' + person.image + '.jpg'" [label]="person.name"/>
+              <span class="grow font-medium">{{ person.name }}</span>
+              <ngs-chip [tone]="person.tone">{{ person.role }}</ngs-chip>
+            </div>
+          } @empty {
+            <p>No matching members</p>
+          }
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-3 border-t border-border pt-4">
+          <ngs-avatar-group>
+            @for (person of people; track person.image) {
+              <ngs-avatar [image]="'assets/avatars/cobalt-' + person.image + '.jpg'" [label]="person.name"/>
+            }
+            <ngs-avatar-more>+5</ngs-avatar-more>
+          </ngs-avatar-group>
+          <span class="text-on-surface-variant">9 members</span>
+        </div>
+      </ngs-card-content>
+    </ngs-card>
+
+    <ngs-card>
+      <ngs-card-header><ngs-card-title>Tabs & search</ngs-card-title></ngs-card-header>
+      <ngs-card-content>
+        <ngs-tab-group animationDuration="0ms" [ngs-stretch-tabs]="false">
+          <ngs-tab label="Members">
+            <div class="grid gap-4 pt-5">
+              <ngs-form-field subscriptHiddenIfEmpty>
+                <ngs-icon ngsIconPrefix name="fluent:search-24-regular"/>
+                <input #filter ngsInput type="search" aria-label="Find a member" placeholder="Find a member" [value]="search()" (input)="search.set(filter.value)">
+              </ngs-form-field>
+              <div class="flex flex-wrap gap-2" aria-live="polite">
+                @for (person of matching(); track person.image) {
+                  <ngs-chip appearance="outlined">{{ person.name.split(' ')[0] }}</ngs-chip>
+                } @empty { No matches }
+              </div>
+            </div>
+          </ngs-tab>
+          <ngs-tab label="Pending"><p class="py-5">No pending invitations</p></ngs-tab>
+          <ngs-tab label="Roles"><p class="py-5">Owner · Editor · Viewer</p></ngs-tab>
+        </ngs-tab-group>
+      </ngs-card-content>
+    </ngs-card>
+  }
+  @if (overview()) {
+    <ngs-card>
+      <ngs-card-header><ngs-card-title>Progress & feedback</ngs-card-title></ngs-card-header>
+      <ngs-card-content>
+        <div class="mb-3 flex items-center justify-between">
+          <span>Project progress</span><strong class="text-primary tabular-nums">{{ progress() }}%</strong>
+        </div>
+        <ngs-progress-bar mode="determinate" [value]="progress()" aria-label="Project progress"/>
+        <ngs-slider class="my-4"><input ngsSliderThumb aria-label="Adjust progress" [(value)]="progress"></ngs-slider>
+        <ngs-alert variant="positive">
+          <ngs-icon ngsAlertIcon name="fluent:checkmark-circle-24-regular"/>
+          <ngs-alert-title>Changes saved</ngs-alert-title>
+          Your workspace is up to date.
+        </ngs-alert>
+      </ngs-card-content>
+    </ngs-card>
+  }
+  @if (section() === 'data') {
+    <ngs-card>
+      <ngs-card-header><ngs-card-title>Navigation</ngs-card-title></ngs-card-header>
+      <ngs-card-content>
+        <ngs-navigation>
+          @for (link of [['overview','grid','Overview'], ['controls','options','Controls'], ['data','people','Data'], ['deals','folder','Deals']]; track link[0]) {
+            <a ngs-navigation-item [key]="link[0]" [forceActive]="link[0] === 'data'" [routerLink]="[]" [queryParams]="{section: link[0]}">
+              <ngs-icon ngsNavigationItemIcon [name]="'fluent:' + link[1] + '-24-regular'"/>{{ link[2] }}
+            </a>
+          }
+        </ngs-navigation>
+      </ngs-card-content>
+    </ngs-card>
+    <ngs-card class="@min-[780px]:col-span-2">
+      <ngs-card-header><ngs-card-title>Table & pagination</ngs-card-title></ngs-card-header>
+      <ngs-card-content>
+        <table ngs-table [dataSource]="rows()" aria-label="Access list">
+          <ng-container ngsColumnDef="member">
+            <th ngs-header-cell *ngsHeaderCellDef>Member</th>
+            <td ngs-cell *ngsCellDef="let person">{{ person.name }}</td>
+          </ng-container>
+          <ng-container ngsColumnDef="role">
+            <th ngs-header-cell *ngsHeaderCellDef>Role</th>
+            <td ngs-cell *ngsCellDef="let person"><ngs-chip [tone]="person.tone">{{ person.role }}</ngs-chip></td>
+          </ng-container>
+          <tr ngs-header-row *ngsHeaderRowDef="columns"></tr>
+          <tr ngs-row *ngsRowDef="let row; columns: columns"></tr>
+        </table>
+        <ngs-paginator showPageNumbers hidePageSize [length]="people.length" [pageSize]="2" [pageIndex]="page()" (page)="page.set($event.pageIndex)" aria-label="Members"/>
+      </ngs-card-content>
+    </ngs-card>
+  }
+  @if (section() === 'feedback') {
+    <div class="grid gap-5 @min-[520px]:grid-cols-2">
+      <ngs-card>
+        <ngs-card-header><ngs-card-title>Workspace</ngs-card-title></ngs-card-header>
+        <ngs-card-content>
+          <ngs-navigation>
+            @for (link of [['overview', 'grid', 'Overview'], ['deals', 'briefcase', 'Deals'], ['data', 'people', 'Team'], ['controls', 'settings', 'Settings']]; track link[0]) {
+              <a ngs-navigation-item [key]="link[0]" [forceActive]="link[0] === 'deals'" [routerLink]="[]" [queryParams]="{section: link[0]}">
+                <ngs-icon ngsNavigationItemIcon [name]="'fluent:' + link[1] + '-24-regular'"/>{{ link[2] }}
+                @if (link[0] === 'deals') { <span ngsNavigationItemBadge>8</span> }
+              </a>
+            }
+          </ngs-navigation>
+        </ngs-card-content>
+      </ngs-card>
+      <ngs-card>
+        <ngs-card-header><ngs-card-title>Actions</ngs-card-title></ngs-card-header>
+        <ngs-card-content class="grid! gap-1">
+          <button ngs-menu-item (click)="editDraft()"><ngs-icon name="fluent:edit-24-regular"/>Edit deal</button>
+          <button ngs-menu-item (click)="editDraft(true)"><ngs-icon name="fluent:copy-24-regular"/>Duplicate</button>
+          <button ngs-menu-item [ngsMenuTriggerFor]="folders"><ngs-icon name="fluent:folder-24-regular"/>Move to</button>
+          <ngs-menu #folders="ngsMenu" [themeSource]="board">
+            @for (name of ['Team', 'Archive']; track name) {
+              <button ngs-menu-item (click)="status.set('Moved to ' + name)">{{ name }}</button>
+            }
+          </ngs-menu>
+          <div class="border-t border-border pt-1">
+            <button ngs-menu-item class="text-negative!" (click)="editorVisible.set(false); status.set('Draft deleted')">
+              <ngs-icon name="fluent:delete-24-regular"/>Delete
+            </button>
+          </div>
+        </ngs-card-content>
+      </ngs-card>
+    </div>
+    @if (editorVisible()) {
+      <ngs-card>
+        <ngs-card-header>
+          <ngs-card-title>{{ action() }}</ngs-card-title>
+          <ngs-card-aside>
+            <button ngsIconButton size="sm" aria-label="Close draft" (click)="editorVisible.set(false)">
+              <ngs-icon name="fluent:dismiss-24-regular"/>
+            </button>
+          </ngs-card-aside>
+        </ngs-card-header>
+        <ngs-card-content class="grid! gap-4 @min-[520px]:grid-cols-2">
+          <ngs-form-field labelMode="external" subscriptHiddenIfEmpty class="col-span-full">
+            <ngs-label>Deal name</ngs-label>
+            <input ngsInput #name [value]="draft()" (input)="draft.set(name.value)">
+          </ngs-form-field>
+          <ngs-form-field labelMode="external" subscriptHiddenIfEmpty>
+            <ngs-label>Company</ngs-label>
+            <input ngsInput #client [value]="company()" (input)="company.set(client.value)">
+          </ngs-form-field>
+          <ngs-form-field labelMode="external" subscriptHiddenIfEmpty>
+            <ngs-label>Amount</ngs-label>
+            <span ngsTextPrefix class="me-2">$</span>
+            <ngs-number-input hideControls aria-label="Amount" min="0" [(value)]="amount"/>
+          </ngs-form-field>
+          <div class="col-span-full flex justify-end gap-3 pt-1">
+            <button ngsButton="outlined" (click)="editorVisible.set(false)">Cancel</button>
+            <button ngsButton="filled" [disabled]="!draft().trim() || !company().trim() || (amount() ?? 0) <= 0"
+                    (click)="submitDraft()">{{ action() === 'Edit deal' ? 'Save changes' : 'Create deal' }}</button>
+          </div>
+        </ngs-card-content>
+      </ngs-card>
+    } @else {
+      <button ngsButton="tonal" (click)="create.emit()">New deal</button>
+    }
+    <ngs-card>
+      <ngs-card-header><ngs-card-title>Feedback</ngs-card-title></ngs-card-header>
+      <ngs-card-content class="grid! gap-3">
+        <ngs-alert variant="positive">
+          <ngs-icon ngsAlertIcon name="fluent:checkmark-circle-24-regular"/>
+          <ngs-alert-title aria-live="polite">{{ status() }}</ngs-alert-title>
+          <button ngsIconButton size="sm" ngsAlertAction ngsAlertClose aria-label="Dismiss confirmation"><ngs-icon name="fluent:dismiss-24-regular"/></button>
+        </ngs-alert>
+        <ngs-alert variant="notice">
+          <ngs-icon ngsAlertIcon name="fluent:warning-24-regular"/>
+          <ngs-alert-title>Review required</ngs-alert-title>
+          <button ngsIconButton size="sm" ngsAlertAction ngsAlertClose aria-label="Dismiss warning"><ngs-icon name="fluent:dismiss-24-regular"/></button>
+        </ngs-alert>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex min-w-40 grow items-center gap-3">
+            <ngs-progress-bar class="grow" mode="determinate" [value]="progress()" aria-label="Project progress"/>
+            <span class="font-medium tabular-nums">{{ progress() }}%</span>
+          </div>
+          <ngs-paginator hidePageSize showPageNumbers [length]="30" [pageSize]="10" [pageIndex]="feedbackPage()"
+                         (page)="feedbackPage.set($event.pageIndex); progress.set([33, 68, 100][$event.pageIndex])" aria-label="Project stages"/>
+        </div>
+      </ngs-card-content>
+    </ngs-card>
+    <ngs-card>
+      <ngs-card-header><ngs-card-title>Alerts</ngs-card-title></ngs-card-header>
+      <ngs-card-content class="grid! gap-3">
+        @for (message of messages; track message[0]) {
+          <ngs-alert [variant]="message[0]">
+            <ngs-icon ngsAlertIcon [name]="'fluent:' + message[1] + '-24-regular'"/>
+            <ngs-alert-title>{{ message[2] }}</ngs-alert-title>{{ message[3] }}
+          </ngs-alert>
+        }
+      </ngs-card-content>
+    </ngs-card>
+    <ngs-card>
+      <ngs-card-header><ngs-card-title>Empty state & dialog</ngs-card-title></ngs-card-header>
+      <ngs-card-content>
+        <ngs-empty-state>
+          <ngs-icon name="fluent:folder-24-regular"/>
+          <ngs-empty-state-title>No deals yet</ngs-empty-state-title>
+          <ngs-empty-state-content>Add a deal to start tracking your pipeline.</ngs-empty-state-content>
+          <button ngsButton="filled" (click)="create.emit()"><ngs-icon name="fluent:add-24-regular"/>New deal</button>
+        </ngs-empty-state>
+      </ngs-card-content>
+    </ngs-card>
+  }
+</div>

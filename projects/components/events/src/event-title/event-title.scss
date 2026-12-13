@@ -1,9 +1,7 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-event-title-color: var(--ngs-color-on-surface);
-  --ngs-event-title-font-size: 1rem;
-  --ngs-event-title-font-weight: 600;
+  --ngs-event-title-color: var(--ngs-event-tone-color, var(--ngs-color-on-surface));
 
   display: block;
   min-width: 0;

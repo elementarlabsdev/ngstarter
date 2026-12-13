@@ -23,13 +23,13 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
+}
 
-  > ::slotted(*) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+:host ::ng-deep .image-wrapper > :is([ngsComparisonSliderBeforeImage], [ngsComparisonSliderAfterImage]) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .before-image-slot {
@@ -58,38 +58,37 @@
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 4px;
-    background: #fff;
+    width: var(--ngs-comparison-line-width, 3px);
+    background: var(--ngs-comparison-line-color, #fff);
+    box-shadow: var(--ngs-comparison-line-edge, none);
     pointer-events: none;
+  }
 
-    &:before {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 1px;
-      background: #000;
-    }
-
-    &:after {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      right: 0;
-      width: 1px;
-      background: #000;
+  &:focus-visible {
+    outline: none;
+    .handle-grip {
+      outline: 2px solid var(--ngs-state-focus-ring);
+      outline-offset: 2px;
     }
   }
 
   .handle-grip {
-    height: 36px;
+    background: #fff;
+    color: #132340;
+    flex: none;
+    width: var(--ngs-control-height-md);
+    height: var(--ngs-control-height-md);
+    border-radius: 50%;
+    box-shadow: var(--ngs-comparison-grip-shadow, none);
+    --ngs-icon-size: var(--ngs-comparison-grip-icon-size, 1rem);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 1;
     pointer-events: none;
-    gap: --spacing(3);
+    svg {
+      width: var(--ngs-icon-size);
+      height: var(--ngs-icon-size);
+    }
   }
 }

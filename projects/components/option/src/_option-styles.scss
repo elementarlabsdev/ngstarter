@@ -7,6 +7,7 @@
     --ngs-option-radius,
     var(--ngs-dropdown-item-radius, var(--ngs-control-radius))
   );
+  font-weight: var(--ngs-option-font-weight, inherit);
   font-size: var(
     --ngs-option-font-size,
     var(--ngs-dropdown-item-font-size, var(--ngs-font-size-sm))
@@ -28,6 +29,7 @@
   }
 
   &.ngs-option-active:not(.ngs-option-disabled) {
+    box-shadow: inset 0 0 0 1px var(--ngs-state-focus-ring);
     background: var(
       --ngs-option-active-background,
       var(--ngs-dropdown-item-active-bg, var(--ngs-color-surface-container-highest))
@@ -35,6 +37,7 @@
   }
 
   &.ngs-option-selected:not(.ngs-option-multiple) {
+    font-weight: var(--ngs-option-selected-font-weight, inherit);
     background: var(
       --ngs-option-selected-background,
       var(--ngs-dropdown-item-selected-bg, var(--ngs-color-primary-container))

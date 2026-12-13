@@ -2,6 +2,9 @@
 
 :host {
   display: block;
+  line-height: var(--ngs-content-line-height, inherit);
   font-size: var(--ngs-timeline-item-description-font-size);
+  font-weight: var(--ngs-caption-weight, inherit);
+  padding-block-start: var(--ngs-timeline-description-gap, 0);
   color: var(--ngs-timeline-item-description-color);
 }

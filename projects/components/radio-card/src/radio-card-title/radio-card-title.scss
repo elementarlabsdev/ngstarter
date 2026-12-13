@@ -5,5 +5,5 @@
   align-items: center;
   gap: var(--ngs-radio-card-title-gap);
   font-size: var(--ngs-radio-card-title-font-size);
-  font-weight: 600;
+  font-weight: var(--ngs-choice-card-title-weight, 600);
 }

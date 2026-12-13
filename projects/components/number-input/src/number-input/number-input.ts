@@ -74,6 +74,7 @@ export class NumberInput implements FormFieldControl<number | undefined>, FormVa
     transform: booleanAttribute
   });
 
+  readonly hideControls = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly required = input(false, { transform: booleanAttribute });
   readonly invalid = input(false);
@@ -85,6 +86,13 @@ export class NumberInput implements FormFieldControl<number | undefined>, FormVa
 
   static nextId = 0;
   readonly value = model<number | null | undefined>(null);
+  /** Optional localized value shown while the input is not being edited. */
+  readonly displayWith = input<(value: number) => string>();
+  protected readonly displayValue = computed(() => {
+    const value = this.value();
+    return value == null || this._focused() ? null : this.displayWith()?.(value) ?? null;
+  });
+
   protected readonly rawValue = transformedValue(this.value, {
     parse: (value: string) => {
       const number = Number(value);

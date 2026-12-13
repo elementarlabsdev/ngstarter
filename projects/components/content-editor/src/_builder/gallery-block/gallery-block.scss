@@ -58,8 +58,6 @@ button[hidden] { display: none; }
 }
 
 ngs-form-field {
-  --ngs-form-field-border-width: 1px;
-  --ngs-form-field-border-color: var(--ngs-content-editor-field-border, var(--ngs-color-outline));
   --ngs-form-field-container-min-height: --spacing(9);
   --ngs-form-field-input-height: --spacing(9);
 }

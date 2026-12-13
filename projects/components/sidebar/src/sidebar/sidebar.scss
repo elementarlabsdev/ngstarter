@@ -30,7 +30,7 @@
   --ngs-sidebar-nav-item-icon-size: var(--ngs-nav-item-icon-size);
   --ngs-sidebar-nav-item-gap: var(--ngs-nav-item-gap);
   --ngs-sidebar-nav-item-has-icon-padding-start: var(--ngs-nav-item-gap);
-  --ngs-sidebar-heading-color: var(--ngs-sidebar-nav-heading-color, var(--ngs-color-emphasis));
+  --ngs-sidebar-heading-color: var(--ngs-sidebar-nav-heading-color, var(--ngs-color-on-surface-variant));
   --ngs-sidebar-heading-font-size: var(--ngs-sidebar-nav-heading-font-size, var(--ngs-font-size-xs));
   --ngs-sidebar-heading-font-weight: var(--ngs-sidebar-nav-heading-font-weight, var(--ngs-nav-heading-font-weight));
   --ngs-sidebar-heading-padding: var(--ngs-sidebar-nav-heading-padding, var(--ngs-nav-heading-padding));
@@ -68,7 +68,7 @@
   --ngs-sidebar-nav-nested-item-indicator-bg: var(--ngs-color-outline);
   --ngs-sidebar-nav-nested-item-indicator-position-start: var(--ngs-nav-nested-item-indicator-position-start);
   --ngs-sidebar-nav-group-active-bg: transparent;
-  --ngs-sidebar-nav-group-border-radius: 0;
+  --ngs-sidebar-nav-group-border-radius: var(--ngs-nav-item-radius);
   --ngs-sidebar-nav-group-tree-lines-color: var(--ngs-color-outline-variant);
   --ngs-sidebar-heading-text-align: var(--ngs-sidebar-nav-heading-text-align, var(--ngs-nav-heading-text-align));
   --ngs-sidebar-header-compact-padding: --spacing(4) 0;

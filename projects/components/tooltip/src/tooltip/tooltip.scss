@@ -1,12 +1,10 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-tooltip-container-color: var(--ngs-color-neutral-950);
-  --ngs-tooltip-supporting-text-color: var(--ngs-color-neutral-100);
-  --ngs-tooltip-padding: 8px;
-  --ngs-tooltip-border-radius: var(--ngs-radius-md);
-  --ngs-tooltip-font-size: var(--ngs-font-size-xs);
-  --ngs-tooltip-line-height: 16px;
+  --ngs-tooltip-container-color: var(--ngs-color-on-surface);
+  --ngs-tooltip-supporting-text-color: var(--ngs-color-surface);
+  --ngs-tooltip-padding: var(--ngs-tooltip-inset, --spacing(2) --spacing(3));
+  --ngs-tooltip-border-radius: var(--ngs-tooltip-radius, var(--ngs-radius-sm));
   --ngs-tooltip-max-width: 200px;
   --ngs-tooltip-handset-padding: 12px;
   --ngs-tooltip-handset-font-size: 14px;
@@ -15,8 +13,9 @@
   display: block;
   padding: var(--ngs-tooltip-padding);
   border-radius: var(--ngs-tooltip-border-radius);
-  font-size: var(--ngs-tooltip-font-size);
-  line-height: var(--ngs-tooltip-line-height);
+  font-size: var(--ngs-tooltip-font-size, var(--ngs-font-size-xs));
+  font-weight: var(--ngs-tooltip-font-weight, inherit);
+  line-height: var(--ngs-tooltip-line-height, 16px);
   max-width: var(--ngs-tooltip-max-width);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -41,9 +40,4 @@
     padding: var(--ngs-tooltip-handset-padding);
     font-size: var(--ngs-tooltip-handset-font-size);
   }
-}
-
-:host-context(html.dark) {
-  --ngs-tooltip-container-color: var(--ngs-color-neutral-100);
-  --ngs-tooltip-supporting-text-color: var(--ngs-color-neutral-950);
 }

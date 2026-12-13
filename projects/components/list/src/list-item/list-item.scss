@@ -5,6 +5,7 @@
   align-items: center;
   padding: var(--ngs-list-item-padding);
   min-height: var(--ngs-list-item-min-height);
+  transition: background-color var(--ngs-motion-fast);
   cursor: pointer;
   position: relative;
   overflow: hidden;
@@ -34,6 +35,7 @@
 .ngs-list-item-content {
   display: flex;
   flex-direction: column;
+  gap: var(--ngs-list-line-gap, --spacing(0.5));
   flex: 1;
   overflow: hidden;
 }
@@ -52,11 +54,14 @@
 }
 
 .ngs-list-item-title {
+  line-height: var(--ngs-list-item-title-line-height, var(--ngs-line-height-tight));
   font-size: var(--ngs-list-item-title-font-size);
+  font-weight: var(--ngs-list-title-weight, 500);
 }
 
 .ngs-list-item-line {
-  font-size: var(--ngs-list-item-line-font-size);
+  font-weight: var(--ngs-list-item-line-weight, inherit);
+  font-size: var(--ngs-list-item-line-font-size, var(--ngs-font-size-sm));
   color: var(--ngs-list-item-line-color);
 }
 
@@ -70,7 +75,7 @@
 
 .ngs-list-item-meta {
   flex-shrink: 0;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .ngs-subheader {
@@ -91,10 +96,32 @@
   }
 
   &.ngs-list-item-with-avatar {
-    --ngs-list-item-min-height: 56px;
+    --ngs-list-item-min-height: var(--ngs-list-avatar-row-height, 56px);
   }
 
   &.ngs-list-item-with-icon {
     --ngs-list-item-min-height: 48px;
   }
+}
+
+:host:focus-visible {
+  outline: 2px solid var(--ngs-state-focus-ring);
+  outline-offset: -2px;
+}
+
+// A selection control is a column, independent of the optional avatar.
+:host ::ng-deep > [ngsListItemAvatar]:has(> ngs-checkbox:first-child) {
+  display: flex;
+  align-items: center;
+
+  > ngs-checkbox:first-child {
+    display: grid;
+    place-items: center;
+    width: var(--ngs-selection-column-width, 3.75rem);
+    flex: none;
+  }
+}
+
+:host:has(> [ngsListItemAvatar] > ngs-checkbox:first-child) {
+  padding-inline-start: 0;
 }

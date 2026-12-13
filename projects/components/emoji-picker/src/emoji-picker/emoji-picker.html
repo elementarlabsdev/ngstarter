@@ -1,11 +1,21 @@
-@if (loaded()) {
+@if (shortcuts().length && !search().trim()) {
+  <div class="shortcuts">
+    @for (item of shortcuts(); track item.emoji) {
+      <button type="button" [attr.aria-label]="item.label" [attr.title]="item.label"
+              [attr.aria-pressed]="selectedEmoji() === item.emoji" [attr.data-tone]="item.tone || 'info'"
+              (click)="select(item)">
+        <ngs-icon [name]="item.icon" />
+      </button>
+    }
+  </div>
+} @else if (loaded()) {
   <dl class="list" (mouseleave)="onMouseLeave()">
-    @for (group of groups(); track group) {
+    @for (group of filteredGroups(); track group.name) {
       <dt class="px-2">{{ group.name }}</dt>
       <dd>
         <div class="emoji-container">
           @for (emoji of group.emoji; track emoji) {
-            <button class="button flex h-9 min-w-0 cursor-pointer items-center justify-center rounded-lg text-2xl"
+            <button type="button" [attr.aria-label]="emoji.label" class="button flex h-9 min-w-0 cursor-pointer items-center justify-center rounded-lg text-2xl"
                     (click)="select(emoji)"
                     (mouseover)="hoverEmoji(emoji)">
               {{ emoji.emoji }}
@@ -13,6 +23,8 @@
           }
         </div>
       </dd>
+    } @empty {
+      <dd class="p-3" i18n>No matching emoji</dd>
     }
   </dl>
   <div class="hovered-emoji">

@@ -2,12 +2,12 @@
 
 :host {
   --ngs-expand-fade-color: var(--ngs-color-background);
-  --ngs-expand-button-bg: var(--ngs-color-inverse-surface);
-  --ngs-expand-button-color: var(--ngs-color-inverse-on-surface);
+  --ngs-expand-button-bg: var(--ngs-expand-button-default-bg, var(--ngs-color-inverse-surface));
+  --ngs-expand-button-color: var(--ngs-expand-button-default-color, var(--ngs-color-inverse-on-surface));
   --ngs-expand-button-hover-bg: color-mix(in srgb, var(--ngs-expand-button-bg), var(--ngs-expand-button-color) 12%);
-  --ngs-expand-button-font-size: var(--ngs-font-size-xs);
+  --ngs-expand-button-font-size: var(--ngs-font-size-sm);
   --ngs-expand-button-box-shadow: var(--ngs-shadow-md);
-  --ngs-expand-button-border-radius: calc(infinity * 1px);
+  --ngs-expand-button-border-radius: var(--ngs-button-radius);
   --ngs-expand-button-padding: --spacing(1) --spacing(3);
   --ngs-expand-button-hover-opacity: 90%;
   --ngs-expand-expanded-height: 300px;
@@ -75,4 +75,63 @@
 
 :host.is-expanded:hover .button {
   visibility: visible;
+}
+:host(.inline-action) {
+  --ngs-expand-button-bg: var(--ngs-state-selected-bg);
+  --ngs-expand-button-color: var(--ngs-color-primary);
+  --ngs-expand-button-box-shadow: none;
+  --ngs-expand-button-font-size: var(--ngs-control-text-size);
+  --ngs-expand-button-padding: 0 var(--ngs-space-5);
+  padding-bottom: calc(var(--ngs-control-height-md) + var(--ngs-space-4));
+  &:not(.is-expanded) .content {
+    max-height: min(
+      calc(var(--ngs-expand-expanded-height) - var(--ngs-control-height-md) - var(--ngs-space-4)),
+      calc(var(--ngs-expand-preview-lines, 999) * 1lh)
+    );
+    overflow: hidden;
+    position: relative;
+    // Unstructured content uses a continuous fade. Explicit lines use theme colors below.
+    &:not(:has(> [ngsExpandLine]))::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: min(100%, 3lh);
+      background: linear-gradient(transparent 25%, color-mix(in srgb, var(--ngs-expand-fade-color) 60%, transparent));
+      pointer-events: none;
+    }
+  }
+  &::after { display: none; }
+  .button {
+    bottom: 0;
+    inset-inline-start: 0;
+    transform: none;
+    visibility: visible;
+    height: var(--ngs-control-height-md);
+    min-width: min(100%, var(--ngs-expand-button-min-width, 0px));
+    gap: var(--ngs-space-2);
+    font-weight: 700;
+    &::before {
+      content: '';
+      margin-inline: 4px;
+      width: 8px;
+      height: 8px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(45deg) translateY(-2px);
+    }
+  }
+  &.is-expanded .button::before { transform: rotate(225deg) translateY(-2px); }
+}
+:host(.inline-action) ::ng-deep .content > [ngsExpandLine] {
+  display: block;
+}
+
+:host(.inline-action:not(.is-expanded)) ::ng-deep .content > [ngsExpandLine] {
+  &:nth-child(2) {
+    color: var(--ngs-expand-preview-secondary, var(--ngs-color-on-surface-variant));
+  }
+
+  &:nth-child(n + 3) {
+    color: var(--ngs-expand-preview-muted, var(--ngs-color-outline));
+  }
 }

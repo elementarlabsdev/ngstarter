@@ -367,3 +367,161 @@ No actionable P0/P1/P2 findings remain for the requested component scope.
 No P3 changes are required for this request. A separate mobile or dark-theme audit was not requested.
 
 final result: passed
+
+# Default Cobalt UI kit
+
+The [live reference](http://127.0.0.1:4317/theme/cobalt) opens on Cards & data in Compare mode. The [specification](projects/components/styles/themes/COBALT.md) documents type, geometry, colors, component states and migration options.
+
+## Scope
+
+The registry lists 127 entry points. Changes touch 105 directly. The other 22 cover composition, inherited styles and utilities with no separate visual treatment.
+
+- FormField, Select, Option and overlay tokens cover Input, Autocomplete, TreeSelect, CountrySelect, CurrencySelect, DateFormatSelect, TimezoneSelect and Timepicker.
+- Confirm uses Dialog and Button. The same theme supplies Icon, Divider, SplashScreen, ImageZoomViewer and DigitRoller with colors, measurements or typography.
+- ColorScheme, HeadlessEditor, HeadlessStepper, InputMask, InputValidator, Layout, Overlay and VisualBuilder retain their existing behavior and host styling.
+
+## Browser checks
+
+- Compared the light and dark card layouts at 1448 px. The selected row keeps both rounded ends. The 24 px checkbox sits in a 72 px column. The large card uses the same CardHeader, CardTitle, CardContent and CardFooter components as the library.
+- Checked 897 px and 375 px widths. In narrow rows the status moves below the amount. At 375 px the 20 px checkbox sits inside a 48 px column.
+- Selected the second row in each [DataView](http://127.0.0.1:4317/theme/cobalt?section=data). Measured the checkbox at 20 px with 20 px clearance on both sides in the 60 px selection cell.
+- Checked [Controls](http://127.0.0.1:4317/theme/cobalt?section=controls) for error, disabled, busy and mixed states. The USD suffix stays clear of the numeric value. Inspected [Navigation & feedback](http://127.0.0.1:4317/theme/cobalt?section=feedback) on desktop and mobile.
+- The [index](http://127.0.0.1:4317/theme/cobalt?section=catalog) supports lookup by component or token. Searching for `chip-dot-color` finds Chips with its import, inputs, tokens and documentation link.
+
+## Automated checks
+
+The Chromium suite passed 804 tests in 99 files. Package and DialogClose verification passed. The documentation build reported warnings for the initial bundle, PDF builder and video player style budgets and CommonJS dependencies.
+
+# Aero UI kit review
+
+The [live kit](/theme/aero) uses the default theme. The [catalog](/theme/aero?section=catalog)
+maps all 127 registry entries to design sheets. The browser review covered 115 entries with
+registered documentation paths and 12 without their own registered path. Shared primitives
+were checked in context, including the overlay in a dialog, the loading bar during navigation
+and the validator on the card number input. Each example was captured in both color schemes.
+
+## Geometry and states
+
+- Checked the 16 sections in light and dark mode at 1440 × 1000 and 390 × 844. The sheet
+  had no horizontal overflow at either width. Wide data regions can scroll internally.
+- The standard field is 46 px tall with a 14 px radius and no resting border. The fill is
+  `#EAF0FA` or `#19263D`. Focus preserves the height. The default card has a 24 px radius,
+  zero border width and a 24 px, weight 800 title. The featured title uses 34 px.
+- The DataView selection column measures 60 px, with 20 px on each side of a 20 px checkbox.
+- Run `npm run verify:aero -- http://localhost:4200` against the running docs application.
+  The check covers 848 rendered properties across all 16 sections and the Table documentation
+  in both schemes. It verifies the index links and checks row selection and deselection.
+  Table and DataView have 13 px header corners. The Table example uses 14 px, weight 600
+  headers, and the selection fill stops at the rounded outer cells. DataView leaves 6 px
+  between the header and the first row. Adjacent dividers disappear on selection.
+  The alert disclosure stays at the right edge as its content collapses. The tooltip
+  measures 36 px high. The test also checks focused picker fields, outlined buttons,
+  the builder preview position and the absence of a fade on rolling number tiles.
+  The rail contains seven 48 px square targets spaced 66 px apart. The empty label
+  slot takes no space. Measurements cover all eight swatches, the 376 px slider
+  rail, the builder canvas and its selection frame, the three timeline titles,
+  notification divider insets and the separator between collapsed panels.
+  The disabled field uses a 40% surface overlay on the original input background.
+  The checks cover both the underlying colors and the alpha of the layer. The
+  layer leaves external labels unchanged and does not intercept pointer events.
+  Both the pinned and scrolling panes of DataView are checked for a continuous
+  divider with 18 px insets only at the outer edges.
+  It exercises range selection, removable chips, time and opacity, emoji shortcuts, block insertion,
+  rapid typing, empty reply validation, text and attachment-only replies, adding and removing
+  reactions, and image zoom. It also checks
+  sidebar collapse, split panes, menu items, announcements, event dates, timeline titles,
+  tracker labels and whether the select trigger clips chips before or after removal.
+  It checks calendar markers, the chart gradient stops, the code panel, the whiteboard
+  border and keyboard access to the Kanban options and add actions. In the editor,
+  the pencil selects the heading. The check toggles bold twice and verifies that
+  both the document and the pressed state change. The comparison slider responds
+  to arrows, Page Up, Page Down, Home and End. The preview expands and collapses.
+  Additional checks cover keyboard hints, focus rings, disabled field icons, multiline padding,
+  suffix icons, expansion borders and the filter value chevron. The chevron opens a list for
+  array fields. Numeric values have no chevron.
+  Open phone and currency menus use the secondary text color for codes and symbols.
+  The checks measure the slider rail, thumb and stepper connectors. Opacity follows
+  keyboard input in both directions between the field and slider.
+  The square crop measures 264 px on desktop and 200 px on mobile. Both dimensions are
+  rechecked after returning to desktop. A nested image reads the root editor layout mode.
+  The browser test waits for both the first heading and the nested image description and
+  reports Angular template errors.
+  The carousel starts on slide two and keeps that slide centered through a resize to
+  390 px and back. The phone field accepts focus on the number and opens the country
+  menu from the trailing chevron. Both checks run in each scheme.
+- Package and dialog checks passed. The component suite includes tests for insertions in the
+  compact block editor, multi-key input between renders, saved whiteboard corner radii
+  and font weights, numeric chart spacing and highlighted digit positions.
+  The component test run passed 821 tests in 105 files. The highlighter tests cover
+  an explicit theme change and clearing the content while a render is pending.
+  The registry test checks that the dismiss glyph is available during server rendering.
+- In each scheme, 84 example previews inherited the documentation article's text color.
+  After isolating the preview typography, none of the 127 sampled previews inherited it.
+- The production audit captured all 254 examples and sampled 11,124 elements.
+  The editor and PDF viewer were measured after the media loaded and layout stabilized.
+  The Image Designer and Content Editor examples were recaptured after fixing the font
+  request and nested image layout. The audit runs with external requests blocked. Outside
+  the examples, remote badges in the documentation header can appear as missing images.
+  Within each light and dark pair, widths, heights, font sizes, weights, corner radii,
+  padding and gaps matched.
+  Across all sampled pages, 3,368 visible icon instances contained SVGs with remote
+  requests blocked. Repeated instances on the same documentation page count separately.
+  Matching geometry across schemes does not measure fidelity to the design.
+
+## Text comparison
+
+- In the thirteenth pass, 2,128 out of 2,130 PDF text runs were paired across 32 sheets.
+  The matching process normalizes case, repeated spaces and dash variants. It matches
+  nearby labels once, combines adjacent field values and affixes with the same styling,
+  and checks the resulting font size, weight and text color. All paired values agreed.
+  Positions are approximate anchors for pairing. The results exclude kerning,
+  antialiasing and the final rasterized edges of text.
+- Input values, placeholders, line counters and the Shiki spans are included. Whiteboard
+  labels were sampled at the canvas drawing call. The agreement text was read from
+  the two bundled PDFs at their displayed page size. The two unpaired runs are the
+  video timestamps. The local file starts at 00:00 and lasts 20 seconds. The mockup
+  shows 01:24 of 03:30.
+- Moving choice labels, radio-card icons and the Aero code panel into the library
+  removes dependencies on the documentation layout. Additional checks cover disabled
+  values, the numeric code accent, the opacity suffix and the transition from muted
+  preview lines to full contrast when Expand opens.
+
+## Fidelity limits
+
+Compared 32 pairs of desktop screenshots at the same viewport. A pixel was counted as
+different if any RGB channel differed by more than 16 on the 0–255 scale. The median
+fraction of differing pixels fell from 7.82% to 4.42% in the first pass, 3.28% in the
+second, 2.64% in the third, 2.59% in the fourth, 2.44% in the fifth, 2.13% in the sixth,
+2.07% in the seventh, 2.06% in the eighth, 1.98% in the ninth, 1.97% in the tenth,
+1.72% in the eleventh, 1.49% in the twelfth and 1.3213% in the thirteenth.
+All 32 sheets improved in the latest comparison. The previous captures and
+design PNGs matched their archived copies byte for byte. Production Chromium
+captures were taken at the original size. No region was masked. The median
+changed from 21,448 to 19,026.5 pixels. Across all 46,080,000 pixels the
+fraction above the threshold fell from 1.6393% to 1.5015%.
+
+The latest changes align text in fields, segmented controls, calendar headings
+and weekdays, the paginator and the inline Expand action. Adjustments to the
+navigation, board header and editor samples keep the adjacent controls in place.
+A shared letter spacing for the two parts of the kit wordmark accounts for
+some of the improvement on every sheet. The 77 × 43 crop at (94, 35) still
+contains 51 differing pixels in light mode and 54 in dark mode, even with Manrope
+at 29 px and weight 800. The comparison report includes a magnified view of
+these glyph edges. This crop is included in the full-screen measurement.
+
+The regional comparison uses the same threshold for 127 named regions per scheme.
+77 entries have a direct example on a sheet. For 50 entries the comparison uses
+a related part of the design, such as the workspace for a sidebar. Regions can
+overlap. They cannot be summed or treated as independent reference components.
+The report compares the same coordinates before and after each change, with
+the standalone documentation screenshot shown separately. Of the 254 regional
+comparisons, 182 improved and 72 had unchanged pixel counts.
+The metric covers the whole sheet, including text rasterization, shadows and active controls.
+The 254 example screenshots check rendered components and theme application. Separate
+reference images are unavailable for every component state. The Aero demo enables Send
+and returns focus to the editor with a message when both the reply and attachment are empty.
+The library still disables empty submissions by default. The video uses real media duration.
+The picker reference shows 100% opacity with the thumb at about 82%. The live field
+and thumb both start at 100% to keep the displayed and editable values consistent.
+The project timeline and charts use live components. The compact emoji picker uses icon
+shortcuts and switches to the searchable collection when a query is entered.

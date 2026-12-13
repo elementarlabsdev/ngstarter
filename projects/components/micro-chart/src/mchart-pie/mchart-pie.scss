@@ -1,8 +1,8 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-mchart-pie-stroke-color: var(--ngs-color-background);
-  --ngs-mchart-pie-legend-item-color: var(--ngs-color-neutral-900);
+  --ngs-mchart-pie-stroke-color: var(--ngs-color-surface);
+  --ngs-mchart-pie-legend-item-color: var(--ngs-color-on-surface);
   --ngs-mchart-pie-legend-item-hover-color: var(--ngs-color-primary);
   --ngs-mchart-pie-value-color: var(--ngs-color-neutral-950);
 
@@ -47,8 +47,4 @@ svg {
   .legend-item-text {
     fill: var(--ngs-mchart-pie-legend-item-color);
   }
-}
-
-:host-context(html.dark) {
-  --ngs-mchart-pie-legend-item-color: var(--ngs-color-neutral-200);
 }

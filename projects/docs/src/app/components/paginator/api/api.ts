@@ -61,6 +61,12 @@ export class Api {
       default: 'false'
     },
     {
+      name: 'showPageNumbers',
+      description: 'Show up to three numbered buttons in place of the visible range for a known total.',
+      type: 'boolean',
+      default: 'false'
+    },
+    {
       name: 'showFirstLastButtons',
       description: 'Whether to show the first/last buttons UI to the user.',
       type: 'boolean',

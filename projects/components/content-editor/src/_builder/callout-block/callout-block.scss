@@ -6,6 +6,8 @@
 }
 
 :host ngs-alert {
+  --ngs-alert-has-thumbnail-padding: --spacing(2) --spacing(2) --spacing(2) --spacing(4);
+
   ::ng-deep {
     > .content {
       flex: 1;

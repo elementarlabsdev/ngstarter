@@ -41,7 +41,7 @@ import { Optgroup, Option, _Option, OPTION, OPTION_PARENT, _OptionParent } from 
 import { FormFieldControl, FORM_FIELD, type FormField } from '@ngstarter-ui/components/form-field';
 import { _Select, SELECT } from './select-token';
 import {
-  AUTOFOCUSABLE, createDropdownActiveDescendantKeyManager, isDropdownItemHidden,
+  AUTOFOCUSABLE, bindNgsOverlayTheme, createDropdownActiveDescendantKeyManager, isDropdownItemHidden,
   isDropdownTextInput, scrollDropdownItemIntoView
 } from '@ngstarter-ui/components/core';
 import { SelectDataSource, SelectDataSourceOption, SelectDataSourceResult } from './select-data-source';
@@ -468,7 +468,16 @@ export class Select implements FormValueControl<any>, OnDestroy, AfterContentIni
     });
   }
 
+  private releasePanelTheme?: () => void;
+
+  protected _bindPanelTheme(): void {
+    this.releasePanelTheme?.();
+    const pane = this.overlayDir()?.overlayRef.overlayElement;
+    if (pane) this.releasePanelTheme = bindNgsOverlayTheme(this._elementRef.nativeElement, pane);
+  }
+
   ngOnDestroy() {
+    this.releasePanelTheme?.();
     this._destroyed = true;
     this._keyManager.destroy();
     this._asyncAbortController?.abort();
@@ -572,6 +581,8 @@ export class Select implements FormValueControl<any>, OnDestroy, AfterContentIni
   }
 
   close(): void {
+    this.releasePanelTheme?.();
+    this.releasePanelTheme = undefined;
     if (this.panelOpen()) {
       this.panelOpen.set(false);
       this._panelPosition.set('bottom');

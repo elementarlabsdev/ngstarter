@@ -12,17 +12,17 @@
   --ngs-form-field-container-min-height: var(--ngs-field-height, var(--ngs-field-container-height));
   --ngs-form-field-padding-x: var(--ngs-field-padding-x);
   --ngs-form-field-input-height: var(--ngs-field-input-height);
-  --ngs-form-field-affix-gap: --spacing(1);
-  --ngs-form-field-icon-affix-padding-x: --spacing(2);
-  --ngs-form-field-icon-button-affix-padding-x: --spacing(1);
+  --ngs-form-field-affix-gap: var(--ngs-control-gap);
+  --ngs-form-field-icon-affix-padding-x: var(--ngs-field-icon-inset, var(--ngs-field-padding-x));
+  --ngs-form-field-icon-button-affix-padding-x: var(--ngs-field-icon-button-inset, --spacing(1));
   --ngs-form-field-infix-padding-top: var(--ngs-field-infix-padding-top);
   --ngs-form-field-infix-padding-bottom: var(--ngs-field-infix-padding-bottom);
   --ngs-form-field-no-label-padding-y: var(--ngs-field-no-label-padding-y);
-  --ngs-form-field-external-label-gap: --spacing(2);
+  --ngs-form-field-external-label-gap: var(--ngs-field-label-gap, --spacing(2));
   --ngs-form-field-external-label-line-height: 1.25rem;
-  --ngs-form-field-external-label-font-size: var(--ngs-field-font-size);
-  --ngs-form-field-external-label-font-weight: 500;
-  --ngs-form-field-external-label-color: var(--ngs-color-on-surface);
+  --ngs-form-field-external-label-font-size: var(--ngs-field-label-size, var(--ngs-field-font-size));
+  --ngs-form-field-external-label-font-weight: var(--ngs-field-label-weight, 500);
+  --ngs-form-field-external-label-color: var(--ngs-field-external-color, var(--ngs-color-on-surface));
   --ngs-textarea-autosize-content-offset: --spacing(0.5);
 
   display: block;
@@ -30,12 +30,30 @@
 }
 
 :host.ngs-form-field-disabled {
+  --ngs-field-prefix-color: var(--ngs-state-disabled-color);
+  --ngs-field-suffix-color: var(--ngs-state-disabled-color);
   cursor: default;
 }
 
 :host.ngs-form-field-disabled .ngs-form-field-container {
-  background: var(--ngs-state-disabled-bg);
+  background: var(--ngs-form-field-disabled-bg);
   border-color: var(--ngs-state-disabled-border);
+  isolation: isolate;
+
+  // Tint the fill, value and affixes together. External labels stay outside the layer.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: var(--ngs-field-disabled-overlay, transparent);
+  }
+
+  @media (forced-colors: active) {
+    &::after { display: none; }
+  }
 }
 
 :host.ngs-form-field-disabled .ngs-form-field-label {
@@ -43,14 +61,54 @@
 }
 
 :host.ngs-form-field-disabled ::ng-deep {
-  input {
-    color: var(--ngs-state-disabled-color);
+  input,
+  textarea {
+    color: var(--ngs-field-disabled-value-color, var(--ngs-state-disabled-color));
+  }
+}
+
+@media (hover: hover) {
+  :host:not(.ngs-form-field-disabled, .ngs-form-field-focused, .ngs-form-field-invalid):hover .ngs-form-field-container {
+    border-color: var(--ngs-color-outline);
   }
 }
 
 :host.ngs-form-field-focused .ngs-form-field-container {
-  border-color: var(--ngs-field-border-focus-color);
-  box-shadow: 0 0 0 1px var(--ngs-field-border-focus-color);
+  --ngs-form-field-focus-color: var(--ngs-field-border-focus-color);
+  background: var(--ngs-field-focus-bg, var(--ngs-form-field-bg));
+  border-color: var(--ngs-form-field-focus-color);
+  // Split the focus stroke across the field edge without changing its layout.
+  --_inner: clamp(0px, var(--ngs-field-focus-inset, 0px), var(--ngs-field-focus-width, 1px));
+  --_outer: calc(var(--ngs-field-focus-width, 1px) - var(--_inner));
+  --_stroke-inset: var(--_inner);
+  --_stroke-outset: var(--_outer);
+
+  // Avoid two partially painted pixels on standard-density displays.
+  @media (max-resolution: 1dppx) {
+    @supports (width: round(up, 0.8px, 1px)) {
+      --_stroke-inset: round(up, var(--_inner), 1px);
+      --_stroke-outset: round(up, var(--_outer), 1px);
+    }
+  }
+
+  box-shadow: 0 0 0 var(--_stroke-outset) var(--ngs-form-field-focus-color);
+  outline: max(0px, calc(var(--ngs-field-focus-halo, 0px) - var(--_stroke-outset)))
+    solid var(--ngs-field-focus-ring-color, transparent);
+  outline-offset: var(--_stroke-outset);
+  outline-offset: round(up, var(--_stroke-outset), 1px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 var(--_stroke-inset) var(--ngs-form-field-focus-color);
+    pointer-events: none;
+  }
+
+  @media (forced-colors: active) {
+    outline: 2px solid Highlight;
+  }
 }
 
 :host.ngs-form-field-focused .ngs-form-field-label {
@@ -59,10 +117,16 @@
 
 :host.ngs-form-field-invalid .ngs-form-field-container {
   border-color: var(--ngs-form-field-error-color);
+  background-color: var(--ngs-field-error-bg, var(--ngs-field-bg));
+}
+
+:host.ngs-form-field-invalid:not(.ngs-form-field-focused) .ngs-form-field-container {
+  box-shadow: var(--ngs-field-invalid-shadow, none);
 }
 
 :host.ngs-form-field-invalid.ngs-form-field-focused .ngs-form-field-container {
-  box-shadow: 0 0 0 1px var(--ngs-form-field-error-color);
+  --ngs-form-field-focus-color: var(--ngs-form-field-error-color);
+  --ngs-field-focus-ring-color: var(--ngs-color-danger-container);
 }
 
 :host.ngs-form-field-invalid .ngs-form-field-label {
@@ -81,8 +145,10 @@
   border: var(--ngs-form-field-border-width) solid var(--ngs-form-field-border-color);
   border-radius: var(--ngs-form-field-border-radius);
   background: var(--ngs-form-field-bg);
+  font-weight: var(--ngs-field-value-weight, inherit);
   padding: 0 var(--ngs-form-field-padding-x);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color var(--ngs-motion-fast), box-shadow var(--ngs-motion-fast),
+              background-color var(--ngs-motion-fast);
   height: var(--ngs-form-field-container-min-height);
   min-height: var(--ngs-form-field-container-min-height);
   display: flex;
@@ -90,24 +156,26 @@
 }
 
 :host.ngs-form-field-has-icon-prefix .ngs-form-field-container {
-  padding-left: var(--ngs-form-field-icon-affix-padding-x);
+  padding-inline-start: var(--ngs-form-field-icon-affix-padding-x);
 }
 
 :host.ngs-form-field-has-icon-button-prefix .ngs-form-field-container {
-  padding-left: var(--ngs-form-field-icon-button-affix-padding-x);
+  padding-inline-start: var(--ngs-form-field-icon-button-affix-padding-x);
 }
 
 :host.ngs-form-field-has-icon-suffix .ngs-form-field-container {
-  padding-right: var(--ngs-form-field-icon-affix-padding-x);
+  padding-inline-end: var(--ngs-form-field-icon-affix-padding-x);
 }
 
 :host.ngs-form-field-has-icon-button-suffix .ngs-form-field-container {
-  padding-right: var(--ngs-form-field-icon-button-affix-padding-x);
+  padding-inline-end: var(--ngs-form-field-icon-button-affix-padding-x);
 }
 
 .ngs-form-field-infix {
   box-sizing: border-box;
-  flex: 1;
+  font-size: var(--ngs-field-font-size);
+  font-weight: var(--ngs-field-value-weight, inherit);
+  flex: var(--ngs-field-infix-flex, 1);
   position: relative;
   padding: var(--ngs-form-field-infix-padding-top) 0 var(--ngs-form-field-infix-padding-bottom) 0;
   min-width: 0;
@@ -232,7 +300,7 @@
   max-width: none;
   top: calc(
     (var(--ngs-form-field-external-label-line-height) +
-    var(--ngs-form-field-external-label-gap)) * -1
+    var(--ngs-form-field-external-label-gap)) * -1 + var(--ngs-field-label-offset, 0px)
   );
   transform: none;
   color: var(--ngs-form-field-external-label-color);
@@ -252,11 +320,11 @@
 }
 
 :host.ngs-form-field-label-external.ngs-form-field-has-label.ngs-form-field-invalid .ngs-form-field-label {
-  color: var(--ngs-form-field-error-color);
+  color: var(--ngs-field-external-state-color, var(--ngs-form-field-error-color));
 }
 
 :host.ngs-form-field-label-external.ngs-form-field-has-label.ngs-form-field-disabled .ngs-form-field-label {
-  color: var(--ngs-state-disabled-color);
+  color: var(--ngs-field-external-state-color, var(--ngs-state-disabled-color));
 }
 
 :host ::ng-deep {
@@ -321,6 +389,16 @@
   padding: 0 !important;
 }
 
+// Balance the single-line Manrope baseline without moving affixes or the field outline.
+:host:not(.ngs-form-field-label-floating) ::ng-deep input.ngs-input {
+  padding-block-end: var(--ngs-field-input-end-padding, 0) !important;
+}
+
+// Keep automatic row measurement and floating labels on the original inset.
+:host:not(.ngs-form-field-label-floating) ::ng-deep textarea.ngs-input:not(.ngs-textarea-autosize) {
+  padding: var(--ngs-field-textarea-padding, 0) !important;
+}
+
 :host ::ng-deep {
   ngs-chip-grid {
     &:has(ngs-chip-row) {
@@ -375,12 +453,28 @@
   }
 }
 
+.ngs-form-field-icon-button-prefix {
+  --ngs-icon-color: var(--ngs-field-prefix-color, var(--ngs-color-on-surface-variant));
+}
+
+.ngs-form-field-icon-suffix,
+.ngs-form-field-icon-button-suffix {
+  --ngs-icon-color: var(--ngs-field-suffix-color, currentColor);
+  color: var(--ngs-field-suffix-color, inherit);
+  --ngs-button-text-color: var(--ngs-field-suffix-color, currentColor);
+}
+
 .ngs-form-field-before {
-  margin-right: var(--ngs-form-field-affix-gap);
+  margin-inline-end: var(--ngs-form-field-affix-gap);
+}
+
+.ngs-form-field-icon-prefix {
+  color: var(--ngs-field-prefix-color, var(--ngs-color-on-surface-variant));
+  margin-inline-end: var(--ngs-field-icon-gap, var(--ngs-form-field-affix-gap));
 }
 
 .ngs-form-field-after {
-  margin-left: var(--ngs-form-field-affix-gap);
+  margin-inline-start: var(--ngs-form-field-affix-gap);
 }
 
 .ngs-form-field-text-affix {
@@ -394,9 +488,9 @@
 }
 
 .subscript-wrapper {
-  margin-top: 0.25rem;
-  padding: 0 0.5rem;
-  font-size: 0.75rem;
+  margin-top: var(--ngs-field-subscript-gap, 0.25rem);
+  padding-inline: var(--ngs-field-subscript-inset, 0.5rem);
+  font: var(--ngs-field-subscript-type, 0.75rem/1.5 var(--ngs-font-family-base, inherit));
   min-height: 1.375rem;
 }
 
@@ -426,4 +520,12 @@
       );
     }
   }
+}
+
+:host.ngs-form-field-focused {
+  --ngs-form-field-external-label-color: var(--ngs-field-external-state-color, var(--ngs-field-label-focus-color));
+}
+
+:host.ngs-form-field-invalid {
+  --ngs-form-field-external-label-color: var(--ngs-form-field-error-color);
 }

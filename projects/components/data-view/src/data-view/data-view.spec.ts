@@ -11,6 +11,24 @@ async function create(options: Record<string, unknown> = {}, configure = true) {
   fixture.autoDetectChanges(); await fixture.whenStable(); return fixture;
 }
 
+describe('DataView row sizing', () => {
+  afterEach(() => TestBed.resetTestingModule());
+
+  it('uses compact rows by default and keeps custom heights local to the grid', async () => {
+    const fixture = await create({ withSelection: true });
+    const heights = () => Array.from(fixture.nativeElement.querySelectorAll('.grid-row'),
+      (row: HTMLElement) => row.getBoundingClientRect().height);
+
+    expect(new Set(heights())).toEqual(new Set([50]));
+    fixture.componentRef.setInput('rowHeight', 86);
+    await fixture.whenStable();
+    expect(new Set(heights())).toEqual(new Set([86]));
+    fixture.componentRef.setInput('rowHeight', undefined);
+    await fixture.whenStable();
+    expect(new Set(heights())).toEqual(new Set([50]));
+  });
+});
+
 describe('DataView query correctness', () => {
   afterEach(() => TestBed.resetTestingModule());
   it('resets a later page on search and clamps it after records shrink', async () => {

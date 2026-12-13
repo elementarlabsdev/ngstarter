@@ -3,7 +3,7 @@
 :host {
   height: var(--ngs-table-header-row-height);
   display: table-row;
-  background: var(--ngs-data-view-header-bg, var(--ngs-table-header-bg));
+  background: transparent;
   width: 100%;
 
   :host-context(.highlight-header) & {

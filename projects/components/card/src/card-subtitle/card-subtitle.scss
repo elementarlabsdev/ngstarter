@@ -3,11 +3,11 @@
 :host {
   display: block;
   margin-bottom: 16px;
-  color: var(--ngs-card-subtitle-color, rgba(0, 0, 0, 0.54));
+  color: var(--ngs-card-subtitle-color, var(--ngs-color-on-surface-variant));
   font-size: var(--ngs-card-subtitle-font-size, 14px);
   font-weight: var(--ngs-card-subtitle-font-weight, 400);
   line-height: var(--ngs-card-subtitle-line-height, 20px);
-  letter-spacing: var(--ngs-card-subtitle-letter-spacing, 0.0178571429em);
+  letter-spacing: var(--ngs-card-subtitle-letter-spacing, normal);
 
   &:last-child {
     margin-bottom: 0;

@@ -7,12 +7,13 @@
   justify-content: center;
   color: var(--ngs-segmented-button-color);
   font-size: var(--ngs-segmented-button-font-size);
+  font-weight: 600;
   min-width: var(--ngs-segmented-button-min-width);
-  border-radius: var(--ngs-segmented-button-radius);
+  border-radius: var(--ngs-segmented-button-radius, var(--ngs-radius-sm));
   gap: var(--ngs-segmented-button-gap);
   flex: none;
   padding: var(--ngs-segmented-button-padding);
-  height: var(--ngs-segmented-button-height);
+  height: var(--ngs-segmented-button-height, 2rem);
   position: relative;
   z-index: 1;
 }
@@ -21,7 +22,7 @@
   --ngs-segmented-button-min-width: 0;
   --ngs-segmented-button-icon-offset-margin: 0;
 
-  width: var(--ngs-segmented-button-height);
+  width: var(--ngs-segmented-button-height, 2rem);
   gap: 0;
   padding: 0;
 }
@@ -38,6 +39,12 @@
   margin-inline-start: var(--ngs-segmented-button-icon-offset-margin);
 }
 
+.content {
+  padding-block-end: var(--ngs-segmented-label-end-padding, 0);
+  display: flex;
+  align-items: center;
+}
+
 .icon {
   &:empty {
     display: none;
@@ -45,14 +52,19 @@
 }
 
 :host {
-  &:hover {
+  &:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: 1px;
+  }
+
+  &:hover:not(.is-selected) {
     background: var(--ngs-segmented-button-hover-bg);
     color: var(--ngs-segmented-button-hover-color);
     text-decoration-line: none;
   }
 
   &.is-selected {
-    pointer-events: none;
+    font-weight: 700;
     color: var(--ngs-segmented-button-selected-color);
   }
 

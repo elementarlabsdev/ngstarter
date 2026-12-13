@@ -1,7 +1,7 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-carousel-gap: --spacing(8);
+  --ngs-carousel-gap: var(--ngs-space-5);
 
   display: block;
   position: relative;

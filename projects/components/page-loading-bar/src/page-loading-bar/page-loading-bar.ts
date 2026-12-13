@@ -17,7 +17,7 @@ import { ProgressBar } from '@ngstarter-ui/components/progress-bar';
   host: {
     'class': 'ngs--page-loading-bar',
     '[class.is-visible]': 'visible',
-    '[class.is-fixed]': 'fixed'
+    '[class.is-fixed]': 'fixed()'
   }
 })
 export class PageLoadingBar implements OnInit {
@@ -31,7 +31,7 @@ export class PageLoadingBar implements OnInit {
 
   protected visible = false;
   protected value = 0;
-  private _subscription: Subscription;
+  private _subscription?: Subscription;
 
   ngOnInit(): void {
     this._router.events
@@ -76,10 +76,10 @@ export class PageLoadingBar implements OnInit {
   }
 
   private _finish(): void {
-    if (this.value === 100) {
-      this.visible = false;
-      this._subscription.unsubscribe();
-    }
+    this._subscription?.unsubscribe();
+    this.value = 100;
+    this.visible = false;
+    this._cdr.markForCheck();
   }
 
   private _getRandom(min: number, max: number): number {

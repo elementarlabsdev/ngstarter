@@ -71,7 +71,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 200ms ease;
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
   color: var(--ngs-sidebar-nav-group-arrow-color);
   width: var(--ngs-nav-arrow-size);
   height: var(--ngs-nav-arrow-size);
@@ -107,7 +107,13 @@
 
 :host.is-active .arrow {
   color: var(--ngs-sidebar-nav-group-toggle-active-icon-color);
-  transform: rotate(-180deg);
+  transform: rotate(var(--ngs-sidebar-nav-group-arrow-rotation, -180deg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
 }
 
 :host {
@@ -136,8 +142,8 @@
 
 :host-context(.ngs-sidebar.compact),
 :host-context(.ngs-sidenav.is-collapsed:not(:hover)) {
-  justify-content: flex-start;
-  padding: var(--ngs-sidebar-nav-item-padding);
+  justify-content: center;
+  padding-inline: 0;
   gap: 0;
 }
 
@@ -199,8 +205,8 @@
 }
 
 :host-context(.ngs-sidebar.only-compact) {
-  justify-content: flex-start;
-  padding: var(--ngs-sidebar-nav-item-padding);
+  justify-content: center;
+  padding-inline: 0;
   gap: 0;
 }
 

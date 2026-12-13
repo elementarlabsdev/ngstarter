@@ -18,7 +18,7 @@
   max-width: 820px;
   min-height: 200px;
   height: 100%;
-  padding: --spacing(5) --spacing(5) --spacing(5) 0;
+  padding: var(--ngs-content-editor-padding, --spacing(5) --spacing(5) --spacing(5) 0);
   margin: 0 auto;
   outline: none;
 }
@@ -113,7 +113,7 @@
   color: var(--ngs-content-editor-muted-color, var(--ngs-color-on-surface-variant));
   width: calc(2 * var(--ngs-content-editor-control-size, --spacing(8)) + --spacing(4));
   padding: 0 --spacing(2);
-  opacity: 0;
+  opacity: var(--ngs-content-editor-controls-opacity, 0);
   flex: none;
 
   &.is-settings-popover-open {
@@ -173,8 +173,7 @@
 
 :host ::ng-deep {
   ngs-form-field {
-    --ngs-form-field-border-radius: var(--ngs-control-radius);
-    --ngs-form-field-border-color: var(--ngs-content-editor-field-border, var(--ngs-color-outline));
+    --ngs-form-field-border-color: var(--ngs-content-editor-field-border, var(--ngs-field-border-color));
   }
   ngs-upload-area {
     --ngs-upload-area-color: var(--ngs-content-editor-muted-color, var(--ngs-color-on-surface-variant));
@@ -217,4 +216,44 @@
 
 .settings-popover {
   --ngs-list-list-item-one-line-container-height: --spacing(10);
+}
+
+:host(.is-compact) {
+  .block-controls {
+    padding: 0;
+    width: calc(var(--ngs-content-editor-control-size, 1rem) + 8px);
+    align-self: flex-start;
+    margin-top: 13px;
+  }
+  .block-control:first-child {
+    position: absolute;
+    inset-inline-end: 6px;
+    z-index: 1;
+  }
+  .block-content { padding-inline-end: 22px; }
+  .block:has(ngs-image-block) {
+    .block-content { padding-inline-end: 4px; }
+    .block-controls { opacity: 0; }
+    &:hover .block-controls, &:focus-within .block-controls { opacity: 1; }
+  }
+  .block:has(ngs-paragraph-block) .block-content {
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  .block:has(ngs-heading-block) {
+    padding-block-start: 0;
+    margin-block-end: 17px;
+  }
+  .insert-block {
+    margin-block-start: 13px;
+    padding-inline: 2px;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 6px;
+    ngs-icon { --ngs-icon-size: 18px; color: var(--ngs-color-on-surface-variant); }
+    color: var(--ngs-color-primary);
+    font-weight: 700;
+    min-height: var(--ngs-control-height-md);
+  }
 }

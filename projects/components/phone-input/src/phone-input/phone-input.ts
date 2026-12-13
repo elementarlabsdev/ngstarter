@@ -64,6 +64,7 @@ import { Button } from '@ngstarter-ui/components/button';
   host: {
     'class': 'ngs-phone-input',
     '[class.is-floating]': 'shouldLabelFloat',
+    '[class.selector-end]': "countrySelectorPosition() === 'end'",
   }
 })
 export class PhoneInput implements OnInit, AfterViewInit, DoCheck, OnDestroy, FormFieldControl<string>, FormValueControl<string | null> {
@@ -147,6 +148,7 @@ export class PhoneInput implements OnInit, AfterViewInit, DoCheck, OnDestroy, Fo
   errorStateMatcher = input<ErrorStateMatcher>(this._errorStateMatcher);
   onlyCountries = input<string[]>([]);
   preferredCountries = input<string[]>([]);
+  readonly countrySelectorPosition = input<'inline' | 'end'>('inline');
   format = input<PhoneNumberFormat>('default');
   defaultSelectedCountryCode = input<string>('us');
   readonly _placeholder = input<string>('', { alias: 'placeholder' });

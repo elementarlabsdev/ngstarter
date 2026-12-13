@@ -30,7 +30,7 @@
 
   .ngs-drawer-content {
     background: var(--ngs-color-surface-container-lowest);
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    box-shadow: var(--ngs-dialog-shadow);
     outline: var(--ngs-dropdown-border);
     margin: 1.75rem;
     display: flex;
@@ -38,7 +38,7 @@
     flex-direction: column;
     min-height: 0;
     overflow: hidden;
-    border-radius: 1rem;
+    border-radius: var(--ngs-dialog-radius);
     border: 1px solid transparent;
   }
 }

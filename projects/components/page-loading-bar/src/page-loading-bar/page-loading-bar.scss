@@ -2,7 +2,7 @@
 
 :host {
   --ngs-loading-bar-bg: none;
-  --ngs-loading-bar-height: --spacing(1);
+  --ngs-loading-bar-height: clamp(2px, calc(var(--ngs-progress-bar-height) / 2), 4px);
 
   position: absolute;
   top: 0;

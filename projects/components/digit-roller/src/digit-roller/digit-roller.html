@@ -12,6 +12,7 @@
       @for (part of data().integer; track part.key) {
         @if (part.type === 'integer') {
           <span
+            [class.is-highlighted]="part.key === 'i' + highlightedPlace()"
             class="ngs-digit-roller__digit"
             [attr.data-key]="part.key"
             [style.--_ngs-digit-roller-current]="part.numericValue"

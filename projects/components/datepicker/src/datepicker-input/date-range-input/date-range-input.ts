@@ -51,7 +51,7 @@ export class StartDate<D> {
   }
 
   _formatValue(value: D | null) {
-    this._elementRef.nativeElement.value = value && this._dateAdapter.isValid(value) ? this._dateAdapter.format(value, { year: 'numeric', month: '2-digit', day: '2-digit' }) : '';
+    this._elementRef.nativeElement.value = value && this._dateAdapter.isValid(value) ? this._dateAdapter.format(value, this._rangeInput.displayFormat()) : '';
     this._rangeInput._inputUpdated();
   }
 
@@ -98,7 +98,7 @@ export class EndDate<D> {
   }
 
   _formatValue(value: D | null) {
-    this._elementRef.nativeElement.value = value && this._dateAdapter.isValid(value) ? this._dateAdapter.format(value, { year: 'numeric', month: '2-digit', day: '2-digit' }) : '';
+    this._elementRef.nativeElement.value = value && this._dateAdapter.isValid(value) ? this._dateAdapter.format(value, this._rangeInput.displayFormat()) : '';
     this._rangeInput._inputUpdated();
   }
 
@@ -139,6 +139,7 @@ export class EndDate<D> {
   ]
 })
 export class DateRangeInput<D> implements OnDestroy, FormFieldControl<DateRange<D>>, FormValueControl<DateRange<D> | null> {
+  readonly displayFormat = input<object>({ year: 'numeric', month: '2-digit', day: '2-digit' });
   private _elementRef = inject(ElementRef);
   private _formField = inject(FormField, { optional: true });
   readonly rangePicker = input.required<DateRangePicker<D>>();

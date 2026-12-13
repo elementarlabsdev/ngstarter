@@ -15,8 +15,8 @@
   --ngs-rail-nav-padding: --spacing(0);
   --ngs-rail-nav-label-font-size: var(--ngs-font-size-xs);
   --ngs-rail-nav-item-gap: --spacing(0.5);
-  --ngs-rail-nav-item-icon-padding: --spacing(1.5) --spacing(4);
-  --ngs-rail-nav-item-icon-radius: var(--ngs-radius-full);
+  --ngs-rail-nav-item-icon-padding: --spacing(2) --spacing(3.5);
+  --ngs-rail-nav-item-icon-radius: var(--ngs-nav-item-radius);
 
   display: flex;
   flex-direction: column;

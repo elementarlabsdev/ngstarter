@@ -2,11 +2,11 @@
 
 :host {
   --ngs-mchart-line-line-bg: var(--ngs-color-primary);
-  --ngs-mchart-line-area-bg: var(--ngs-color-primary-200);
+  --ngs-mchart-line-area-bg: var(--ngs-color-primary-container);
   --ngs-mchart-line-marker-line-bg: var(--ngs-color-neutral);
   --ngs-mchart-line-marker-dot-bg: var(--ngs-color-primary);
-  --ngs-mchart-line-area-gradient-start-color: var(--ngs-color-primary);
-  --ngs-mchart-line-area-gradient-end-color: var(--ngs-color-background);
+  --ngs-mchart-line-area-gradient-start-color: var(--ngs-mchart-area-top, var(--ngs-color-primary));
+  --ngs-mchart-line-area-gradient-end-color: var(--ngs-color-surface);
 
   display: block;
   overflow: hidden;
@@ -50,11 +50,12 @@ svg {
   stop-color: var(--ngs-mchart-line-area-gradient-start-color);
 }
 
-:host.fill-area-gradient .lg-end-color {
-  stop-color: var(--ngs-mchart-line-area-gradient-end-color);
+:host.fill-area-gradient .lg-middle-color {
+  stop-color: var(--ngs-mchart-line-area-gradient-middle-color, var(--ngs-mchart-area-middle,
+    color-mix(in srgb, var(--ngs-mchart-line-area-gradient-start-color), var(--ngs-mchart-line-area-gradient-end-color))
+  ));
 }
 
-:host-context(html.dark) {
-  --ngs-mchart-line-area-bg: var(--ngs-color-neutral-700);
-  --ngs-mchart-line-area-gradient-start-color: var(--ngs-color-neutral-700);
+:host.fill-area-gradient .lg-end-color {
+  stop-color: var(--ngs-mchart-line-area-gradient-end-color);
 }

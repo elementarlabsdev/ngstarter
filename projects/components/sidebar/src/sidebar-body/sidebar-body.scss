@@ -9,6 +9,12 @@
   position: relative;
 }
 
+// A group opening above the last visible link must not pull the viewport up with it.
+:host,
+:host ::ng-deep > ngs-scrollbar-area > .scrollable-content {
+  overflow-anchor: none;
+}
+
 .scroll-content {
   padding: 0;
 }

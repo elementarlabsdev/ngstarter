@@ -1,0 +1,159 @@
+<ngs-card class="rail">
+  <ngs-card-content class="flex! h-full flex-col items-center">
+    <svg class="mt-[15px] mb-[47px]" overflow="visible" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+      <g transform="translate(19 19) rotate(16)">
+        <rect x="-19" y="7" width="30" height="8" rx="4" fill="#9fbfff" />
+        <rect x="-14" y="-2" width="26" height="8" rx="4" fill="#5688ff" />
+        <rect x="-9" y="-11" width="22" height="8" rx="4" fill="#2058f6" />
+      </g>
+    </svg>
+    <button ngsIconButton class="restore" aria-label="Show workspace" (click)="collapsed.set(false)">
+      <ngs-icon name="aero:panel-left-open" />
+    </button>
+    <ngs-rail-nav #rail activeKey="Projects">
+      @for (item of links; track item[0]) {
+        <button
+          ngs-rail-nav-item
+          [key]="item[0]"
+          [ngsTooltip]="item[0]"
+          [attr.aria-label]="item[0]"
+          (click)="active.set(item[0])"
+        >
+          <ngs-icon ngsRailNavItemIcon [name]="item[1]" />
+        </button>
+      }
+    </ngs-rail-nav>
+    <button ngsIconButton class="mt-auto mb-[30px]" ngsTooltip="Help" aria-label="Help">
+      <ngs-icon name="aero:circle-help" />
+    </button>
+    <ngs-avatar image="assets/avatars/cobalt-figma.jpg" alt="Olivia Chen" />
+  </ngs-card-content>
+</ngs-card>
+<ngs-card class="workspace" [class.is-collapsed]="collapsed()">
+  <ngs-card-header>
+    <h2 ngs-card-title>Workspace</h2>
+    <ngs-card-aside>
+      <button ngsIconButton size="sm" aria-label="Hide workspace" (click)="collapsed.set(true)">
+        <ngs-icon name="aero:panel-left-close" />
+      </button>
+    </ngs-card-aside>
+  </ngs-card-header>
+  <ngs-card-content>
+    <ngs-form-field labelMode="external" subscriptHiddenIfEmpty>
+      <ngs-icon ngsIconPrefix name="aero:search" /><input
+        ngsInput
+        type="search"
+        aria-label="Search navigation"
+        placeholder="Search"
+        #filter
+        (input)="query.set(filter.value)"
+      />
+    </ngs-form-field>
+    <ngs-navigation class="my-7">
+      @for (item of links; track item[0]) {
+        @if (item[0].toLowerCase().includes(query().toLowerCase())) {
+          <button
+            ngs-navigation-item
+            [key]="item[0]"
+            [forceActive]="active() === item[0]"
+            (click)="active.set(item[0]); rail.api.activateItem(item[0])"
+          >
+            <ngs-icon ngsNavigationItemIcon [name]="item[1]" />{{ item[0] }}
+            @if ($index === 1) {
+              <span ngsNavigationItemBadge>8</span>
+            }
+          </button>
+        }
+      }
+    </ngs-navigation>
+    <p class="caption border-t border-border pt-[26px] mb-4">Favorites</p>
+    <ngs-navigation>
+      @for (name of ['Brand refresh', 'Expansion', 'Onboarding']; track name) {
+        <button ngs-navigation-item [key]="name" (click)="project.set(name)">
+          <ngs-icon
+            ngsNavigationItemIcon
+            class="favorite"
+            [class]="'favorite-' + $index"
+            name="aero:circle-small"
+          />{{ name }}
+        </button>
+      }
+    </ngs-navigation>
+  </ngs-card-content>
+</ngs-card>
+<ngs-card class="wide">
+  <ngs-card-header><h2 ngs-card-title>Page navigation</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-breadcrumbs>
+      <ngs-breadcrumb-item><ngs-icon name="aero:house" /></ngs-breadcrumb-item>
+      <ngs-breadcrumb-separator><ngs-icon name="aero:chevron-right" /></ngs-breadcrumb-separator>
+      <ngs-breadcrumb-item>{{ active() }}</ngs-breadcrumb-item>
+      <ngs-breadcrumb-separator><ngs-icon name="aero:chevron-right" /></ngs-breadcrumb-separator>
+      <ngs-breadcrumb-item>{{ project() }}</ngs-breadcrumb-item>
+    </ngs-breadcrumbs>
+    <div class="row mt-12 flex-wrap">
+      <ngs-tab-group class="min-w-0 grow" [ngs-stretch-tabs]="false" [selectedIndex]="1">
+        @for (name of ['Overview', 'Activity', 'Members', 'Settings']; track name) {
+          <ngs-tab [label]="name" />
+        }
+      </ngs-tab-group>
+      <button
+        ngsButton="outlined"
+        size="sm"
+        [cdkCopyToClipboard]="project()"
+        (cdkCopyToClipboardCopied)="copied.set($event)"
+      >
+        <ngs-icon name="aero:share-2" />{{ copied() ? 'Copied' : 'Share' }}
+      </button>
+      <button ngsIconButton size="sm" ngsButton="outlined" aria-label="More" ngsTooltip="More">
+        <ngs-icon name="aero:ellipsis" />
+      </button>
+    </div>
+  </ngs-card-content>
+</ngs-card>
+<ngs-card class="wide">
+  <ngs-card-header><h2 ngs-card-title>Stepper</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-stepper labelPosition="bottom" hideHeaderBorder [selectedIndex]="1">
+      @for (step of ['Details', 'Members', 'Permissions', 'Review']; track step) {
+        <ngs-step [completed]="$first"
+          ><ng-template ngsStepLabel>{{ step }}</ng-template></ngs-step
+        >
+      }
+    </ngs-stepper>
+  </ngs-card-content>
+</ngs-card>
+<ngs-card>
+  <ngs-card-header><h2 ngs-card-title>Accordion</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-accordion>
+      @for (item of sections; track item[0]) {
+        <ngs-expansion-panel [expanded]="$first">
+          <ngs-expansion-panel-header
+            ><ngs-expansion-panel-title>{{
+              item[0]
+            }}</ngs-expansion-panel-title></ngs-expansion-panel-header
+          >
+          <p class="caption">{{ item[1] }}</p>
+        </ngs-expansion-panel>
+      }
+    </ngs-accordion>
+  </ngs-card-content>
+</ngs-card>
+<ngs-card>
+  <ngs-card-header><h2 ngs-card-title>Side panel</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-navigation class="panel">
+      @for (item of panel; track item[0]) {
+        <button
+          ngs-navigation-item
+          [key]="item[0]"
+          [forceActive]="part() === item[0]"
+          (click)="part.set(item[0])"
+        >
+          <span>{{ item[0] }}<ngs-icon [name]="item[1]" /></span>
+        </button>
+      }
+    </ngs-navigation>
+  </ngs-card-content>
+</ngs-card>

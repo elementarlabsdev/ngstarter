@@ -1,11 +1,11 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-slider-track-height: 4px;
-  --ngs-slider-track-active-height: 6px;
-  --ngs-slider-track-color: var(--ngs-color-surface-container-high);
+  --ngs-slider-track-height: var(--ngs-slider-height, var(--ngs-progress-bar-height, 6px));
+  --ngs-slider-track-active-height: var(--ngs-slider-track-height);
+  --ngs-slider-track-color: var(--ngs-slider-rail, var(--ngs-color-surface-container-high));
   --ngs-slider-track-active-color: var(--ngs-color-primary);
-  --ngs-slider-thumb-size: 20px;
+  --ngs-slider-thumb-size: var(--ngs-slider-handle-size, 20px);
   --ngs-slider-thumb-color: var(--ngs-color-primary);
   --ngs-slider-thumb-ripple-color: color-mix(in srgb, var(--ngs-slider-thumb-color) 35%, transparent);
   --ngs-slider-thumb-ripple-width: 6px;
@@ -59,16 +59,14 @@
 
 .ngs-slider-tick-marks {
   position: absolute;
-  left: calc(var(--ngs-slider-thumb-size) / 2);
-  right: calc(var(--ngs-slider-thumb-size) / 2);
-  height: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-sizing: border-box;
+  inset: 0;
+  pointer-events: none;
 }
 
 .ngs-slider-tick-mark {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
   width: 2px;
   height: 2px;
   background: var(--ngs-slider-tick-mark-color);
@@ -189,9 +187,12 @@
 .ngs-slider-thumb-knob {
   width: 100%;
   height: 100%;
-  background: var(--ngs-slider-thumb-color);
+  background: var(--ngs-slider-handle-bg, var(--ngs-choice-thumb, var(--ngs-color-surface)));
   border-radius: 50%;
-  transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+  box-sizing: border-box;
+  border: var(--ngs-slider-handle-border, 2px) solid var(--ngs-slider-thumb-color);
+  box-shadow: var(--ngs-slider-handle-shadow, 0 0 0 1px var(--ngs-slider-thumb-color), var(--ngs-shadow-sm));
+  transition: transform var(--ngs-motion-fast), box-shadow var(--ngs-motion-fast);
 }
 
 .ngs-slider-value-indicator-container {
@@ -202,7 +203,7 @@
   padding: 4px 8px;
   background: var(--ngs-slider-value-indicator-color);
   color: var(--ngs-slider-value-indicator-text-color);
-  border-radius: 4px;
+  border-radius: var(--ngs-radius-sm);
   font-size: 12px;
   white-space: nowrap;
   opacity: 0;

@@ -1,12 +1,12 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
   selector: 'ngs-visual-builder',
-  imports: [],
   templateUrl: './visual-builder.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './visual-builder.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.is-preview]': 'preview()' },
 })
 export class VisualBuilder {
-
+  readonly preview = input(false, { transform: booleanAttribute });
 }

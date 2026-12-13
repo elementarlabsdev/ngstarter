@@ -8,7 +8,7 @@
   circle coordinates; the app is responsible for upload, preview state, and final image processing.
 </p>
 
-<div class="mb-5 mt-5">
+<div class="not-prose my-5 text-on-surface">
   <ngs-form-field class="w-72">
     <ngs-select [(ngModel)]="cropShape" placeholder="Shape">
       <ngs-option value="rectangle">Rectangle</ngs-option>
@@ -21,6 +21,7 @@
   <div class="mb-5">{{ selection() | json }}</div>
 }
 
-<ngs-crop [shape]="cropShape()" (selectionApplied)="onSelectionApplied($event)">
-  <img src="https://images.pexels.com/photos/34492076/pexels-photo-34492076.jpeg" width="500" alt="">
+<ngs-crop class="not-prose max-w-full overflow-hidden rounded-2xl text-on-surface"
+          [shape]="cropShape()" (selectionApplied)="onSelectionApplied($event)">
+  <img src="assets/thumbnail-maker/photo1.jpeg" width="500" alt="Crop preview">
 </ngs-crop>

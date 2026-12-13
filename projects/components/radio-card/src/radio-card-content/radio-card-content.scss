@@ -2,6 +2,7 @@
 
 :host {
   display: block;
+  font-weight: var(--ngs-caption-weight, inherit);
   font-size: var(--ngs-radio-card-content-font-size);
   color: var(--ngs-radio-card-content-color);
 }

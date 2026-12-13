@@ -9,7 +9,7 @@
               [style.transform]="textEditorTransform()" [style.width.px]="layout.width"
               [style.height.px]="element.type === 'text' ? null : layout.height"
               [style.padding.px]="layout.padding" [style.padding-top.px]="layout.paddingTop" [style.font-size.px]="element.fontSize"
-              [style.font-family]="typography().fontFamily" [style.line-height]="layout.lineHeight"
+              [style.font-family]="typography().fontFamily" [style.font-weight]="element.fontWeight" [style.line-height]="layout.lineHeight"
               [style.text-align]="typography().textAlign" [style.color]="element.stroke" [style.opacity]="element.opacity"
               (input)="textDraft.set(textEditor.value)" (blur)="finishTextEditing(textEditor.value)"
               (keydown)="onTextKeydown($event, textEditor.value)"></textarea>
@@ -65,7 +65,7 @@
   </div>
 
   @if (controls && showProperties() && !readOnly()) {
-    <ngs-card class="properties-panel absolute left-6 top-44 z-10 flex w-70 flex-col @7xl/whiteboard:top-28" appearance="outlined">
+    <ngs-card class="properties-panel absolute left-6 top-44 z-10 flex w-70 flex-col @7xl/whiteboard:top-28" appearance="raised">
       <ngs-card-header class="flex h-12.5 shrink-0 items-center justify-between px-4! py-0!">
         <span class="text-lg font-semibold">{{ toolLabel() }}</span>
         <ngs-card-aside>

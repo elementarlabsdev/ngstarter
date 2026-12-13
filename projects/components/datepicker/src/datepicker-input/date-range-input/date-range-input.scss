@@ -31,7 +31,7 @@
     background: transparent;
     border: none;
     outline: none;
-    width: 86px;
+    width: var(--ngs-range-input-width, 86px);
 
     &::placeholder {
       color: var(--ngs-field-label-color);

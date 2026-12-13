@@ -8,6 +8,8 @@ export interface FilterBuilderFieldDef {
   dataType: string;
   dataField: string;
   format?: string;
+  /** Text shown for a scalar condition while it is not being edited. */
+  displayWith?: (value: unknown) => string;
   filterOperations?: string[];
   lookup?: {
     dataSource: FilterBuilderFieldDataSourceItem[]

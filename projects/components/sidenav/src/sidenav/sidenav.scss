@@ -2,7 +2,7 @@
 
 :host {
   --ngs-sidenav-background-color: var(--ngs-color-background);
-  --ngs-sidenav-divider-color: rgba(0, 0, 0, 0.12);
+  --ngs-sidenav-divider-color: var(--ngs-color-border);
   --ngs-sidenav-z-index: 5;
   --ngs-sidenav-transition-duration: 400ms;
   --ngs-sidenav-transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);

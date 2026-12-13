@@ -21,8 +21,55 @@ describe('VideoPlayer', () => {
     expect(component).toBeTruthy();
   });
 
+  it('keeps a drag in control of playback until release outside the slider', () => {
+    fixture.componentRef.setInput('showControlsOnStart', true);
+    component.duration.set(20);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const video = root.querySelector('video')!;
+    const slider = root.querySelector('ngs-slider')!;
+    const track = slider.querySelector('.ngs-slider-track')!;
+    const knob = slider.querySelector<HTMLElement>('.ngs-slider-visual-thumb')!;
+    vi.spyOn(track, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 10, 200, 6));
+    let playbackTime = 0;
+    Object.defineProperty(video, 'currentTime', {
+      configurable: true,
+      get: () => playbackTime,
+      set: (seconds: number) => playbackTime = seconds
+    });
+    slider.dispatchEvent(new MouseEvent('mousedown', { clientX: 160, clientY: 13, cancelable: true }));
+    expect(playbackTime).toBe(15);
+    const doc = slider.ownerDocument;
+    doc.dispatchEvent(new MouseEvent('mousemove', { clientX: 60, clientY: 90 }));
+    expect(playbackTime).toBe(5);
+    playbackTime = 6;
+    video.dispatchEvent(new Event('timeupdate'));
+    fixture.detectChanges();
+    expect(component.currentTime()).toBe(5);
+    expect(knob.style.left).toBe('25%');
+    doc.dispatchEvent(new MouseEvent('mouseup'));
+    expect(playbackTime).toBe(5);
+    playbackTime = 5.25;
+    video.dispatchEvent(new Event('timeupdate'));
+    expect(component.currentTime()).toBe(5.25);
+  });
+
+  it('resumes time updates if the seek control disappears during a drag', () => {
+    fixture.componentRef.setInput('showControlsOnStart', true);
+    component.duration.set(20);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const video = root.querySelector('video')!;
+    root.querySelector('ngs-slider')!.dispatchEvent(new MouseEvent('mousedown', { clientX: 50 }));
+    fixture.componentRef.setInput('showDurationSlider', false);
+    fixture.detectChanges();
+    Object.defineProperty(video, 'currentTime', { configurable: true, value: 9 });
+    video.dispatchEvent(new Event('timeupdate'));
+    expect(component.currentTime()).toBe(9);
+  });
+
   it('should not toggle play when disableClickToPlay is true and container is clicked', () => {
-    const togglePlaySpy = vi.spyOn(component, 'togglePlay');
+    const togglePlaySpy = vi.spyOn(component, 'togglePlay').mockImplementation(() => {});
     fixture.componentRef.setInput('disableClickToPlay', true);
     fixture.detectChanges();
 
@@ -33,7 +80,7 @@ describe('VideoPlayer', () => {
   });
 
   it('should toggle play when disableClickToPlay is false and container is clicked', () => {
-    const togglePlaySpy = vi.spyOn(component, 'togglePlay');
+    const togglePlaySpy = vi.spyOn(component, 'togglePlay').mockImplementation(() => {});
     fixture.componentRef.setInput('disableClickToPlay', false);
     fixture.detectChanges();
 

@@ -15,6 +15,7 @@ export class PaginatorIntl {
 
   /** A label for the page size selector. */
   itemsPerPageLabel = 'Items per page:';
+  rowsLabel = 'rows';
 
   /** A label for the button that increments the current page. */
   nextPageLabel = 'Next page';

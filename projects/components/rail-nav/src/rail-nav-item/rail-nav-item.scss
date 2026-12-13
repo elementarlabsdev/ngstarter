@@ -57,4 +57,8 @@
 
 .label {
   font-size: var(--ngs-rail-nav-label-font-size);
+
+  &:empty {
+    display: none;
+  }
 }

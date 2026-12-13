@@ -1,0 +1,46 @@
+@if (element(); as row) {
+  @switch (columnDef()?.field) {
+    @case ('deal') {
+      <strong class="block text-[17px] font-bold">{{ row.deal }}</strong>
+      <span class="block mt-0.5 text-sm font-semibold text-on-surface-variant">{{ row.company }}</span>
+    }
+    @case ('owner') {
+      <div class="flex items-center gap-3.5 text-base font-semibold">
+        <ngs-avatar [image]="row.image" class="size-[38px]" /><span class="pb-0.5">{{ row.owner }}</span>
+      </div>
+    }
+    @case ('stage') {
+      <ngs-chip
+        [tone]="row.stage === 'Won' ? 'success' : row.stage === 'Proposal' ? 'warning' : 'review'"
+        >{{ row.stage }}</ngs-chip
+      >
+    }
+    @case ('updated') {
+      <span class="text-[15px] font-medium text-on-surface-variant">{{
+        row.updated | date: 'MMM d, yyyy'
+      }}</span>
+    }
+    @case ('amount') {
+      <strong class="block w-full text-end text-[17px] font-bold">{{ row.amount | currency: 'USD' : 'symbol' : '1.0-0' }}</strong>
+    }
+    @case ('actions') {
+      <div #trigger class="deal-actions">
+        <button
+          ngsIconButton
+          [ngsMenuTriggerFor]="actions"
+          (click)="$event.stopPropagation()"
+          [attr.aria-label]="'Actions for ' + row.deal"
+        >
+          <ngs-icon name="aero:ellipsis" />
+        </button>
+        <ngs-menu #actions="ngsMenu" [themeSource]="trigger" xPosition="before">
+          @for (stage of ['Review', 'Proposal', 'Won']; track stage) {
+            <button ngs-menu-item (click)="columnDef()?.params?.['change'](row, stage)">
+              {{ stage }}
+            </button>
+          }
+        </ngs-menu>
+      </div>
+    }
+  }
+}

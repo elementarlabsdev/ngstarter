@@ -44,6 +44,8 @@ export class Calendar<D> {
   private _dateAdapter = inject<DateAdapter<D>>(DateAdapter);
   private _intl = inject(DatepickerIntl);
 
+  readonly showAdjacentDays = input(false);
+  readonly markedDates = input<readonly D[]>([]);
   readonly startAt = input<D | null>(null);
   readonly selected = input<D | DateRange<D> | null>(null);
   readonly minDate = input<D | null>(null);

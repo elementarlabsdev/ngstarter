@@ -174,9 +174,9 @@
         "--ngs-action-required-bg",
         "--ngs-action-text-color",
         "--ngs-color-danger-container",
-        "--ngs-color-danger-container-highest",
         "--ngs-color-on-danger-container",
         "--ngs-color-surface",
+        "--ngs-font-size-md",
         "--ngs-radius-xl"
       ],
       "example": null
@@ -251,7 +251,6 @@
       "cssTokens": [
         "--ngs-alert-action-border-radius",
         "--ngs-alert-action-font-weight",
-        "--ngs-alert-action-height",
         "--ngs-alert-action-hover-bg",
         "--ngs-alert-action-hover-color",
         "--ngs-alert-action-padding",
@@ -289,8 +288,13 @@
         "--ngs-color-warning",
         "--ngs-color-warning-container",
         "--ngs-font-size-sm",
-        "--ngs-font-size-xs",
-        "--ngs-radius-xl"
+        "--ngs-notice-padding",
+        "--ngs-notice-size",
+        "--ngs-notice-weight",
+        "--ngs-radius-lg",
+        "--ngs-radius-sm",
+        "--ngs-radius-xl",
+        "--ngs-space-3"
       ],
       "example": null
     },
@@ -362,6 +366,11 @@
         "closed"
       ],
       "cssTokens": [
+        "--ngs-announcement-color-info",
+        "--ngs-announcement-font-size",
+        "--ngs-announcement-font-weight",
+        "--ngs-announcement-message-flex",
+        "--ngs-announcement-radius",
         "--ngs-color-danger-container",
         "--ngs-color-info-container",
         "--ngs-color-on-danger-container",
@@ -505,7 +514,7 @@
           "name": "avatar-automatic-color-example",
           "title": "Avatar automatic color",
           "file": "projects/docs/src/app/components/avatar/_examples/avatar-automatic-color-example/avatar-automatic-color-example.html",
-          "source": "<div class=\"flex flex-col gap-10\">\n  <div class=\"flex gap-6\">\n    <ngs-avatar label=\"PS\" automaticColor=\"#fcd6bb\"/>\n    <ngs-avatar label=\"N\" automaticColor=\"#a7f3d0\"/>\n    <ngs-avatar label=\"OP\" automaticColor=\"#eecff3\"/>\n  </div>\n  <div class=\"flex flex-col gap-8\">\n    <div class=\"flex gap-6 items-center\">\n      <ngs-avatar automaticColor=\"#eecff3\">\n        <ngs-icon name=\"fluent:folder-24-regular\"/>\n      </ngs-avatar>\n      <ngs-avatar automaticColor=\"#fcd6bb\">\n        <ngs-icon name=\"fluent:cloud-download-24-regular\"/>\n      </ngs-avatar>\n      <ngs-avatar automaticColor=\"#a7f3d0\">\n        <ngs-icon name=\"fluent:person-24-regular\"/>\n      </ngs-avatar>\n    </div>\n    <div class=\"flex gap-6 items-center\">\n      <ngs-avatar class=\"size-7\" automaticColor=\"#fde68a\">\n        <ngs-icon name=\"fluent:folder-24-regular\" class=\"size-5\"/>\n      </ngs-avatar>\n      <ngs-avatar class=\"size-7\" automaticColor=\"#a7f3d0\">\n        <ngs-icon name=\"fluent:cloud-download-24-regular\" class=\"size-5\"/>\n      </ngs-avatar>\n      <ngs-avatar class=\"size-7\" automaticColor=\"#eecff3\">\n        <ngs-icon name=\"fluent:person-24-regular\" class=\"size-5\"/>\n      </ngs-avatar>\n    </div>\n  </div>\n  <ngs-avatar-group>\n    <ngs-avatar label=\"am\" automaticColor=\"#bfdbfe\"/>\n    <ngs-avatar label=\"ps\" automaticColor=\"#a7f3d0\"/>\n    <ngs-avatar label=\"br\" automaticColor=\"#eecff3\"/>\n    <ngs-avatar-more>+20</ngs-avatar-more>\n  </ngs-avatar-group>\n</div>"
+          "source": "<div class=\"flex flex-col gap-10\">\n  <div class=\"flex gap-6\">\n    <ngs-avatar label=\"PS\" automaticColor=\"#fcd6bb\"/>\n    <ngs-avatar label=\"N\" automaticColor=\"#a7f3d0\"/>\n    <ngs-avatar label=\"OP\" automaticColor=\"#eecff3\"/>\n  </div>\n  <div class=\"flex flex-col gap-8\">\n    <div class=\"flex gap-6 items-center\">\n      <ngs-avatar automaticColor=\"#eecff3\">\n        <ngs-icon name=\"fluent:folder-24-regular\"/>\n      </ngs-avatar>\n      <ngs-avatar automaticColor=\"#fcd6bb\">\n        <ngs-icon name=\"fluent:arrow-download-24-regular\"/>\n      </ngs-avatar>\n      <ngs-avatar automaticColor=\"#a7f3d0\">\n        <ngs-icon name=\"fluent:person-24-regular\"/>\n      </ngs-avatar>\n    </div>\n    <div class=\"flex gap-6 items-center\">\n      <ngs-avatar class=\"size-7\" automaticColor=\"#fde68a\">\n        <ngs-icon name=\"fluent:folder-24-regular\" class=\"size-5\"/>\n      </ngs-avatar>\n      <ngs-avatar class=\"size-7\" automaticColor=\"#a7f3d0\">\n        <ngs-icon name=\"fluent:arrow-download-24-regular\" class=\"size-5\"/>\n      </ngs-avatar>\n      <ngs-avatar class=\"size-7\" automaticColor=\"#eecff3\">\n        <ngs-icon name=\"fluent:person-24-regular\" class=\"size-5\"/>\n      </ngs-avatar>\n    </div>\n  </div>\n  <ngs-avatar-group>\n    <ngs-avatar label=\"am\" automaticColor=\"#bfdbfe\"/>\n    <ngs-avatar label=\"ps\" automaticColor=\"#a7f3d0\"/>\n    <ngs-avatar label=\"br\" automaticColor=\"#eecff3\"/>\n    <ngs-avatar-more>+20</ngs-avatar-more>\n  </ngs-avatar-group>\n</div>"
         },
         {
           "name": "avatar-generated-example",
@@ -566,6 +575,7 @@
         "--ngs-avatar-font-weight",
         "--ngs-avatar-group-item-border",
         "--ngs-avatar-group-item-offset",
+        "--ngs-avatar-group-ring",
         "--ngs-avatar-inner-border",
         "--ngs-avatar-outlined-border-color",
         "--ngs-avatar-presence-indicator-away-bg",
@@ -582,20 +592,23 @@
         "--ngs-avatar-total-font-weight",
         "--ngs-avatar-total-hover-bg",
         "--ngs-color-border",
-        "--ngs-color-neutral-600",
-        "--ngs-color-neutral-700",
-        "--ngs-color-neutral-950",
         "--ngs-color-on-primary",
+        "--ngs-color-on-primary-container",
+        "--ngs-color-on-success",
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
         "--ngs-color-outline",
         "--ngs-color-outline-variant",
         "--ngs-color-primary",
+        "--ngs-color-primary-container",
         "--ngs-color-success",
         "--ngs-color-surface",
         "--ngs-color-surface-container-highest",
         "--ngs-color-warning",
-        "--ngs-font-size-xs"
+        "--ngs-font-size-xs",
+        "--ngs-state-selected-bg",
+        "--ngs-status-success-dot",
+        "--ngs-status-warning-dot"
       ],
       "example": null
     },
@@ -661,7 +674,8 @@
         "--ngs-color-on-surface-variant",
         "--ngs-color-primary",
         "--ngs-color-secondary",
-        "--ngs-color-surface-container-high"
+        "--ngs-color-surface-container-high",
+        "--ngs-radius-full"
       ],
       "example": null
     },
@@ -725,7 +739,8 @@
         "--ngs-block-loader-color",
         "--ngs-color-on-surface-loading",
         "--ngs-color-surface-loading",
-        "--ngs-font-size-sm"
+        "--ngs-font-size-sm",
+        "--ngs-overlay-backdrop-blur"
       ],
       "example": null
     },
@@ -779,9 +794,12 @@
         "--ngs-bottom-sheet-container-background-color",
         "--ngs-bottom-sheet-container-shape",
         "--ngs-bottom-sheet-container-text-color",
+        "--ngs-card-padding",
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
         "--ngs-color-surface",
+        "--ngs-dialog-radius",
+        "--ngs-dialog-shadow",
         "--ngs-list-item-color",
         "--ngs-list-item-line-color"
       ],
@@ -871,6 +889,7 @@
       "outputs": [],
       "cssTokens": [
         "--ngs-breadcrumbs-active-item-color",
+        "--ngs-breadcrumbs-active-item-font-weight",
         "--ngs-breadcrumbs-gap",
         "--ngs-breadcrumbs-item-color",
         "--ngs-breadcrumbs-item-font-size",
@@ -881,13 +900,12 @@
         "--ngs-breadcrumbs-separator-position-top",
         "--ngs-breadcrumbs-title-color",
         "--ngs-breadcrumbs-title-font-size",
-        "--ngs-color-neutral-400",
-        "--ngs-color-neutral-800",
+        "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-outline",
         "--ngs-color-primary",
-        "--ngs-color-secondary",
         "--ngs-font-size-md",
-        "--ngs-font-size-sm",
-        "--ngs-font-size-xs"
+        "--ngs-font-size-sm"
       ],
       "example": null
     },
@@ -920,13 +938,13 @@
         "Icon buttons",
         "Buttons with interactive disabled"
       ],
-      "minimalExample": "<div class=\"flex gap-5\">\n  <button ngsButton>Basic</button>\n  <button ngsButton disabled>Disabled</button>\n  <button ngsButton disabled disabledInteractive ngsTooltip=\"This button is disabled but interactive\">Disabled Interactive</button>\n  <button ngsButton>\n    <ngs-icon name=\"fluent:add-24-regular\"/> Basic\n  </button>\n  <button ngsButton reverseIcon>\n    <ngs-icon name=\"fluent:search-24-regular\"/> Basic\n  </button>\n</div>",
+      "minimalExample": "<div class=\"flex flex-wrap gap-3\">\n  <button ngsButton>Basic</button>\n  <button ngsButton disabled>Disabled</button>\n  <button ngsButton disabled disabledInteractive ngsTooltip=\"This button is disabled but interactive\">Disabled Interactive</button>\n  <button ngsButton>\n    <ngs-icon name=\"fluent:add-24-regular\"/> Basic\n  </button>\n  <button ngsButton reverse>\n    <ngs-icon name=\"fluent:search-24-regular\"/> Basic\n  </button>\n</div>\n<div class=\"mt-4 flex flex-wrap items-center gap-3\">\n  <button ngsButton=\"filled\" size=\"sm\">Small</button>\n  <button ngsButton=\"filled\" size=\"md\">Medium</button>\n  <button ngsButton=\"filled\" size=\"lg\">Large</button>\n</div>",
       "exampleFiles": [
         {
           "name": "basic-buttons-example",
           "title": "Basic buttons",
           "file": "projects/docs/src/app/forms/buttons/_examples/basic-buttons-example/basic-buttons-example.html",
-          "source": "<div class=\"flex gap-5\">\n  <button ngsButton>Basic</button>\n  <button ngsButton disabled>Disabled</button>\n  <button ngsButton disabled disabledInteractive ngsTooltip=\"This button is disabled but interactive\">Disabled Interactive</button>\n  <button ngsButton>\n    <ngs-icon name=\"fluent:add-24-regular\"/> Basic\n  </button>\n  <button ngsButton reverseIcon>\n    <ngs-icon name=\"fluent:search-24-regular\"/> Basic\n  </button>\n</div>"
+          "source": "<div class=\"flex flex-wrap gap-3\">\n  <button ngsButton>Basic</button>\n  <button ngsButton disabled>Disabled</button>\n  <button ngsButton disabled disabledInteractive ngsTooltip=\"This button is disabled but interactive\">Disabled Interactive</button>\n  <button ngsButton>\n    <ngs-icon name=\"fluent:add-24-regular\"/> Basic\n  </button>\n  <button ngsButton reverse>\n    <ngs-icon name=\"fluent:search-24-regular\"/> Basic\n  </button>\n</div>\n<div class=\"mt-4 flex flex-wrap items-center gap-3\">\n  <button ngsButton=\"filled\" size=\"sm\">Small</button>\n  <button ngsButton=\"filled\" size=\"md\">Medium</button>\n  <button ngsButton=\"filled\" size=\"lg\">Large</button>\n</div>"
         },
         {
           "name": "button-loading-example",
@@ -950,6 +968,7 @@
       ],
       "exportedSymbols": [
         "Button",
+        "ButtonSize",
         "ButtonVariant"
       ],
       "inputs": [
@@ -959,9 +978,11 @@
         "fullWidth",
         "hideTextOnMobile",
         "loading",
+        "loadingLabel",
         "ngsButton",
         "ngsIconButton",
-        "reverse"
+        "reverse",
+        "size"
       ],
       "outputs": [],
       "cssTokens": [
@@ -969,17 +990,29 @@
         "--ngs-button-border-radius",
         "--ngs-button-color",
         "--ngs-button-content-gap",
+        "--ngs-button-danger-bg",
+        "--ngs-button-danger-color",
         "--ngs-button-filled-bg",
         "--ngs-button-filled-color",
+        "--ngs-button-filled-hover-bg",
+        "--ngs-button-filled-pressed-bg",
+        "--ngs-button-filled-shadow",
+        "--ngs-button-focus-offset",
         "--ngs-button-font-size",
         "--ngs-button-font-weight",
         "--ngs-button-height",
         "--ngs-button-hover-bg",
+        "--ngs-button-label-line-height",
         "--ngs-button-outlined-border",
         "--ngs-button-outlined-color",
+        "--ngs-button-outlined-frame",
+        "--ngs-button-outlined-half-stroke",
+        "--ngs-button-outlined-icon-radius",
         "--ngs-button-padding",
         "--ngs-button-padding-x",
         "--ngs-button-radius",
+        "--ngs-button-sm-label-inset",
+        "--ngs-button-text-color",
         "--ngs-button-tonal-bg",
         "--ngs-button-tonal-color",
         "--ngs-color-danger",
@@ -992,13 +1025,22 @@
         "--ngs-color-on-secondary",
         "--ngs-color-on-secondary-container",
         "--ngs-color-on-surface",
+        "--ngs-color-outline",
         "--ngs-color-primary",
         "--ngs-color-primary-container",
         "--ngs-color-secondary",
         "--ngs-color-secondary-container",
         "--ngs-control-gap",
+        "--ngs-control-height-lg",
+        "--ngs-control-height-md",
+        "--ngs-control-height-sm",
         "--ngs-font-size-sm",
+        "--ngs-icon-size",
+        "--ngs-motion-fast",
         "--ngs-radius-lg",
+        "--ngs-radius-sm",
+        "--ngs-space-3",
+        "--ngs-space-5",
         "--ngs-state-disabled-bg",
         "--ngs-state-disabled-border",
         "--ngs-state-disabled-color",
@@ -1074,6 +1116,7 @@
         "touch"
       ],
       "cssTokens": [
+        "--ngs-button-font-size",
         "--ngs-button-height",
         "--ngs-button-radius",
         "--ngs-button-toggle-button-border-radius",
@@ -1098,14 +1141,19 @@
         "--ngs-button-toggle-hover-bg-color",
         "--ngs-button-toggle-selection-indicator-color",
         "--ngs-button-toggle-text-color",
+        "--ngs-choice-label-weight",
         "--ngs-color-border",
         "--ngs-color-neutral-500",
-        "--ngs-color-on-primary-container",
+        "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
         "--ngs-color-primary",
-        "--ngs-color-primary-container",
-        "--ngs-color-surface-container",
         "--ngs-color-surface-container-high",
+        "--ngs-segmented-bg",
+        "--ngs-segmented-button-height",
+        "--ngs-segmented-button-radius",
+        "--ngs-segmented-button-selected-bg",
+        "--ngs-segmented-button-selected-shadow",
+        "--ngs-shadow-sm",
         "--ngs-state-focus-ring"
       ],
       "example": null
@@ -1161,6 +1209,7 @@
         "CalendarEventColor"
       ],
       "inputs": [
+        "compact",
         "events",
         "firstDayOfWeek",
         "locale",
@@ -1183,6 +1232,7 @@
         "--ngs-button-height",
         "--ngs-button-padding",
         "--ngs-button-padding-x",
+        "--ngs-calendar-compact-marker-size",
         "--ngs-calendar-day-bg",
         "--ngs-calendar-day-hover-bg",
         "--ngs-calendar-day-min-height",
@@ -1203,7 +1253,13 @@
         "--ngs-calendar-gap",
         "--ngs-calendar-header-gap",
         "--ngs-calendar-header-margin-bottom",
+        "--ngs-calendar-number-inset",
+        "--ngs-calendar-period-size",
+        "--ngs-calendar-period-weight",
+        "--ngs-calendar-selected-weight",
         "--ngs-calendar-weekday-color",
+        "--ngs-calendar-weekday-size",
+        "--ngs-calendar-weekday-weight",
         "--ngs-color-danger",
         "--ngs-color-info",
         "--ngs-color-on-primary",
@@ -1212,12 +1268,13 @@
         "--ngs-color-outline",
         "--ngs-color-primary",
         "--ngs-color-success",
-        "--ngs-color-surface-container",
         "--ngs-color-warning",
-        "--ngs-font-size-lg",
+        "--ngs-font-size-xl",
         "--ngs-font-size-xs",
+        "--ngs-icon-size",
         "--ngs-radius-md",
-        "--ngs-radius-sm"
+        "--ngs-radius-sm",
+        "--ngs-state-hover-bg"
       ],
       "example": null
     },
@@ -1259,7 +1316,7 @@
           "name": "card-appearance-example",
           "title": "Card appearance",
           "file": "projects/docs/src/app/components/card/_examples/card-appearance-example/card-appearance-example.html",
-          "source": "<div class=\"flex flex-col gap-4\">\n  <ngs-card appearance=\"filled\">\n    <ngs-card-header>\n      <ngs-card-title>Filled Card</ngs-card-title>\n      <ngs-card-subtitle>Default appearance</ngs-card-subtitle>\n    </ngs-card-header>\n    <ngs-card-content>\n      This is a filled card. It has a background color and no shadow or border.\n    </ngs-card-content>\n    <ngs-card-actions>\n      <button ngsButton>ACTION</button>\n    </ngs-card-actions>\n  </ngs-card>\n  <ngs-card appearance=\"outlined\">\n    <ngs-card-header>\n      <ngs-card-title>Outlined Card</ngs-card-title>\n      <ngs-card-subtitle>Simple border</ngs-card-subtitle>\n    </ngs-card-header>\n    <ngs-card-content>\n      This is an outlined card. It has a border and no shadow.\n    </ngs-card-content>\n    <ngs-card-actions>\n      <button ngsButton>ACTION</button>\n    </ngs-card-actions>\n  </ngs-card>\n  <ngs-card appearance=\"raised\">\n    <ngs-card-header>\n      <ngs-card-title>Raised Card</ngs-card-title>\n      <ngs-card-subtitle>Shadow</ngs-card-subtitle>\n    </ngs-card-header>\n    <ngs-card-content>\n      This is a raised card. It has a shadow to make it stand out from the background.\n    </ngs-card-content>\n    <ngs-card-actions>\n      <button ngsButton>ACTION</button>\n    </ngs-card-actions>\n  </ngs-card>\n</div>"
+          "source": "<div class=\"flex flex-col gap-4\">\n  <ngs-card appearance=\"filled\">\n    <ngs-card-header>\n      <ngs-card-title>Filled Card</ngs-card-title>\n      <ngs-card-subtitle>Tinted surface</ngs-card-subtitle>\n    </ngs-card-header>\n    <ngs-card-content>\n      This is a filled card. It has a background color and no shadow or border.\n    </ngs-card-content>\n    <ngs-card-actions>\n      <button ngsButton>ACTION</button>\n    </ngs-card-actions>\n  </ngs-card>\n  <ngs-card appearance=\"outlined\">\n    <ngs-card-header>\n      <ngs-card-title>Outlined Card</ngs-card-title>\n      <ngs-card-subtitle>Simple border</ngs-card-subtitle>\n    </ngs-card-header>\n    <ngs-card-content>\n      This is an outlined card. It has a border and no shadow.\n    </ngs-card-content>\n    <ngs-card-actions>\n      <button ngsButton>ACTION</button>\n    </ngs-card-actions>\n  </ngs-card>\n  <ngs-card>\n    <ngs-card-header>\n      <ngs-card-title>Raised Card</ngs-card-title>\n      <ngs-card-subtitle>Default appearance</ngs-card-subtitle>\n    </ngs-card-header>\n    <ngs-card-content>\n      This is a raised card. It has a shadow to make it stand out from the background.\n    </ngs-card-content>\n    <ngs-card-actions>\n      <button ngsButton>ACTION</button>\n    </ngs-card-actions>\n  </ngs-card>\n</div>"
         }
       ],
       "previewAsset": "projects/components/card/preview.svg",
@@ -1327,29 +1384,38 @@
       ],
       "outputs": [],
       "cssTokens": [
+        "--ngs-card-actions-padding",
         "--ngs-card-bg",
         "--ngs-card-border-color",
         "--ngs-card-color",
         "--ngs-card-content-font-size",
         "--ngs-card-content-letter-spacing",
         "--ngs-card-content-line-height",
+        "--ngs-card-featured-inset",
+        "--ngs-card-header-gap",
+        "--ngs-card-header-optical-inset",
         "--ngs-card-padding",
         "--ngs-card-radius",
+        "--ngs-card-raised-border-width",
+        "--ngs-card-raised-shadow",
         "--ngs-card-shadow",
         "--ngs-card-subtitle-color",
         "--ngs-card-subtitle-font-size",
         "--ngs-card-subtitle-font-weight",
         "--ngs-card-subtitle-letter-spacing",
         "--ngs-card-subtitle-line-height",
+        "--ngs-card-title-featured-size",
         "--ngs-card-title-font-size",
         "--ngs-card-title-font-weight",
         "--ngs-card-title-letter-spacing",
         "--ngs-card-title-line-height",
-        "--ngs-color-border",
         "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
         "--ngs-color-surface-container",
+        "--ngs-control-gap",
         "--ngs-radius-xl",
-        "--ngs-shadow-sm"
+        "--ngs-shadow-sm",
+        "--ngs-space-6"
       ],
       "example": null
     },
@@ -1407,7 +1473,11 @@
         "withTranslate"
       ],
       "outputs": [],
-      "cssTokens": [],
+      "cssTokens": [
+        "--ngs-motion-fast",
+        "--ngs-overlay-backdrop-bg",
+        "--ngs-overlay-backdrop-blur"
+      ],
       "example": null
     },
     {
@@ -1430,25 +1500,25 @@
         "Carousel controls custom position",
         "Carousel fade effect"
       ],
-      "minimalExample": "<div class=\"w-full bg-neutral-100 dark:bg-neutral-900 rounded-xl p-5\">\n  <ngs-carousel>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 1\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 2\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 3\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 4\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 5\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 6\n      </div>\n    </ngs-carousel-card>\n    <ng-container ngsCarouselControls>\n      <button ngsIconButton ngsCarouselPrevious>\n        <ngs-icon name=\"fluent:arrow-left-24-regular\"/>\n      </button>\n      <button ngsIconButton ngsCarouselNext>\n        <ngs-icon name=\"fluent:arrow-right-24-regular\"/>\n      </button>\n    </ng-container>\n  </ngs-carousel>\n</div>",
+      "minimalExample": "<div class=\"w-full bg-surface-container-low rounded-xl p-5\">\n  <ngs-carousel>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 1\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 2\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 3\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 4\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 5\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 6\n      </div>\n    </ngs-carousel-card>\n    <ng-container ngsCarouselControls>\n      <button ngsIconButton ngsCarouselPrevious>\n        <ngs-icon name=\"fluent:arrow-left-24-regular\"/>\n      </button>\n      <button ngsIconButton ngsCarouselNext>\n        <ngs-icon name=\"fluent:arrow-right-24-regular\"/>\n      </button>\n    </ng-container>\n  </ngs-carousel>\n</div>",
       "exampleFiles": [
         {
           "name": "basic-carousel-example",
           "title": "Basic carousel",
           "file": "projects/docs/src/app/components/carousel/_examples/basic-carousel-example/basic-carousel-example.html",
-          "source": "<div class=\"w-full bg-neutral-100 dark:bg-neutral-900 rounded-xl p-5\">\n  <ngs-carousel>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 1\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 2\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 3\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 4\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 5\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 6\n      </div>\n    </ngs-carousel-card>\n    <ng-container ngsCarouselControls>\n      <button ngsIconButton ngsCarouselPrevious>\n        <ngs-icon name=\"fluent:arrow-left-24-regular\"/>\n      </button>\n      <button ngsIconButton ngsCarouselNext>\n        <ngs-icon name=\"fluent:arrow-right-24-regular\"/>\n      </button>\n    </ng-container>\n  </ngs-carousel>\n</div>"
+          "source": "<div class=\"w-full bg-surface-container-low rounded-xl p-5\">\n  <ngs-carousel>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 1\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 2\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 3\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 4\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 5\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest\">\n        Card 6\n      </div>\n    </ngs-carousel-card>\n    <ng-container ngsCarouselControls>\n      <button ngsIconButton ngsCarouselPrevious>\n        <ngs-icon name=\"fluent:arrow-left-24-regular\"/>\n      </button>\n      <button ngsIconButton ngsCarouselNext>\n        <ngs-icon name=\"fluent:arrow-right-24-regular\"/>\n      </button>\n    </ng-container>\n  </ngs-carousel>\n</div>"
         },
         {
           "name": "carousel-controls-custom-position-example",
           "title": "Carousel controls custom position",
           "file": "projects/docs/src/app/components/carousel/_examples/carousel-controls-custom-position-example/carousel-controls-custom-position-example.html",
-          "source": "<div class=\"w-[500px] bg-neutral-100 dark:bg-neutral-900 rounded-xl p-5 relative\">\n  <ngs-carousel #carousel>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-72 bg-surface-container-lowest\">\n        Card 1\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-72 bg-surface-container-lowest\">\n        Card 2\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-72 bg-surface-container-lowest\">\n        Card 3\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-72 bg-surface-container-lowest\">\n        Card 4\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-72 bg-surface-container-lowest\">\n        Card 5\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-72 bg-surface-container-lowest\">\n        Card 6\n      </div>\n    </ngs-carousel-card>\n  </ngs-carousel>\n  <div class=\"absolute start-2 top-1/2 w-max -translate-y-1/2\">\n    <button ngsIconButton ngsCarouselPrevious [carousel]=\"carousel\">\n      <ngs-icon name=\"fluent:arrow-left-24-regular\"/>\n    </button>\n  </div>\n  <div class=\"absolute end-2 top-1/2 w-max -translate-y-1/2\">\n    <button ngsIconButton ngsCarouselNext [carousel]=\"carousel\">\n      <ngs-icon name=\"fluent:arrow-right-24-regular\"/>\n    </button>\n  </div>\n</div>"
+          "source": "<div class=\"w-[500px] bg-surface-container-low rounded-xl p-5 relative\">\n  <ngs-carousel #carousel>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-72 bg-surface-container-lowest\">\n        Card 1\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-72 bg-surface-container-lowest\">\n        Card 2\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-72 bg-surface-container-lowest\">\n        Card 3\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-72 bg-surface-container-lowest\">\n        Card 4\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-72 bg-surface-container-lowest\">\n        Card 5\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-72 bg-surface-container-lowest\">\n        Card 6\n      </div>\n    </ngs-carousel-card>\n  </ngs-carousel>\n  <div class=\"absolute start-2 top-1/2 w-max -translate-y-1/2\">\n    <button ngsIconButton ngsCarouselPrevious [carousel]=\"carousel\">\n      <ngs-icon name=\"fluent:arrow-left-24-regular\"/>\n    </button>\n  </div>\n  <div class=\"absolute end-2 top-1/2 w-max -translate-y-1/2\">\n    <button ngsIconButton ngsCarouselNext [carousel]=\"carousel\">\n      <ngs-icon name=\"fluent:arrow-right-24-regular\"/>\n    </button>\n  </div>\n</div>"
         },
         {
           "name": "carousel-fade-effect-example",
           "title": "Carousel fade effect",
           "file": "projects/docs/src/app/components/carousel/_examples/carousel-fade-effect-example/carousel-fade-effect-example.html",
-          "source": "<div class=\"bg-neutral-100 dark:bg-neutral-900 rounded-xl p-5\">\n  <ngs-carousel fade>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 1\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 2\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 3\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 4\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 5\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 6\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 7\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 8\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 9\n      </div>\n    </ngs-carousel\n..."
+          "source": "<div class=\"bg-surface-container-low rounded-xl p-5\">\n  <ngs-carousel fade>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 1\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 2\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 3\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 4\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 5\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 6\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 7\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 8\n      </div>\n    </ngs-carousel-card>\n    <ngs-carousel-card>\n      <div class=\"border border-border p-6 rounded-xl size-40 bg-surface-container-lowest\">\n        Card 9\n      </div>\n    </ngs-carousel-card>\n..."
         }
       ],
       "previewAsset": "projects/components/carousel/preview.svg",
@@ -1478,6 +1548,7 @@
         "cardSelector",
         "carousel",
         "fade",
+        "initialIndex",
         "resistanceFactor",
         "snapDebounceTime",
         "snapDuration",
@@ -1490,7 +1561,8 @@
         "indexChange"
       ],
       "cssTokens": [
-        "--ngs-carousel-gap"
+        "--ngs-carousel-gap",
+        "--ngs-space-5"
       ],
       "example": null
     },
@@ -1584,6 +1656,11 @@
         "--ngs-checkbox-label-font-size",
         "--ngs-checkbox-size",
         "--ngs-checkbox-unchecked-color",
+        "--ngs-choice-description-color",
+        "--ngs-choice-label-size",
+        "--ngs-choice-label-weight",
+        "--ngs-choice-stroke",
+        "--ngs-choice-surface",
         "--ngs-color-danger",
         "--ngs-color-neutral-500",
         "--ngs-color-on-danger",
@@ -1593,9 +1670,14 @@
         "--ngs-color-on-surface-variant",
         "--ngs-color-primary",
         "--ngs-color-secondary",
+        "--ngs-content-line-height",
+        "--ngs-control-gap",
+        "--ngs-control-text-size",
         "--ngs-field-border-color",
-        "--ngs-font-size-md",
-        "--ngs-font-size-sm"
+        "--ngs-font-size-sm",
+        "--ngs-motion-fast",
+        "--ngs-radius-xs",
+        "--ngs-state-focus-ring"
       ],
       "example": null
     },
@@ -1633,7 +1715,7 @@
           "name": "chips-appearance-example",
           "title": "Chips appearance",
           "file": "projects/docs/src/app/components/chips/_examples/chips-appearance-example/chips-appearance-example.html",
-          "source": "<div class=\"example-section\">\n  <h4>Filled (Default)</h4>\n  <ngs-chip-set>\n    <ngs-chip>One</ngs-chip>\n    <ngs-chip>Two</ngs-chip>\n    <ngs-chip>Three</ngs-chip>\n  </ngs-chip-set>\n</div>\n<div class=\"example-section\">\n  <h4>Outlined</h4>\n  <ngs-chip-set>\n    <ngs-chip appearance=\"outlined\">One</ngs-chip>\n    <ngs-chip appearance=\"outlined\">Two</ngs-chip>\n    <ngs-chip appearance=\"outlined\">Three</ngs-chip>\n  </ngs-chip-set>\n</div>\n<div class=\"example-section\">\n  <h4>Custom Styles (via appearance)</h4>\n  <ngs-chip-set>\n    <ngs-chip appearance=\"success\">Success</ngs-chip>\n    <ngs-chip appearance=\"warning\">Warning</ngs-chip>\n    <ngs-chip appearance=\"danger\">Danger</ngs-chip>\n    <ngs-chip appearance=\"gradient\">Gradient</ngs-chip>\n  </ngs-chip-set>\n</div>"
+          "source": "<div class=\"example-section\">\n  <h4>Filled (Default)</h4>\n  <ngs-chip-set>\n    <ngs-chip>One</ngs-chip>\n    <ngs-chip>Two</ngs-chip>\n    <ngs-chip>Three</ngs-chip>\n  </ngs-chip-set>\n</div>\n<div class=\"example-section\">\n  <h4>Outlined</h4>\n  <ngs-chip-set>\n    <ngs-chip appearance=\"outlined\">One</ngs-chip>\n    <ngs-chip appearance=\"outlined\">Two</ngs-chip>\n    <ngs-chip appearance=\"outlined\">Three</ngs-chip>\n  </ngs-chip-set>\n</div>\n<div class=\"example-section\">\n  <h4>Status tones</h4>\n  <ngs-chip-set>\n    <ngs-chip tone=\"info\">Scheduled</ngs-chip>\n    <ngs-chip tone=\"review\">In review</ngs-chip>\n    <ngs-chip tone=\"success\">Complete</ngs-chip>\n    <ngs-chip tone=\"warning\">Pending</ngs-chip>\n    <ngs-chip tone=\"danger\">Failed</ngs-chip>\n  </ngs-chip-set>\n</div>"
         },
         {
           "name": "chips-autocomplete-example",
@@ -1675,7 +1757,8 @@
         "ChipRemove",
         "ChipRow",
         "ChipSet",
-        "ChipShape"
+        "ChipShape",
+        "ChipTone"
       ],
       "inputs": [
         "appearance",
@@ -1690,6 +1773,8 @@
         "readonly",
         "required",
         "selected",
+        "showDot",
+        "tone",
         "touched",
         "value"
       ],
@@ -1703,9 +1788,12 @@
       ],
       "cssTokens": [
         "--ngs-avatar-size",
+        "--ngs-button-font-weight",
         "--ngs-chip-background",
         "--ngs-chip-border-color",
         "--ngs-chip-color",
+        "--ngs-chip-controls-order",
+        "--ngs-chip-dot-color",
         "--ngs-chip-font-size",
         "--ngs-chip-font-weight",
         "--ngs-chip-height",
@@ -1719,16 +1807,43 @@
         "--ngs-chip-set-gap",
         "--ngs-chip-set-spacing",
         "--ngs-color-danger",
-        "--ngs-color-on-primary",
+        "--ngs-color-danger-container",
+        "--ngs-color-info",
+        "--ngs-color-info-container",
+        "--ngs-color-on-danger-container",
+        "--ngs-color-on-info-container",
+        "--ngs-color-on-review-container",
+        "--ngs-color-on-success-container",
         "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-on-warning-container",
         "--ngs-color-outline-variant",
-        "--ngs-color-primary",
+        "--ngs-color-review-container",
+        "--ngs-color-success",
+        "--ngs-color-success-container",
         "--ngs-color-surface-container-high",
+        "--ngs-color-surface-container-low",
+        "--ngs-color-warning",
+        "--ngs-color-warning-container",
         "--ngs-field-input-height",
+        "--ngs-filter-chip-font-size",
+        "--ngs-filter-chip-font-weight",
         "--ngs-font-size-xs",
         "--ngs-form-field-input-height",
         "--ngs-icon-size",
-        "--ngs-radius-xl"
+        "--ngs-space-3",
+        "--ngs-status-danger-dot",
+        "--ngs-status-dot-gap",
+        "--ngs-status-dot-inset",
+        "--ngs-status-dot-size",
+        "--ngs-status-end-inset",
+        "--ngs-status-font-size",
+        "--ngs-status-height",
+        "--ngs-status-info-dot",
+        "--ngs-status-label-inset",
+        "--ngs-status-review-dot",
+        "--ngs-status-success-dot",
+        "--ngs-status-warning-dot"
       ],
       "example": null
     },
@@ -1756,25 +1871,25 @@
         "Code highlighter highlight lines",
         "Code highlighter full"
       ],
-      "minimalExample": "<ngs-code-highlighter class=\"rounded-lg overflow-hidden\"\n  [code]=\"sampleTs\"\n  language=\"ts\"\n/>",
+      "minimalExample": "<ngs-code-highlighter\n  [code]=\"sampleTs\"\n  language=\"ts\"\n/>",
       "exampleFiles": [
         {
           "name": "basic-code-highlighter-example",
           "title": "Basic code highlighter",
           "file": "projects/docs/src/app/components/code-highlighter/_examples/basic-code-highlighter-example/basic-code-highlighter-example.html",
-          "source": "<ngs-code-highlighter class=\"rounded-lg overflow-hidden\"\n  [code]=\"sampleTs\"\n  language=\"ts\"\n/>"
+          "source": "<ngs-code-highlighter\n  [code]=\"sampleTs\"\n  language=\"ts\"\n/>"
         },
         {
           "name": "code-highlighter-diff-example",
           "title": "Code highlighter diff",
           "file": "projects/docs/src/app/components/code-highlighter/_examples/code-highlighter-diff-example/code-highlighter-diff-example.html",
-          "source": "<ngs-code-highlighter class=\"rounded-lg overflow-hidden\" [code]=\"diffSample\"\n                      language=\"typescript\"\n                      [diff]=\"true\"\n                      title=\"Changes in app.component.ts\" />"
+          "source": "<ngs-code-highlighter [code]=\"diffSample\"\n                      language=\"typescript\"\n                      [diff]=\"true\"\n                      title=\"Changes in app.component.ts\" />"
         },
         {
           "name": "code-highlighter-full-example",
           "title": "Code highlighter full",
           "file": "projects/docs/src/app/components/code-highlighter/_examples/code-highlighter-full-example/code-highlighter-full-example.html",
-          "source": "<ngs-code-highlighter class=\"rounded-lg overflow-hidden\"\n  [code]=\"code\"\n  language=\"typescript\"\n  title=\"app.component.ts\"\n  showLanguage\n  showCopyButton\n/>"
+          "source": "<ngs-code-highlighter\n  [code]=\"code\"\n  language=\"typescript\"\n  title=\"app.component.ts\"\n  showLanguage\n  showCopyButton\n/>"
         }
       ],
       "previewAsset": "projects/components/code-highlighter/preview.svg",
@@ -1792,24 +1907,38 @@
         "language",
         "showCopyButton",
         "showLanguage",
+        "showLineNumbers",
         "theme",
         "title"
       ],
       "outputs": [],
       "cssTokens": [
+        "--ngs-button-text-color",
         "--ngs-code-highlighter-bg",
+        "--ngs-code-highlighter-gutter-color",
+        "--ngs-code-highlighter-gutter-width",
         "--ngs-code-highlighter-margin",
         "--ngs-code-highlighter-padding",
         "--ngs-code-highlighter-title-color",
         "--ngs-code-highlighter-title-padding",
+        "--ngs-code-panel-bg",
+        "--ngs-code-panel-divider",
+        "--ngs-code-panel-muted",
+        "--ngs-code-panel-radius",
+        "--ngs-code-panel-title",
+        "--ngs-color-border",
         "--ngs-color-danger",
-        "--ngs-color-neutral-500",
+        "--ngs-color-on-surface-variant",
         "--ngs-color-primary",
         "--ngs-color-success",
-        "--ngs-color-surface-container",
+        "--ngs-color-surface-container-low",
+        "--ngs-font-family-base",
+        "--ngs-font-size-md",
         "--ngs-font-size-sm",
-        "--ngs-font-size-xs",
-        "--ngs-radius-lg"
+        "--ngs-icon-color",
+        "--ngs-icon-size",
+        "--ngs-radius-lg",
+        "--ngs-type-control"
       ],
       "example": null
     },
@@ -1931,6 +2060,7 @@
         "--ngs-dropdown-border",
         "--ngs-dropdown-radius",
         "--ngs-dropdown-shadow",
+        "--ngs-radius-sm",
         "--ngs-shadow-md",
         "--ngs-transition-transform"
       ],
@@ -2045,6 +2175,7 @@
         "--ngs-brand-colors-selected-dot-size",
         "--ngs-brand-colors-selected-outline",
         "--ngs-brand-colors-selected-outline-offset",
+        "--ngs-color-on-surface",
         "--ngs-shadow-sm"
       ],
       "example": null
@@ -2094,13 +2225,13 @@
       ],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-neutral-100",
-        "--ngs-color-neutral-200",
-        "--ngs-color-neutral-300",
-        "--ngs-color-neutral-600",
-        "--ngs-color-neutral-700",
-        "--ngs-color-neutral-800",
-        "--ngs-color-neutral-950",
+        "--ngs-card-radius",
+        "--ngs-color-border",
+        "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-primary",
+        "--ngs-color-surface",
+        "--ngs-color-surface-container-low",
         "--ngs-command-bar-bg",
         "--ngs-command-bar-border",
         "--ngs-command-bar-border-radius",
@@ -2130,10 +2261,14 @@
         "--ngs-command-bar-shadow",
         "--ngs-command-bar-value-color",
         "--ngs-command-bar-zindex",
+        "--ngs-control-height-sm",
+        "--ngs-control-radius",
+        "--ngs-font-size-md",
         "--ngs-font-size-sm",
         "--ngs-font-size-xs",
-        "--ngs-radius-lg",
-        "--ngs-shadow-lg"
+        "--ngs-radius-xs",
+        "--ngs-shadow-lg",
+        "--ngs-state-selected-bg"
       ],
       "example": null
     },
@@ -2280,30 +2415,36 @@
         "submitted"
       ],
       "cssTokens": [
+        "--ngs-button-text-color",
         "--ngs-color-border",
         "--ngs-color-danger",
         "--ngs-color-neutral-100",
         "--ngs-color-neutral-200",
-        "--ngs-color-neutral-300",
         "--ngs-color-neutral-500",
         "--ngs-color-neutral-600",
-        "--ngs-color-neutral-650",
         "--ngs-color-neutral-700",
-        "--ngs-color-neutral-800",
-        "--ngs-color-neutral-900",
         "--ngs-color-neutral-950",
         "--ngs-color-on-danger",
         "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
         "--ngs-color-primary",
         "--ngs-color-surface-container-high",
         "--ngs-color-surface-container-highest",
         "--ngs-color-tertiary-100",
-        "--ngs-color-tertiary-200",
         "--ngs-color-tertiary-300",
-        "--ngs-color-tertiary-700",
-        "--ngs-color-tertiary-800",
+        "--ngs-comment-composer-bg",
+        "--ngs-comment-composer-font-size",
+        "--ngs-comment-composer-gap",
+        "--ngs-comment-composer-height",
+        "--ngs-comment-composer-padding",
+        "--ngs-comment-composer-radius",
+        "--ngs-comment-composer-weight",
         "--ngs-comment-editor-bg",
         "--ngs-comment-editor-content-max-height",
+        "--ngs-comment-editor-content-padding",
+        "--ngs-dropdown-radius",
+        "--ngs-dropdown-shadow",
+        "--ngs-field-label-color",
         "--ngs-font-family-mono",
         "--ngs-font-size-3xl",
         "--ngs-font-size-sm",
@@ -2313,9 +2454,9 @@
         "--ngs-line-height-base",
         "--ngs-radius-md",
         "--ngs-radius-sm",
-        "--ngs-radius-xl",
         "--ngs-radius-xs",
-        "--ngs-shadow-sm"
+        "--ngs-shadow-sm",
+        "--ngs-state-selected-bg"
       ],
       "example": null
     },
@@ -2359,7 +2500,16 @@
         "initialPosition"
       ],
       "outputs": [],
-      "cssTokens": [],
+      "cssTokens": [
+        "--ngs-comparison-grip-icon-size",
+        "--ngs-comparison-grip-shadow",
+        "--ngs-comparison-line-color",
+        "--ngs-comparison-line-edge",
+        "--ngs-comparison-line-width",
+        "--ngs-control-height-md",
+        "--ngs-icon-size",
+        "--ngs-state-focus-ring"
+      ],
       "example": null
     },
     {
@@ -2414,7 +2564,10 @@
       ],
       "inputs": [],
       "outputs": [],
-      "cssTokens": [],
+      "cssTokens": [
+        "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant"
+      ],
       "example": null
     },
     {
@@ -2547,6 +2700,7 @@
         "contentEditorCalloutToHtml",
         "ContentEditorCalloutVariant",
         "contentEditorChildCollections",
+        "ContentEditorClipboardData",
         "ContentEditorCodeBlockSettings",
         "ContentEditorCodeLanguage",
         "ContentEditorCodeRenderer",
@@ -2692,6 +2846,7 @@
         "QuoteBlockComponent",
         "QuoteBlockDef",
         "readContentEditorFile",
+        "readContentEditorTransfer",
         "RecognitionErrorHandler",
         "RecognitionLifeCycleHandler",
         "RecognitionResult",
@@ -2720,6 +2875,7 @@
         "blockSelector",
         "captionPlaceholder",
         "closestContentObserverClass",
+        "compact",
         "config",
         "content",
         "contentChangedDelay",
@@ -2785,6 +2941,7 @@
         "textColorChanged"
       ],
       "cssTokens": [
+        "--ngs-alert-has-thumbnail-padding",
         "--ngs-button-bg",
         "--ngs-button-color",
         "--ngs-button-content-gap",
@@ -2816,6 +2973,7 @@
         "--ngs-content-editor-builder-content-width",
         "--ngs-content-editor-content-width",
         "--ngs-content-editor-control-size",
+        "--ngs-content-editor-controls-opacity",
         "--ngs-content-editor-field-border",
         "--ngs-content-editor-font-size",
         "--ngs-content-editor-heading-1-size",
@@ -2827,9 +2985,11 @@
         "--ngs-content-editor-heading-line-height",
         "--ngs-content-editor-heading-weight",
         "--ngs-content-editor-hover-bg",
+        "--ngs-content-editor-image-max-height",
         "--ngs-content-editor-line-height",
         "--ngs-content-editor-muted-color",
         "--ngs-content-editor-nested-controls-offset",
+        "--ngs-content-editor-padding",
         "--ngs-content-editor-placeholder-color",
         "--ngs-content-editor-renderer-block-gap",
         "--ngs-content-editor-selected-bg",
@@ -2838,15 +2998,16 @@
         "--ngs-content-editor-toolbar-bg",
         "--ngs-content-editor-toolbar-color",
         "--ngs-content-editor-toolbar-radius",
+        "--ngs-control-height-md",
         "--ngs-control-radius",
         "--ngs-expansion-panel-content-padding",
+        "--ngs-field-border-color",
         "--ngs-font-size-md",
         "--ngs-font-size-sm",
         "--ngs-form-field-border-color",
-        "--ngs-form-field-border-radius",
-        "--ngs-form-field-border-width",
         "--ngs-form-field-container-min-height",
         "--ngs-form-field-input-height",
+        "--ngs-icon-size",
         "--ngs-list-list-item-one-line-container-height",
         "--ngs-radius-full",
         "--ngs-radius-lg",
@@ -2913,10 +3074,11 @@
         "cookieAccepted"
       ],
       "cssTokens": [
+        "--ngs-card-padding",
         "--ngs-color-surface-container-lowest",
-        "--ngs-font-size-sm",
-        "--ngs-radius-xl",
-        "--ngs-shadow-lg"
+        "--ngs-dialog-radius",
+        "--ngs-dialog-shadow",
+        "--ngs-font-size-sm"
       ],
       "example": null
     },
@@ -3199,7 +3361,14 @@
       "outputs": [
         "selectionApplied"
       ],
-      "cssTokens": [],
+      "cssTokens": [
+        "--ngs-choice-thumb",
+        "--ngs-color-primary",
+        "--ngs-crop-backdrop",
+        "--ngs-crop-edge",
+        "--ngs-overlay-backdrop-bg",
+        "--ngs-shadow-sm"
+      ],
       "example": null
     },
     {
@@ -3289,7 +3458,9 @@
         "Data view custom empty state",
         "Data view embedded",
         "Data view filter data",
+        "Data view generated cell",
         "Data view height test",
+        "Data view large dataset",
         "Data view loading state",
         "Data view pinning pagination",
         "Data view refresh",
@@ -3303,13 +3474,13 @@
         "Data view with sorting",
         "Dataview with selection"
       ],
-      "minimalExample": "<ngs-data-view [columnDefs]=\"columnDefs\"\n               [data]=\"data\" class=\"h-[300px]\" />",
+      "minimalExample": "<ngs-data-view [columnDefs]=\"columnDefs\"\n               [data]=\"data\" autoHeight\n               class=\"h-[306px]\" />",
       "exampleFiles": [
         {
           "name": "basic-dataview-example",
           "title": "Basic dataview",
           "file": "projects/docs/src/app/libraries/data-view/_examples/basic-dataview-example/basic-dataview-example.html",
-          "source": "<ngs-data-view [columnDefs]=\"columnDefs\"\n               [data]=\"data\" class=\"h-[300px]\" />"
+          "source": "<ngs-data-view [columnDefs]=\"columnDefs\"\n               [data]=\"data\" autoHeight\n               class=\"h-[306px]\" />"
         },
         {
           "name": "data-view-column-pinning-example",
@@ -3337,8 +3508,11 @@
       ],
       "exportedSymbols": [
         "cellRenderer",
+        "ColumnarQueryResult",
+        "ColumnarRows",
         "ColumnSettingsDialogData",
         "ColumnSettingsDialogResult",
+        "columnWindow",
         "DATA_VIEW",
         "DATA_VIEW_CONFIG",
         "DataView",
@@ -3348,6 +3522,10 @@
         "DataViewAPI",
         "DataViewCellRenderer",
         "DataViewCellRendererDef",
+        "DataViewColumnarColumn",
+        "DataViewColumnarSequence",
+        "DataViewColumnarSource",
+        "DataViewColumnarValue",
         "DataViewColumnDef",
         "DataViewColumnFilter",
         "DataViewColumnFilterConfig",
@@ -3378,12 +3556,17 @@
         "DataViewState",
         "DataViewViewState",
         "DataViewViewStorage",
+        "matchDataViewFilter",
         "matchesDataViewFilter",
         "normalizeDataViewFilter",
         "normalizeDataViewFilters",
         "normalizeDataViewSavedViews",
         "normalizeDataViewState",
-        "provideDataView"
+        "provideDataView",
+        "runColumnarQuery",
+        "sameRange",
+        "verticalScrollRange",
+        "ViewportRange"
       ],
       "inputs": [
         "allowSingleRowSelectionByClick",
@@ -3392,6 +3575,7 @@
         "bodyScroll",
         "bufferRows",
         "cellRenderers",
+        "columnarSource",
         "columnDefs",
         "columnFilters",
         "data",
@@ -3449,12 +3633,16 @@
         "--ngs-color-on-background",
         "--ngs-color-primary",
         "--ngs-color-surface-container",
-        "--ngs-color-surface-container-low",
+        "--ngs-control-radius",
+        "--ngs-data-surface-border",
+        "--ngs-data-surface-shadow",
         "--ngs-data-view-bg",
         "--ngs-data-view-body-bg",
         "--ngs-data-view-border-color",
         "--ngs-data-view-cell-padding",
+        "--ngs-data-view-divider-inset",
         "--ngs-data-view-header-bg",
+        "--ngs-data-view-header-gap",
         "--ngs-data-view-header-height",
         "--ngs-data-view-hl-header-row-bg",
         "--ngs-data-view-min-height",
@@ -3463,10 +3651,28 @@
         "--ngs-data-view-row-bg",
         "--ngs-data-view-row-hover-bg",
         "--ngs-data-view-selection-column-width",
+        "--ngs-data-view-selection-inset",
+        "--ngs-data-view-shadow",
         "--ngs-form-field-width",
         "--ngs-radius-xl",
+        "--ngs-selection-column-width",
+        "--ngs-selection-radius",
+        "--ngs-state-hover-bg",
+        "--ngs-state-selected-bg",
+        "--ngs-state-selected-color",
         "--ngs-table-background",
+        "--ngs-table-bg",
+        "--ngs-table-cell-font-size",
+        "--ngs-table-header-bg",
         "--ngs-table-header-cell-background",
+        "--ngs-table-header-cell-color",
+        "--ngs-table-header-cell-font-size",
+        "--ngs-table-header-cell-font-weight",
+        "--ngs-table-header-divider",
+        "--ngs-table-header-label-inset",
+        "--ngs-table-header-radius",
+        "--ngs-table-header-row-height",
+        "--ngs-table-row-bg",
         "--ngs-table-row-item-outline-width"
       ],
       "example": null
@@ -3589,6 +3795,7 @@
         "Calendar",
         "DateAdapter",
         "Datepicker",
+        "DATEPICKER_ACTION_TARGET",
         "DatepickerActions",
         "DatepickerApply",
         "DatepickerCancel",
@@ -3615,8 +3822,10 @@
         "activeDate",
         "calendarCount",
         "disabled",
+        "displayFormat",
         "extended",
         "invalid",
+        "markedDates",
         "maxDate",
         "minDate",
         "rangePreviewDate",
@@ -3625,6 +3834,7 @@
         "selected",
         "separator",
         "sharedRangePreview",
+        "showAdjacentDays",
         "showQuickPresets",
         "startAt",
         "touched",
@@ -3646,16 +3856,23 @@
         "--ngs-calendar-cell-selected-color",
         "--ngs-calendar-cell-size",
         "--ngs-calendar-cell-today-border",
+        "--ngs-calendar-day-size",
         "--ngs-calendar-header-padding",
+        "--ngs-calendar-number-inset",
         "--ngs-calendar-padding",
+        "--ngs-calendar-period-size",
+        "--ngs-calendar-period-weight",
+        "--ngs-calendar-selected-weight",
+        "--ngs-calendar-weekday-size",
+        "--ngs-calendar-weekday-weight",
         "--ngs-color-border",
         "--ngs-color-on-primary",
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
         "--ngs-color-outline",
         "--ngs-color-primary",
-        "--ngs-color-primary-container",
         "--ngs-color-surface-container-high",
+        "--ngs-control-radius",
         "--ngs-datepicker-bg",
         "--ngs-datepicker-border",
         "--ngs-datepicker-color",
@@ -3670,8 +3887,10 @@
         "--ngs-dropdown-shadow",
         "--ngs-field-label-color",
         "--ngs-font-size-sm",
-        "--ngs-font-size-xs",
-        "--ngs-radius-lg"
+        "--ngs-icon-size",
+        "--ngs-range-input-width",
+        "--ngs-state-hover-bg",
+        "--ngs-state-selected-bg"
       ],
       "example": null
     },
@@ -3779,8 +3998,9 @@
       ],
       "outputs": [],
       "cssTokens": [
+        "--ngs-color-border",
         "--ngs-color-on-surface",
-        "--ngs-control-height-lg",
+        "--ngs-control-height-md",
         "--ngs-dialog-actions-gap",
         "--ngs-dialog-actions-padding",
         "--ngs-dialog-background",
@@ -3796,7 +4016,9 @@
         "--ngs-dialog-shadow",
         "--ngs-dialog-title-font-size",
         "--ngs-dialog-title-font-weight",
-        "--ngs-dialog-with-content-padding"
+        "--ngs-dialog-with-content-padding",
+        "--ngs-motion-fast",
+        "--ngs-motion-standard"
       ],
       "example": "inject(Dialog).open(MyDialogComponent, { data })"
     },
@@ -3823,25 +4045,25 @@
         "Digit roller progress bar",
         "Digit roller gauge"
       ],
-      "minimalExample": "<div class=\"grid gap-4\" ngsDigitRollerGroup>\n  @for (example of examples; track example.label) {\n    <div class=\"grid gap-4 rounded-lg border border-neutral-200 bg-white p-5 md:grid-cols-[160px_minmax(0,1fr)] md:items-center\">\n      <div>\n        <p class=\"font-medium text-neutral-900\">{{ example.label }}</p>\n        <p class=\"mt-1 text-sm leading-6 text-neutral-500\">{{ example.description }}</p>\n      </div>\n      <div class=\"flex min-w-0 flex-wrap items-baseline gap-2\">\n        <ngs-digit-roller\n          [class]=\"example.className\"\n          [value]=\"example.value()\"\n          [format]=\"example.format\"\n          [prefix]=\"example.prefix ?? ''\"\n          [continuous]=\"example.continuous ?? false\"\n          [duration]=\"example.duration ?? 900\"\n          [stagger]=\"example.stagger ?? 0\"\n          spinEasing=\"spring\"\n        />\n        @if (example.unit) {\n          <span class=\"text-sm text-neutral-500\">{{ example.unit }}</span>\n        }\n      </div>\n    </div>\n  }\n</div>",
+      "minimalExample": "<div class=\"grid gap-4\" ngsDigitRollerGroup>\n  @for (example of examples; track example.label) {\n    <div class=\"grid gap-4 rounded-3xl bg-surface shadow-sm p-5 md:grid-cols-[160px_minmax(0,1fr)] md:items-center\">\n      <div>\n        <p class=\"font-medium text-on-surface\">{{ example.label }}</p>\n        <p class=\"mt-1 text-sm leading-6 text-on-surface-variant\">{{ example.description }}</p>\n      </div>\n      <div class=\"flex min-w-0 flex-wrap items-baseline gap-2\">\n        <ngs-digit-roller\n          [class]=\"example.className\"\n          [value]=\"example.value()\"\n          [format]=\"example.format\"\n          [prefix]=\"example.prefix ?? ''\"\n          [continuous]=\"example.continuous ?? false\"\n          [duration]=\"example.duration ?? 900\"\n          [stagger]=\"example.stagger ?? 0\"\n          spinEasing=\"spring\"\n        />\n        @if (example.unit) {\n          <span class=\"text-sm text-on-surface-variant\">{{ example.unit }}</span>\n        }\n      </div>\n    </div>\n  }\n</div>",
       "exampleFiles": [
         {
           "name": "digit-roller-dashboard-example",
           "title": "Digit roller dashboard",
           "file": "projects/docs/src/app/components/digit-roller/_examples/digit-roller-dashboard-example/digit-roller-dashboard-example.html",
-          "source": "<div class=\"grid gap-4\" ngsDigitRollerGroup>\n  @for (example of examples; track example.label) {\n    <div class=\"grid gap-4 rounded-lg border border-neutral-200 bg-white p-5 md:grid-cols-[160px_minmax(0,1fr)] md:items-center\">\n      <div>\n        <p class=\"font-medium text-neutral-900\">{{ example.label }}</p>\n        <p class=\"mt-1 text-sm leading-6 text-neutral-500\">{{ example.description }}</p>\n      </div>\n      <div class=\"flex min-w-0 flex-wrap items-baseline gap-2\">\n        <ngs-digit-roller\n          [class]=\"example.className\"\n          [value]=\"example.value()\"\n          [format]=\"example.format\"\n          [prefix]=\"example.prefix ?? ''\"\n          [continuous]=\"example.continuous ?? false\"\n          [duration]=\"example.duration ?? 900\"\n          [stagger]=\"example.stagger ?? 0\"\n          spinEasing=\"spring\"\n        />\n        @if (example.unit) {\n          <span class=\"text-sm text-neutral-500\">{{ example.unit }}</span>\n        }\n      </div>\n    </div>\n  }\n</div>"
+          "source": "<div class=\"grid gap-4\" ngsDigitRollerGroup>\n  @for (example of examples; track example.label) {\n    <div class=\"grid gap-4 rounded-3xl bg-surface shadow-sm p-5 md:grid-cols-[160px_minmax(0,1fr)] md:items-center\">\n      <div>\n        <p class=\"font-medium text-on-surface\">{{ example.label }}</p>\n        <p class=\"mt-1 text-sm leading-6 text-on-surface-variant\">{{ example.description }}</p>\n      </div>\n      <div class=\"flex min-w-0 flex-wrap items-baseline gap-2\">\n        <ngs-digit-roller\n          [class]=\"example.className\"\n          [value]=\"example.value()\"\n          [format]=\"example.format\"\n          [prefix]=\"example.prefix ?? ''\"\n          [continuous]=\"example.continuous ?? false\"\n          [duration]=\"example.duration ?? 900\"\n          [stagger]=\"example.stagger ?? 0\"\n          spinEasing=\"spring\"\n        />\n        @if (example.unit) {\n          <span class=\"text-sm text-on-surface-variant\">{{ example.unit }}</span>\n        }\n      </div>\n    </div>\n  }\n</div>"
         },
         {
           "name": "digit-roller-gauge-example",
           "title": "Digit roller gauge",
           "file": "projects/docs/src/app/components/digit-roller/_examples/digit-roller-gauge-example/digit-roller-gauge-example.html",
-          "source": "<div class=\"grid gap-6 rounded-lg border border-neutral-200 bg-white p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center\" ngsDigitRollerGroup>\n  <ngs-gauge class=\"size-28\" [value]=\"score()\" [radius]=\"50\" [strokeWidth]=\"8\">\n    <ngs-gauge-value>\n      <ngs-digit-roller\n        class=\"text-xl font-bold leading-none text-primary\"\n        [value]=\"score()\"\n        [format]=\"integerFormat\"\n        suffix=\"%\"\n        [continuous]=\"true\"\n        [stagger]=\"12\"\n      />\n    </ngs-gauge-value>\n  </ngs-gauge>\n  <div>\n    <p class=\"text-sm font-medium text-neutral-900\">Health score</p>\n    <p class=\"mt-1 text-sm leading-6 text-neutral-500\">\n      The same value drives the gauge arc and the animated number in the center.\n    </p>\n  </div>\n</div>"
+          "source": "<div class=\"grid gap-6 rounded-3xl bg-surface shadow-sm p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center\" ngsDigitRollerGroup>\n  <ngs-gauge class=\"size-28\" [value]=\"score()\" [radius]=\"50\" [strokeWidth]=\"8\">\n    <ngs-gauge-value>\n      <ngs-digit-roller\n        class=\"text-xl font-bold leading-none text-primary\"\n        [value]=\"score()\"\n        [format]=\"integerFormat\"\n        suffix=\"%\"\n        [continuous]=\"true\"\n        [stagger]=\"12\"\n      />\n    </ngs-gauge-value>\n  </ngs-gauge>\n  <div>\n    <p class=\"text-sm font-medium text-on-surface\">Health score</p>\n    <p class=\"mt-1 text-sm leading-6 text-on-surface-variant\">\n      The same value drives the gauge arc and the animated number in the center.\n    </p>\n  </div>\n</div>"
         },
         {
           "name": "digit-roller-progress-bar-example",
           "title": "Digit roller progress bar",
           "file": "projects/docs/src/app/components/digit-roller/_examples/digit-roller-progress-bar-example/digit-roller-progress-bar-example.html",
-          "source": "<div class=\"grid gap-4 rounded-lg border border-neutral-200 bg-white p-5\" ngsDigitRollerGroup>\n  <div class=\"flex items-end justify-between gap-4\">\n    <div>\n      <p class=\"text-sm font-medium text-neutral-900\">Deployment progress</p>\n      <p class=\"mt-1 flex flex-wrap items-baseline gap-1 text-sm text-neutral-500\">\n        <ngs-digit-roller [value]=\"remaining()\" [format]=\"integerFormat\"/>\n        <span>steps remaining</span>\n      </p>\n    </div>\n    <ngs-digit-roller\n      class=\"text-2xl font-bold leading-none text-primary\"\n      [value]=\"progress() / 100\"\n      [format]=\"percentFormat\"\n      [continuous]=\"true\"\n      [stagger]=\"14\"\n    />\n  </div>\n  <ngs-progress-bar [value]=\"progress()\"/>\n</div>"
+          "source": "<div class=\"grid gap-4 rounded-3xl bg-surface shadow-sm p-5\" ngsDigitRollerGroup>\n  <div class=\"flex items-end justify-between gap-4\">\n    <div>\n      <p class=\"text-sm font-medium text-on-surface\">Deployment progress</p>\n      <p class=\"mt-1 flex flex-wrap items-baseline gap-1 text-sm text-on-surface-variant\">\n        <ngs-digit-roller [value]=\"remaining()\" [format]=\"integerFormat\"/>\n        <span>steps remaining</span>\n      </p>\n    </div>\n    <ngs-digit-roller\n      class=\"text-2xl font-bold leading-none text-primary\"\n      [value]=\"progress() / 100\"\n      [format]=\"percentFormat\"\n      [continuous]=\"true\"\n      [stagger]=\"14\"\n    />\n  </div>\n  <ngs-progress-bar [value]=\"progress()\"/>\n</div>"
         }
       ],
       "previewAsset": "projects/components/digit-roller/preview.svg",
@@ -3879,6 +4101,7 @@
         "duration",
         "flipEasing",
         "format",
+        "highlightedPlace",
         "locales",
         "opacityDuration",
         "opacityTiming",
@@ -3897,9 +4120,15 @@
         "animationsStart"
       ],
       "cssTokens": [
+        "--ngs-color-primary",
+        "--ngs-color-primary-container",
+        "--ngs-color-surface-container-low",
         "--ngs-digit-roller-mask-height",
         "--ngs-digit-roller-mask-width",
-        "--ngs-digit-roller-min-digit-width"
+        "--ngs-digit-roller-min-digit-width",
+        "--ngs-digit-roller-tile-gap",
+        "--ngs-digit-roller-tile-optical-offset",
+        "--ngs-radius-md"
       ],
       "example": null
     },
@@ -4009,6 +4238,8 @@
       ],
       "cssTokens": [
         "--ngs-color-surface-container-lowest",
+        "--ngs-dialog-radius",
+        "--ngs-dialog-shadow",
         "--ngs-drawer-transition",
         "--ngs-drawer-transition-duration",
         "--ngs-dropdown-border"
@@ -4053,7 +4284,10 @@
       "inputs": [
         "language",
         "position",
-        "selectEmojiLabel"
+        "search",
+        "selectedEmoji",
+        "selectEmojiLabel",
+        "shortcuts"
       ],
       "outputs": [
         "closed",
@@ -4061,7 +4295,9 @@
         "opened"
       ],
       "cssTokens": [
-        "--ngs-color-neutral-500",
+        "--ngs-color-",
+        "--ngs-color-on-",
+        "--ngs-color-on-surface-variant",
         "--ngs-color-subtle",
         "--ngs-color-surface-container-high",
         "--ngs-color-surface-container-highest",
@@ -4069,6 +4305,7 @@
         "--ngs-color-surface-container-lowest",
         "--ngs-dropdown-bg",
         "--ngs-dropdown-border",
+        "--ngs-dropdown-item-radius",
         "--ngs-dropdown-radius",
         "--ngs-dropdown-shadow",
         "--ngs-emoji-picker-bg",
@@ -4081,9 +4318,11 @@
         "--ngs-font-size-sm",
         "--ngs-font-size-xl",
         "--ngs-font-size-xs",
+        "--ngs-icon-size",
         "--ngs-menu-border",
         "--ngs-skeleton-from-bg",
-        "--ngs-skeleton-to-bg"
+        "--ngs-skeleton-to-bg",
+        "--ngs-status-"
       ],
       "example": null
     },
@@ -4105,7 +4344,9 @@
         "Empty state with image",
         "Empty state with icon",
         "Empty state with custom icon",
-        "Empty state with actions"
+        "Empty state with actions",
+        "Empty state in different containers",
+        "Empty state in containers"
       ],
       "minimalExample": "<div class=\"h-[500px]\">\n  <ngs-empty-state>\n    <ngs-empty-state-title>\n      Something has been achieved\n    </ngs-empty-state-title>\n    <ngs-empty-state-content>\n      You can do something with it, or you can not do it. And the description text can be quite long.\n    </ngs-empty-state-content>\n  </ngs-empty-state>\n</div>",
       "exampleFiles": [
@@ -4116,16 +4357,16 @@
           "source": "<div class=\"h-[500px]\">\n  <ngs-empty-state>\n    <ngs-empty-state-title>\n      Something has been achieved\n    </ngs-empty-state-title>\n    <ngs-empty-state-content>\n      You can do something with it, or you can not do it. And the description text can be quite long.\n    </ngs-empty-state-content>\n  </ngs-empty-state>\n</div>"
         },
         {
+          "name": "empty-state-in-containers-example",
+          "title": "Empty state in containers",
+          "file": "projects/docs/src/app/components/empty-state/_examples/empty-state-in-containers-example/empty-state-in-containers-example.html",
+          "source": "<div class=\"flex flex-wrap gap-4\">\n  <figure class=\"not-prose w-full max-w-52\">\n    <figcaption class=\"mb-2 text-sm font-medium\">Narrow sidebar</figcaption>\n    <ngs-card appearance=\"outlined\" class=\"preview h-88\">\n      <ng-container [ngTemplateOutlet]=\"emptyState\" />\n    </ngs-card>\n  </figure>\n  <figure class=\"not-prose min-w-0 flex-1 basis-56\">\n    <figcaption class=\"mb-2 text-sm font-medium\">Resizable workspace</figcaption>\n    <ngs-card\n      appearance=\"outlined\"\n      class=\"preview h-88 max-h-96 min-h-36 min-w-[min(100%,12rem)] max-w-full resize overflow-auto\"\n    >\n      <ng-container [ngTemplateOutlet]=\"emptyState\" />\n    </ngs-card>\n  </figure>\n</div>\n<figure class=\"not-prose mt-4\">\n  <figcaption class=\"mb-2 text-sm font-medium\">Short panel with image</figcaption>\n  <ngs-card appearance=\"outlined\" class=\"preview h-44\">\n    <ng-container [ngTemplateOutlet]=\"emptyState\" [ngTemplateOutletContext]=\"{ withImage: true }\" />\n  </ngs-card>\n</figure>\n<ng-template #emptyState let-withImage=\"withImage\">\n  <ngs-empty-state>\n    @if (withImage) {\n      <ngs-empty-state-image>\n        <img src=\"/assets/empty-state/search-fail.svg\" alt=\"\" />\n      </ngs-empty-state-image>\n    } @else {\n      <ngs-empty-state-icon aria-hidden=\"true\">\n        <ngs-icon name=\"fluent:search-info-24-regular\" />\n      </ngs-empty-state-icon>\n    }\n    <ngs-empty-state-title class=\"text-center wrap-anywhere\">No results found</ngs-empty-state-title>\n    <ngs-empty-state-content class=\"max-w-72 wrap-anywhere\">\n      Try a different search term to find files.\n    </ngs-empty-state-content>\n  </ngs-empty\n..."
+        },
+        {
           "name": "empty-state-with-actions-example",
           "title": "Empty state with actions",
           "file": "projects/docs/src/app/components/empty-state/_examples/empty-state-with-actions-example/empty-state-with-actions-example.html",
           "source": "<div class=\"h-[500px]\">\n  <ngs-empty-state>\n    <ngs-empty-state-title>\n      Something has been achieved\n    </ngs-empty-state-title>\n    <ngs-empty-state-content>\n      You can do something with it, or you can not do it. And the description text can be quite long.\n    </ngs-empty-state-content>\n    <ngs-empty-state-actions>\n      <button ngsButton>Cancel</button>\n      <button ngsButton=\"filled\">Apply Changes</button>\n    </ngs-empty-state-actions>\n  </ngs-empty-state>\n</div>"
-        },
-        {
-          "name": "empty-state-with-custom-icon-example",
-          "title": "Empty state with custom icon",
-          "file": "projects/docs/src/app/components/empty-state/_examples/empty-state-with-custom-icon-example/empty-state-with-custom-icon-example.html",
-          "source": "<div class=\"h-[500px]\">\n  <ngs-empty-state>\n    <ngs-empty-state-icon>\n      <ngs-icon name=\"fluent:info-24-regular\"/>\n    </ngs-empty-state-icon>\n    <ngs-empty-state-content>\n      No results for the term \"Info\" on the our planet.\n    </ngs-empty-state-content>\n  </ngs-empty-state>\n</div>"
         }
       ],
       "previewAsset": "projects/components/empty-state/preview.svg",
@@ -4149,14 +4390,23 @@
       "inputs": [],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-neutral-500",
-        "--ngs-color-neutral-600",
+        "--ngs-card-title-font-weight",
+        "--ngs-color-on-surface-variant",
         "--ngs-color-surface-container",
+        "--ngs-content-line-height",
+        "--ngs-empty-state-content-font-size",
+        "--ngs-empty-state-content-font-weight",
+        "--ngs-empty-state-icon-bg",
+        "--ngs-empty-state-icon-color",
+        "--ngs-empty-state-icon-container-size",
+        "--ngs-empty-state-icon-size",
         "--ngs-empty-state-padding",
         "--ngs-empty-state-title-font-size",
         "--ngs-empty-state-title-font-weight",
         "--ngs-font-size-sm",
-        "--ngs-icon-size"
+        "--ngs-font-size-xl",
+        "--ngs-icon-size",
+        "--ngs-space-3"
       ],
       "example": null
     },
@@ -4233,8 +4483,14 @@
       ],
       "outputs": [],
       "cssTokens": [
+        "--ngs-card-bg",
+        "--ngs-card-radius",
+        "--ngs-card-raised-border-width",
+        "--ngs-card-raised-shadow",
+        "--ngs-color-",
         "--ngs-color-border",
         "--ngs-color-danger",
+        "--ngs-color-on-",
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
         "--ngs-color-primary",
@@ -4242,15 +4498,18 @@
         "--ngs-color-warning",
         "--ngs-event-bg",
         "--ngs-event-border-color",
+        "--ngs-event-content-padding-x",
         "--ngs-event-date-border-color",
         "--ngs-event-date-day-color",
         "--ngs-event-date-day-font-size",
         "--ngs-event-date-day-font-weight",
         "--ngs-event-date-divider-height",
+        "--ngs-event-date-gap",
         "--ngs-event-date-height",
         "--ngs-event-date-weekday-color",
         "--ngs-event-date-weekday-font-size",
         "--ngs-event-date-weekday-font-weight",
+        "--ngs-event-date-weekday-transform",
         "--ngs-event-date-width",
         "--ngs-event-description-color",
         "--ngs-event-description-font-size",
@@ -4273,13 +4532,14 @@
         "--ngs-event-title-color",
         "--ngs-event-title-font-size",
         "--ngs-event-title-font-weight",
+        "--ngs-event-tone-color",
         "--ngs-events-list-gap",
         "--ngs-events-section-gap",
         "--ngs-events-section-item-gap",
         "--ngs-events-section-label-color",
         "--ngs-events-section-label-font-size",
         "--ngs-events-section-label-font-weight",
-        "--ngs-shadow-xs"
+        "--ngs-space-4"
       ],
       "example": null
     },
@@ -4343,21 +4603,37 @@
         "expandedChange"
       ],
       "cssTokens": [
+        "--ngs-button-radius",
         "--ngs-color-background",
         "--ngs-color-inverse-on-surface",
         "--ngs-color-inverse-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-outline",
+        "--ngs-color-primary",
+        "--ngs-control-height-md",
+        "--ngs-control-text-size",
         "--ngs-expand-button-bg",
         "--ngs-expand-button-border-radius",
         "--ngs-expand-button-box-shadow",
         "--ngs-expand-button-color",
+        "--ngs-expand-button-default-bg",
+        "--ngs-expand-button-default-color",
         "--ngs-expand-button-font-size",
         "--ngs-expand-button-hover-bg",
         "--ngs-expand-button-hover-opacity",
+        "--ngs-expand-button-min-width",
         "--ngs-expand-button-padding",
         "--ngs-expand-expanded-height",
         "--ngs-expand-fade-color",
-        "--ngs-font-size-xs",
-        "--ngs-shadow-md"
+        "--ngs-expand-preview-lines",
+        "--ngs-expand-preview-muted",
+        "--ngs-expand-preview-secondary",
+        "--ngs-font-size-sm",
+        "--ngs-shadow-md",
+        "--ngs-space-2",
+        "--ngs-space-4",
+        "--ngs-space-5",
+        "--ngs-state-selected-bg"
       ],
       "example": null
     },
@@ -4430,10 +4706,14 @@
         "opened"
       ],
       "cssTokens": [
+        "--ngs-card-padding",
+        "--ngs-card-raised-shadow",
         "--ngs-color-border",
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
+        "--ngs-color-primary",
         "--ngs-color-surface",
+        "--ngs-expansion-header-inset",
         "--ngs-expansion-panel-background",
         "--ngs-expansion-panel-color",
         "--ngs-expansion-panel-content-padding",
@@ -4443,8 +4723,15 @@
         "--ngs-expansion-panel-header-expanded-height",
         "--ngs-expansion-panel-header-height",
         "--ngs-expansion-panel-radius",
+        "--ngs-expansion-title-font-size",
+        "--ngs-expansion-title-font-weight",
         "--ngs-radius-xl",
-        "--ngs-state-disabled-color"
+        "--ngs-shadow-sm",
+        "--ngs-space-3",
+        "--ngs-space-4",
+        "--ngs-state-disabled-color",
+        "--ngs-state-focus-ring",
+        "--ngs-state-hover-bg"
       ],
       "example": null
     },
@@ -4508,6 +4795,7 @@
       ],
       "outputs": [],
       "cssTokens": [
+        "--ngs-control-height-md",
         "--ngs-file-type-size"
       ],
       "example": null
@@ -4557,6 +4845,7 @@
       ],
       "inputs": [
         "allowedDataTypes",
+        "appearance",
         "categories",
         "customOperations",
         "fieldDefs",
@@ -4570,16 +4859,12 @@
       "cssTokens": [
         "--ngs-color-border",
         "--ngs-color-danger",
-        "--ngs-color-neutral-100",
-        "--ngs-color-neutral-200",
-        "--ngs-color-neutral-50",
-        "--ngs-color-neutral-600",
-        "--ngs-color-neutral-650",
         "--ngs-color-on-primary",
         "--ngs-color-on-primary-container",
         "--ngs-color-on-secondary",
         "--ngs-color-on-secondary-container",
         "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
         "--ngs-color-primary",
         "--ngs-color-primary-400",
         "--ngs-color-primary-container",
@@ -4589,6 +4874,12 @@
         "--ngs-color-surface-container",
         "--ngs-color-surface-container-high",
         "--ngs-color-surface-container-highest",
+        "--ngs-field-bg",
+        "--ngs-field-container-height",
+        "--ngs-field-font-size",
+        "--ngs-field-padding-x",
+        "--ngs-field-radius",
+        "--ngs-field-text",
         "--ngs-filter-builder-condition-field-active-bg",
         "--ngs-filter-builder-condition-field-active-color",
         "--ngs-filter-builder-condition-field-bg",
@@ -4641,9 +4932,13 @@
         "--ngs-filter-builder-group-operation-hover-color",
         "--ngs-filter-builder-group-operations-gap",
         "--ngs-filter-builder-group-padding",
+        "--ngs-font-size-sm",
         "--ngs-form-field-container-height",
         "--ngs-form-field-container-vertical-padding",
-        "--ngs-radius-lg"
+        "--ngs-radius-sm",
+        "--ngs-space-5",
+        "--ngs-state-selected-bg",
+        "--ngs-type-body"
       ],
       "example": null
     },
@@ -4696,7 +4991,7 @@
           "name": "external-renderer-flow-example",
           "title": "External renderer flow",
           "file": "projects/docs/src/app/libraries/form-builder/_examples/external-renderer-flow-example/external-renderer-flow-example.html",
-          "source": "<ngs-stepper\n  #externalStepper=\"ngsStepper\"\n  class=\"mb-6\"\n  (selectionChange)=\"selectedStepIndex.set($event.selectedIndex)\">\n  @for (step of runtimeSteps; track step.id) {\n    <ngs-step [label]=\"step.title\" [optional]=\"step.optional === true\">\n      <p class=\"m-0 text-sm text-neutral-600\">\n        This external step renders its schema items in the form below.\n      </p>\n    </ngs-step>\n  }\n</ngs-stepper>\n<ngs-form-renderer\n  #invoiceRenderer=\"ngsFormRenderer\"\n  [schema]=\"schema\"\n  [items]=\"activeStepItems()\"\n  [showSubmit]=\"false\"\n  [(value)]=\"value\"\n  (formSubmit)=\"submittedValue.set($event)\"/>\n<div class=\"mt-6 flex justify-end gap-3\">\n  <button\n    ngsButton=\"outlined\"\n    type=\"button\"\n    [disabled]=\"externalStepper.isFirstStep()\"\n    (click)=\"externalStepper.previous()\">\n    Previous\n  </button>\n  @if (!externalStepper.isLastStep()) {\n    <button ngsButton=\"filled\" type=\"button\" (click)=\"externalStepper.next()\">Next</button>\n  } @else {\n    <button ngsButton=\"filled\" type=\"button\" (click)=\"invoiceRenderer.submit()\">Create invoice</button>\n  }\n</div>\n<ngs-card class=\"mt-6\">\n  <ngs-card-header>\n    <ngs-card-title>Submitted value</ngs-card-title>\n  </ngs-card-header>\n  <ngs-card-content>\n    <pre class=\"overflow-auto rounded-md bg-surface-container p-4 text-sm text-on-surface\">{{ submittedValue() || value() | json }}</pre>\n  </ngs-card-content>\n</ngs-card>"
+          "source": "<ngs-stepper\n  #externalStepper=\"ngsStepper\"\n  class=\"mb-6\"\n  (selectionChange)=\"selectedStepIndex.set($event.selectedIndex)\">\n  @for (step of runtimeSteps; track step.id) {\n    <ngs-step [label]=\"step.title\" [optional]=\"step.optional === true\">\n      <p class=\"m-0 text-sm text-on-surface-variant\">\n        This external step renders its schema items in the form below.\n      </p>\n    </ngs-step>\n  }\n</ngs-stepper>\n<ngs-form-renderer\n  #invoiceRenderer=\"ngsFormRenderer\"\n  [schema]=\"schema\"\n  [items]=\"activeStepItems()\"\n  [showSubmit]=\"false\"\n  [(value)]=\"value\"\n  (formSubmit)=\"submittedValue.set($event)\"/>\n<div class=\"mt-6 flex justify-end gap-3\">\n  <button\n    ngsButton=\"outlined\"\n    type=\"button\"\n    [disabled]=\"externalStepper.isFirstStep()\"\n    (click)=\"externalStepper.previous()\">\n    Previous\n  </button>\n  @if (!externalStepper.isLastStep()) {\n    <button ngsButton=\"filled\" type=\"button\" (click)=\"externalStepper.next()\">Next</button>\n  } @else {\n    <button ngsButton=\"filled\" type=\"button\" (click)=\"invoiceRenderer.submit()\">Create invoice</button>\n  }\n</div>\n<ngs-card class=\"mt-6\">\n  <ngs-card-header>\n    <ngs-card-title>Submitted value</ngs-card-title>\n  </ngs-card-header>\n  <ngs-card-content>\n    <pre class=\"overflow-auto rounded-md bg-surface-container p-4 text-sm text-on-surface\">{{ submittedValue() || value() | json }}</pre>\n  </ngs-card-content>\n</ngs-card>"
         }
       ],
       "previewAsset": null,
@@ -4935,7 +5230,12 @@
       "outputs": [],
       "cssTokens": [
         "--ngs-button-height",
+        "--ngs-button-text-color",
+        "--ngs-color-danger-container",
         "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-outline",
+        "--ngs-control-gap",
         "--ngs-field-bg",
         "--ngs-field-border-color",
         "--ngs-field-border-focus-color",
@@ -4943,19 +5243,48 @@
         "--ngs-field-color",
         "--ngs-field-container-height",
         "--ngs-field-disabled-bg",
+        "--ngs-field-disabled-overlay",
+        "--ngs-field-disabled-value-color",
+        "--ngs-field-error-bg",
         "--ngs-field-error-color",
+        "--ngs-field-external-color",
+        "--ngs-field-external-state-color",
         "--ngs-field-floating-container-height",
+        "--ngs-field-focus-bg",
+        "--ngs-field-focus-halo",
+        "--ngs-field-focus-inset",
+        "--ngs-field-focus-ring-color",
+        "--ngs-field-focus-width",
         "--ngs-field-font-size",
         "--ngs-field-height",
+        "--ngs-field-icon-button-inset",
+        "--ngs-field-icon-gap",
+        "--ngs-field-icon-inset",
+        "--ngs-field-infix-flex",
         "--ngs-field-infix-padding-bottom",
         "--ngs-field-infix-padding-top",
+        "--ngs-field-input-end-padding",
         "--ngs-field-input-height",
+        "--ngs-field-invalid-shadow",
         "--ngs-field-label-color",
         "--ngs-field-label-float-font-size",
+        "--ngs-field-label-focus-color",
+        "--ngs-field-label-gap",
+        "--ngs-field-label-offset",
+        "--ngs-field-label-size",
+        "--ngs-field-label-weight",
         "--ngs-field-line-height",
         "--ngs-field-no-label-padding-y",
         "--ngs-field-padding-x",
+        "--ngs-field-prefix-color",
         "--ngs-field-radius",
+        "--ngs-field-subscript-gap",
+        "--ngs-field-subscript-inset",
+        "--ngs-field-subscript-type",
+        "--ngs-field-suffix-color",
+        "--ngs-field-textarea-padding",
+        "--ngs-field-value-weight",
+        "--ngs-font-family-base",
         "--ngs-form-field-affix-gap",
         "--ngs-form-field-bg",
         "--ngs-form-field-border-color",
@@ -4970,6 +5299,7 @@
         "--ngs-form-field-external-label-font-weight",
         "--ngs-form-field-external-label-gap",
         "--ngs-form-field-external-label-line-height",
+        "--ngs-form-field-focus-color",
         "--ngs-form-field-icon-affix-padding-x",
         "--ngs-form-field-icon-button-affix-padding-x",
         "--ngs-form-field-infix-padding-bottom",
@@ -4980,7 +5310,8 @@
         "--ngs-form-field-no-label-padding-y",
         "--ngs-form-field-padding-x",
         "--ngs-form-field-width",
-        "--ngs-state-disabled-bg",
+        "--ngs-icon-color",
+        "--ngs-motion-fast",
         "--ngs-state-disabled-border",
         "--ngs-state-disabled-color",
         "--ngs-textarea-autosize-content-offset"
@@ -5037,16 +5368,16 @@
         "GaugeValue"
       ],
       "inputs": [
+        "arc",
         "radius",
         "strokeWidth",
         "value"
       ],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-neutral-300",
-        "--ngs-color-neutral-600",
-        "--ngs-color-neutral-700",
+        "--ngs-color-on-surface",
         "--ngs-color-primary",
+        "--ngs-color-surface-container-highest",
         "--ngs-gauge-bg",
         "--ngs-gauge-fill",
         "--ngs-gauge-size",
@@ -5089,7 +5420,10 @@
       ],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-border",
+        "--ngs-card-bg",
+        "--ngs-card-radius",
+        "--ngs-data-surface-border",
+        "--ngs-data-surface-shadow",
         "--ngs-grid-gap",
         "--ngs-grid-item-colspan",
         "--ngs-grid-item-colspan-lg",
@@ -5103,8 +5437,7 @@
         "--ngs-grid-item-height-md",
         "--ngs-grid-item-height-sm",
         "--ngs-grid-item-height-xl",
-        "--ngs-grid-item-skeleton-min-height",
-        "--ngs-radius-xl"
+        "--ngs-grid-item-skeleton-min-height"
       ],
       "example": null
     },
@@ -5197,13 +5530,18 @@
         "--ngs-color-primary",
         "--ngs-color-subtle",
         "--ngs-color-surface-container-lowest",
+        "--ngs-control-height-sm",
+        "--ngs-dropdown-border",
         "--ngs-guided-tour-arrow-border-color",
         "--ngs-guided-tour-step-bg",
         "--ngs-guided-tour-step-border",
         "--ngs-guided-tour-step-max-width",
+        "--ngs-guided-tour-step-padding",
         "--ngs-guided-tour-step-radius",
         "--ngs-guided-tour-step-shadow",
         "--ngs-guided-tour-step-step-padding",
+        "--ngs-guided-tour-title-size",
+        "--ngs-guided-tour-title-weight",
         "--ngs-overlay-backdrop-bg",
         "--ngs-radius-xl",
         "--ngs-shadow-lg"
@@ -5439,19 +5777,19 @@
         "Basic Headless Stepper",
         "Linear Headless Stepper"
       ],
-      "minimalExample": "<ngs-headless-stepper #stepper [(selectedIndex)]=\"selectedIndex\">\n  <div class=\"mb-5 flex flex-col gap-4\">\n    <div class=\"flex flex-col gap-4 md:flex-row md:items-start md:justify-between\">\n      <div>\n        <p class=\"text-sm text-neutral-600\">Step {{ stepper.selectedIndex() + 1 }} of {{ stepper.stepsCount() }}</p>\n        <h4 class=\"mt-1 text-base font-semibold\">{{ steps[selectedIndex()].title }}</h4>\n        <p class=\"mt-1 text-sm text-neutral-600\">{{ steps[selectedIndex()].description }}</p>\n      </div>\n      <div class=\"flex flex-wrap gap-2\">\n        @for (item of steps; track item.title; let index = $index) {\n          <button\n            ngsButton=\"tonal\"\n            type=\"button\"\n            [class.headless-stepper-example-active]=\"selectedIndex() === index\"\n            (click)=\"stepper.selectedIndex.set(index)\">\n            {{ index + 1 }}\n          </button>\n        }\n      </div>\n    </div>\n    <ngs-progress-bar mode=\"determinate\" [value]=\"stepper.progressPercent()\"/>\n  </div>\n  <ngs-headless-step>\n    <ngs-card>\n      <ngs-card-content>\n        <h5 class=\"text-base font-semibold\">Workspace details</h5>\n        <p class=\"mt-2 text-sm text-neutral-600\">\n          Pick a workspace name, region, and owner. This example keeps the content simple while the stepper owns the\n          active step state.\n        </p>\n      </ngs-card-content>\n    </ngs-card>\n  </ngs-headless-step>\n  <ngs-headless-step>\n    <ngs-card>\n      <ngs-card-content>\n        <h5 class=\"text-base font-semibold\">Team access</h5>\n        <p class=\"mt-2 text-sm text-neutral-600\">\n          Show a c\n...",
+      "minimalExample": "<ngs-headless-stepper #stepper [(selectedIndex)]=\"selectedIndex\">\n  <div class=\"mb-5 flex flex-col gap-4\">\n    <div class=\"flex flex-col gap-4 md:flex-row md:items-start md:justify-between\">\n      <div>\n        <p class=\"text-sm text-on-surface-variant\">Step {{ stepper.selectedIndex() + 1 }} of {{ stepper.stepsCount() }}</p>\n        <h4 class=\"mt-1 text-base font-semibold\">{{ steps[selectedIndex()].title }}</h4>\n        <p class=\"mt-1 text-sm text-on-surface-variant\">{{ steps[selectedIndex()].description }}</p>\n      </div>\n      <div class=\"flex flex-wrap gap-2\">\n        @for (item of steps; track item.title; let index = $index) {\n          <button\n            ngsButton=\"tonal\"\n            type=\"button\"\n            [class.headless-stepper-example-active]=\"selectedIndex() === index\"\n            (click)=\"stepper.selectedIndex.set(index)\">\n            {{ index + 1 }}\n          </button>\n        }\n      </div>\n    </div>\n    <ngs-progress-bar mode=\"determinate\" [value]=\"stepper.progressPercent()\"/>\n  </div>\n  <ngs-headless-step>\n    <ngs-card>\n      <ngs-card-content>\n        <h5 class=\"text-base font-semibold\">Workspace details</h5>\n        <p class=\"mt-2 text-sm text-on-surface-variant\">\n          Pick a workspace name, region, and owner. This example keeps the content simple while the stepper owns the\n          active step state.\n        </p>\n      </ngs-card-content>\n    </ngs-card>\n  </ngs-headless-step>\n  <ngs-headless-step>\n    <ngs-card>\n      <ngs-card-content>\n        <h5 class=\"text-base font-semibold\">Team access</h5>\n        <p class=\"mt-2 text-sm text-on-surface-\n...",
       "exampleFiles": [
         {
           "name": "basic-headless-stepper-example",
           "title": "Basic headless stepper",
           "file": "projects/docs/src/app/components/headless-stepper/_examples/basic-headless-stepper-example/basic-headless-stepper-example.html",
-          "source": "<ngs-headless-stepper #stepper [(selectedIndex)]=\"selectedIndex\">\n  <div class=\"mb-5 flex flex-col gap-4\">\n    <div class=\"flex flex-col gap-4 md:flex-row md:items-start md:justify-between\">\n      <div>\n        <p class=\"text-sm text-neutral-600\">Step {{ stepper.selectedIndex() + 1 }} of {{ stepper.stepsCount() }}</p>\n        <h4 class=\"mt-1 text-base font-semibold\">{{ steps[selectedIndex()].title }}</h4>\n        <p class=\"mt-1 text-sm text-neutral-600\">{{ steps[selectedIndex()].description }}</p>\n      </div>\n      <div class=\"flex flex-wrap gap-2\">\n        @for (item of steps; track item.title; let index = $index) {\n          <button\n            ngsButton=\"tonal\"\n            type=\"button\"\n            [class.headless-stepper-example-active]=\"selectedIndex() === index\"\n            (click)=\"stepper.selectedIndex.set(index)\">\n            {{ index + 1 }}\n          </button>\n        }\n      </div>\n    </div>\n    <ngs-progress-bar mode=\"determinate\" [value]=\"stepper.progressPercent()\"/>\n  </div>\n  <ngs-headless-step>\n    <ngs-card>\n      <ngs-card-content>\n        <h5 class=\"text-base font-semibold\">Workspace details</h5>\n        <p class=\"mt-2 text-sm text-neutral-600\">\n          Pick a workspace name, region, and owner. This example keeps the content simple while the stepper owns the\n          active step state.\n        </p>\n      </ngs-card-content>\n    </ngs-card>\n  </ngs-headless-step>\n  <ngs-headless-step>\n    <ngs-card>\n      <ngs-card-content>\n        <h5 class=\"text-base font-semibold\">Team access</h5>\n        <p class=\"mt-2 text-sm text-neutral-600\">\n          Show a c\n..."
+          "source": "<ngs-headless-stepper #stepper [(selectedIndex)]=\"selectedIndex\">\n  <div class=\"mb-5 flex flex-col gap-4\">\n    <div class=\"flex flex-col gap-4 md:flex-row md:items-start md:justify-between\">\n      <div>\n        <p class=\"text-sm text-on-surface-variant\">Step {{ stepper.selectedIndex() + 1 }} of {{ stepper.stepsCount() }}</p>\n        <h4 class=\"mt-1 text-base font-semibold\">{{ steps[selectedIndex()].title }}</h4>\n        <p class=\"mt-1 text-sm text-on-surface-variant\">{{ steps[selectedIndex()].description }}</p>\n      </div>\n      <div class=\"flex flex-wrap gap-2\">\n        @for (item of steps; track item.title; let index = $index) {\n          <button\n            ngsButton=\"tonal\"\n            type=\"button\"\n            [class.headless-stepper-example-active]=\"selectedIndex() === index\"\n            (click)=\"stepper.selectedIndex.set(index)\">\n            {{ index + 1 }}\n          </button>\n        }\n      </div>\n    </div>\n    <ngs-progress-bar mode=\"determinate\" [value]=\"stepper.progressPercent()\"/>\n  </div>\n  <ngs-headless-step>\n    <ngs-card>\n      <ngs-card-content>\n        <h5 class=\"text-base font-semibold\">Workspace details</h5>\n        <p class=\"mt-2 text-sm text-on-surface-variant\">\n          Pick a workspace name, region, and owner. This example keeps the content simple while the stepper owns the\n          active step state.\n        </p>\n      </ngs-card-content>\n    </ngs-card>\n  </ngs-headless-step>\n  <ngs-headless-step>\n    <ngs-card>\n      <ngs-card-content>\n        <h5 class=\"text-base font-semibold\">Team access</h5>\n        <p class=\"mt-2 text-sm text-on-surface-\n..."
         },
         {
           "name": "linear-headless-stepper-example",
           "title": "Linear headless stepper",
           "file": "projects/docs/src/app/components/headless-stepper/_examples/linear-headless-stepper-example/linear-headless-stepper-example.html",
-          "source": "<ngs-headless-stepper #stepper linear>\n  <div class=\"mb-5\">\n    <div class=\"flex items-center justify-between gap-4\">\n      <div>\n        <p class=\"text-sm text-neutral-600\">Linear setup</p>\n        <h4 class=\"mt-1 text-base font-semibold\">Step {{ stepper.selectedIndex() + 1 }} of {{ stepper.stepsCount() }}</h4>\n      </div>\n      <p class=\"text-sm text-neutral-600\">{{ stepper.progressPercent() | number: '1.0-0' }}%</p>\n    </div>\n    <ngs-progress-bar class=\"mt-4\" mode=\"determinate\" [value]=\"stepper.progressPercent()\"/>\n  </div>\n  <ngs-headless-step [stepControl]=\"accountForm\">\n    <form novalidate class=\"flex flex-col gap-4\">\n      <ngs-form-field>\n        <ngs-label>Company</ngs-label>\n        <input ngsInput [formField]=\"accountForm.company\" placeholder=\"Acme Operations\">\n      </ngs-form-field>\n      <p class=\"text-sm text-neutral-600\">\n        The next button becomes available when this form group is valid.\n      </p>\n    </form>\n  </ngs-headless-step>\n  <ngs-headless-step [stepControl]=\"billingForm\">\n    <form novalidate class=\"flex flex-col gap-4\">\n      <ngs-form-field>\n        <ngs-label>Billing email</ngs-label>\n        <input ngsInput [formField]=\"billingForm.email\" placeholder=\"billing@example.com\">\n      </ngs-form-field>\n      <p class=\"text-sm text-neutral-600\">\n        Headless Stepper tracks the connected control status and uses it for linear navigation.\n      </p>\n    </form>\n  </ngs-headless-step>\n  <ngs-headless-step optional>\n    <div class=\"rounded-lg border border-border p-5\">\n      <h5 class=\"text-base font-semibold\">Optional review</h5>\n      <p cl\n..."
+          "source": "<ngs-headless-stepper #stepper linear>\n  <div class=\"mb-5\">\n    <div class=\"flex items-center justify-between gap-4\">\n      <div>\n        <p class=\"text-sm text-on-surface-variant\">Linear setup</p>\n        <h4 class=\"mt-1 text-base font-semibold\">Step {{ stepper.selectedIndex() + 1 }} of {{ stepper.stepsCount() }}</h4>\n      </div>\n      <p class=\"text-sm text-on-surface-variant\">{{ stepper.progressPercent() | number: '1.0-0' }}%</p>\n    </div>\n    <ngs-progress-bar class=\"mt-4\" mode=\"determinate\" [value]=\"stepper.progressPercent()\"/>\n  </div>\n  <ngs-headless-step [stepControl]=\"accountForm\">\n    <form novalidate class=\"flex flex-col gap-4\">\n      <ngs-form-field>\n        <ngs-label>Company</ngs-label>\n        <input ngsInput [formField]=\"accountForm.company\" placeholder=\"Acme Operations\">\n      </ngs-form-field>\n      <p class=\"text-sm text-on-surface-variant\">\n        The next button becomes available when this form group is valid.\n      </p>\n    </form>\n  </ngs-headless-step>\n  <ngs-headless-step [stepControl]=\"billingForm\">\n    <form novalidate class=\"flex flex-col gap-4\">\n      <ngs-form-field>\n        <ngs-label>Billing email</ngs-label>\n        <input ngsInput [formField]=\"billingForm.email\" placeholder=\"billing@example.com\">\n      </ngs-form-field>\n      <p class=\"text-sm text-on-surface-variant\">\n        Headless Stepper tracks the connected control status and uses it for linear navigation.\n      </p>\n    </form>\n  </ngs-headless-step>\n  <ngs-headless-step optional>\n    <div class=\"rounded-lg border border-border p-5\">\n      <h5 class=\"text-base font-semibold\">Opti\n..."
         }
       ],
       "previewAsset": "projects/components/headless-stepper/preview.svg",
@@ -5519,6 +5857,7 @@
         "ngs-icon"
       ],
       "exportedSymbols": [
+        "controlIcons",
         "Icon",
         "IconData",
         "IconRegistry"
@@ -5610,8 +5949,10 @@
         "--ngs-color-picker-thumbnail-bg",
         "--ngs-list-item-radius",
         "--ngs-list-padding",
+        "--ngs-nav-item-radius",
         "--ngs-slider-thumb-size",
         "--ngs-slider-track-height",
+        "--ngs-space-4",
         "--ngs-tab-label-padding",
         "--ngs-tab-panel-aside-width",
         "--ngs-tab-panel-nav-padding"
@@ -5653,13 +5994,17 @@
       "inputs": [],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-neutral-400",
         "--ngs-color-neutral-500",
         "--ngs-color-neutral-600",
+        "--ngs-color-on-surface-variant",
         "--ngs-color-outline-variant",
+        "--ngs-color-primary-container",
         "--ngs-color-surface",
-        "--ngs-color-surface-container",
+        "--ngs-color-surface-container-low",
+        "--ngs-control-text-size",
         "--ngs-image-placeholder-bg",
+        "--ngs-image-placeholder-font-size",
+        "--ngs-image-placeholder-gap",
         "--ngs-image-placeholder-illustration-accent",
         "--ngs-image-placeholder-illustration-accent-border",
         "--ngs-image-placeholder-illustration-bg",
@@ -5718,8 +6063,9 @@
         "imageResized"
       ],
       "cssTokens": [
-        "--ngs-color-on-secondary-fixed",
-        "--ngs-color-white"
+        "--ngs-color-primary",
+        "--ngs-color-white",
+        "--ngs-image-resizer-handle-opacity"
       ],
       "example": null
     },
@@ -5792,19 +6138,17 @@
       ],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-neutral-100",
-        "--ngs-color-neutral-200",
-        "--ngs-color-neutral-300",
-        "--ngs-color-neutral-400",
         "--ngs-color-neutral-50",
-        "--ngs-color-neutral-600",
-        "--ngs-color-neutral-700",
-        "--ngs-color-neutral-800",
-        "--ngs-color-neutral-900",
-        "--ngs-color-neutral-950",
+        "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-surface",
+        "--ngs-control-radius",
         "--ngs-font-size-sm",
         "--ngs-image-viewer-picture-scale",
-        "--ngs-shadow-sm"
+        "--ngs-shadow-sm",
+        "--ngs-state-hover-bg",
+        "--ngs-state-selected-bg",
+        "--ngs-state-selected-color"
       ],
       "example": null
     },
@@ -5909,10 +6253,12 @@
       ],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-neutral-500",
-        "--ngs-color-neutral-700",
+        "--ngs-card-radius",
         "--ngs-color-neutral-900",
+        "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
         "--ngs-color-on-warning-container",
+        "--ngs-color-surface",
         "--ngs-color-warning",
         "--ngs-color-warning-container",
         "--ngs-font-size-sm",
@@ -5944,7 +6290,6 @@
         "--ngs-layout-top-header-height",
         "--ngs-layout-top-header-top",
         "--ngs-overlay-backdrop-bg",
-        "--ngs-radius-md",
         "--ngs-shadow-sm"
       ],
       "example": null
@@ -5995,11 +6340,15 @@
         "--ngs-color-on-surface",
         "--ngs-color-outline",
         "--ngs-color-primary",
+        "--ngs-field-focus-bg",
+        "--ngs-field-focus-halo",
         "--ngs-field-radius",
         "--ngs-form-field-outlined-caret-color",
         "--ngs-form-field-outlined-input-text-color",
         "--ngs-form-field-outlined-outline-color",
-        "--ngs-form-field-outlined-outline-width"
+        "--ngs-form-field-outlined-outline-width",
+        "--ngs-space-1",
+        "--ngs-space-2"
       ],
       "example": null
     },
@@ -6199,17 +6548,31 @@
       "outputs": [
         "columnDelete",
         "columnEdit",
+        "columnItemAdd",
         "itemAdd",
         "itemClick",
         "itemSorted"
       ],
       "cssTokens": [
+        "--ngs-card-bg",
+        "--ngs-card-raised-shadow",
+        "--ngs-color-on-surface",
+        "--ngs-color-surface-container-low",
         "--ngs-color-surface-container-lowest",
         "--ngs-kanban-board-col-width",
         "--ngs-kanban-board-column-gap",
         "--ngs-kanban-board-padding-x",
+        "--ngs-kanban-header-inset",
+        "--ngs-kanban-item-padding",
+        "--ngs-motion-fast",
+        "--ngs-radius-lg",
         "--ngs-radius-xl",
-        "--ngs-shadow-sm"
+        "--ngs-shadow-md",
+        "--ngs-shadow-sm",
+        "--ngs-space-2",
+        "--ngs-space-4",
+        "--ngs-space-5",
+        "--ngs-state-focus-ring"
       ],
       "example": null
     },
@@ -6267,9 +6630,16 @@
       "inputs": [],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-surface-container",
-        "--ngs-font-size-xs",
-        "--ngs-radius-lg"
+        "--ngs-color-border",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-surface-container-low",
+        "--ngs-kbd-font-size",
+        "--ngs-kbd-font-weight",
+        "--ngs-kbd-height",
+        "--ngs-kbd-min-width",
+        "--ngs-kbd-radius",
+        "--ngs-kbd-shadow",
+        "--ngs-radius-xs"
       ],
       "example": null
     },
@@ -6455,10 +6825,14 @@
         "selectionChange"
       ],
       "cssTokens": [
+        "--ngs-avatar-size",
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
+        "--ngs-font-size-sm",
+        "--ngs-font-size-xs",
         "--ngs-icon-size",
         "--ngs-line-height-tight",
+        "--ngs-list-avatar-row-height",
         "--ngs-list-gap",
         "--ngs-list-item-active-bg",
         "--ngs-list-item-active-color",
@@ -6470,11 +6844,17 @@
         "--ngs-list-item-hover-color",
         "--ngs-list-item-line-color",
         "--ngs-list-item-line-font-size",
+        "--ngs-list-item-line-weight",
         "--ngs-list-item-min-height",
         "--ngs-list-item-padding",
         "--ngs-list-item-radius",
         "--ngs-list-item-title-font-size",
+        "--ngs-list-item-title-line-height",
+        "--ngs-list-large-line-gap",
+        "--ngs-list-line-gap",
         "--ngs-list-padding",
+        "--ngs-list-title-weight",
+        "--ngs-motion-fast",
         "--ngs-nav-item-active-bg",
         "--ngs-nav-item-active-color",
         "--ngs-nav-item-color",
@@ -6485,7 +6865,15 @@
         "--ngs-nav-item-hover-color",
         "--ngs-nav-item-icon-size",
         "--ngs-nav-item-padding",
-        "--ngs-nav-item-radius"
+        "--ngs-nav-item-radius",
+        "--ngs-radius-lg",
+        "--ngs-selection-column-width",
+        "--ngs-selection-radius",
+        "--ngs-space-4",
+        "--ngs-state-focus-ring",
+        "--ngs-state-selected-color",
+        "--ngs-status-font-size",
+        "--ngs-status-height"
       ],
       "example": null
     },
@@ -6527,6 +6915,7 @@
       "cssTokens": [
         "--ngs-color-primary",
         "--ngs-color-tertiary",
+        "--ngs-control-radius",
         "--ngs-font-size-sm",
         "--ngs-font-size-xl",
         "--ngs-font-size-xs",
@@ -6596,7 +6985,9 @@
         "--ngs-marquee-item-width",
         "--ngs-marquee-pause",
         "--ngs-marquee-repeat-gap",
-        "--ngs-marquee-reverse"
+        "--ngs-marquee-reverse",
+        "--ngs-space-2",
+        "--ngs-space-5"
       ],
       "example": null
     },
@@ -6622,6 +7013,7 @@
         "Data Driven Menu",
         "Menu Header & Footer",
         "Nested Menu",
+        "Scrollable Nested Menu",
         "Menu Positioning",
         "Context Menu",
         "Lazy Rendering Menu",
@@ -6639,13 +7031,13 @@
           "name": "context-menu-example",
           "title": "Context menu",
           "file": "projects/docs/src/app/components/menu/_examples/context-menu-example/context-menu-example.html",
-          "source": "<div class=\"w-[300px] h-[300px] p-10 rounded-2xl text-center border border-border flex items-center justify-center\"\n     [ngsContextMenuTriggerFor]=\"contextMenu\">\n  Right click here to trigger a context menu\n</div>\n<ngs-menu #contextMenu>\n  <button ngs-menu-item>\n    <ngs-icon name=\"fluent:cut-24-regular\"/>\n    Cut\n  </button>\n  <button ngs-menu-item>\n    <ngs-icon name=\"fluent:copy-24-regular\"/>\n    Copy\n  </button>\n  <button ngs-menu-item>\n    <ngs-icon name=\"fluent:clipboard-text-24-regular\"/>\n    Paste\n  </button>\n  <button ngs-menu-item>\n    <ngs-icon name=\"fluent:print-24-regular\"/>\n    Print\n  </button>\n</ngs-menu>"
+          "source": "<div class=\"w-[300px] h-[300px] p-10 rounded-2xl text-center border border-border flex items-center justify-center\"\n     [ngsContextMenuTriggerFor]=\"contextMenu\">\n  Right click here to trigger a context menu\n</div>\n<ngs-menu #contextMenu>\n  <button ngs-menu-item>\n    <ngs-icon name=\"fluent:cut-24-regular\"/>\n    Cut\n  </button>\n  <button ngs-menu-item>\n    <ngs-icon name=\"fluent:copy-24-regular\"/>\n    Copy\n  </button>\n  <button ngs-menu-item>\n    <ngs-icon name=\"fluent:clipboard-text-ltr-24-regular\"/>\n    Paste\n  </button>\n  <button ngs-menu-item>\n    <ngs-icon name=\"fluent:print-24-regular\"/>\n    Print\n  </button>\n</ngs-menu>"
         },
         {
           "name": "data-driven-menu-example",
           "title": "Data driven menu",
           "file": "projects/docs/src/app/components/menu/_examples/data-driven-menu-example/data-driven-menu-example.html",
-          "source": "<div class=\"flex flex-col items-start gap-3\">\n  <button ngsButton [ngsMenuTriggerFor]=\"projectMenu\">\n    Project actions\n  </button>\n  <span class=\"text-sm text-neutral-600\">{{ selectedAction() }}</span>\n</div>\n<ngs-menu #projectMenu=\"ngsMenu\">\n  @for (action of actions; track action.id) {\n    <button ngs-menu-item [disabled]=\"action.disabled ?? false\" (click)=\"selectAction(action)\">\n      <ngs-icon [name]=\"action.icon\"/>\n      <span>{{ action.label }}</span>\n    </button>\n  }\n</ngs-menu>"
+          "source": "<div class=\"flex flex-col items-start gap-3\">\n  <button ngsButton [ngsMenuTriggerFor]=\"projectMenu\">\n    Project actions\n  </button>\n  <span class=\"text-sm text-on-surface-variant\">{{ selectedAction() }}</span>\n</div>\n<ngs-menu #projectMenu=\"ngsMenu\">\n  @for (action of actions; track action.id) {\n    <button ngs-menu-item [disabled]=\"action.disabled ?? false\" (click)=\"selectAction(action)\">\n      <ngs-icon [name]=\"action.icon\"/>\n      <span>{{ action.label }}</span>\n    </button>\n  }\n</ngs-menu>"
         }
       ],
       "previewAsset": "projects/components/menu/preview.svg",
@@ -6724,7 +7116,6 @@
         "--ngs-dropdown-item-hover-bg",
         "--ngs-dropdown-item-padding",
         "--ngs-dropdown-item-radius",
-        "--ngs-dropdown-max-height",
         "--ngs-dropdown-padding",
         "--ngs-dropdown-radius",
         "--ngs-dropdown-shadow",
@@ -6743,6 +7134,7 @@
         "--ngs-menu-item-gap",
         "--ngs-menu-item-height",
         "--ngs-menu-item-hover-background",
+        "--ngs-menu-item-icon-opacity",
         "--ngs-menu-item-padding",
         "--ngs-menu-item-radius",
         "--ngs-menu-max-height",
@@ -6750,7 +7142,9 @@
         "--ngs-menu-min-width",
         "--ngs-menu-padding",
         "--ngs-menu-panel-bg",
-        "--ngs-menu-shadow"
+        "--ngs-menu-shadow",
+        "--ngs-motion-fast",
+        "--ngs-state-focus-ring"
       ],
       "example": null
     },
@@ -6794,6 +7188,7 @@
         "curve",
         "data",
         "dataItemStrokeWidth",
+        "emphasizedIndex",
         "fillAreaGradient",
         "fillGradient",
         "gap",
@@ -6818,29 +7213,33 @@
         "valueAccessor",
         "valueFontSize",
         "xAccessor",
-        "yAccessor"
+        "xScale",
+        "yAccessor",
+        "yDomain"
       ],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-background",
         "--ngs-color-neutral",
-        "--ngs-color-neutral-200",
-        "--ngs-color-neutral-300",
-        "--ngs-color-neutral-700",
-        "--ngs-color-neutral-800",
-        "--ngs-color-neutral-900",
         "--ngs-color-neutral-950",
+        "--ngs-color-on-surface",
         "--ngs-color-primary",
-        "--ngs-color-primary-200",
         "--ngs-color-primary-500",
-        "--ngs-color-tertiary-200",
+        "--ngs-color-primary-container",
+        "--ngs-color-surface",
+        "--ngs-color-surface-container-low",
+        "--ngs-dropdown-bg",
+        "--ngs-dropdown-shadow",
         "--ngs-font-size-xs",
+        "--ngs-mchart-area-middle",
+        "--ngs-mchart-area-top",
         "--ngs-mchart-bar-bar-bg",
         "--ngs-mchart-bar-bar-gradient-end-color",
         "--ngs-mchart-bar-bar-gradient-start-color",
         "--ngs-mchart-bar-highlight-bg",
+        "--ngs-mchart-bar-muted-bg",
         "--ngs-mchart-line-area-bg",
         "--ngs-mchart-line-area-gradient-end-color",
+        "--ngs-mchart-line-area-gradient-middle-color",
         "--ngs-mchart-line-area-gradient-start-color",
         "--ngs-mchart-line-line-bg",
         "--ngs-mchart-line-marker-dot-bg",
@@ -6850,7 +7249,7 @@
         "--ngs-mchart-pie-stroke-color",
         "--ngs-mchart-pie-value-color",
         "--ngs-radius-lg",
-        "--ngs-shadow-sm"
+        "--ngs-state-selected-bg"
       ],
       "example": null
     },
@@ -6952,9 +7351,12 @@
         "--ngs-color-primary",
         "--ngs-color-subtle",
         "--ngs-font-size-xs",
+        "--ngs-motion-fast",
         "--ngs-nav-arrow-size",
         "--ngs-nav-badge-bg",
         "--ngs-nav-badge-color",
+        "--ngs-nav-badge-font-size",
+        "--ngs-nav-badge-font-weight",
         "--ngs-nav-badge-padding",
         "--ngs-nav-badge-size",
         "--ngs-nav-divider-height",
@@ -6977,7 +7379,6 @@
         "--ngs-nav-item-border-color",
         "--ngs-nav-item-border-width",
         "--ngs-nav-item-color",
-        "--ngs-nav-item-font-size",
         "--ngs-nav-item-font-weight",
         "--ngs-nav-item-gap",
         "--ngs-nav-item-height",
@@ -7059,7 +7460,8 @@
         "--ngs-navigation-nested-item-indicator-width",
         "--ngs-navigation-nested-item-margin",
         "--ngs-navigation-nested-item-offset",
-        "--ngs-navigation-nested-item-padding"
+        "--ngs-navigation-nested-item-padding",
+        "--ngs-state-focus-ring"
       ],
       "example": null
     },
@@ -7156,9 +7558,12 @@
         "--ngs-color-surface-container-low",
         "--ngs-font-size-sm",
         "--ngs-font-size-xs",
+        "--ngs-nav-item-radius",
         "--ngs-notification-action-space",
         "--ngs-notification-bg",
         "--ngs-notification-content-margin",
+        "--ngs-notification-divider-end",
+        "--ngs-notification-divider-start",
         "--ngs-notification-gap",
         "--ngs-notification-hover-bg",
         "--ngs-notification-is-unread-bg",
@@ -7171,8 +7576,10 @@
         "--ngs-notification-unread-indicator-color",
         "--ngs-notification-unread-indicator-outline-color",
         "--ngs-radius-full",
-        "--ngs-radius-lg",
-        "--ngs-radius-xl"
+        "--ngs-radius-xl",
+        "--ngs-space-2",
+        "--ngs-state-selected-bg",
+        "--ngs-status-dot-size"
       ],
       "example": null
     },
@@ -7235,6 +7642,7 @@
       "inputs": [
         "aria-label",
         "disabled",
+        "hideControls",
         "invalid",
         "max",
         "min",
@@ -7249,8 +7657,9 @@
         "touch"
       ],
       "cssTokens": [
-        "--ngs-color-on-primary",
         "--ngs-color-primary",
+        "--ngs-color-primary-container",
+        "--ngs-color-surface",
         "--ngs-icon-size",
         "--ngs-number-input-control-active-bg",
         "--ngs-number-input-control-active-color",
@@ -7266,7 +7675,12 @@
         "--ngs-number-input-controls-wdith",
         "--ngs-number-input-gap",
         "--ngs-number-input-suffix-gap",
-        "--ngs-radius-md"
+        "--ngs-radius-sm",
+        "--ngs-state-selected-bg",
+        "--ngs-step-control-border",
+        "--ngs-step-control-color",
+        "--ngs-step-control-inset",
+        "--ngs-step-control-size"
       ],
       "example": null
     },
@@ -7336,6 +7750,7 @@
         "--ngs-option-color",
         "--ngs-option-disabled-color",
         "--ngs-option-font-size",
+        "--ngs-option-font-weight",
         "--ngs-option-gap",
         "--ngs-option-group-padding-start",
         "--ngs-option-height",
@@ -7343,7 +7758,9 @@
         "--ngs-option-padding",
         "--ngs-option-radius",
         "--ngs-option-selected-background",
-        "--ngs-option-selected-color"
+        "--ngs-option-selected-color",
+        "--ngs-option-selected-font-weight",
+        "--ngs-state-focus-ring"
       ],
       "example": null
     },
@@ -7403,7 +7820,8 @@
       "outputs": [],
       "cssTokens": [
         "--ngs-loading-bar-bg",
-        "--ngs-loading-bar-height"
+        "--ngs-loading-bar-height",
+        "--ngs-progress-bar-height"
       ],
       "example": null
     },
@@ -7455,21 +7873,38 @@
         "disabled",
         "hidePageSize",
         "length",
+        "lengthKnown",
         "pageIndex",
         "pageSize",
         "pageSizeOptions",
-        "showFirstLastButtons"
+        "showFirstLastButtons",
+        "showPageNumbers"
       ],
       "outputs": [
         "page"
       ],
       "cssTokens": [
+        "--ngs-button-padding-x",
+        "--ngs-button-text-color",
         "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-outline-variant",
+        "--ngs-color-primary",
+        "--ngs-color-surface",
+        "--ngs-control-height-md",
+        "--ngs-control-height-sm",
+        "--ngs-field-font-size",
+        "--ngs-field-height",
+        "--ngs-field-value-weight",
         "--ngs-font-size-sm",
+        "--ngs-form-field-bg",
+        "--ngs-form-field-border-radius",
+        "--ngs-form-field-color",
         "--ngs-form-field-container-min-height",
-        "--ngs-form-field-infix-min-height",
         "--ngs-form-field-infix-padding-bottom",
         "--ngs-form-field-infix-padding-top",
+        "--ngs-form-field-no-label-padding-y",
+        "--ngs-form-field-padding-x",
         "--ngs-paginator-container-background",
         "--ngs-paginator-container-background-color",
         "--ngs-paginator-container-text-color",
@@ -7481,7 +7916,10 @@
         "--ngs-paginator-items-per-page-label-margin",
         "--ngs-paginator-page-size-margin-right",
         "--ngs-paginator-range-label-margin",
-        "--ngs-select-min-width"
+        "--ngs-radius-sm",
+        "--ngs-space-1",
+        "--ngs-space-2",
+        "--ngs-space-2-5"
       ],
       "example": null
     },
@@ -7559,6 +7997,7 @@
         "ngsIconError",
         "password",
         "passwordComponent",
+        "segments",
         "specialCharsCriteriaMessage",
         "tabindex",
         "upperCaseCriteriaMessage",
@@ -7572,10 +8011,19 @@
       "cssTokens": [
         "--ngs-color-danger",
         "--ngs-color-green-500",
+        "--ngs-color-outline-variant",
+        "--ngs-color-success",
         "--ngs-color-warning",
         "--ngs-progress-bar-active-indicator-color",
         "--ngs-progress-bar-active-indicator-height",
-        "--ngs-progress-bar-track-height"
+        "--ngs-progress-bar-height",
+        "--ngs-progress-bar-track-height",
+        "--ngs-radius-full",
+        "--ngs-space-2",
+        "--ngs-status-danger-dot",
+        "--ngs-status-success-dot",
+        "--ngs-status-warning-dot",
+        "--ngs-strength-height"
       ],
       "example": null
     },
@@ -7716,6 +8164,7 @@
         "--ngs-color-surface-container-lowest",
         "--ngs-color-warning",
         "--ngs-color-warning-container",
+        "--ngs-control-radius",
         "--ngs-font-family-mono",
         "--ngs-font-size-2xl",
         "--ngs-font-size-md",
@@ -7730,7 +8179,9 @@
         "--ngs-pdf-viewer-page-padding",
         "--ngs-pdf-viewer-sidebar-width",
         "--ngs-radius-current",
+        "--ngs-radius-full",
         "--ngs-radius-sm",
+        "--ngs-radius-xs",
         "--ngs-shadow-lg",
         "--ngs-shadow-sm",
         "--ngs-shadow-xs",
@@ -7828,6 +8279,7 @@
         "--ngs-pdf-viewer-page-padding",
         "--ngs-pdf-viewer-sidebar-width",
         "--ngs-radius-sm",
+        "--ngs-radius-xs",
         "--ngs-shadow-sm"
       ],
       "example": null
@@ -7939,7 +8391,9 @@
         "--ngs-pdf-viewer-page-gap",
         "--ngs-pdf-viewer-page-padding",
         "--ngs-pdf-viewer-sidebar-width",
-        "--ngs-pdf-viewer-spread-gap"
+        "--ngs-pdf-viewer-spread-gap",
+        "--ngs-space-5",
+        "--ngs-space-6"
       ],
       "example": null
     },
@@ -7998,6 +8452,7 @@
       ],
       "inputs": [
         "autocomplete",
+        "countrySelectorPosition",
         "defaultSelectedCountryCode",
         "disabled",
         "errorStateMatcher",
@@ -8016,13 +8471,13 @@
         "touch"
       ],
       "cssTokens": [
-        "--ngs-color-neutral-500",
-        "--ngs-color-neutral-600",
+        "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
         "--ngs-font-size-sm",
         "--ngs-phone-input-color",
         "--ngs-phone-input-flag-display",
-        "--ngs-phone-input-opacity"
+        "--ngs-phone-input-opacity",
+        "--ngs-space-3"
       ],
       "example": null
     },
@@ -8092,12 +8547,22 @@
         "valuePaste"
       ],
       "cssTokens": [
+        "--ngs-control-gap",
         "--ngs-field-container-height",
-        "--ngs-field-height",
+        "--ngs-field-font-size",
+        "--ngs-field-infix-height",
+        "--ngs-field-padding-x",
+        "--ngs-field-value-weight",
+        "--ngs-font-size-lg",
         "--ngs-form-field-input-text-align",
         "--ngs-form-field-width",
         "--ngs-pin-gap",
-        "--ngs-pin-input-width"
+        "--ngs-pin-height",
+        "--ngs-pin-input-width",
+        "--ngs-pin-size",
+        "--ngs-pin-spacing",
+        "--ngs-pin-weight",
+        "--ngs-pin-width"
       ],
       "example": null
     },
@@ -8181,11 +8646,13 @@
         "--ngs-dropdown-border",
         "--ngs-dropdown-radius",
         "--ngs-dropdown-shadow",
+        "--ngs-motion-fast",
         "--ngs-popover-bg",
         "--ngs-popover-border",
         "--ngs-popover-border-radius",
         "--ngs-popover-margin",
-        "--ngs-popover-shadow"
+        "--ngs-popover-shadow",
+        "--ngs-space-2"
       ],
       "example": null
     },
@@ -8248,11 +8715,12 @@
       ],
       "cssTokens": [
         "--ngs-color-primary",
-        "--ngs-color-surface-container-highest",
+        "--ngs-color-surface-container-low",
         "--ngs-progress-bar-animation-multiplier",
         "--ngs-progress-bar-height",
         "--ngs-progress-bar-indicator-color",
-        "--ngs-progress-bar-track-color"
+        "--ngs-progress-bar-track-color",
+        "--ngs-radius-full"
       ],
       "example": null
     },
@@ -8320,10 +8788,18 @@
         "touch"
       ],
       "cssTokens": [
+        "--ngs-checkbox-size",
+        "--ngs-choice-label-size",
+        "--ngs-choice-label-weight",
+        "--ngs-choice-stroke",
+        "--ngs-choice-surface",
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
+        "--ngs-color-outline",
         "--ngs-color-primary",
-        "--ngs-field-border-color",
+        "--ngs-color-surface",
+        "--ngs-content-line-height",
+        "--ngs-motion-fast",
         "--ngs-radio-button-border-width",
         "--ngs-radio-button-checked-color",
         "--ngs-radio-button-disabled-color",
@@ -8333,7 +8809,11 @@
         "--ngs-radio-button-label-color",
         "--ngs-radio-button-size",
         "--ngs-radio-button-unchecked-color",
-        "--ngs-radio-group-gap"
+        "--ngs-radio-dot-color",
+        "--ngs-radio-dot-size",
+        "--ngs-radio-group-gap",
+        "--ngs-radio-selected-bg",
+        "--ngs-state-focus-ring"
       ],
       "example": null
     },
@@ -8375,11 +8855,29 @@
         "touch"
       ],
       "cssTokens": [
+        "--ngs-caption-weight",
+        "--ngs-choice-card-frame",
+        "--ngs-choice-card-gap",
+        "--ngs-choice-card-half-stroke",
+        "--ngs-choice-card-icon-gap",
+        "--ngs-choice-card-icon-size",
+        "--ngs-choice-card-min-height",
+        "--ngs-choice-card-outline",
+        "--ngs-choice-card-padding-block",
+        "--ngs-choice-card-radius",
+        "--ngs-choice-card-selected-shadow",
+        "--ngs-choice-card-stroke",
+        "--ngs-choice-card-title-size",
+        "--ngs-choice-card-title-weight",
         "--ngs-color-border",
-        "--ngs-color-neutral-600",
+        "--ngs-color-on-surface-variant",
         "--ngs-color-primary",
-        "--ngs-color-primary-100",
+        "--ngs-color-surface",
+        "--ngs-content-line-height",
+        "--ngs-font-size-md",
         "--ngs-font-size-sm",
+        "--ngs-icon-color",
+        "--ngs-icon-size",
         "--ngs-radio-card-border-radius",
         "--ngs-radio-card-color-border-hover",
         "--ngs-radio-card-color-selected-bg",
@@ -8391,7 +8889,10 @@
         "--ngs-radio-card-title-font-size",
         "--ngs-radio-card-title-gap",
         "--ngs-radio-card-transition",
-        "--ngs-radius-xl"
+        "--ngs-radio-size",
+        "--ngs-radius-xl",
+        "--ngs-state-focus-ring",
+        "--ngs-state-selected-bg"
       ],
       "example": null
     },
@@ -8458,8 +8959,8 @@
         "--ngs-nav-item-color",
         "--ngs-nav-item-hover-bg",
         "--ngs-nav-item-icon-color",
+        "--ngs-nav-item-radius",
         "--ngs-nav-items-gap",
-        "--ngs-radius-full",
         "--ngs-rail-nav-bg",
         "--ngs-rail-nav-bg-item-active-color",
         "--ngs-rail-nav-bg-item-color",
@@ -8495,13 +8996,13 @@
       "exampleTopics": [
         "Basic Resizable Container"
       ],
-      "minimalExample": "<ngs-resizable-container minWidth=\"400\" class=\"border border-border rounded-xl @container\">\n  <div class=\"p-6\">\n    <div class=\"grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-4 gap-4 text-white text-sm\n              text-center font-bold leading-6 bg-stripes-fuchsia rounded-xl\">\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">01</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">02</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">03</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">04</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">05</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">06</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">07</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">08</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">09</div>\n    </div>\n  </div>\n</ngs-resizable-container>",
+      "minimalExample": "<ngs-resizable-container minWidth=\"400\" class=\"bg-surface rounded-3xl shadow-sm @container\">\n  <div class=\"p-6\">\n    <div class=\"grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-4 gap-4 text-on-primary text-sm\n              text-center font-bold leading-6\">\n      @for (cell of ['01', '02', '03', '04', '05', '06', '07', '08', '09']; track cell) {\n        <div class=\"p-4 rounded-xl bg-primary\">{{ cell }}</div>\n      }\n    </div>\n  </div>\n</ngs-resizable-container>",
       "exampleFiles": [
         {
           "name": "basic-resizable-container-example",
           "title": "Basic resizable container",
           "file": "projects/docs/src/app/components/resizable-container/_examples/basic-resizable-container-example/basic-resizable-container-example.html",
-          "source": "<ngs-resizable-container minWidth=\"400\" class=\"border border-border rounded-xl @container\">\n  <div class=\"p-6\">\n    <div class=\"grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-4 gap-4 text-white text-sm\n              text-center font-bold leading-6 bg-stripes-fuchsia rounded-xl\">\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">01</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">02</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">03</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">04</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">05</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">06</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">07</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">08</div>\n      <div class=\"p-4 rounded-xl shadow-lg bg-fuchsia-500\">09</div>\n    </div>\n  </div>\n</ngs-resizable-container>"
+          "source": "<ngs-resizable-container minWidth=\"400\" class=\"bg-surface rounded-3xl shadow-sm @container\">\n  <div class=\"p-6\">\n    <div class=\"grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-4 gap-4 text-on-primary text-sm\n              text-center font-bold leading-6\">\n      @for (cell of ['01', '02', '03', '04', '05', '06', '07', '08', '09']; track cell) {\n        <div class=\"p-4 rounded-xl bg-primary\">{{ cell }}</div>\n      }\n    </div>\n  </div>\n</ngs-resizable-container>"
         }
       ],
       "previewAsset": "projects/components/resizable-container/preview.svg",
@@ -8518,7 +9019,7 @@
         "resized"
       ],
       "cssTokens": [
-        "--ngs-color-secondary",
+        "--ngs-color-primary",
         "--ngs-color-surface-container-highest"
       ],
       "example": null
@@ -8563,7 +9064,8 @@
       "outputs": [],
       "cssTokens": [
         "--ngs-color-background",
-        "--ngs-screen-loader-bg"
+        "--ngs-screen-loader-bg",
+        "--ngs-screen-loader-overlay-bg"
       ],
       "example": null
     },
@@ -8608,8 +9110,8 @@
       ],
       "outputs": [],
       "cssTokens": [
+        "--ngs-color-border",
         "--ngs-color-primary",
-        "--ngs-color-subtle",
         "--ngs-font-size-sm",
         "--ngs-font-size-xl",
         "--ngs-icon-size"
@@ -8647,7 +9149,9 @@
         "ngsScrollContainerFixed",
         "ngsScrollContainerFixedBottomOffset",
         "ngsScrollContainerFixedMinHeight",
-        "scrollbarWidth"
+        "scrollbarWidth",
+        "scrollSizeElement",
+        "showOnHover"
       ],
       "outputs": [
         "scrolled"
@@ -8661,7 +9165,8 @@
         "--ngs-scrollbar-area-width",
         "--ngs-scrollbar-thumb-active-bg",
         "--ngs-scrollbar-thumb-bg",
-        "--ngs-scrollbar-thumb-hover-bg"
+        "--ngs-scrollbar-thumb-hover-bg",
+        "--ngs-space-2"
       ],
       "example": null
     },
@@ -8712,7 +9217,7 @@
           "name": "segmented-form-control-example",
           "title": "Segmented form control",
           "file": "projects/docs/src/app/forms/segmented/_examples/segmented-form-control-example/segmented-form-control-example.html",
-          "source": "<div class=\"flex flex-col gap-4\">\n  <ngs-segmented [formField]=\"segmentedControl\">\n    <ngs-segmented-button value=\"daily\">Daily</ngs-segmented-button>\n    <ngs-segmented-button value=\"weekly\">Weekly</ngs-segmented-button>\n    <ngs-segmented-button value=\"monthly\">Monthly</ngs-segmented-button>\n    <ngs-segmented-button value=\"yearly\">Yearly</ngs-segmented-button>\n  </ngs-segmented>\n  <div class=\"text-sm text-neutral-600\">\n    Selected value: <strong>{{ segmentedControl().value() }}</strong>\n  </div>\n  <button\n    ngsButton=\"filled\"\n    (click)=\"segmentedControl().value.set('monthly')\"\n  >\n    Set Monthly\n  </button>\n</div>"
+          "source": "<div class=\"flex flex-col gap-4\">\n  <ngs-segmented [formField]=\"segmentedControl\">\n    <ngs-segmented-button value=\"daily\">Daily</ngs-segmented-button>\n    <ngs-segmented-button value=\"weekly\">Weekly</ngs-segmented-button>\n    <ngs-segmented-button value=\"monthly\">Monthly</ngs-segmented-button>\n    <ngs-segmented-button value=\"yearly\">Yearly</ngs-segmented-button>\n  </ngs-segmented>\n  <div class=\"text-sm text-on-surface-variant\">\n    Selected value: <strong>{{ segmentedControl().value() }}</strong>\n  </div>\n  <button\n    ngsButton=\"filled\"\n    (click)=\"segmentedControl().value.set('monthly')\"\n  >\n    Set Monthly\n  </button>\n</div>"
         }
       ],
       "previewAsset": "projects/components/segmented/preview.svg",
@@ -8743,13 +9248,13 @@
         "--ngs-button-radius",
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
-        "--ngs-color-primary",
-        "--ngs-color-surface",
-        "--ngs-color-surface-container",
         "--ngs-color-surface-container-highest",
         "--ngs-font-size-sm",
         "--ngs-font-size-xs",
         "--ngs-icon-size",
+        "--ngs-motion-standard",
+        "--ngs-radius-sm",
+        "--ngs-segmented-active-color",
         "--ngs-segmented-bg",
         "--ngs-segmented-button-color",
         "--ngs-segmented-button-font-size",
@@ -8765,9 +9270,12 @@
         "--ngs-segmented-button-selected-color",
         "--ngs-segmented-button-selected-shadow",
         "--ngs-segmented-gap",
+        "--ngs-segmented-item-gap",
+        "--ngs-segmented-label-end-padding",
         "--ngs-segmented-padding",
         "--ngs-segmented-radius",
-        "--ngs-shadow-sm"
+        "--ngs-segmented-shadow",
+        "--ngs-state-focus-ring"
       ],
       "example": null
     },
@@ -8817,7 +9325,7 @@
           "name": "async-data-source-select-example",
           "title": "Async data source select",
           "file": "projects/docs/src/app/forms/select/_examples/async-data-source-select-example/async-data-source-select-example.html",
-          "source": "<ngs-form-field class=\"w-full max-w-md\">\n  <ngs-label>Owner</ngs-label>\n  <ngs-select\n    [formField]=\"owner\"\n    [dataSource]=\"usersDataSource\"\n    placeholder=\"Assign owner\"\n    searchable\n    clearable\n    [pageSize]=\"20\"\n    [searchDebounce]=\"150\">\n    <ng-template ngsOptionContentDef let-user let-label=\"label\">\n      <span class=\"flex min-w-0 flex-col\">\n        <span class=\"truncate\">{{ user.name }}</span>\n        <span class=\"truncate text-xs text-neutral-500\">{{ user.team }} - {{ label }}</span>\n      </span>\n    </ng-template>\n    <ng-template ngsSelectValueDef let-user>\n      {{ user.name }} - {{ user.team }}\n    </ng-template>\n  </ngs-select>\n</ngs-form-field>"
+          "source": "<ngs-form-field class=\"w-full max-w-md\">\n  <ngs-label>Owner</ngs-label>\n  <ngs-select\n    [formField]=\"owner\"\n    [dataSource]=\"usersDataSource\"\n    placeholder=\"Assign owner\"\n    searchable\n    clearable\n    [pageSize]=\"20\"\n    [searchDebounce]=\"150\">\n    <ng-template ngsOptionContentDef let-user let-label=\"label\">\n      <span class=\"flex min-w-0 flex-col\">\n        <span class=\"truncate\">{{ user.name }}</span>\n        <span class=\"truncate text-xs text-on-surface-variant\">{{ user.team }} - {{ label }}</span>\n      </span>\n    </ng-template>\n    <ng-template ngsSelectValueDef let-user>\n      {{ user.name }} - {{ user.team }}\n    </ng-template>\n  </ngs-select>\n</ngs-form-field>"
         },
         {
           "name": "clearable-select-example",
@@ -8889,6 +9397,7 @@
         "touch"
       ],
       "cssTokens": [
+        "--ngs-chip-height",
         "--ngs-color-danger",
         "--ngs-color-on-primary",
         "--ngs-color-on-surface",
@@ -9007,8 +9516,10 @@
         "opened"
       ],
       "cssTokens": [
+        "--ngs-color-surface",
+        "--ngs-motion-standard",
         "--ngs-nav-item-active-bg",
-        "--ngs-nav-item-active-color",
+        "--ngs-nav-item-active-icon-color",
         "--ngs-side-panel-button-active-bg",
         "--ngs-side-panel-button-active-color",
         "--ngs-side-panel-button-strip-width",
@@ -9119,7 +9630,6 @@
       ],
       "cssTokens": [
         "--ngs-color-border",
-        "--ngs-color-emphasis",
         "--ngs-color-on-primary",
         "--ngs-color-on-surface-variant",
         "--ngs-color-outline",
@@ -9194,6 +9704,7 @@
         "--ngs-sidebar-nav-divider-margin",
         "--ngs-sidebar-nav-group-active-bg",
         "--ngs-sidebar-nav-group-arrow-color",
+        "--ngs-sidebar-nav-group-arrow-rotation",
         "--ngs-sidebar-nav-group-border-radius",
         "--ngs-sidebar-nav-group-menu-padding-start",
         "--ngs-sidebar-nav-group-toggle-active-bg",
@@ -9323,6 +9834,7 @@
       ],
       "cssTokens": [
         "--ngs-color-background",
+        "--ngs-color-border",
         "--ngs-overlay-backdrop-bg",
         "--ngs-sidenav-backdrop-color",
         "--ngs-sidenav-background-color",
@@ -9403,9 +9915,11 @@
         "--ngs-button-padding",
         "--ngs-button-text-color",
         "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
         "--ngs-color-surface-container-highest",
         "--ngs-color-surface-container-low",
         "--ngs-color-surface-container-lowest",
+        "--ngs-control-height-sm",
         "--ngs-font-family",
         "--ngs-font-size-lg",
         "--ngs-font-size-sm",
@@ -9457,12 +9971,10 @@
       ],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-neutral-200",
-        "--ngs-color-neutral-300",
-        "--ngs-color-neutral-500",
-        "--ngs-color-neutral-600",
+        "--ngs-color-surface-container-highest",
+        "--ngs-color-surface-container-low",
+        "--ngs-control-radius",
         "--ngs-radius-full",
-        "--ngs-radius-xl",
         "--ngs-skeleton-from-bg",
         "--ngs-skeleton-item-border-radius",
         "--ngs-skeleton-to-bg"
@@ -9541,19 +10053,28 @@
         "touch"
       ],
       "cssTokens": [
+        "--ngs-choice-label-size",
+        "--ngs-choice-label-weight",
+        "--ngs-choice-thumb",
         "--ngs-color-on-primary",
+        "--ngs-color-outline",
         "--ngs-color-primary",
         "--ngs-color-surface",
-        "--ngs-color-surface-container-highest",
+        "--ngs-content-line-height",
+        "--ngs-motion-standard",
         "--ngs-slide-toggle-bar-checked-color",
         "--ngs-slide-toggle-bar-color",
         "--ngs-slide-toggle-group-gap",
         "--ngs-slide-toggle-height",
+        "--ngs-slide-toggle-inset",
         "--ngs-slide-toggle-thumb-checked-color",
         "--ngs-slide-toggle-thumb-color",
         "--ngs-slide-toggle-thumb-size",
+        "--ngs-slide-toggle-track",
         "--ngs-slide-toggle-transition-duration",
-        "--ngs-slide-toggle-width"
+        "--ngs-slide-toggle-width",
+        "--ngs-state-focus-ring",
+        "--ngs-switch-thumb-shadow"
       ],
       "example": null
     },
@@ -9621,15 +10142,27 @@
         "value"
       ],
       "outputs": [
+        "draggingChange",
         "touch"
       ],
       "cssTokens": [
+        "--ngs-choice-thumb",
         "--ngs-color-on-primary",
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
         "--ngs-color-primary",
         "--ngs-color-surface",
         "--ngs-color-surface-container-high",
+        "--ngs-motion-fast",
+        "--ngs-progress-bar-height",
+        "--ngs-radius-sm",
+        "--ngs-shadow-sm",
+        "--ngs-slider-handle-bg",
+        "--ngs-slider-handle-border",
+        "--ngs-slider-handle-shadow",
+        "--ngs-slider-handle-size",
+        "--ngs-slider-height",
+        "--ngs-slider-rail",
         "--ngs-slider-thumb-color",
         "--ngs-slider-thumb-ripple-color",
         "--ngs-slider-thumb-ripple-width",
@@ -9706,9 +10239,24 @@
       "inputs": [],
       "outputs": [],
       "cssTokens": [
+        "--ngs-button-font-size",
+        "--ngs-button-font-weight",
+        "--ngs-button-text-color",
         "--ngs-color-neutral-100",
         "--ngs-color-neutral-950",
-        "--ngs-font-size-sm"
+        "--ngs-control-gap",
+        "--ngs-control-padding-x",
+        "--ngs-font-size-sm",
+        "--ngs-radius-lg",
+        "--ngs-shadow-md",
+        "--ngs-snack-bar-bg",
+        "--ngs-snack-bar-color",
+        "--ngs-snack-bar-inset",
+        "--ngs-snack-bar-min-height",
+        "--ngs-snack-bar-radius",
+        "--ngs-snack-bar-text-size",
+        "--ngs-snack-bar-text-weight",
+        "--ngs-space-3"
       ],
       "example": null
     },
@@ -9764,7 +10312,15 @@
       "outputs": [
         "ngsSortChange"
       ],
-      "cssTokens": [],
+      "cssTokens": [
+        "--ngs-color-primary",
+        "--ngs-motion-standard",
+        "--ngs-radius-xs",
+        "--ngs-sort-arrow-gap",
+        "--ngs-sort-arrow-size",
+        "--ngs-space-2",
+        "--ngs-state-focus-ring"
+      ],
       "example": null
     },
     {
@@ -9821,6 +10377,7 @@
         "--ngs-color-danger",
         "--ngs-color-primary",
         "--ngs-color-secondary",
+        "--ngs-motion-standard",
         "--ngs-progress-spinner-active-indicator-width",
         "--ngs-progress-spinner-animation-multiplier",
         "--ngs-progress-spinner-color"
@@ -9968,9 +10525,9 @@
         "transitionEnd"
       ],
       "cssTokens": [
+        "--ngs-color-border",
         "--ngs-color-on-surface",
         "--ngs-color-primary",
-        "--ngs-color-surface-container-high",
         "--ngs-split-gutter-bg",
         "--ngs-split-gutter-hover-bg",
         "--ngs-split-gutter-size",
@@ -10058,19 +10615,19 @@
       "outputs": [],
       "cssTokens": [
         "--ngs-color-danger",
-        "--ngs-color-neutral-400",
         "--ngs-color-neutral-500",
-        "--ngs-color-neutral-800",
         "--ngs-color-on-danger",
-        "--ngs-color-on-success",
-        "--ngs-color-outline",
+        "--ngs-color-on-primary",
+        "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-outline-variant",
         "--ngs-color-primary",
-        "--ngs-color-success",
-        "--ngs-color-surface",
         "--ngs-color-surface-container-high",
-        "--ngs-font-size-base",
+        "--ngs-color-surface-container-low",
         "--ngs-font-size-sm",
         "--ngs-icon-size",
+        "--ngs-state-selected-bg",
+        "--ngs-step-tracker-check-size",
         "--ngs-step-tracker-completed-bg",
         "--ngs-step-tracker-completed-color",
         "--ngs-step-tracker-connector-active-color",
@@ -10088,6 +10645,7 @@
         "--ngs-step-tracker-current-color",
         "--ngs-step-tracker-description-color",
         "--ngs-step-tracker-description-font-size",
+        "--ngs-step-tracker-description-weight",
         "--ngs-step-tracker-disabled-bg",
         "--ngs-step-tracker-disabled-color",
         "--ngs-step-tracker-error-bg",
@@ -10096,13 +10654,20 @@
         "--ngs-step-tracker-horizontal-indicator-margin-bottom",
         "--ngs-step-tracker-indicator-font-size",
         "--ngs-step-tracker-indicator-font-weight",
+        "--ngs-step-tracker-indicator-inset",
         "--ngs-step-tracker-indicator-size",
         "--ngs-step-tracker-item-gap",
         "--ngs-step-tracker-label-color",
         "--ngs-step-tracker-label-font-size",
         "--ngs-step-tracker-label-font-weight",
+        "--ngs-step-tracker-label-inset",
         "--ngs-step-tracker-pending-bg",
-        "--ngs-step-tracker-pending-color"
+        "--ngs-step-tracker-pending-color",
+        "--ngs-track-break",
+        "--ngs-track-inset",
+        "--ngs-tracker-active-shadow",
+        "--ngs-tracker-active-stroke",
+        "--ngs-tracker-size"
       ],
       "example": null
     },
@@ -10175,16 +10740,20 @@
       ],
       "outputs": [],
       "cssTokens": [
+        "--ngs-card-padding",
         "--ngs-color-border",
         "--ngs-color-on-primary",
-        "--ngs-color-on-success",
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
         "--ngs-color-primary",
-        "--ngs-color-success",
         "--ngs-color-surface-container-high",
         "--ngs-color-surface-container-highest",
         "--ngs-color-surface-container-lowest",
+        "--ngs-control-gap",
+        "--ngs-control-padding-x",
+        "--ngs-control-text-size",
+        "--ngs-font-family-base",
+        "--ngs-step-size",
         "--ngs-stepper-content-padding",
         "--ngs-stepper-header-border-color",
         "--ngs-stepper-header-gap",
@@ -10198,7 +10767,11 @@
         "--ngs-stepper-icon-size",
         "--ngs-stepper-label-active-color",
         "--ngs-stepper-label-color",
-        "--ngs-stepper-line-color"
+        "--ngs-stepper-label-gap",
+        "--ngs-stepper-line-color",
+        "--ngs-stepper-pending-bg",
+        "--ngs-stepper-track",
+        "--ngs-stepper-track-width"
       ],
       "example": null
     },
@@ -10218,13 +10791,13 @@
       "exampleTopics": [
         "Basic suggestions"
       ],
-      "minimalExample": "<ngs-suggestions class=\"rounded-b border border-border w-[600px] p-4 flex flex-col gap-4\">\n  <ngs-suggestion-block heading=\"Recently Viewed\">\n    <ngs-suggestion>\n      <ngs-icon name=\"fluent:options-24-regular\" ngsSuggestionIcon/>\n      <span>Settings</span> &ndash; <span class=\"text-neutral-400\">My Profile</span>\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <ngs-icon name=\"fluent:data-usage-24-regular\" ngsSuggestionIcon/>\n      <span>Application statistics</span> &ndash; <span class=\"text-neutral-400\">Admin Panel</span>\n    </ngs-suggestion>\n  </ngs-suggestion-block>\n  <ngs-suggestion-block heading=\"Users\">\n    <ngs-suggestion>\n      <ngs-avatar label=\"PS\" ngsSuggestionThumb class=\"size-8\"/>\n      Pavel Salauyou\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <ngs-avatar image=\"assets/avatars/8.svg\" label=\"JJ\" ngsSuggestionThumb class=\"size-8\"/>\n      Jessica Jones\n    </ngs-suggestion>\n  </ngs-suggestion-block>\n  <ngs-suggestion-block heading=\"Files\">\n    <ngs-suggestion>\n      <div class=\"size-8 rounded-full bg-surface-container text-on-surface shadow-sm\n                    flex items-center justify-center\" ngsSuggestionThumb>\n        <ngs-icon name=\"fluent:image-24-regular\"/>\n      </div>\n      <span>Application flow.png</span> &ndash; <span class=\"text-neutral-400\">30KB</span>\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <div class=\"size-8 rounded-full bg-surface-container text-on-surface shadow-sm\n                    flex items-center justify-center\" ngsSuggestionThumb>\n        <ngs-icon name=\"fluent:document-text-24-regular\"/>\n      </div>\n      <span>Month\n...",
+      "minimalExample": "<ngs-suggestions class=\"rounded-b border border-border w-[600px] p-4 flex flex-col gap-4\">\n  <ngs-suggestion-block heading=\"Recently Viewed\">\n    <ngs-suggestion>\n      <ngs-icon name=\"fluent:options-24-regular\" ngsSuggestionIcon/>\n      <span>Settings</span> &ndash; <span class=\"text-on-surface-variant\">My Profile</span>\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <ngs-icon name=\"fluent:data-usage-24-regular\" ngsSuggestionIcon/>\n      <span>Application statistics</span> &ndash; <span class=\"text-on-surface-variant\">Admin Panel</span>\n    </ngs-suggestion>\n  </ngs-suggestion-block>\n  <ngs-suggestion-block heading=\"Users\">\n    <ngs-suggestion>\n      <ngs-avatar label=\"PS\" ngsSuggestionThumb class=\"size-8\"/>\n      Pavel Salauyou\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <ngs-avatar image=\"assets/avatars/8.svg\" label=\"JJ\" ngsSuggestionThumb class=\"size-8\"/>\n      Jessica Jones\n    </ngs-suggestion>\n  </ngs-suggestion-block>\n  <ngs-suggestion-block heading=\"Files\">\n    <ngs-suggestion>\n      <div class=\"size-8 rounded-full bg-surface-container text-on-surface shadow-sm\n                    flex items-center justify-center\" ngsSuggestionThumb>\n        <ngs-icon name=\"fluent:image-24-regular\"/>\n      </div>\n      <span>Application flow.png</span> &ndash; <span class=\"text-on-surface-variant\">30KB</span>\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <div class=\"size-8 rounded-full bg-surface-container text-on-surface shadow-sm\n                    flex items-center justify-center\" ngsSuggestionThumb>\n        <ngs-icon name=\"fluent:document-text-24-regular\"/>\n      </d\n...",
       "exampleFiles": [
         {
           "name": "basic-suggestions-example",
           "title": "Basic suggestions",
           "file": "projects/docs/src/app/components/suggestions/_examples/basic-suggestions-example/basic-suggestions-example.html",
-          "source": "<ngs-suggestions class=\"rounded-b border border-border w-[600px] p-4 flex flex-col gap-4\">\n  <ngs-suggestion-block heading=\"Recently Viewed\">\n    <ngs-suggestion>\n      <ngs-icon name=\"fluent:options-24-regular\" ngsSuggestionIcon/>\n      <span>Settings</span> &ndash; <span class=\"text-neutral-400\">My Profile</span>\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <ngs-icon name=\"fluent:data-usage-24-regular\" ngsSuggestionIcon/>\n      <span>Application statistics</span> &ndash; <span class=\"text-neutral-400\">Admin Panel</span>\n    </ngs-suggestion>\n  </ngs-suggestion-block>\n  <ngs-suggestion-block heading=\"Users\">\n    <ngs-suggestion>\n      <ngs-avatar label=\"PS\" ngsSuggestionThumb class=\"size-8\"/>\n      Pavel Salauyou\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <ngs-avatar image=\"assets/avatars/8.svg\" label=\"JJ\" ngsSuggestionThumb class=\"size-8\"/>\n      Jessica Jones\n    </ngs-suggestion>\n  </ngs-suggestion-block>\n  <ngs-suggestion-block heading=\"Files\">\n    <ngs-suggestion>\n      <div class=\"size-8 rounded-full bg-surface-container text-on-surface shadow-sm\n                    flex items-center justify-center\" ngsSuggestionThumb>\n        <ngs-icon name=\"fluent:image-24-regular\"/>\n      </div>\n      <span>Application flow.png</span> &ndash; <span class=\"text-neutral-400\">30KB</span>\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <div class=\"size-8 rounded-full bg-surface-container text-on-surface shadow-sm\n                    flex items-center justify-center\" ngsSuggestionThumb>\n        <ngs-icon name=\"fluent:document-text-24-regular\"/>\n      </div>\n      <span>Month\n..."
+          "source": "<ngs-suggestions class=\"rounded-b border border-border w-[600px] p-4 flex flex-col gap-4\">\n  <ngs-suggestion-block heading=\"Recently Viewed\">\n    <ngs-suggestion>\n      <ngs-icon name=\"fluent:options-24-regular\" ngsSuggestionIcon/>\n      <span>Settings</span> &ndash; <span class=\"text-on-surface-variant\">My Profile</span>\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <ngs-icon name=\"fluent:data-usage-24-regular\" ngsSuggestionIcon/>\n      <span>Application statistics</span> &ndash; <span class=\"text-on-surface-variant\">Admin Panel</span>\n    </ngs-suggestion>\n  </ngs-suggestion-block>\n  <ngs-suggestion-block heading=\"Users\">\n    <ngs-suggestion>\n      <ngs-avatar label=\"PS\" ngsSuggestionThumb class=\"size-8\"/>\n      Pavel Salauyou\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <ngs-avatar image=\"assets/avatars/8.svg\" label=\"JJ\" ngsSuggestionThumb class=\"size-8\"/>\n      Jessica Jones\n    </ngs-suggestion>\n  </ngs-suggestion-block>\n  <ngs-suggestion-block heading=\"Files\">\n    <ngs-suggestion>\n      <div class=\"size-8 rounded-full bg-surface-container text-on-surface shadow-sm\n                    flex items-center justify-center\" ngsSuggestionThumb>\n        <ngs-icon name=\"fluent:image-24-regular\"/>\n      </div>\n      <span>Application flow.png</span> &ndash; <span class=\"text-on-surface-variant\">30KB</span>\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <div class=\"size-8 rounded-full bg-surface-container text-on-surface shadow-sm\n                    flex items-center justify-center\" ngsSuggestionThumb>\n        <ngs-icon name=\"fluent:document-text-24-regular\"/>\n      </d\n..."
         }
       ],
       "previewAsset": "projects/components/suggestions/preview.svg",
@@ -10251,21 +10824,24 @@
       "outputs": [],
       "cssTokens": [
         "--ngs-avatar-size",
-        "--ngs-color-on-surface",
-        "--ngs-color-surface-bright",
-        "--ngs-color-surface-container-high",
-        "--ngs-color-surface-container-low",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-primary",
         "--ngs-color-surface-container-lowest",
+        "--ngs-control-text-size",
         "--ngs-font-size-sm",
-        "--ngs-font-size-xs",
+        "--ngs-state-selected-bg",
         "--ngs-suggestion-block-content-padding",
         "--ngs-suggestion-block-font-size",
         "--ngs-suggestion-block-font-weight",
         "--ngs-suggestion-block-heading-color",
         "--ngs-suggestion-border-radius",
+        "--ngs-suggestion-font-weight",
+        "--ngs-suggestion-heading-padding",
         "--ngs-suggestion-height",
         "--ngs-suggestion-hover-bg",
+        "--ngs-suggestion-item-gap",
         "--ngs-suggestion-padding",
+        "--ngs-suggestion-row-gap",
         "--ngs-suggestions-bg"
       ],
       "example": null
@@ -10352,7 +10928,7 @@
         "itemIdChanged"
       ],
       "cssTokens": [
-        "--ngs-font-size-xs",
+        "--ngs-font-size-sm",
         "--ngs-nav-item-active-bg",
         "--ngs-nav-item-active-color",
         "--ngs-nav-item-color",
@@ -10411,19 +10987,19 @@
         "Table with sticky footer",
         "Sortable table"
       ],
-      "minimalExample": "<div class=\"border border-border  rounded-xl overflow-hidden\">\n  <table ngs-table [dataSource]=\"dataSource\">\n    <!-- Position Column -->\n    <ng-container ngsColumnDef=\"position\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-neutral-500 dark:text-neutral-400\"> No. </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.position}} </td>\n    </ng-container>\n    <!-- Name Column -->\n    <ng-container ngsColumnDef=\"name\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-neutral-500 dark:text-neutral-400\"> Name </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.name}} </td>\n    </ng-container>\n    <!-- Weight Column -->\n    <ng-container ngsColumnDef=\"weight\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-neutral-500 dark:text-neutral-400\"> Weight </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.weight}} </td>\n    </ng-container>\n    <!-- Symbol Column -->\n    <ng-container ngsColumnDef=\"symbol\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-neutral-500 dark:text-neutral-400\"> Symbol </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.symbol}} </td>\n    </ng-container>\n    <tr ngs-header-row *ngsHeaderRowDef=\"displayedColumns\"></tr>\n    <tr ngs-row *ngsRowDef=\"let row; columns: displayedColumns;\"></tr>\n  </table>\n</div>",
+      "minimalExample": "<div class=\"rounded-3xl bg-surface shadow-sm overflow-hidden\">\n  <table ngs-table [dataSource]=\"dataSource\">\n    <!-- Position Column -->\n    <ng-container ngsColumnDef=\"position\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-on-surface-variant\"> No. </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.position}} </td>\n    </ng-container>\n    <!-- Name Column -->\n    <ng-container ngsColumnDef=\"name\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-on-surface-variant\"> Name </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.name}} </td>\n    </ng-container>\n    <!-- Weight Column -->\n    <ng-container ngsColumnDef=\"weight\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-on-surface-variant\"> Weight </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.weight}} </td>\n    </ng-container>\n    <!-- Symbol Column -->\n    <ng-container ngsColumnDef=\"symbol\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-on-surface-variant\"> Symbol </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.symbol}} </td>\n    </ng-container>\n    <tr ngs-header-row *ngsHeaderRowDef=\"displayedColumns\"></tr>\n    <tr ngs-row *ngsRowDef=\"let row; columns: displayedColumns;\"></tr>\n  </table>\n</div>",
       "exampleFiles": [
         {
           "name": "basic-table-example",
           "title": "Basic table",
           "file": "projects/docs/src/app/components/table/_examples/basic-table-example/basic-table-example.html",
-          "source": "<div class=\"border border-border  rounded-xl overflow-hidden\">\n  <table ngs-table [dataSource]=\"dataSource\">\n    <!-- Position Column -->\n    <ng-container ngsColumnDef=\"position\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-neutral-500 dark:text-neutral-400\"> No. </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.position}} </td>\n    </ng-container>\n    <!-- Name Column -->\n    <ng-container ngsColumnDef=\"name\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-neutral-500 dark:text-neutral-400\"> Name </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.name}} </td>\n    </ng-container>\n    <!-- Weight Column -->\n    <ng-container ngsColumnDef=\"weight\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-neutral-500 dark:text-neutral-400\"> Weight </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.weight}} </td>\n    </ng-container>\n    <!-- Symbol Column -->\n    <ng-container ngsColumnDef=\"symbol\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-neutral-500 dark:text-neutral-400\"> Symbol </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.symbol}} </td>\n    </ng-container>\n    <tr ngs-header-row *ngsHeaderRowDef=\"displayedColumns\"></tr>\n    <tr ngs-row *ngsRowDef=\"let row; columns: displayedColumns;\"></tr>\n  </table>\n</div>"
+          "source": "<div class=\"rounded-3xl bg-surface shadow-sm overflow-hidden\">\n  <table ngs-table [dataSource]=\"dataSource\">\n    <!-- Position Column -->\n    <ng-container ngsColumnDef=\"position\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-on-surface-variant\"> No. </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.position}} </td>\n    </ng-container>\n    <!-- Name Column -->\n    <ng-container ngsColumnDef=\"name\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-on-surface-variant\"> Name </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.name}} </td>\n    </ng-container>\n    <!-- Weight Column -->\n    <ng-container ngsColumnDef=\"weight\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-on-surface-variant\"> Weight </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.weight}} </td>\n    </ng-container>\n    <!-- Symbol Column -->\n    <ng-container ngsColumnDef=\"symbol\">\n      <th ngs-header-cell *ngsHeaderCellDef class=\"text-on-surface-variant\"> Symbol </th>\n      <td ngs-cell *ngsCellDef=\"let element\"> {{element.symbol}} </td>\n    </ng-container>\n    <tr ngs-header-row *ngsHeaderRowDef=\"displayedColumns\"></tr>\n    <tr ngs-row *ngsRowDef=\"let row; columns: displayedColumns;\"></tr>\n  </table>\n</div>"
         },
         {
           "name": "sortable-table-example",
           "title": "Sortable table",
           "file": "projects/docs/src/app/components/table/_examples/sortable-table-example/sortable-table-example.html",
-          "source": "<div class=\"border border-border rounded-xl overflow-hidden\">\n  <ngs-table #table [dataSource]=\"dataSource\"\n             cdkDropList (cdkDropListDropped)=\"drop($event)\" cdkDropListData=\"dataSource\"\n             ngSkipHydration>\n    <!-- Position Column -->\n    <ng-container ngsColumnDef=\"position\">\n      <ngs-header-cell *ngsHeaderCellDef>No.</ngs-header-cell>\n      <ngs-cell *ngsCellDef=\"let element\">\n        <div class=\"flex items-center gap-2\">\n          <ngs-icon name=\"fluent:re-order-dots-vertical-24-regular\" class=\"cursor-move -ms-1.5\"/>\n          <span>{{element.position}}</span>\n        </div>\n      </ngs-cell>\n    </ng-container>\n    <!-- Name Column -->\n    <ng-container ngsColumnDef=\"name\">\n      <ngs-header-cell *ngsHeaderCellDef> Name </ngs-header-cell>\n      <ngs-cell *ngsCellDef=\"let element\"> {{element.name}} </ngs-cell>\n    </ng-container>\n    <!-- Weight Column -->\n    <ng-container ngsColumnDef=\"weight\">\n      <ngs-header-cell *ngsHeaderCellDef> Weight </ngs-header-cell>\n      <ngs-cell *ngsCellDef=\"let element\"> {{element.weight}} </ngs-cell>\n    </ng-container>\n    <!-- Symbol Column -->\n    <ng-container ngsColumnDef=\"symbol\">\n      <ngs-header-cell *ngsHeaderCellDef> Symbol </ngs-header-cell>\n      <ngs-cell *ngsCellDef=\"let element\"> {{element.symbol}} </ngs-cell>\n    </ng-container>\n    <!-- Quantity Column -->\n    <ng-container ngsColumnDef=\"quantity\">\n      <ngs-header-cell *ngsHeaderCellDef> Quantity of Element </ngs-header-cell>\n      <ngs-cell *ngsCellDef=\"let element\">{{element.quantity}}</ngs-cell>\n    </ng-container>\n    <tr ngs-header-row *\n..."
+          "source": "<div class=\"rounded-3xl bg-surface shadow-sm overflow-hidden\">\n  <ngs-table #table [dataSource]=\"dataSource\"\n             cdkDropList (cdkDropListDropped)=\"drop($event)\" cdkDropListData=\"dataSource\"\n             ngSkipHydration>\n    <!-- Position Column -->\n    <ng-container ngsColumnDef=\"position\">\n      <ngs-header-cell *ngsHeaderCellDef>No.</ngs-header-cell>\n      <ngs-cell *ngsCellDef=\"let element\">\n        <div class=\"flex items-center gap-2\">\n          <ngs-icon name=\"fluent:re-order-dots-vertical-24-regular\" class=\"cursor-move -ms-1.5\"/>\n          <span>{{element.position}}</span>\n        </div>\n      </ngs-cell>\n    </ng-container>\n    <!-- Name Column -->\n    <ng-container ngsColumnDef=\"name\">\n      <ngs-header-cell *ngsHeaderCellDef> Name </ngs-header-cell>\n      <ngs-cell *ngsCellDef=\"let element\"> {{element.name}} </ngs-cell>\n    </ng-container>\n    <!-- Weight Column -->\n    <ng-container ngsColumnDef=\"weight\">\n      <ngs-header-cell *ngsHeaderCellDef> Weight </ngs-header-cell>\n      <ngs-cell *ngsCellDef=\"let element\"> {{element.weight}} </ngs-cell>\n    </ng-container>\n    <!-- Symbol Column -->\n    <ng-container ngsColumnDef=\"symbol\">\n      <ngs-header-cell *ngsHeaderCellDef> Symbol </ngs-header-cell>\n      <ngs-cell *ngsCellDef=\"let element\"> {{element.symbol}} </ngs-cell>\n    </ng-container>\n    <!-- Quantity Column -->\n    <ng-container ngsColumnDef=\"quantity\">\n      <ngs-header-cell *ngsHeaderCellDef> Quantity of Element </ngs-header-cell>\n      <ngs-cell *ngsCellDef=\"let element\">{{element.quantity}}</ngs-cell>\n    </ng-container>\n    <tr ngs-header-row\n..."
         },
         {
           "name": "static-table-example",
@@ -10497,22 +11073,32 @@
       "outputs": [],
       "cssTokens": [
         "--ngs-color-surface-container",
+        "--ngs-control-radius",
         "--ngs-data-view-header-bg",
         "--ngs-data-view-hl-header-margin",
         "--ngs-data-view-hl-header-row-bg",
         "--ngs-data-view-row-bg",
+        "--ngs-motion-fast",
         "--ngs-radius-lg",
+        "--ngs-selection-column-width",
+        "--ngs-selection-radius",
+        "--ngs-space-4",
+        "--ngs-state-hover-bg",
+        "--ngs-state-selected-bg",
+        "--ngs-state-selected-color",
         "--ngs-table-background",
         "--ngs-table-border-color",
         "--ngs-table-cell-font-size",
         "--ngs-table-cell-padding",
-        "--ngs-table-header-bg",
         "--ngs-table-header-cell-background",
         "--ngs-table-header-cell-color",
         "--ngs-table-header-cell-font-size",
         "--ngs-table-header-cell-font-weight",
+        "--ngs-table-header-divider",
+        "--ngs-table-header-radius",
         "--ngs-table-header-row-height",
         "--ngs-table-row-bg",
+        "--ngs-table-row-border-color",
         "--ngs-table-row-height"
       ],
       "example": "<table ngs-table [dataSource]=\"dataSource\">...</table>"
@@ -10614,6 +11200,7 @@
         "--ngs-color-on-surface-variant",
         "--ngs-color-primary",
         "--ngs-color-surface-container-high",
+        "--ngs-state-focus-ring",
         "--ngs-tab-content-padding",
         "--ngs-tab-group-animation-duration",
         "--ngs-tab-group-header-border-bottom",
@@ -10621,6 +11208,7 @@
         "--ngs-tab-group-header-height",
         "--ngs-tab-group-pagination-control-after-border-left",
         "--ngs-tab-group-pagination-control-before-border-right",
+        "--ngs-tab-header-inset",
         "--ngs-tab-label-active-border-bottom",
         "--ngs-tab-label-active-border-top",
         "--ngs-tab-label-active-color",
@@ -10628,6 +11216,7 @@
         "--ngs-tab-label-cursor",
         "--ngs-tab-label-disabled-color",
         "--ngs-tab-label-disabled-cursor",
+        "--ngs-tab-label-gap",
         "--ngs-tab-label-padding",
         "--ngs-tab-label-transition",
         "--ngs-tab-panel-transition"
@@ -10691,7 +11280,8 @@
       ],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-neutral-950",
+        "--ngs-color-inverse-on-surface",
+        "--ngs-color-inverse-surface",
         "--ngs-font-size-xs",
         "--ngs-radius-lg",
         "--ngs-thumbnail-height",
@@ -10715,13 +11305,13 @@
       "exampleTopics": [
         "Basic tiles"
       ],
-      "minimalExample": "<ngs-tiles\n  class=\"bg-neutral-100 p-4 rounded-lg\"\n  [items]=\"items()\"\n  (orderChange)=\"onOrderChange($event)\"\n  (orderChanged)=\"onOrderChanged($event)\"\n  (layoutChanged)=\"onLayoutChanged($event)\">\n  @for (item of items(); track item.id) {\n    <ngs-tile [width.md]=\"item.wMd\" [width.lg]=\"item.wLg\" [width]=\"item.w\" [height]=\"item.h\">\n      <div class=\"border border-border rounded-lg bg-surface-container-lowest shadow-md overflow-hidden h-full\">\n        <div class=\"flex flex-col h-full p-4 relative\">\n          <button (click)=\"removeItem(item.id)\" class=\"absolute top-2 left-2 p-1 bg-neutral-100 rounded-full hover:bg-red-100 text-red-500 leading-none\">\n            <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>\n          <div class=\"absolute top-2 right-2 p-1 bg-neutral-100 rounded cursor-grab active:cursor-grabbing font-mono leading-none\"\n               ngsTileHandle>:::</div>\n          <div class=\"font-bold text-xl mb-2\">{{ item.content }}</div>\n          <div class=\"text-neutral-500 text-sm mt-auto\">{{ item.w }}x{{ item.h }}</div>\n        </div>\n      </div>\n    </ngs-tile>\n  }\n</ngs-tiles>",
+      "minimalExample": "<ngs-tiles\n  class=\"bg-surface-container-low p-4 rounded-lg\"\n  [items]=\"items()\"\n  (orderChange)=\"onOrderChange($event)\"\n  (orderChanged)=\"onOrderChanged($event)\"\n  (layoutChanged)=\"onLayoutChanged($event)\">\n  @for (item of items(); track item.id) {\n    <ngs-tile [width.md]=\"item.wMd\" [width.lg]=\"item.wLg\" [width]=\"item.w\" [height]=\"item.h\">\n      <div class=\"rounded-3xl bg-surface shadow-sm overflow-hidden h-full\">\n        <div class=\"flex flex-col h-full p-4 relative\">\n          <button (click)=\"removeItem(item.id)\" class=\"absolute top-2 left-2 p-1 bg-surface-container-low rounded-full hover:bg-red-100 text-red-500 leading-none\">\n            <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>\n          <div class=\"absolute top-2 right-2 p-1 bg-surface-container-low rounded cursor-grab active:cursor-grabbing font-mono leading-none\"\n               ngsTileHandle>:::</div>\n          <div class=\"font-bold text-xl mb-2\">{{ item.content }}</div>\n          <div class=\"text-on-surface-variant text-sm mt-auto\">{{ item.w }}x{{ item.h }}</div>\n        </div>\n      </div>\n    </ngs-tile>\n  }\n</ngs-tiles>",
       "exampleFiles": [
         {
           "name": "basic-tiles-example",
           "title": "Basic tiles",
           "file": "projects/docs/src/app/components/tiles/_examples/basic-tiles-example/basic-tiles-example.html",
-          "source": "<ngs-tiles\n  class=\"bg-neutral-100 p-4 rounded-lg\"\n  [items]=\"items()\"\n  (orderChange)=\"onOrderChange($event)\"\n  (orderChanged)=\"onOrderChanged($event)\"\n  (layoutChanged)=\"onLayoutChanged($event)\">\n  @for (item of items(); track item.id) {\n    <ngs-tile [width.md]=\"item.wMd\" [width.lg]=\"item.wLg\" [width]=\"item.w\" [height]=\"item.h\">\n      <div class=\"border border-border rounded-lg bg-surface-container-lowest shadow-md overflow-hidden h-full\">\n        <div class=\"flex flex-col h-full p-4 relative\">\n          <button (click)=\"removeItem(item.id)\" class=\"absolute top-2 left-2 p-1 bg-neutral-100 rounded-full hover:bg-red-100 text-red-500 leading-none\">\n            <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>\n          <div class=\"absolute top-2 right-2 p-1 bg-neutral-100 rounded cursor-grab active:cursor-grabbing font-mono leading-none\"\n               ngsTileHandle>:::</div>\n          <div class=\"font-bold text-xl mb-2\">{{ item.content }}</div>\n          <div class=\"text-neutral-500 text-sm mt-auto\">{{ item.w }}x{{ item.h }}</div>\n        </div>\n      </div>\n    </ngs-tile>\n  }\n</ngs-tiles>"
+          "source": "<ngs-tiles\n  class=\"bg-surface-container-low p-4 rounded-lg\"\n  [items]=\"items()\"\n  (orderChange)=\"onOrderChange($event)\"\n  (orderChanged)=\"onOrderChanged($event)\"\n  (layoutChanged)=\"onLayoutChanged($event)\">\n  @for (item of items(); track item.id) {\n    <ngs-tile [width.md]=\"item.wMd\" [width.lg]=\"item.wLg\" [width]=\"item.w\" [height]=\"item.h\">\n      <div class=\"rounded-3xl bg-surface shadow-sm overflow-hidden h-full\">\n        <div class=\"flex flex-col h-full p-4 relative\">\n          <button (click)=\"removeItem(item.id)\" class=\"absolute top-2 left-2 p-1 bg-surface-container-low rounded-full hover:bg-red-100 text-red-500 leading-none\">\n            <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>\n          <div class=\"absolute top-2 right-2 p-1 bg-surface-container-low rounded cursor-grab active:cursor-grabbing font-mono leading-none\"\n               ngsTileHandle>:::</div>\n          <div class=\"font-bold text-xl mb-2\">{{ item.content }}</div>\n          <div class=\"text-on-surface-variant text-sm mt-auto\">{{ item.w }}x{{ item.h }}</div>\n        </div>\n      </div>\n    </ngs-tile>\n  }\n</ngs-tiles>"
         }
       ],
       "previewAsset": "projects/components/tiles/preview.svg",
@@ -10763,7 +11353,7 @@
         "orderChanged"
       ],
       "cssTokens": [
-        "--ngs-color-border",
+        "--ngs-color-primary",
         "--ngs-color-surface-container",
         "--ngs-radius-xl",
         "--ngs-tile-h",
@@ -10851,12 +11441,17 @@
       "inputs": [],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-neutral-500",
-        "--ngs-color-neutral-800",
+        "--ngs-caption-weight",
+        "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
-        "--ngs-color-outline",
+        "--ngs-color-outline-variant",
+        "--ngs-color-primary",
+        "--ngs-content-line-height",
+        "--ngs-font-size-md",
         "--ngs-font-size-sm",
         "--ngs-font-size-xs",
+        "--ngs-timeline-column-gap",
+        "--ngs-timeline-description-gap",
         "--ngs-timeline-header-bg",
         "--ngs-timeline-header-color",
         "--ngs-timeline-header-font-size",
@@ -10879,6 +11474,7 @@
         "--ngs-timeline-item-no-timestamp-offset-start",
         "--ngs-timeline-item-subtitle-color",
         "--ngs-timeline-item-subtitle-font-size",
+        "--ngs-timeline-line-width",
         "--ngs-timeline-timestamp-color",
         "--ngs-timeline-timestamp-font-size",
         "--ngs-timeline-timestamp-padding",
@@ -11104,8 +11700,8 @@
       "outputs": [],
       "cssTokens": [
         "--ngs-color-secondary",
-        "--ngs-font-size-lg",
         "--ngs-font-size-sm",
+        "--ngs-font-size-xl",
         "--ngs-nav-item-active-color",
         "--ngs-nav-item-color",
         "--ngs-nav-item-font-size",
@@ -11198,18 +11794,21 @@
       ],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-neutral-100",
-        "--ngs-color-neutral-950",
+        "--ngs-color-on-surface",
+        "--ngs-color-surface",
         "--ngs-font-size-xs",
-        "--ngs-radius-md",
+        "--ngs-radius-sm",
         "--ngs-tooltip-border-radius",
         "--ngs-tooltip-container-color",
         "--ngs-tooltip-font-size",
+        "--ngs-tooltip-font-weight",
         "--ngs-tooltip-handset-font-size",
         "--ngs-tooltip-handset-padding",
+        "--ngs-tooltip-inset",
         "--ngs-tooltip-line-height",
         "--ngs-tooltip-max-width",
         "--ngs-tooltip-padding",
+        "--ngs-tooltip-radius",
         "--ngs-tooltip-supporting-text-color"
       ],
       "example": null
@@ -11316,7 +11915,7 @@
       ],
       "cssTokens": [
         "--ngs-checkbox-gap",
-        "--ngs-color-neutral",
+        "--ngs-color-on-surface-variant",
         "--ngs-color-primary",
         "--ngs-color-surface",
         "--ngs-nav-item-active-bg",
@@ -11324,7 +11923,6 @@
         "--ngs-nav-item-color",
         "--ngs-nav-item-font-size",
         "--ngs-nav-item-gap",
-        "--ngs-nav-item-height",
         "--ngs-nav-item-hover-bg",
         "--ngs-nav-item-hover-color",
         "--ngs-nav-item-radius",
@@ -11575,15 +12173,14 @@
       ],
       "cssTokens": [
         "--ngs-color-danger",
-        "--ngs-color-danger-container-high",
         "--ngs-color-danger-container-low",
-        "--ngs-color-neutral-300",
-        "--ngs-color-neutral-500",
-        "--ngs-color-neutral-600",
-        "--ngs-color-outline-variant",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-outline",
         "--ngs-color-primary",
         "--ngs-color-surface-container",
         "--ngs-color-surface-container-highest",
+        "--ngs-color-surface-container-low",
+        "--ngs-dropdown-radius",
         "--ngs-file-bg",
         "--ngs-file-border-radius",
         "--ngs-file-control-color",
@@ -11608,8 +12205,10 @@
         "--ngs-font-size-xl",
         "--ngs-font-size-xs",
         "--ngs-icon-size",
+        "--ngs-progress-bar-height",
         "--ngs-radius-lg",
         "--ngs-radius-xl",
+        "--ngs-state-selected-bg",
         "--ngs-upload-area-bg",
         "--ngs-upload-area-border",
         "--ngs-upload-area-border-radius",
@@ -11621,7 +12220,8 @@
         "--ngs-upload-area-drop-invalid-border",
         "--ngs-upload-area-drop-invalid-color",
         "--ngs-upload-area-font-size",
-        "--ngs-upload-area-padding"
+        "--ngs-upload-area-padding",
+        "--ngs-upload-outline"
       ],
       "example": null
     },
@@ -11659,6 +12259,7 @@
         "muted",
         "orientation",
         "payload",
+        "showControlsOnStart",
         "showDurationSlider",
         "showFullscreen",
         "showPlayButton",
@@ -11674,7 +12275,20 @@
         "pause",
         "play"
       ],
-      "cssTokens": [],
+      "cssTokens": [
+        "--ngs-button-height",
+        "--ngs-font-family-base",
+        "--ngs-radius-lg",
+        "--ngs-slider-handle-size",
+        "--ngs-slider-height",
+        "--ngs-slider-thumb-color",
+        "--ngs-slider-track-active-color",
+        "--ngs-slider-track-color",
+        "--ngs-video-controls-bg",
+        "--ngs-video-controls-bottom",
+        "--ngs-video-overlay-bg",
+        "--ngs-video-play-color"
+      ],
       "example": null
     },
     {
@@ -11741,18 +12355,16 @@
       ],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-neutral-100",
-        "--ngs-color-neutral-200",
-        "--ngs-color-neutral-300",
-        "--ngs-color-neutral-400",
         "--ngs-color-neutral-50",
-        "--ngs-color-neutral-600",
-        "--ngs-color-neutral-700",
-        "--ngs-color-neutral-800",
-        "--ngs-color-neutral-900",
-        "--ngs-color-neutral-950",
+        "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-surface",
+        "--ngs-control-radius",
         "--ngs-font-size-sm",
-        "--ngs-shadow-sm"
+        "--ngs-shadow-sm",
+        "--ngs-state-hover-bg",
+        "--ngs-state-selected-bg",
+        "--ngs-state-selected-color"
       ],
       "example": null
     },
@@ -11781,9 +12393,30 @@
       "exportedSymbols": [
         "VisualBuilder"
       ],
-      "inputs": [],
+      "inputs": [
+        "preview"
+      ],
       "outputs": [],
-      "cssTokens": [],
+      "cssTokens": [
+        "--ngs-builder-canvas-padding",
+        "--ngs-builder-canvas-radius",
+        "--ngs-builder-canvas-width",
+        "--ngs-builder-height",
+        "--ngs-builder-padding",
+        "--ngs-builder-selection-inset",
+        "--ngs-builder-selection-stroke",
+        "--ngs-card-raised-shadow",
+        "--ngs-color-outline-variant",
+        "--ngs-color-primary",
+        "--ngs-color-surface",
+        "--ngs-color-surface-container-low",
+        "--ngs-field-bg",
+        "--ngs-field-container-height",
+        "--ngs-field-radius",
+        "--ngs-radius-lg",
+        "--ngs-space-4",
+        "--ngs-space-6"
+      ],
       "example": null
     },
     {
@@ -11825,6 +12458,7 @@
         "connectorEndPoint",
         "connectorEnds",
         "connectorPath",
+        "cornerRadius",
         "findBinding",
         "hasWhiteboardText",
         "isConnector",
@@ -11898,8 +12532,8 @@
         "--ngs-button-toggle-group-gap",
         "--ngs-button-toggle-group-padding",
         "--ngs-card-bg",
-        "--ngs-card-border-color",
         "--ngs-card-radius",
+        "--ngs-card-raised-shadow",
         "--ngs-card-shadow",
         "--ngs-color-border",
         "--ngs-color-on-surface",
@@ -11915,6 +12549,7 @@
         "--ngs-font-size-sm",
         "--ngs-icon-size",
         "--ngs-radius-lg",
+        "--ngs-radius-sm",
         "--ngs-segmented-bg",
         "--ngs-segmented-button-height",
         "--ngs-segmented-button-min-width",
@@ -11932,6 +12567,7 @@
         "--ngs-state-focus-ring",
         "--ngs-toolbar-gap",
         "--ngs-whiteboard-bg",
+        "--ngs-whiteboard-border-width",
         "--ngs-whiteboard-grid-color",
         "--ngs-whiteboard-height",
         "--ngs-whiteboard-panel-bg",

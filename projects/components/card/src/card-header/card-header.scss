@@ -5,11 +5,19 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: var(--ngs-card-padding, --spacing(3));
+  padding: var(--ngs-card-padding, --spacing(4));
+  // Balance the title's cap height while keeping the content origin unchanged.
+  --_inset: min(var(--ngs-card-header-optical-inset, 0px), var(--ngs-card-padding, 1rem));
+  padding-block-start: calc(var(--ngs-card-padding, 1rem) - var(--_inset));
+  padding-block-end: calc(var(--ngs-card-header-gap, var(--ngs-card-padding, 1rem)) + var(--_inset));
   gap: --spacing(3);
   flex: none;
 }
 
+:host > div:first-child {
+  flex: 1;
+}
+.ngs-card-header-text { flex: 1; }
 .aside {
   &:empty {
     display: none;

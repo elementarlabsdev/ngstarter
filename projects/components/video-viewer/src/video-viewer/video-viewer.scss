@@ -31,39 +31,39 @@
 }
 
 .title {
-  background: var(--ngs-color-neutral-700);
+  background: var(--ngs-color-surface);
   font-weight: 500;
   height: --spacing(10);
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--ngs-control-radius);
   padding-left: --spacing(4);
   padding-right: --spacing(4);
-  font-size: var(--text-tiny);
+  font-size: var(--ngs-font-size-sm);
   display: flex;
   align-items: center;
-  background: var(--ngs-color-neutral-700);
-  color: var(--ngs-color-neutral-300);
+  background: var(--ngs-color-surface);
+  color: var(--ngs-color-on-surface);
 }
 
 .close {
   width: --spacing(10);
   height: --spacing(10);
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--ngs-control-radius);
   cursor: pointer;
   display: flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  background: var(--ngs-color-neutral-700);
-  color: var(--ngs-color-neutral-300);
+  background: var(--ngs-color-surface);
+  color: var(--ngs-color-on-surface);
 
   &:hover {
-    background: var(--ngs-color-neutral-800);
-    color: var(--ngs-color-neutral-200);
+    background: var(--ngs-state-hover-bg);
+    color: var(--ngs-color-on-surface);
   }
 
   &:active {
-    background: var(--ngs-color-neutral-950);
-    color: var(--ngs-color-neutral-100);
+    background: var(--ngs-state-selected-bg);
+    color: var(--ngs-state-selected-color);
   }
 }
 
@@ -92,7 +92,7 @@
     position: relative;
     flex-grow: 1;
     font-size: var(--ngs-font-size-sm);
-    color: var(--ngs-color-neutral-600);
+    color: var(--ngs-color-on-surface-variant);
     line-height: var(--leading-relaxed);
 
     &-scroll {
@@ -134,33 +134,5 @@
     max-height: 90%;
     max-width: 90%;
     transition: opacity 0.3s ease-in-out;
-  }
-}
-
-:host-context(html.dark) .title {
-  background: var(--ngs-color-neutral-100);
-  color: var(--ngs-color-neutral-600);
-}
-
-:host-context(html.dark) .close {
-  background: var(--ngs-color-neutral-100);
-  color: var(--ngs-color-neutral-600);
-
-  &:hover {
-    background: var(--ngs-color-neutral-200);
-    color: var(--ngs-color-neutral-700);
-  }
-
-  &:active {
-    background: var(--ngs-color-neutral-300);
-    color: var(--ngs-color-neutral-900);
-  }
-}
-
-:host-context(html.dark) .aside {
-  background: var(--ngs-color-neutral-900);
-
-  &-body {
-    color: var(--ngs-color-neutral-400);
   }
 }

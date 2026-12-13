@@ -1,13 +1,14 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-comment-editor-bg: transparent;
+  --ngs-comment-editor-bg: var(--ngs-comment-composer-bg, transparent);
   --ngs-comment-editor-content-max-height: 9999px;
 
   display: block;
   position: relative;
   overflow: hidden;
   background: var(--ngs-comment-editor-bg);
+  border-radius: var(--ngs-comment-composer-radius, 0);
 }
 
 :host .content {
@@ -33,7 +34,7 @@
 
       &::before {
         content: attr(data-ngs-headless-editor-placeholder);
-        color: var(--ngs-color-neutral-500);
+        color: var(--ngs-field-label-color, var(--ngs-color-neutral-500));
         pointer-events: none;
         position: absolute;
         inset-block-start: 0;
@@ -211,22 +212,29 @@
 
 .button {
   &.active {
-    background: var(--ngs-color-neutral-200);
+    background: var(--ngs-state-selected-bg);
   }
 }
 
 :host ::ng-deep {
   .button {
     &.active {
-      background: var(--ngs-color-neutral-200);
+      background: var(--ngs-state-selected-bg);
     }
   }
 }
 
+:host.full-view {
+  padding: var(--ngs-comment-composer-padding, 0);
+}
+
 :host.full-view .content {
+  font-size: var(--ngs-comment-composer-font-size, var(--ngs-font-size-sm));
+  font-weight: var(--ngs-comment-composer-weight, inherit);
+  padding: var(--ngs-comment-editor-content-padding, --spacing(4));
   position: static;
   height: auto;
-  min-height: --spacing(12);
+  min-height: var(--ngs-comment-composer-height, --spacing(12));
   max-height: var(--ngs-comment-editor-content-max-height);
   overflow-y: auto;
 }
@@ -234,27 +242,5 @@
 :host {
   &.ngs-comment-editor-disabled {
     opacity: 0.7;
-  }
-}
-
-:host-context(html.dark) .button {
-  &.active {
-    background: var(--ngs-color-neutral-650);
-    color: var(--ngs-color-neutral-200);
-  }
-}
-
-:host-context(html.dark) ::ng-deep {
-  .button {
-    &.active {
-      background: var(--ngs-color-neutral-650);
-      color: var(--ngs-color-neutral-200);
-    }
-  }
-}
-
-:host-context(html.dark) .content {
-  .ngs-comment-editor-youtube {
-    background: var(--ngs-color-neutral-800);
   }
 }

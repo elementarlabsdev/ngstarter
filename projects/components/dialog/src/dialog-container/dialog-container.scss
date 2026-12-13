@@ -12,11 +12,12 @@
   max-height: inherit;
   min-height: inherit;
   box-sizing: border-box;
-  outline: 0;
+  outline: 1px solid var(--ngs-color-border);
+  outline-offset: -1px;
   overflow: hidden;
   margin: auto;
   opacity: 0;
-  transform: scale(0.8);
+  transform: translateY(8px) scale(0.98);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -24,7 +25,7 @@
   &.ngs-dialog-container-enter {
     opacity: 1;
     transform: scale(1);
-    transition: opacity linear 150ms, transform 200ms cubic-bezier(0, 0, 0.2, 1);
+    transition: opacity linear var(--ngs-motion-fast), transform var(--ngs-motion-standard) cubic-bezier(0, 0, 0.2, 1);
   }
 
   &.ngs-dialog-container-exit {
@@ -40,6 +41,6 @@
   width: max-content !important;
   height: max-content !important;
   position: absolute;
-  right: --spacing(2);
+  inset-inline-end: --spacing(2);
   top: --spacing(2);
 }

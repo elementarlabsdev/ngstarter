@@ -5,9 +5,8 @@
   --ngs-expansion-panel-color: var(--ngs-color-on-surface);
   --ngs-expansion-panel-divider-color: var(--ngs-color-border);
   --ngs-expansion-panel-disabled-color: var(--ngs-state-disabled-color);
-  --ngs-expansion-panel-header-height: --spacing(14);
   --ngs-expansion-panel-header-expanded-height: --spacing(16);
-  --ngs-expansion-panel-content-padding: 3px 24px 16px 24px;
+  --ngs-expansion-panel-content-padding: --spacing(1) var(--ngs-card-padding) var(--ngs-card-padding);
   --ngs-expansion-panel-radius: var(--ngs-radius-xl);
   --ngs-expansion-panel-description-color: var(--ngs-color-on-surface-variant);
 
@@ -43,7 +42,8 @@
   overflow: hidden;
 
   &.ngs-expanded {
-    margin: 16px 0;
+    margin: var(--ngs-space-3) 0;
+    box-shadow: var(--ngs-card-raised-shadow, var(--ngs-shadow-sm));
 
     &:first-of-type {
       margin-top: 0;
@@ -88,4 +88,22 @@
 
 .ngs-expansion-panel-body {
   padding: var(--ngs-expansion-panel-content-padding);
+}
+
+:host-context(ngs-card) {
+  --ngs-expansion-header-inset: 0px;
+  --ngs-expansion-panel-radius: 0px;
+  --ngs-expansion-panel-header-expanded-height: 3rem;
+  --ngs-expansion-panel-content-padding: 0 0 var(--ngs-space-4);
+  // Inside a card only the preceding panel owns the divider.
+  margin-block: 0;
+  border: none;
+  &:not(:last-child) { border-bottom: 1px solid var(--ngs-expansion-panel-divider-color); }
+  &.ngs-expanded {
+    border-block-start: none;
+    margin: 0;
+    box-shadow: none;
+    &:last-child { border-block-end: none; }
+  }
+  &.ngs-expanded ngs-expansion-panel-header {color:var(--ngs-color-primary);}
 }

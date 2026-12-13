@@ -71,6 +71,9 @@ describe('IconRegistry', () => {
     });
     registry = TestBed.inject(IconRegistry);
 
+    await expect(registry.get('fluent:dismiss-24-regular')).resolves.toMatchObject({
+      width: 24, height: 24, body: expect.stringContaining('<path'),
+    });
     await expect(registry.get(`${prefix}:server-only`)).rejects.toThrow(
       'is not available during server rendering',
     );

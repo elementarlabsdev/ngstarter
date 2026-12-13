@@ -1,0 +1,229 @@
+<ngs-card>
+  <ngs-card-header><h2 ngs-card-title>Date range</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-form-field labelMode="external" subscriptHiddenIfEmpty [class.ngs-form-field-focused]="true">
+      <ngs-icon ngsIconPrefix name="aero:calendar-days" /><ngs-date-range-input
+        [rangePicker]="dates"
+        [displayFormat]="rangeFormat"
+        [(value)]="range"
+        ><input ngsStartDate placeholder="Start date" /><input ngsEndDate placeholder="End date"
+      /></ngs-date-range-input>
+      <ngs-datepicker-toggle ngsIconButtonSuffix [for]="dates"><ngs-icon ngsDatepickerToggleIcon name="aero:chevron-up" /></ngs-datepicker-toggle><ngs-date-range-picker #dates />
+    </ngs-form-field>
+    <ngs-calendar
+      class="mt-6 mx-auto"
+      [startAt]="start"
+      [showAdjacentDays]="true"
+      [markedDates]="markedDates"
+      [selected]="range()"
+      (selectedChange)="choose($event)"
+    />
+  </ngs-card-content>
+</ngs-card>
+<ngs-card>
+  <ngs-card-header><h2 ngs-card-title>Autocomplete</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-form-field labelMode="external" subscriptHiddenIfEmpty [class.ngs-form-field-focused]="true">
+      <ngs-icon ngsIconPrefix name="aero:search" /><input
+        #search
+        ngsInput
+        placeholder="Search teammates"
+        aria-label="Search teammates"
+        [ngsAutocomplete]="auto"
+        (input)="query.set(search.value)"
+      />
+      <button
+        ngsIconButton
+        ngsIconButtonSuffix
+        aria-label="Clear search"
+        (click)="query.set(''); search.value = ''"
+      >
+        <ngs-icon name="aero:x" />
+      </button>
+      <ngs-autocomplete #auto="ngsAutocomplete" (optionSelected)="assign($event.option.value())">
+        @for (person of filtered(); track person.name) {
+          <ngs-option [value]="person.name">{{ person.name }}</ngs-option>
+        }
+      </ngs-autocomplete>
+    </ngs-form-field>
+    <ngs-list aria-label="Teammates">
+      @for (person of filtered(); track person.name) {
+        <ngs-list-item (click)="assign(person.name)" [class.is-active]="chosen() === person.name">
+          <ngs-avatar ngsListItemAvatar [image]="person.photo" />
+          <span ngsListItemTitle>{{ person.name }}</span>
+          @if (chosen() === person.name) {
+            <ngs-icon ngsListItemMeta name="aero:check" />
+          }
+        </ngs-list-item>
+      } @empty {
+        <p class="caption p-3">No matches</p>
+      }
+    </ngs-list>
+    <p class="caption mb-[21px] mt-10">Assigned to</p>
+    <div class="row members">
+      <ngs-avatar-group>
+        @for (person of people; track person.name) {
+          @if (assigned().includes(person.name)) {
+            <ngs-avatar [image]="person.photo" [alt]="person.name" />
+          }
+        }
+      </ngs-avatar-group>
+      <button
+        ngsIconButton
+        ngsButton="tonal"
+        size="sm"
+        aria-label="Add member"
+        (click)="search.focus()"
+      >
+        <ngs-icon name="aero:plus" />
+      </button>
+    </div>
+  </ngs-card-content>
+</ngs-card>
+<ngs-card>
+  <ngs-card-header><h2 ngs-card-title>Select & options</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-form-field labelMode="external" subscriptHiddenIfEmpty [class.ngs-form-field-focused]="true">
+      <ngs-icon ngsIconPrefix name="aero:layers" /><ngs-select [(value)]="team" aria-label="Team">
+        @for (item of teams; track item) {
+          <ngs-option [value]="item">{{ item }}</ngs-option>
+        }
+      </ngs-select>
+    </ngs-form-field>
+    <ngs-list aria-label="Teams">
+      @for (item of teams; track item) {
+        <ngs-list-item (click)="team.set(item)" [class.is-active]="team() === item">
+          <span ngsListItemTitle>{{ item }}</span>
+          @if (team() === item) {
+            <ngs-icon ngsListItemMeta name="aero:check" />
+          }
+        </ngs-list-item>
+      }
+    </ngs-list>
+    <p class="caption mb-[13px] mt-[37px]">Multiple selection</p>
+    <ngs-form-field labelMode="external" subscriptHiddenIfEmpty>
+      <ngs-select multiple [(value)]="selectedTeams" aria-label="Teams">
+        <ngs-select-trigger>
+          <span class="flex gap-[22px]">
+            @for (item of selectedTeams(); track item) {
+              <ngs-chip tone="info" [showDot]="false" (removed)="removeTeam(item)">
+                {{ item }}
+                <button type="button" ngsChipRemove [attr.aria-label]="'Remove ' + item">
+                  <ngs-icon name="aero:x" />
+                </button>
+              </ngs-chip>
+            }
+          </span>
+        </ngs-select-trigger>
+        @for (item of teams.slice(1); track item) {
+          <ngs-option [value]="item">{{ item }}</ngs-option>
+        }
+      </ngs-select>
+    </ngs-form-field>
+  </ngs-card-content>
+</ngs-card>
+<ngs-card>
+  <ngs-card-header><h2 ngs-card-title>Time</h2></ngs-card-header>
+  <ngs-card-content>
+    <div class="time-grid">
+      @for (part of clock(); track $index) {
+        <div class="grid justify-items-center gap-3">
+          <button
+            ngsIconButton
+            (click)="step($index, 1)"
+            [attr.aria-label]="'Increase ' + units[$index]"
+          >
+            <ngs-icon name="aero:chevron-up" />
+          </button>
+          <button
+            ngsButton
+            fullWidth
+            class="time-part"
+            [attr.aria-expanded]="editTime()"
+            [attr.aria-label]="'Edit time, ' + part + ' ' + units[$index]"
+            (click)="editTime.set(!editTime())"
+          >{{ part }}</button>
+          <button
+            ngsIconButton
+            (click)="step($index, -1)"
+            [attr.aria-label]="'Decrease ' + units[$index]"
+          >
+            <ngs-icon name="aero:chevron-down" />
+          </button>
+        </div>
+      }
+    </div>
+    @if (editTime()) {
+      <ngs-form-field labelMode="external" subscriptHiddenIfEmpty>
+        <ngs-icon ngsIconPrefix name="aero:clock-3" />
+        <input
+          ngsInput
+          aria-label="Time"
+          [ngsTimepicker]="picker"
+          [value]="time()"
+          (valueChange)="setTime($event)"
+        />
+        <ngs-timepicker-toggle ngsIconButtonSuffix [for]="picker" />
+        <ngs-timepicker #picker />
+      </ngs-form-field>
+    }
+  </ngs-card-content>
+</ngs-card>
+<ngs-card>
+  <ngs-card-header><h2 ngs-card-title>Color picker</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-color-switcher [colors]="colors" [(value)]="color" />
+    <div class="mt-[34px] mb-[18px] grid grid-cols-[minmax(0,59fr)_minmax(0,32fr)] gap-3">
+      <ngs-form-field labelMode="external" subscriptHiddenIfEmpty>
+        <ngs-icon ngsIconPrefix name="aero:pipette" /><input
+          ngsInput
+          #hex
+          aria-label="Hexadecimal color"
+          [value]="color()"
+          (change)="setColor(hex)"
+        />
+      </ngs-form-field>
+      <ngs-form-field class="opacity-field" labelMode="external" subscriptHiddenIfEmpty>
+        <input
+          ngsInput
+          aria-label="Opacity"
+          type="number"
+          min="0"
+          max="100"
+          #opacity
+          [value]="alpha()"
+          (change)="setOpacity(opacity)"
+        />
+        <span ngsTextSuffix>%</span>
+      </ngs-form-field>
+    </div>
+    <ngs-slider><input ngsSliderThumb [(value)]="alpha" aria-label="Opacity" /></ngs-slider>
+  </ngs-card-content>
+</ngs-card>
+<ngs-card>
+  <ngs-card-header><h2 ngs-card-title>Tree select</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-tree [nodePaddingIndent]="24" #tree [dataSource]="folders" [childrenAccessor]="children">
+      <ngs-tree-node
+        *ngsTreeNodeDef="let node"
+        ngsTreeNodePadding
+        [class.is-active]="folder() === node.name"
+      >
+        <button ngsButton ngsTreeNodeToggle (click)="folder.set(node.name)">
+          <ngs-icon
+            [name]="
+              node.children
+                ? tree.isExpanded(node)
+                  ? 'aero:chevron-down'
+                  : 'aero:chevron-right'
+                : 'aero:folder'
+            "
+          />{{ node.name }}
+        </button>
+        @if (folder() === node.name) {
+          <ngs-icon class="ms-auto me-4" name="aero:check" />
+        }
+      </ngs-tree-node>
+    </ngs-tree>
+  </ngs-card-content>
+</ngs-card>

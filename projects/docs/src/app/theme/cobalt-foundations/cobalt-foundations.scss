@@ -1,0 +1,148 @@
+@use 'sass:list';
+
+.foundation {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  --ngs-card-padding: 28px;
+  --ngs-card-header-gap: 21px;
+}
+@container (width >= 1260px) {
+  .foundation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(492px, auto) minmax(324px, auto) auto;
+  }
+}
+.caption {
+  font: 600 14px/20px var(--ngs-font-family-base);
+  color: var(--ngs-color-on-surface-variant);
+}
+.corner {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  background: var(--ngs-state-selected-bg);
+  box-shadow: 0 0 0 0.75px currentColor, inset 0 0 0 0.75px currentColor;
+  @media (forced-colors: active) {
+    outline: 1px solid currentColor;
+  }
+  color: var(--ngs-color-primary);
+  font-weight: 700;
+}
+@each $radius in xs, sm, md, lg, xl, full {
+  .corner[data-radius='#{$radius}'] {
+    border-radius: var(--ngs-radius-#{$radius});
+  }
+}
+@each $key in color-primary, color-on-primary, state-selected-bg, button-filled-hover-bg,
+  button-filled-pressed-bg, color-on-surface-variant, color-background, color-surface, field-bg,
+  color-border, color-outline-variant, color-on-surface
+{
+  button[data-swatch='#{$key}'] {
+    height: 66px;
+    background: var(--ngs-#{$key});
+    border: none;
+    @if list.index((color-on-primary, color-surface, color-background, field-bg), $key) {
+      border: 1px solid var(--ngs-color-border);
+    }
+  }
+}
+.type-row {
+  display: grid;
+  grid-template-columns: 1.8fr 0.9fr auto;
+  align-items: center;
+  min-height: 64px;
+  gap: 8px;
+  &:not(:last-child) {
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -4px;
+      height: 1px;
+      background: var(--ngs-color-border);
+    }
+  }
+}
+@for $i from 1 through 8 {
+  $size: list.nth((1, 2, 3, 4, 5, 6, 8, 12), $i);
+  :nth-child(#{$i}) > .step {
+    width: var(--ngs-space-#{$size}, #{$size * 4}px);
+  }
+}
+@for $i from 1 through 6 {
+  $type: list.nth((display, page, section, control, body, caption), $i);
+  .type-row:nth-child(#{$i}) > .sample {
+    font: var(--ngs-type-#{$type});
+  }
+}
+@container (width < 540px) {
+  .foundation {
+    --ngs-card-padding: 18px;
+  }
+  .type-row {
+    grid-template-columns: 1fr auto;
+    strong {
+      display: none;
+    }
+  }
+}
+@container (width >= 1320px) {
+  .foundation {
+    ngs-card-header { padding-inline: 26px; padding-block-start: 22px; }
+    ngs-card:nth-child(4) .grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      margin-inline: 3px -39px;
+      row-gap: 29px;
+      padding-block-start: 0;
+    }
+    ngs-card:first-child {
+      --ngs-card-header-gap: 23px;
+      ngs-card-content { padding-block-end: 22px; }
+      .grid { grid-template-columns: repeat(6, 87px); column-gap: 17px; row-gap: 20px; }
+      .grid .caption { font-size: 13px; padding-top: 1px; }
+      ngs-chip { --ngs-status-label-inset: 0px; }
+      .flex {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 11px;
+        margin-block-start: 14px;
+        padding-block-start: 24px;
+        .caption { margin-block-start: 14px; }
+        .caption + .caption { margin-block-start: 7px; }
+      }
+    }
+    ngs-card:nth-child(2) {
+      --ngs-card-header-gap: 16px;
+      .type-row {
+        grid-template-columns: 372px 1fr auto;
+        padding-block-end: 1px;
+        span.caption { padding-block-end: 2px; }
+      }
+      .type-row:nth-child(-n + 2) .sample { padding-block-end: 4px; }
+      .type-row:nth-child(3) .sample, .type-row:nth-last-child(-n + 2) .sample { padding-block-end: 2px; }
+      strong { font-size: 15px; font-weight: 700; margin-inline-end: 2px; }
+    }
+    ngs-card:nth-child(3) {
+      --ngs-card-header-gap: 19px;
+      .corner { font-size: 16px; }
+      .corner + .caption { margin-block-start: 10px; margin-block-end: 1px; }
+      ngs-card-content { padding-block-end: 16px; }
+      .flex:first-child { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+      .flex:last-child {
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 12px;
+        margin-block-start: 30px;
+      }
+    }
+    ngs-card:nth-child(4) .flex {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+      strong { font-weight: 700; }
+      .caption { margin-block-end: 16px; margin-block-start: -1px; }
+    }
+  }
+}

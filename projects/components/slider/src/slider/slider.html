@@ -6,8 +6,12 @@
          [style.right.%]="_isRtl ? _trackLeft() : _trackRight()"></div>
     @if (showTickMarks()) {
       <div class="ngs-slider-tick-marks">
+        @let start = _trackLeft() - 1e-9;
+        @let end = 100 - _trackRight() + 1e-9;
         @for (tick of _tickMarks(); track $index) {
-          <div class="ngs-slider-tick-mark" [class.ngs-slider-tick-mark-active]="tick === 0"></div>
+          <div class="ngs-slider-tick-mark"
+               [style.left.%]="_isRtl ? 100 - tick : tick"
+               [class.ngs-slider-tick-mark-active]="tick >= start && tick <= end"></div>
         }
       </div>
     }

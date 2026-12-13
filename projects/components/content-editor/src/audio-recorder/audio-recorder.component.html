@@ -1,9 +1,9 @@
 @if (recordingState() === 'inactive') {
-  <button ngsIconButton (click)="startRecording()">
+  <button ngsIconButton type="button" aria-label="Start recording" i18n-aria-label (click)="startRecording()">
     <ngs-icon name="fluent:mic-24-regular"/>
   </button>
 } @else {
-  <button ngsIconButton (click)="stopRecording()">
-    <ngs-icon name="fluent:mic-24-regular_off"/>
+  <button ngsIconButton type="button" aria-label="Stop recording" i18n-aria-label (click)="stopRecording()">
+    <ngs-icon name="fluent:mic-off-24-regular"/>
   </button>
 }

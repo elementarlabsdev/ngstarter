@@ -2,14 +2,13 @@
 
 :host {
   --ngs-notification-padding: --spacing(3) --spacing(4);
-  --ngs-notification-gap: --spacing(3);
   --ngs-notification-bg: transparent;
   --ngs-notification-hover-bg: var(--ngs-color-surface-container-low);
   --ngs-notification-is-unread-bg: transparent;
-  --ngs-notification-is-unread-hover-bg: var(--ngs-color-surface-container-low);
+  --ngs-notification-is-unread-hover-bg: var(--ngs-state-selected-bg);
   --ngs-notification-unread-indicator-color: var(--ngs-color-primary);
   --ngs-notification-unread-indicator-outline-color: var(--ngs-color-surface);
-  --ngs-notification-radius: var(--ngs-radius-lg);
+  --ngs-notification-radius: var(--ngs-nav-item-radius);
 
   display: grid;
   position: relative;
@@ -98,7 +97,7 @@
   }
 }
 
-:host.is-unread .avatar {
+:host.is-unread .avatar:where(:not(:has(~ .time:not(:empty)))) {
   &::after {
     position: absolute;
     top: -2px;
@@ -140,5 +139,17 @@
     &:hover {
       background: var(--ngs-notification-is-unread-hover-bg);
     }
+  }
+}
+:host.is-unread .time:not(:empty) {
+  display: grid;
+  justify-items: end;
+  gap: var(--ngs-space-2);
+  &::after {
+    content: '';
+    width: var(--ngs-status-dot-size, 8px);
+    height: var(--ngs-status-dot-size, 8px);
+    border-radius: 50%;
+    background-color: var(--ngs-notification-unread-indicator-color);
   }
 }

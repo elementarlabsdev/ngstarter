@@ -6,7 +6,7 @@
     position: fixed; /* Position relative to the viewport */
     width: 18px;
     height: 18px;
-    background-color: rgba(100, 150, 255, 0.7);
+    background-color: color-mix(in srgb, var(--ngs-color-primary) 70%, transparent);
     border: 1px solid var(--ngs-color-primary);
     border-radius: 3px;
     cursor: grab;

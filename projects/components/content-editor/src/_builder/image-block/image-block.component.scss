@@ -3,4 +3,20 @@
   display: block; min-width: 0;
 }
 ngs-upload-area { --ngs-upload-area-padding: --spacing(6) --spacing(10); }
-img { max-width: 100%; }
+ngs-image-resizer {
+  max-height: var(--ngs-content-editor-image-max-height, none);
+  border-radius: var(--ngs-control-radius);
+}
+
+img {
+  max-width: 100%;
+}
+
+:host { position: relative; }
+button[ngsButton] {
+  position: absolute;
+  inset: 6px 6px auto auto;
+  background: var(--ngs-color-surface);
+  opacity: 0;
+}
+:host:hover button, :host:focus-within button, button[aria-expanded='true'] { opacity: 1; }

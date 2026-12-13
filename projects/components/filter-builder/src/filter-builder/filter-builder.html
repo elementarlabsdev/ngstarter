@@ -37,17 +37,30 @@
         }
       } @else if (_isCondition(item)) {
         <div class="condition">
-          <div class="remove" (click)="removeCondition(index, items)">
+          @if (appearance() === 'rows' && items === _value) {
+            @if (index === 0) {
+              <span class="where" i18n>Where</span>
+            } @else {
+              <button type="button" class="where" [ngsMenuTriggerFor]="groupOperationsMenu">{{ getSelectedGroupOperationName() }}</button>
+            }
+          }
+          <button type="button" class="remove" aria-label="Remove condition" (click)="removeCondition(index, items)">
             <ngs-icon name="fluent:dismiss-24-regular" class="font-icon"/>
-          </div>
-          <button class="condition-field"
+          </button>
+          <button type="button" class="condition-field"
                   #fieldsMenuTrigger="ngsMenuTrigger"
                   [ngsMenuTriggerFor]="fieldsMenu">{{ getConditionField(item['value'][0])?.name }}
           </button>
-          <button class="condition-operation"
+          <button type="button" class="condition-operation"
                   #operationsMenuTrigger="ngsMenuTrigger"
                   [ngsMenuTriggerFor]="operationsMenu">
-            <ng-template [ngTemplateOutlet]="$safeNavigationMigration(getConditionOperation(item['value'][1])?.name)"/>
+            @if (appearance() === 'rows' && item.value[1] === 'equals') {
+              <span i18n>is</span>
+            } @else if (appearance() === 'rows' && item.value[1] === 'isGreaterThen') {
+              <span i18n>above</span>
+            } @else {
+              <ng-template [ngTemplateOutlet]="$safeNavigationMigration(getConditionOperation(item['value'][1])?.name)"/>
+            }
           </button>
           <div class="relative">
             @if (editItem && editItem === item) {
@@ -93,7 +106,7 @@
                                    [(ngModel)]="item['value'][2][0]"
                                    (ngModelChange)="_emitChangeEvent()">
                           </ngs-form-field>
-                          <div class="text-neutral-500">&ndash;</div>
+                          <div class="text-on-surface-variant">&ndash;</div>
                           <ngs-form-field class="form-field-number">
                             <input type="number" ngsInput
                                    [(ngModel)]="item['value'][2][1]"
@@ -126,34 +139,35 @@
                 @if (isValueNotEmpty(item)) {
                   @if (getFieldType(item) === 'array') {
                     @if (item['value'][1] === 'equals') {
-                      <button class="condition-value" (click)="modifyValue(item)">
+                      <button type="button" class="condition-value lookup" (click)="modifyValue(item)">
                         {{ getDataSourceItemNameById(item, item['value'][2]) }}
                       </button>
                     } @else {
-                      <button class="condition-value flex items-center gap-2" (click)="modifyValue(item)">
+                      <button type="button" class="condition-value lookup flex items-center" (click)="modifyValue(item)">
                         @for (dataSourceItemId of item['value'][2]; track dataSourceItemId; let last = $last) {
                           <span>{{ getDataSourceItemNameById(item, dataSourceItemId) }}</span>
                           @if (!last) {
-                            <span class="text-neutral-500">|</span>
+                            <span class="mx-2 text-on-surface-variant">|</span>
                           }
                         }
                       </button>
                     }
                   } @else {
                     @if (item['value'][1] === 'isBetween') {
-                      <button class="condition-value flex items-center gap-2" (click)="modifyValue(item)">
+                      <button type="button" class="condition-value flex items-center gap-2" (click)="modifyValue(item)">
                         <span>{{ item['value'][2][0] }}</span>
-                        <span class="text-neutral-500">&ndash;</span>
+                        <span class="text-on-surface-variant">&ndash;</span>
                         <span>{{ item['value'][2][1] }}</span>
                       </button>
                     } @else {
-                      <button class="condition-value" (click)="modifyValue(item)">
-                        <span>{{ item['value'][2] }}</span>
+                      <button type="button" class="condition-value" (click)="modifyValue(item)">
+                        @let display = getConditionField(item['value'][0])?.displayWith;
+                        <span>{{ display && item.value[2] !== '' && item.value[2] != null ? display(item.value[2]) : item.value[2] }}</span>
                       </button>
                     }
                   }
                 } @else {
-                  <button class="condition-value" (click)="modifyValue(item)">
+                  <button type="button" class="condition-value" [class.lookup]="getFieldType(item) === 'array'" (click)="modifyValue(item)">
                     <span i18n>&lt;enter a value&gt;</span>
                   </button>
                 }
@@ -198,7 +212,7 @@
   </div>
 </ng-template>
 
-<div class="group">
+<div class="group root-group">
   <div class="flex items-center group-operations">
     <button [ngsMenuTriggerFor]="groupOperationsMenu"
             #groupOperationsMenuTrigger="ngsMenuTrigger"
@@ -249,16 +263,16 @@
   <ng-template ngsFilterBuilderOperationName>Not equals</ng-template>
 </ng-container>
 <ng-container ngsFilterBuilderOperationDef="isLessThen" [allowedDataTypes]="['number']">
-  <ng-template ngsFilterBuilderOperationName>Is less then</ng-template>
+  <ng-template ngsFilterBuilderOperationName>Is less than</ng-template>
 </ng-container>
 <ng-container ngsFilterBuilderOperationDef="isLessThenOrEqual" [allowedDataTypes]="['number']">
-  <ng-template ngsFilterBuilderOperationName>Is less then or equal to</ng-template>
+  <ng-template ngsFilterBuilderOperationName>Is less than or equal to</ng-template>
 </ng-container>
 <ng-container ngsFilterBuilderOperationDef="isGreaterThen" [allowedDataTypes]="['number']">
-  <ng-template ngsFilterBuilderOperationName>Is greater then</ng-template>
+  <ng-template ngsFilterBuilderOperationName>Is greater than</ng-template>
 </ng-container>
 <ng-container ngsFilterBuilderOperationDef="isGreaterThenOrEqual" [allowedDataTypes]="['number']">
-  <ng-template ngsFilterBuilderOperationName>Is greater then or equal to</ng-template>
+  <ng-template ngsFilterBuilderOperationName>Is greater than or equal to</ng-template>
 </ng-container>
 <ng-container ngsFilterBuilderOperationDef="isBlank" [allowedDataTypes]="['string']">
   <ng-template ngsFilterBuilderOperationName>Is blank</ng-template>

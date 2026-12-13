@@ -107,6 +107,7 @@ export class NgsHeadlessEditorSurface {
   readonly spellcheck = input(true, { transform: booleanAttribute });
 
   private rendering = false;
+  private renderedRevision = -1;
   private initialized = false;
   private programmaticFocus = false;
   private draggingSelection = false;
@@ -443,6 +444,7 @@ export class NgsHeadlessEditorSurface {
    * a re-render of block elements the browser modified.
    */
   private renderDocument(dirty: ReadonlySet<HTMLElement> = new Set()): void {
+    const revision = this.editor.revision();
     const root = this.elementRef.nativeElement;
     const plugins = this.editor.plugins();
     if (plugins !== this.renderedPlugins) {
@@ -528,6 +530,7 @@ export class NgsHeadlessEditorSurface {
     } finally {
       this.rendering = false;
     }
+    this.renderedRevision = revision;
     this.discardMutations();
 
     if (this.editor.focused()) {
@@ -724,7 +727,9 @@ export class NgsHeadlessEditorSurface {
 
   /** Synchronizes the DOM range before an application handles a surface event. */
   syncSelectionFromDom(): void {
-    if (this.rendering) {
+    // Multiple key events can arrive before Angular paints the latest revision.
+    // A range in the older DOM would move the model caret back between characters.
+    if (this.rendering || this.renderedRevision !== this.editor.revision()) {
       return;
     }
     const selection = this.readSelectionFromDom();

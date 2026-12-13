@@ -7,6 +7,7 @@
   position: absolute;
   inset: 0;
   background: var(--ngs-block-loader-bg);
+  backdrop-filter: blur(var(--ngs-overlay-backdrop-blur));
   color: var(--ngs-block-loader-color);
   visibility: hidden;
   z-index: -99;

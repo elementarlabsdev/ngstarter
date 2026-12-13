@@ -37,8 +37,8 @@
   z-index: 1;
   top: --spacing(5);
   inset-inline-start: 50%;
-  background: var(--ngs-color-neutral-950);
-  color: white;
+  background: var(--ngs-color-inverse-surface);
+  color: var(--ngs-color-inverse-on-surface);
   border-radius: var(--ngs-radius-lg);
   padding: --spacing(2) --spacing(3);
   font-size: var(--ngs-font-size-xs);

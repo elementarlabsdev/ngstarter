@@ -1,0 +1,145 @@
+@use '../aero-sheet';
+.variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(106px, 1fr));
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 35px;
+  button {
+    padding-inline: 6px;
+    width: 100%;
+  }
+  > .caption {
+    padding-bottom: 12px;
+  }
+}
+.sample {
+  min-height: 65px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.states {
+  .stack {
+    font-size: 16px;
+    padding-inline-end: 30px;
+    gap: 18px;
+    align-content: start;
+  }
+  button {
+    width: min(214px, 49%);
+    padding-inline: 5px;
+  }
+  [data-state='Hover'],
+  [data-state='Pressed'] {
+    --ngs-button-filled-shadow: none;
+  }
+  [data-state='Hover'] {
+    --ngs-button-filled-bg: var(--ngs-button-filled-hover-bg);
+  }
+  [data-state='Pressed'] {
+    --ngs-button-filled-bg: var(--ngs-button-filled-pressed-bg);
+  }
+  [data-state='Keyboard focus'] {
+    outline: 2px solid var(--ngs-color-primary);
+    outline-offset: var(--ngs-button-focus-offset);
+  }
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  place-items: center;
+  grid-template-rows: 38px repeat(3, 62px);
+  > span:nth-child(4n + 1) {
+    justify-self: start;
+  }
+  ngs-radio-group {
+    display: contents;
+  }
+}
+@container (width >= 1260px) {
+  :host {
+    grid-template-columns: 400fr 400fr 32fr 440fr;
+    grid-template-rows: minmax(478px, auto) minmax(338px, auto);
+  }
+  .buttons {
+    grid-column: span 2;
+    --ngs-card-header-gap: 24px;
+  }
+  .states,
+  .radios {
+    grid-column: span 2;
+  }
+  .variants {
+    grid-template-columns: 117px repeat(5, minmax(0, 116px));
+  }
+  .buttons ngs-card-content, .states ngs-card-content {
+    padding-inline: 28px;
+  }
+  .buttons .row > span:first-child {
+    width: 117px;
+  }
+  .sample {
+    display: grid;
+    grid-template-columns: 131px 163px 134px 72px 52px 1fr;
+    justify-items: start;
+    padding-inline-end: 9px;
+    .caption:last-child { justify-self: end; }
+    button:first-of-type {
+      width: 142px;
+    }
+    button:nth-of-type(2) {
+      width: 108px;
+    }
+  }
+}
+@container (760px <= width < 1260px) {
+  :host {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+  .buttons {
+    grid-column: span 2;
+  }
+}
+@container (width < 760px) {
+  .sample {
+    margin-block: 20px;
+    gap: 6px;
+  }
+  .sample .caption {
+    width: 100%;
+  }
+}
+
+.buttons .sample button:first-of-type {
+  padding-inline: 10px;
+}
+@container (width >= 1260px) {
+  .buttons .sample { gap: 0; }
+  .buttons .sample .caption { padding-block-end: 2px; }
+  .choices > span:nth-child(9) { padding-block-start: 2px; }
+  .choices > span:last-of-type { padding-block-end: 2px; }
+  .variants > div .caption { line-height: 18px; padding-block-end: 2px; }
+  .choices {
+    font-size: 16px;
+    grid-template-columns: 101.5px repeat(3, 85px);
+    grid-template-rows: 27px 62px 62px 68px;
+    > span:nth-child(4n + 1) { padding-inline-start: 2px; }
+    > .caption { justify-self: start; margin-inline-start: 26.5px; margin-block-end: 8px; }
+    > span:last-of-type { justify-self: start; padding-inline-start: 2px; }
+  }
+  .states { --ngs-card-header-gap: 20px; }
+  .radios { --ngs-card-header-gap: 23px; }
+  .grouped {
+    --ngs-card-header-gap: 19px;
+    .row { font-size: 16px; gap: 10px; }
+    .row [ngsButton='outlined'].ms-auto { width: 130px; }
+    .row:last-child {
+      display: grid;
+      grid-template-columns: auto minmax(0, 250px) minmax(3ch, 1fr);
+      column-gap: 23px;
+      padding-block-start: 19px;
+      strong { justify-self: end; font-weight: 700; }
+    }
+  }
+}

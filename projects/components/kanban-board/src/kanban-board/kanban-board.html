@@ -3,18 +3,18 @@
     <div class="flex flex-nowrap h-full items-center header-container" #headerContainer>
       @for (column of columns(); track column; let index = $index) {
         <div class="h-full header-column relative flex gap-2 items-center justify-between flex-none">
-          <div class="flex gap-2 items-center uppercase text-sm">
+          <div class="flex gap-2 items-center text-lg font-extrabold">
             @if (column.color) {
-              <div class="size-3 rounded-full" [style.background-color]="column.color"></div>
+              <div class="column-color size-2.5 rounded-full" [style.background-color]="column.color"></div>
             }
-            {{ column.name }} ({{ column.items.length }})
+            {{ column.name }}<span class="column-count text-sm font-medium text-on-surface-variant">{{ column.items.length }}</span>
           </div>
-          <div class="flex gap-0.5 items-center">
-            <button ngsIconButton (click)="itemAdd.emit()">
-              <ngs-icon name="fluent:add-24-regular"/>
-            </button>
-            <button ngsIconButton [ngsMenuTriggerFor]="columnMenu">
+          <div class="column-actions flex gap-0.5 items-center">
+            <button ngsIconButton [attr.aria-label]="column.name + ' options'" [ngsMenuTriggerFor]="columnMenu">
               <ngs-icon name="fluent:more-horizontal-24-regular"/>
+            </button>
+            <button ngsIconButton [attr.aria-label]="'Add item to ' + column.name" (click)="itemAdd.emit(); columnItemAdd.emit(column)">
+              <ngs-icon name="fluent:add-24-regular"/>
             </button>
           </div>
 
@@ -42,14 +42,14 @@
       <div #scrollContainerContent
            class="flex min-h-full flex-nowrap column" cdkDropListGroup>
         @for (column of columns(); track column) {
-          <div class="column-container bg-surface-container-low flex-none rounded-2xl p-3 min-h-full flex flex-col gap-3"
+          <div class="column-container flex-none p-3 min-h-full flex flex-col gap-3"
                cdkDropList
                [cdkDropListData]="column.items"
                (cdkDropListDropped)="onDropped($event)">
             @for (item of column.items; track item) {
               <div #element
-                   class="kanban-item bg-surface-container-lowest flex-none rounded-2xl
-                          p-3 shadow-sm cursor-pointer hover:outline-2 hover:outline-primary"
+                   class="kanban-item flex-none
+                          p-4 cursor-pointer"
                    cdkDrag [cdkDragData]="item" ngsRipple
                    (mousedown)="itemMousedown($event)"
                    (click)="itemClick.emit(item)"

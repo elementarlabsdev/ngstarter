@@ -11,6 +11,7 @@ import {
   inject,
   input,
   numberAttribute,
+  output,
   PLATFORM_ID,
   signal,
   viewChild,
@@ -53,6 +54,7 @@ export class Slider {
   max = input(100, { transform: numberAttribute });
   step = input(1, { transform: numberAttribute });
   displayWith = input<(value: number) => string>((value: number) => `${value}`);
+  readonly draggingChange = output<boolean>();
 
   _allThumbs = contentChildren(SliderThumb, { descendants: true });
 
@@ -84,8 +86,12 @@ export class Slider {
       return [];
     }
 
-    const count = Math.floor((this.max() - this.min()) / this.step()) + 1;
-    return Array(count).fill(1); // 1 = inactive by default
+    const range = this.max() - this.min();
+    if (!Number.isFinite(range) || range <= 0 || !Number.isFinite(this.step())) return [];
+
+    const intervals = range / this.step();
+    const count = Math.floor(intervals + 1e-9) + 1;
+    return Array.from({ length: count }, (_, i) => Math.min(100, (i / intervals) * 100));
   });
 
   _isRtl = false;
@@ -131,6 +137,7 @@ export class Slider {
 
     const pointerUp$ = merge(
       fromEvent<MouseEvent>(this._document, 'mouseup'),
+      fromEvent(this._document.defaultView!, 'blur'),
       fromEvent<TouchEvent>(this._document, 'touchend', { passive: false }),
       fromEvent<TouchEvent>(this._document, 'touchcancel', { passive: false })
     );
@@ -141,7 +148,7 @@ export class Slider {
         tap((event) => {
           // The slider handles dragging itself. Suppress the native range drag to avoid competing updates.
           event.preventDefault();
-          this._isDragging.set(true);
+          this._setDragging(true);
           this._onPointerDown(event);
           this._cdr.markForCheck();
         }),
@@ -155,7 +162,7 @@ export class Slider {
             takeUntil(
               pointerUp$.pipe(
                 tap(() => {
-                  this._isDragging.set(false);
+                  this._setDragging(false);
                   this._cdr.markForCheck();
                 })
               )
@@ -179,6 +186,12 @@ export class Slider {
       .subscribe((event) => {
         this._onPointerMove(event);
       });
+  }
+
+  private _setDragging(dragging: boolean): void {
+    if (this._isDragging() === dragging) return;
+    this._isDragging.set(dragging);
+    this.draggingChange.emit(dragging);
   }
 
   _onValueChange(thumb: SliderThumb) {
@@ -292,7 +305,8 @@ export class Slider {
     let value = rawValue;
 
     if (step > 0) {
-      value = Math.round(rawValue / step) * step;
+      const lastStep = Math.floor((max - min) / step + 1e-9);
+      value = min + Math.min(lastStep, Math.round((rawValue - min) / step)) * step;
     }
 
     return Math.max(min, Math.min(max, value));

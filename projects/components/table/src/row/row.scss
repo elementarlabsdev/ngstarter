@@ -1,10 +1,11 @@
+@use '../selection';
 @reference 'tailwindcss';
 
 :host {
   position: relative;
   display: table-row;
   border: none;
-  border-top: 1px solid var(--ngs-table-border-color);
+  @include selection.row;
   height: auto;
   border-radius: 0;
   margin-top: 0;
@@ -17,8 +18,16 @@
   border-bottom: none;
 }
 
-:host {
-  :host-context(.highlight-header, .sticky-header, .ngs-table-sticky-header) &:first-of-type {
-    border-top: none !important;
-  }
+:host:not(:first-of-type) ::ng-deep > .ngs-cell {
+  border-top: 1px solid var(--ngs-table-row-border-color);
+}
+
+:host(.is-selected) ::ng-deep > .ngs-cell,
+:host([aria-selected="true"]) ::ng-deep > .ngs-cell {
+  @include selection.selected-cells;
+}
+
+:host(.is-selected) ::ng-deep + .ngs-row > .ngs-cell,
+:host([aria-selected="true"]) ::ng-deep + .ngs-row > .ngs-cell {
+  border-top-color: transparent;
 }

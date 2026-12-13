@@ -26,7 +26,7 @@
                   [ngsMenuTriggerFor]="suggestionsMenu"
                   [ngsMenuTriggerData]="{target: {scope: {}, afterId: contentBlock.id}}"
                   [ngsMenuTriggerRestoreFocus]="false">
-            <ngs-icon name="fluent:add-24-regular"/>
+            <ngs-icon [name]="compact() ? 'fluent:more-horizontal-24-regular' : 'fluent:add-24-regular'"/>
           </button>
           <div class="block-control block-control-drag"
                (click)="selectBlock(contentBlock.id)"
@@ -71,6 +71,14 @@
                         }"/>
         </div>
       </div>
+    }
+    @if (compact()) {
+      <button class="insert-block" type="button" [ngsMenuTriggerFor]="suggestionsMenu"
+              [ngsMenuTriggerData]="{target: getInsertionTarget()}" [ngsMenuTriggerRestoreFocus]="false">
+        <ngs-icon name="fluent:re-order-dots-vertical-24-regular"/>
+        Add a content block
+        <ngs-icon class="ms-auto" name="fluent:add-24-regular"/>
+      </button>
     }
   </div>
 </div>

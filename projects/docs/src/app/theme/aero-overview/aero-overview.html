@@ -1,0 +1,222 @@
+<div #board class="overview">
+  <div class="deals"><ng-content /></div>
+  <div class="column">
+    <ngs-card class="revenue">
+      <ngs-card-header>
+        <h2 ngs-card-title>Revenue</h2>
+        <ngs-card-aside>
+          <button ngsIconButton size="sm" aria-label="Revenue options" [ngsMenuTriggerFor]="sales">
+            <ngs-icon name="aero:ellipsis" />
+          </button>
+          <ngs-menu #sales="ngsMenu" [themeSource]="board" xPosition="before">
+            <a ngs-menu-item [routerLink]="[]" [queryParams]="{ section: 'data' }"
+              >View sales pipeline</a
+            >
+            <button ngs-menu-item (click)="download()">Export deals</button>
+          </ngs-menu>
+        </ngs-card-aside>
+      </ngs-card-header>
+      <ngs-card-content>
+        <div class="flex flex-wrap items-center gap-x-12">
+          <strong class="text-4xl font-extrabold leading-[44px] pb-0.5">$68,420</strong>
+          <ngs-chip tone="success" [showDot]="false"
+            ><ngs-icon ngsChipShape name="aero:trending-up" class="size-4" />12.8%</ngs-chip
+          >
+        </div>
+        <div class="trend">
+          <ngs-mchart-line
+            [data]="trend"
+            xScale="linear"
+            [xAccessor]="trendPosition"
+            [yDomain]="[0, 100]"
+            [strokeWidth]="3.5"
+            curve="curveBumpX"
+            responsive
+            showArea
+            fillAreaGradient
+          />
+        </div>
+        <div class="flex justify-between text-[13px] font-semibold text-on-surface-variant">
+          @for (month of months; track month) {
+            <span>{{ month }}</span>
+          }
+        </div>
+      </ngs-card-content>
+    </ngs-card>
+    <ngs-card class="team">
+      <ngs-card-header>
+        <h2 ngs-card-title>Team</h2>
+        <ngs-card-aside>
+          <button
+            ngsButton="tonal"
+            ngsIconButton
+            size="sm"
+            aria-label="Invite member"
+            (click)="email.focus()"
+          >
+            <ngs-icon name="aero:user-plus" />
+          </button>
+        </ngs-card-aside>
+      </ngs-card-header>
+      <ngs-card-content>
+        <ngs-list aria-label="Team members">
+          @for (member of members.slice(0, 3); track member.photo) {
+            <ngs-list-item>
+              <ngs-avatar
+                ngsListItemAvatar
+                [image]="'assets/avatars/cobalt-' + member.photo + '.jpg'"
+                [presenceIndicator]="$last ? 'away' : 'online'"
+              />
+              <span ngsListItemTitle>{{ member.name }}</span>
+              <span ngsListItemLine>{{ member.role }}</span>
+              <button
+                ngsListItemMeta
+                ngsIconButton
+                size="sm"
+                [attr.aria-label]="'Options for ' + member.name"
+                [ngsMenuTriggerFor]="actions"
+              >
+                <ngs-icon name="aero:ellipsis" />
+              </button>
+              <ngs-menu #actions="ngsMenu" [themeSource]="board" xPosition="before">
+                <button
+                  ngs-menu-item
+                  (click)="
+                    address.set(member.name.split(' ')[0].toLowerCase() + '@studio.co');
+                    email.focus()
+                  "
+                >
+                  Invite to project
+                </button>
+                <a ngs-menu-item [routerLink]="[]" [queryParams]="{ section: 'data' }"
+                  >Team access</a
+                >
+              </ngs-menu>
+            </ngs-list-item>
+          }
+        </ngs-list>
+      </ngs-card-content>
+    </ngs-card>
+  </div>
+  <div class="column">
+    <ngs-card class="dates">
+      <ngs-card-content>
+        <ngs-calendar
+          compact
+          locale="en-US"
+          firstDayOfWeek="1"
+          [selected]="selectedDay()"
+          (selectedChange)="selectedDay.set($event)"
+          [events]="events"
+          [showTodayButton]="false"
+        />
+      </ngs-card-content>
+    </ngs-card>
+    <ngs-card class="workspace">
+      <ngs-card-header><h2 ngs-card-title>Workspace</h2></ngs-card-header>
+      <ngs-card-content>
+        <ngs-segmented [(value)]="view" aria-label="Workspace view">
+          @for (label of ['List', 'Board', 'Timeline']; track label) {
+            <button ngs-segmented-button [value]="label">{{ label }}</button>
+          }
+        </ngs-segmented>
+        <div class="mt-[17px] flex items-center justify-between font-semibold">
+          Show archived
+          <ngs-slide-toggle
+            aria-label="Show archived"
+            [checked]="archived()"
+            (checkedChange)="archive.emit($event)"
+          />
+        </div>
+      </ngs-card-content>
+    </ngs-card>
+  </div>
+  <ngs-card class="actions">
+    <ngs-card-header><h2 ngs-card-title>Actions</h2></ngs-card-header>
+    <ngs-card-content>
+      <div class="action-row">
+        <button ngsButton="filled" (click)="create.emit()">
+          <ngs-icon name="aero:plus" />Create
+        </button>
+        <button ngsButton="tonal" (click)="share()">
+          <ngs-icon name="aero:share-2" />{{ shared() ? 'Copied' : 'Share' }}
+        </button>
+        <button ngsButton="outlined" (click)="download()">
+          <ngs-icon name="aero:download" />Export
+        </button>
+        <button ngsButton="text" (click)="cancel.emit(); shared.set(false); view.set('List')">
+          Cancel
+        </button>
+      </div>
+      <div class="mt-[25px] border-t border-border pt-[14px] text-sm font-semibold text-on-surface-variant">
+        Status
+      </div>
+      <div class="mt-[22px] flex flex-wrap gap-2.5">
+        <ngs-chip tone="success">Active</ngs-chip><ngs-chip tone="review">In review</ngs-chip>
+        <ngs-chip tone="warning">Pending</ngs-chip><ngs-chip tone="danger">Failed</ngs-chip
+        ><ngs-chip tone="neutral">Draft</ngs-chip>
+      </div>
+    </ngs-card-content>
+  </ngs-card>
+  <ngs-card class="invite">
+    <ngs-card-header><h2 ngs-card-title>Invite member</h2></ngs-card-header>
+    <ngs-card-content>
+      <form (submit)="$event.preventDefault(); invite()">
+        <ngs-form-field
+          [class.ngs-form-field-focused]="preview() || undefined"
+          (focusin)="preview.set(false)"
+          labelMode="external"
+          subscriptHiddenIfEmpty
+        >
+          <ngs-label>Email address</ngs-label>
+          <ngs-icon ngsIconPrefix name="aero:mail" />
+          <input
+            ngsInput
+            type="email"
+            #email
+            aria-required="true"
+            [value]="address()"
+            (input)="address.set(email.value)"
+          />
+        </ngs-form-field>
+        <button
+          type="submit"
+          ngsButton="filled"
+          fullWidth
+          [disabled]="!address().trim() || invited()"
+        >
+          <ngs-icon [name]="invited() ? 'aero:check' : 'aero:send'" />{{
+            invited() ? 'Invitation added' : 'Send invitation'
+          }}
+        </button>
+      </form>
+    </ngs-card-content>
+  </ngs-card>
+  <ngs-card class="project">
+    <ngs-card-header><h2 ngs-card-title>Project launch</h2></ngs-card-header>
+    <ngs-card-content>
+      <div class="flex items-center justify-between">
+        <ngs-chip tone="info">In progress</ngs-chip><strong>72%</strong>
+      </div>
+      <ngs-progress-bar mode="determinate" [value]="72" class="mt-4" aria-label="Project launch" />
+      <div
+        class="mt-[33px] mb-[17px] flex flex-wrap items-center justify-between gap-2 font-semibold text-on-surface-variant"
+      >
+        <ngs-avatar-group>
+          @for (member of members; track member.photo) {
+            <ngs-avatar
+              [image]="'assets/avatars/cobalt-' + member.photo + '.jpg'"
+              [alt]="member.name"
+            />
+          }
+        </ngs-avatar-group>
+        <span>18 / 25 tasks</span>
+      </div>
+      <div
+        class="flex items-center gap-3 border-t border-border pt-3 text-sm font-semibold text-on-surface-variant"
+      >
+        <ngs-icon name="aero:calendar-days" class="size-[17px]" />Due Dec 18
+      </div>
+    </ngs-card-content>
+  </ngs-card>
+</div>

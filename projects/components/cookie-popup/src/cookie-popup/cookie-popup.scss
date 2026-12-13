@@ -8,10 +8,10 @@
 
 .ngs-cookie-popup {
   width: 400px;
-  border-radius: var(--ngs-radius-xl);
-  box-shadow: var(--ngs-shadow-lg);
+  border-radius: var(--ngs-dialog-radius);
+  box-shadow: var(--ngs-dialog-shadow);
   background: var(--ngs-color-surface-container-lowest);
-  padding: --spacing(4);
+  padding: var(--ngs-card-padding);
 
   .title {
     margin-bottom: --spacing(3);

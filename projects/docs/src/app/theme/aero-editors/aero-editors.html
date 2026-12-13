@@ -1,0 +1,231 @@
+<div class="stack">
+  <ngs-card [class.expanded]="expanded()" (keydown.escape)="expanded.set(false)">
+    <ngs-card-header
+      ><h2 ngs-card-title>
+        Text editor
+        <button
+          ngsIconButton
+          size="sm"
+          class="ms-auto"
+          [attr.aria-expanded]="expanded()"
+          aria-label="Expand editor"
+          (click)="expanded.set(!expanded())"
+        >
+          <ngs-icon [name]="expanded() ? 'aero:minimize' : 'aero:maximize'" />
+        </button></h2
+    ></ngs-card-header>
+    <ngs-card-content>
+      <div
+        class="row flex-wrap rounded-[14px] bg-surface-container-low p-1.5"
+        role="toolbar"
+        aria-label="Formatting"
+      >
+        <button ngsButton reverse [ngsHeadlessEditorCommand]="heading">
+          Heading 2<ngs-icon name="aero:chevron-down" />
+        </button>
+        @for (tool of tools; track tool.name) {
+          <button
+            ngsIconButton
+            size="sm"
+            [attr.aria-label]="tool.name"
+            [ngsHeadlessEditorCommand]="tool.command"
+          >
+            <ngs-icon [name]="tool.icon" />
+          </button>
+          @if (tool.name === 'Strikethrough') {
+            <button
+              ngsIconButton
+              size="sm"
+              aria-label="Add link"
+              (mousedown)="$event.preventDefault()"
+              (click)="link()"
+            >
+              <ngs-icon name="aero:link" />
+            </button>
+          }
+        }
+      </div>
+      <div class="notes">
+        <div #notes ngsHeadlessEditorSurface ariaLabel="Launch notes" class="surface"></div>
+        <button
+          ngsIconButton
+          size="sm"
+          aria-label="Edit heading"
+          (click)="editHeading(notes)"
+        >
+          <ngs-icon name="aero:pencil" />
+        </button>
+      </div>
+      <div class="stack mt-5">
+        <ngs-checkbox [checked]="true">Confirm the mobile layout</ngs-checkbox>
+        <ngs-checkbox>Review dark mode contrast</ngs-checkbox>
+      </div>
+    </ngs-card-content>
+  </ngs-card>
+  <ngs-card>
+    <ngs-card-header><h2 ngs-card-title>Comments</h2></ngs-card-header>
+    <ngs-card-content>
+      <div class="row comment items-start! mb-9">
+        <ngs-avatar image="assets/avatars/cobalt-figma.jpg" />
+        <div>
+          <strong class="font-bold">Olivia Chen</strong><span class="caption ms-[47px] align-top">12 min ago</span>
+          <p class="mt-2.5 mb-3.5">Can we add a shorter title for the mobile layout?</p>
+          <div class="row reactions">
+            <button
+              ngsButton="tonal"
+              size="sm"
+              (click)="liked.set(!liked())"
+              aria-label="Like comment"
+              [attr.aria-pressed]="liked()"
+            >
+              <ngs-icon name="aero:thumbs-up" />{{ liked() ? 3 : 2 }}
+            </button>
+            @if (reaction()) {
+              <button ngsButton="tonal" size="sm" (click)="reaction.set('')" aria-label="Remove reaction">
+                {{ reaction() }}
+              </button>
+            }
+            <button ngsIconButton size="sm" [ngsEmojiPickerTriggerFor]="reactions" aria-label="React to comment">
+              <ngs-icon name="aero:smile-plus" />
+            </button>
+            <ng-template #reactions>
+              <ngs-emoji-picker language="en" (emojiSelected)="reaction.set($event)" />
+            </ng-template>
+          </div>
+        </div>
+      </div>
+      @for (reply of replies(); track $index) {
+        <div class="reply mb-3 wrap-anywhere">
+          <div [innerHTML]="reply.html"></div>
+          @if (reply.attachment) {
+            <p class="caption">{{ reply.attachment }}</p>
+          }
+        </div>
+      }
+      <ngs-comment-editor
+        #comment
+        placeholder="Write a reply…"
+        fullViewMode
+        allowEmptyContent
+        (sent)="send($event, comment)"
+      >
+        <input
+          #attach
+          type="file"
+          hidden
+          (change)="attachment.set(attach.files?.[0]?.name ?? '')"
+        />
+        @if (attachment()) {
+          <p class="caption">{{ attachment() }}</p>
+        } @else if (replyRequired() && comment.editor.empty()) {
+          <p role="alert" class="text-sm text-danger">Write a reply or attach a file.</p>
+        }
+        <ngs-icon ngsCommentSendIcon name="aero:send" />
+        <ngs-comment-editor-footer-bar>
+          <button
+            ngsIconButton
+            ngsCommentEditorCommand
+            aria-label="Mention"
+            (click)="comment.insertText('@')"
+          >
+            <ngs-icon name="aero:at-sign" />
+          </button>
+
+          <button
+            ngsIconButton
+            ngsCommentEditorCommand
+            aria-label="Choose attachment"
+            (click)="attach.click()"
+          >
+            <ngs-icon name="aero:paperclip" />
+          </button>
+          <button
+            ngsIconButton
+            ngsCommentEditorCommand
+            aria-label="Add smile"
+            (click)="comment.insertText('🙂')"
+          >
+            <ngs-icon name="aero:smile" />
+          </button>
+          <button
+            ngsIconButton
+            aria-label="Bold"
+            ngsCommentEditorCommand
+            ngsCommentEditorCommandBold
+          >
+            <ngs-icon name="aero:bold" />
+          </button>
+          <button
+            ngsIconButton
+            aria-label="Italic"
+            ngsCommentEditorCommand
+            ngsCommentEditorCommandItalic
+          >
+            <ngs-icon name="aero:italic" />
+          </button>
+        </ngs-comment-editor-footer-bar>
+      </ngs-comment-editor>
+    </ngs-card-content>
+  </ngs-card>
+</div>
+<div class="stack">
+  <ngs-card>
+    <ngs-card-header><h2 ngs-card-title>File upload</h2></ngs-card-header>
+    <ngs-card-content>
+      <ngs-upload-container>
+        <ngs-upload-area
+          ngsUploadTrigger
+          accept="image/jpeg,image/png,application/pdf"
+          (fileSelected)="selectFiles($event)"
+        >
+          <ngs-icon ngsUploadAreaIcon name="aero:cloud-upload" />
+          <ng-container ngsUploadAreaMainState
+            ><strong class="block text-center text-lg font-bold">Drop files or browse</strong>
+            <p class="caption mt-3">PDF, JPG or PNG up to 20 MB</p></ng-container
+          >
+          <ng-container ngsUploadAreaDropState>Drop files here</ng-container>
+        </ngs-upload-area>
+      </ngs-upload-container>
+      @for (file of files(); track $index) {
+        <div class="row file mt-8">
+          <ngs-icon
+            [name]="file.name.endsWith('.pdf') ? 'aero:file-text' : 'aero:image'"
+            class="file-symbol"
+            [class.pdf]="file.name.endsWith('.pdf')"
+          />
+          <div class="grow min-w-0">
+            <strong class="block truncate text-base font-bold">{{ file.name }}</strong>
+            <p class="caption mt-1 whitespace-pre-wrap">{{ file.size }} MB&#160;&#160;&#160;/&#160;&#160;&#160;{{ file.status }}</p>
+            @if (file.status === '68%') {
+              <ngs-progress-bar
+                mode="determinate"
+                [value]="68"
+                class="mt-2"
+                aria-label="Upload progress"
+              />
+            }
+          </div>
+          @if (file.status === 'Complete') {
+            <ngs-icon name="aero:circle-check" class="complete" />
+          } @else {
+            <button ngsIconButton aria-label="Remove file" (click)="discard($index)">
+              <ngs-icon name="aero:x" />
+            </button>
+          }
+        </div>
+      }
+    </ngs-card-content>
+  </ngs-card>
+  <ngs-card>
+    <ngs-card-header><h2 ngs-card-title>Code block</h2></ngs-card-header>
+    <ngs-card-content>
+      <ngs-code-highlighter
+        [code]="snippet"
+        language="ts"
+        showCopyButton
+        showLineNumbers
+        title="TypeScript"
+      />
+    </ngs-card-content>
+  </ngs-card>
+</div>

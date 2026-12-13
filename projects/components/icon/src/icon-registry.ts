@@ -1,5 +1,6 @@
 import { isPlatformBrowser } from '@angular/common';
 import { inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { controlIcons } from './control-icons';
 import { getIcon, IconifyIconName, loadIcons } from 'iconify-icon';
 
 export type IconData = NonNullable<ReturnType<typeof getIcon>>;
@@ -26,7 +27,8 @@ export class IconRegistry {
       return Promise.resolve(cached);
     }
 
-    const iconifyCached = getIcon(name);
+    // Keep registered overrides ahead of the small offline set used by common controls.
+    const iconifyCached = getIcon(name) ?? controlIcons.get(name);
 
     if (iconifyCached) {
       this._cache.set(name, iconifyCached);

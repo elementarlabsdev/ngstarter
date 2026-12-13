@@ -9,7 +9,7 @@ import {
   signal, untracked, viewChild, output
 } from '@angular/core';
 import { TimezoneGroup, TimezoneUtils } from '../timezone-utils';
-import { Select, Option, SelectHeader, SelectBody, Optgroup } from '@ngstarter-ui/components/select';
+import { Select, Option, SelectTrigger, SelectHeader, SelectBody, Optgroup } from '@ngstarter-ui/components/select';
 import {
   FormsModule,
   NgControl
@@ -35,6 +35,7 @@ let nextId = 0;
     Icon,
     Button,
     SelectHeader,
+    SelectTrigger,
     SelectBody,
     Optgroup
   ],
@@ -76,6 +77,7 @@ export class TimezoneSelect implements OnInit, FormFieldControl<string>, FormVal
   readonly controlType = 'ngs-timezone-select';
   readonly id = `ngs-timezone-select-${nextId++}`;
   readonly _userAriaDescribedBy = input<string>('', { alias: 'aria-describedby' });
+  readonly displayWith = input<(id: string) => string>();
   readonly locale = input<string>(this.localeId);
   readonly _placeholder = input<string>('', { alias: 'placeholder' });
   readonly required = input(false, { transform: booleanAttribute });

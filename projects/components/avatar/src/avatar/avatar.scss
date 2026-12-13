@@ -2,16 +2,15 @@
 
 :host {
   --ngs-avatar-font-weight: 500;
-  --ngs-avatar-size: --spacing(10);
   --ngs-avatar-border-radius: calc(infinity * 1px);
   --ngs-avatar-bg: var(--ngs-color-surface-container-highest);
   --ngs-avatar-color: var(--ngs-color-on-surface);
-  --ngs-avatar-presence-indicator-size: 20%;
-  --ngs-avatar-presence-indicator-position-top: 5%;
-  --ngs-avatar-presence-indicator-position-end: 5%;
-  --ngs-avatar-presence-indicator-online-bg: var(--ngs-color-success);
+  --ngs-avatar-presence-indicator-size: 25%;
+  --ngs-avatar-presence-indicator-position-top: 75%;
+  --ngs-avatar-presence-indicator-position-end: 0;
+  --ngs-avatar-presence-indicator-online-bg: var(--ngs-status-success-dot, var(--ngs-color-success));
   --ngs-avatar-presence-indicator-offline-bg: var(--ngs-color-on-surface-variant);
-  --ngs-avatar-presence-indicator-away-bg: var(--ngs-color-warning);
+  --ngs-avatar-presence-indicator-away-bg: var(--ngs-status-warning-dot, var(--ngs-color-warning));
   --ngs-avatar-presence-indicator-outline: var(--ngs-color-surface) solid 2px;
   --ngs-avatar-inner-border: inset 0 0 1px var(--ngs-color-outline-variant);
   --ngs-avatar-outlined-border-color: var(--ngs-color-outline);
@@ -36,11 +35,11 @@
   }
 
   &:not([class*="w-"]):not([class*="size-"]) {
-    width: var(--ngs-avatar-size);
+    width: var(--ngs-avatar-size, 2.5rem);
   }
 
   &:not([class*="h-"]):not([class*="size-"]) {
-    height: var(--ngs-avatar-size);
+    height: var(--ngs-avatar-size, 2.5rem);
   }
 
   &:not([class*="bg-"]):not(.has-loaded-image) {

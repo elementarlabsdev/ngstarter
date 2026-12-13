@@ -2,7 +2,9 @@
 
 :host {
   display: flex;
-  margin-right: 16px;
+  font-size: var(--ngs-expansion-title-font-size, 1rem);
+  font-weight: var(--ngs-expansion-title-font-weight, 700);
+  margin-inline-end: var(--ngs-space-4);
   flex-basis: 0;
   flex-grow: 1;
 }

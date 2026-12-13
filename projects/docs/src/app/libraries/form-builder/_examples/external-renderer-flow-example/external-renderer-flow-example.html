@@ -4,7 +4,7 @@
   (selectionChange)="selectedStepIndex.set($event.selectedIndex)">
   @for (step of runtimeSteps; track step.id) {
     <ngs-step [label]="step.title" [optional]="step.optional === true">
-      <p class="m-0 text-sm text-neutral-600">
+      <p class="m-0 text-sm text-on-surface-variant">
         This external step renders its schema items in the form below.
       </p>
     </ngs-step>

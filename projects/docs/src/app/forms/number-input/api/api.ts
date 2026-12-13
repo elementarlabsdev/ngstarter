@@ -49,6 +49,12 @@ export class Api {
       default: 'undefined'
     },
     {
+      name: 'hideControls',
+      description: 'Hide increment and decrement buttons while keeping numeric input and keyboard controls.',
+      type: 'boolean',
+      default: 'false'
+    },
+    {
       name: 'step',
       description: 'Step value for increment/decrement',
       type: 'number',

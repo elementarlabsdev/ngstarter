@@ -8,6 +8,21 @@
 
 @include select-control.control-content;
 
+// Projected chips are taller than a single line of text. Keep the trigger and its
+// overflow clip at least as tall as the selected chip.
+:host:has(ngs-select-trigger ngs-chip) {
+  min-height: var(--ngs-chip-height, 2rem);
+}
+
+:host(.ngs-select-arrow-start) {
+  padding-inline: calc(var(--ngs-select-arrow-container-width) + --spacing(1.5)) 0;
+}
+
+:host(.ngs-select-arrow-start) .ngs-select-arrow-wrapper {
+  inset-inline: 0 auto;
+  --ngs-select-arrow-color: currentColor;
+}
+
 :host-context(.ngs-form-field-focused) .ngs-select-arrow-wrapper {
   transform: rotate(180deg);
 }

@@ -20,15 +20,19 @@
     @let selectedCountries = selectedCountryDisplays();
     @if (selectedCountries.length === 1) {
       @let selectedCountry = selectedCountries[0];
-      <span class="ngs-select-trigger-content">
-        <span class="flag-icon inline-flex size-5.5 flex-none items-center justify-center text-[22px] leading-none" aria-hidden="true">{{ selectedCountry.flag }}</span>
-        <span class="ngs-select-trigger-text">
-          {{ selectedCountry.name }}
-          @if (showCountryCode()) {
-            <span class="code uppercase text-neutral-500">({{ selectedCountry.code }})</span>
-          }
+      @if (displayWith(); as format) {
+        <span class="ngs-select-trigger-text">{{ format(selectedCountry.code) }}</span>
+      } @else {
+        <span class="ngs-select-trigger-content">
+          <span class="flag-icon inline-flex size-5.5 flex-none items-center justify-center text-[22px] leading-none" aria-hidden="true">{{ selectedCountry.flag }}</span>
+          <span class="ngs-select-trigger-text">
+            {{ selectedCountry.name }}
+            @if (showCountryCode()) {
+              <span class="code uppercase text-on-surface-variant">({{ selectedCountry.code }})</span>
+            }
+          </span>
         </span>
-      </span>
+      }
     } @else if (selectedCountries.length > 1) {
       <span class="ngs-select-trigger-content">
         <span class="ngs-select-trigger-text">
@@ -70,7 +74,7 @@
         <span class="select-option-text min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">
         {{ country.name }}
           @if (showCountryCode()) {
-            <span class="code uppercase text-neutral-500">({{ country.code }})</span>
+            <span class="code uppercase text-on-surface-variant">({{ country.code }})</span>
           }
       </span>
       </div>

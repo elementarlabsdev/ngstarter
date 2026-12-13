@@ -1,0 +1,128 @@
+<ngs-card class="video">
+  <ngs-card-header><h2 ngs-card-title>Video player</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-video-player
+      showControlsOnStart
+      src="/video.mp4"
+      thumbnailUrl="assets/image/image.jpg"
+      class="block w-full overflow-hidden rounded-2xl"
+    />
+  </ngs-card-content>
+</ngs-card>
+<ngs-card class="crop-card">
+  <ngs-card-header><h2 ngs-card-title>Crop & resize</h2></ngs-card-header>
+  <ngs-card-content>
+    <div #cropRegion class="crop" tabindex="-1" aria-label="Crop preview">
+      @if (result(); as box) {
+        <svg class="h-full w-full" [attr.viewBox]="box">
+          <image
+            [attr.href]="cropSource()"
+            [attr.width]="width"
+            [attr.height]="height"
+            [attr.transform]="rotate() ? 'rotate(180 ' + width / 2 + ' ' + height / 2 + ')' : null"
+            preserveAspectRatio="xMidYMid slice"
+          />
+        </svg>
+      } @else {
+        <ngs-crop #tool
+          ><img
+            [src]="cropSource()"
+            alt="Crop preview"
+            (load)="resize()"
+            [class.rotate-180]="rotate()"
+        /></ngs-crop>
+      }
+    </div>
+    <div class="row flex-wrap mt-10">
+      <ngs-segmented [(value)]="ratio" aria-label="Aspect ratio" (valueChange)="resize($event)">
+        @for (option of ['1:1', '4:3', '16:9']; track option) {
+          <button ngs-segmented-button [value]="option">{{ option }}</button>
+        }
+      </ngs-segmented>
+      <button
+        ngsIconButton
+        ngsButton="outlined"
+        aria-label="Rotate"
+        [disabled]="!!result()"
+        (click)="rotate.set(!rotate())"
+      >
+        <ngs-icon name="aero:rotate-cw" />
+      </button>
+      <button ngsButton="filled" class="flex-1!" (click)="apply()">
+        {{ result() ? 'Edit' : 'Apply' }}
+      </button>
+    </div>
+  </ngs-card-content>
+</ngs-card>
+<ngs-card class="compare">
+  <ngs-card-header><h2 ngs-card-title>Comparison</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-comparison-slider class="rounded-2xl block w-full h-[229px]">
+      <img ngsComparisonSliderBeforeImage src="assets/chairs2.jpg" alt="Before" />
+      <img ngsComparisonSliderAfterImage src="assets/chairs.jpg" alt="After" />
+    </ngs-comparison-slider>
+  </ngs-card-content>
+</ngs-card>
+<ngs-card class="carousel">
+  <ngs-card-header><h2 ngs-card-title>Carousel</h2></ngs-card-header>
+  <ngs-card-content>
+    <ngs-carousel [initialIndex]="initialSlide" (indexChange)="selectSlide($event)">
+      @for (photo of photos; track photo) {
+        <ngs-carousel-card class="w-full"
+          ><button type="button" class="block w-full" aria-label="Preview image" (click)="openImage()">
+            <img class="rounded-2xl h-48 w-full object-cover" [src]="'assets/' + photo" alt="Gallery image" />
+          </button></ngs-carousel-card>
+      }
+      <ng-container ngsCarouselControls>
+        <button ngsIconButton size="sm" ngsCarouselPrevious aria-label="Previous">
+          <ngs-icon name="aero:chevron-left" />
+        </button>
+        <button ngsIconButton size="sm" ngsCarouselNext aria-label="Next">
+          <ngs-icon name="aero:chevron-right" />
+        </button>
+      </ng-container>
+    </ngs-carousel>
+    <div class="dots" aria-hidden="true">
+      @for (photo of photos; track photo) {
+        <span [class.current]="slide() === $index"></span>
+      }
+    </div>
+  </ngs-card-content>
+</ngs-card>
+<ngs-card class="viewer">
+  <ngs-card-header><h2 ngs-card-title>Image viewer</h2></ngs-card-header>
+  <ngs-card-content>
+    <div ngsImageViewer>
+      @if (preview(); as source) {
+        <div class="viewport h-40 overflow-hidden rounded-2xl">
+          <div cdkDrag class="h-full cursor-move">
+            <svg class="w-full h-full" [attr.viewBox]="(-135 / zoom()) + ' ' + (-80 / zoom()) + ' ' + (270 / zoom()) + ' ' + (160 / zoom())">
+              <image [attr.href]="source" x="-135" y="-80" width="270" height="160" />
+            </svg>
+          </div>
+        </div>
+      } @else {
+        <ngs-image-placeholder class="h-40 w-full rounded-2xl">
+          <ngs-icon name="aero:image" class="size-9" />No preview
+        </ngs-image-placeholder>
+      }
+      <div class="row justify-between">
+        <button ngsIconButton size="sm" aria-label="Zoom out" [disabled]="zoom() <= 0.5" (click)="changeZoom(-0.25)">
+          <ngs-icon name="aero:zoom-out" />
+        </button>
+        <button ngsIconButton size="sm" aria-label="Zoom in" [disabled]="zoom() >= 3" (click)="changeZoom(0.25)">
+          <ngs-icon name="aero:zoom-in" />
+        </button>
+        <button ngsIconButton ngsButton="tonal" size="sm" aria-label="Center image for panning" (click)="centerImage()">
+          <ngs-icon name="aero:move" />
+        </button>
+        <button ngsIconButton size="sm" aria-label="Crop image" (click)="cropImage(); cropRegion.focus()">
+          <ngs-icon name="aero:crop" />
+        </button>
+        <button ngsIconButton size="sm" ngsImageViewerPicture [sourceUrl]="preview() || 'assets/' + photos[slide()]" aria-label="View full size">
+          <ngs-icon name="aero:maximize" />
+        </button>
+      </div>
+    </div>
+  </ngs-card-content>
+</ngs-card>

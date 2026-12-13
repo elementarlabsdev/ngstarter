@@ -1,7 +1,7 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-emoji-picker-border: none;
+  --ngs-emoji-picker-border: var(--ngs-dropdown-border);
   --ngs-emoji-picker-shadow: var(--ngs-dropdown-shadow);
   --ngs-emoji-picker-border-radius: var(--ngs-dropdown-radius);
   --ngs-emoji-picker-bg: var(--ngs-dropdown-bg);
@@ -51,7 +51,7 @@ ngs-skeleton {
 }
 
 .select-message {
-  color: var(--ngs-color-neutral-500);
+  color: var(--ngs-color-on-surface-variant);
 }
 
 dt {
@@ -97,4 +97,31 @@ dt {
 :host-context(html.dark) ngs-skeleton {
   --ngs-skeleton-from-bg: var(--ngs-color-surface-container-low);
   --ngs-skeleton-to-bg: var(--ngs-color-surface-container-lowest);
+}
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 3.75rem), 1fr));
+  justify-items: center;
+  gap: 14px 0;
+  overflow: auto;
+  max-height: var(--ngs-emoji-picker-list-height);
+  padding-block: 2px;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: min(100%, 3rem);
+    height: 3rem;
+    border-radius: var(--ngs-dropdown-item-radius, 12px);
+    --ngs-icon-size: 25px;
+    @each $tone in info, review, warning, success, danger {
+      &[data-tone='#{$tone}'] {
+        color: var(--ngs-status-#{$tone}-dot);
+        &:hover, &[aria-pressed='true'] {
+          background: var(--ngs-color-#{$tone}-container);
+          color: var(--ngs-color-on-#{$tone}-container);
+        }
+      }
+    }
+  }
 }

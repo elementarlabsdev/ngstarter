@@ -71,7 +71,7 @@
                 }
                 @for (col of pinnedLeftColumns(); track col.field) {
                   <div class="header-cell flex items-center truncate relative"
-                       [attr.id]="headerId(col.field)" role="columnheader" [attr.aria-labelledby]="headerId(col.field) + '-label'" [attr.aria-colindex]="columnIndex(col.field)"
+                       [attr.data-column-field]="col.field" [attr.id]="headerId(col.field)" role="columnheader" [attr.aria-labelledby]="headerId(col.field) + '-label'" [attr.aria-colindex]="columnIndex(col.field)"
                        [attr.aria-sort]="sortState().active === col.field && sortState().direction ? (sortState().direction === 'asc' ? 'ascending' : 'descending') : 'none'"
                        [class.shrink-0]="!col.flex"
                        [style.flex]="col.flex"
@@ -81,7 +81,7 @@
                     <div class="flex items-center grow truncate"
                          [ngs-sort-header]="col.field" [sortActionDescription]="'Sort by ' + col.name"
                          [disabled]="!col.sortable">
-                      <span class="truncate" [attr.id]="headerId(col.field) + '-label'">{{ col.name }}</span>
+                      <span class="column-label truncate" [attr.id]="headerId(col.field) + '-label'">{{ col.name }}</span>
                     </div>
                     @if (col.filter) {
                       <button ngsIconButton type="button" [attr.aria-label]="'Filter ' + col.name"
@@ -116,13 +116,13 @@
                  [style.padding-inline-start.px]="centerWindowOffset()" [style.transform]="headerTranslation()">
               @for (col of visibleCenterColumns(); track col.field) {
                 <div class="header-cell flex items-center truncate relative shrink-0"
-                       [attr.id]="headerId(col.field)" role="columnheader" [attr.aria-labelledby]="headerId(col.field) + '-label'" [attr.aria-colindex]="columnIndex(col.field)"
+                       [attr.data-column-field]="col.field" [attr.id]="headerId(col.field)" role="columnheader" [attr.aria-labelledby]="headerId(col.field) + '-label'" [attr.aria-colindex]="columnIndex(col.field)"
                        [attr.aria-sort]="sortState().active === col.field && sortState().direction ? (sortState().direction === 'asc' ? 'ascending' : 'descending') : 'none'"
                      [style.width.px]="centerColumnWidth(col.field)">
                     <div class="flex items-center grow truncate"
                          [ngs-sort-header]="col.field" [sortActionDescription]="'Sort by ' + col.name"
                          [disabled]="!col.sortable">
-                      <span class="truncate" [attr.id]="headerId(col.field) + '-label'">{{ col.name }}</span>
+                      <span class="column-label truncate" [attr.id]="headerId(col.field) + '-label'">{{ col.name }}</span>
                     </div>
                     @if (col.filter) {
                       <button ngsIconButton type="button" [attr.aria-label]="'Filter ' + col.name"
@@ -157,7 +157,7 @@
               <div class="header-inner flex" [style.width.px]="rightPinnedWidth()">
                 @for (col of pinnedRightColumns(); track col.field) {
                   <div class="header-cell flex items-center truncate relative"
-                       [attr.id]="headerId(col.field)" role="columnheader" [attr.aria-labelledby]="headerId(col.field) + '-label'" [attr.aria-colindex]="columnIndex(col.field)"
+                       [attr.data-column-field]="col.field" [attr.id]="headerId(col.field)" role="columnheader" [attr.aria-labelledby]="headerId(col.field) + '-label'" [attr.aria-colindex]="columnIndex(col.field)"
                        [attr.aria-sort]="sortState().active === col.field && sortState().direction ? (sortState().direction === 'asc' ? 'ascending' : 'descending') : 'none'"
                        [class.shrink-0]="!col.flex"
                        [style.flex]="col.flex"
@@ -167,7 +167,7 @@
                     <div class="flex items-center grow truncate"
                          [ngs-sort-header]="col.field" [sortActionDescription]="'Sort by ' + col.name"
                          [disabled]="!col.sortable">
-                      <span class="truncate" [attr.id]="headerId(col.field) + '-label'">{{ col.name }}</span>
+                      <span class="column-label truncate" [attr.id]="headerId(col.field) + '-label'">{{ col.name }}</span>
                     </div>
                     @if (col.filter) {
                       <button ngsIconButton type="button" [attr.aria-label]="'Filter ' + col.name"

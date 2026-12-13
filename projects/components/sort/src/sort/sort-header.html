@@ -10,8 +10,8 @@
          [class.ngs-sort-header-arrow-asc]="_getArrowState() === 'asc' || (!_isDisabled() && _getArrowState() === 'void' && _getNextSortDirection() === 'asc')"
          [class.ngs-sort-header-arrow-desc]="_getArrowState() === 'desc' || (!_isDisabled() && _getArrowState() === 'void' && _getNextSortDirection() === 'desc')"
          [class.ngs-sort-header-arrow-hint]="_getArrowState() === 'void' && !_isDisabled()">
-      <svg viewBox="0 0 24 24" focusable="false" class="ngs-sort-header-arrow-svg">
-        <path d="M7 10l5 5 5-5z"/>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="ngs-sort-header-arrow-svg">
+        <path d="M12 19V5m-7 7 7-7 7 7"/>
       </svg>
     </div>
   </div>

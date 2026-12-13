@@ -5,30 +5,36 @@
   width="100%"
   viewBox="0 0 120 120"
   stroke-width="0"
-  class="transform -rotate-90">
-  <circle
-    class="bg"
-    [attr.stroke-width]="strokeWidth()"
-    stroke="currentColor"
-    fill="transparent"
-    shape-rendering="geometricPrecision"
-    [attr.r]="radius()"
-    cx="60"
-    cy="60"/>
-  @if (value() > 0) {
+>
+  <g [attr.transform]="'rotate(' + rotation() + ' 60 60)'">
     <circle
-      class="fill"
-      [attr.stroke-width]="strokeWidth()"
-      shape-rendering="geometricPrecision"
+      class="bg"
+      pathLength="360"
       stroke-linecap="round"
+      [attr.stroke-dasharray]="sweep() + ' 360'"
+      [attr.stroke-width]="strokeWidth()"
       stroke="currentColor"
       fill="transparent"
+      shape-rendering="geometricPrecision"
       [attr.r]="radius()"
       cx="60"
       cy="60"
-      [attr.stroke-dasharray]="strokeDasharray"
-      [attr.stroke-dashoffset]="strokeDashoffset"
-      [style.stroke-dashoffset]="strokeDashoffset"/>
-  }
+    />
+    @if (filled() > 0) {
+      <circle
+        class="fill"
+        [attr.stroke-width]="strokeWidth()"
+        shape-rendering="geometricPrecision"
+        stroke-linecap="round"
+        stroke="currentColor"
+        fill="transparent"
+        [attr.r]="radius()"
+        cx="60"
+        cy="60"
+        pathLength="360"
+        [attr.stroke-dasharray]="filled() + ' 360'"
+      />
+    }
+  </g>
 </svg>
 <ng-content select="ngs-gauge-value" />

@@ -2,6 +2,14 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
+    path: 'cobalt', redirectTo: 'aero', pathMatch: 'full'
+  },
+  {
+    path: 'aero',
+    loadComponent: () => import('./cobalt/cobalt').then(c => c.Cobalt),
+    title: 'Default Aero UI Kit'
+  },
+  {
     path: 'colors',
     loadChildren: () => import('./colors/routes').then(m => m.routes),
     title: 'Colors'

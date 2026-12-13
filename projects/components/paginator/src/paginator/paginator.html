@@ -1,7 +1,7 @@
-<div class="ngs-paginator-container">
+<div class="ngs-paginator-container" [class.numbered]="showPageNumbers() && lengthKnown">
   @if (!hidePageSize()) {
     <div class="ngs-paginator-page-size">
-      <div class="ngs-paginator-page-size-label">
+      <div class="ngs-paginator-page-size-label" [class.visually-hidden]="showPageNumbers() && lengthKnown">
         {{_intl.itemsPerPageLabel || 'Items per page:'}}
       </div>
 
@@ -10,12 +10,14 @@
         class="ngs-paginator-page-size-select">
         <ngs-select
           hideCheckIcon
+          [class.ngs-select-arrow-start]="showPageNumbers() && lengthKnown"
+          [aria-label]="_intl.itemsPerPageLabel"
           [value]="pageSize"
           [disabled]="disabled()"
           (selectionChange)="_changePageSize($event.value)">
           @for (pageSizeOption of _displayedPageSizeOptions; track pageSizeOption) {
             <ngs-option [value]="pageSizeOption">
-              {{pageSizeOption}}
+              {{pageSizeOption}}{{ showPageNumbers() && lengthKnown ? ' ' + _intl.rowsLabel : '' }}
             </ngs-option>
           }
         </ngs-select>
@@ -30,39 +32,55 @@
 
     <div class="ngs-paginator-navigation">
       @if (showFirstLastButtons()) {
-        <button ngsIconButton
+        <button ngsIconButton size="sm"
                 type="button"
                 class="ngs-paginator-navigation-first"
                 (click)="firstPage()"
+                [attr.aria-label]="_intl.firstPageLabel || 'First page'"
                 [ngsTooltip]="_intl.firstPageLabel || 'First page'"
                 [disabled]="_previousButtonsDisabled()">
           <ngs-icon name="fluent:arrow-previous-24-regular" />
         </button>
       }
 
-      <button ngsIconButton
+      <button ngsIconButton size="sm"
               type="button"
               class="ngs-paginator-navigation-previous"
               (click)="previousPage()"
+              [attr.aria-label]="_intl.previousPageLabel || 'Previous page'"
               [ngsTooltip]="_intl.previousPageLabel || 'Previous page'"
               [disabled]="_previousButtonsDisabled()">
         <ngs-icon name="fluent:chevron-left-24-regular" />
       </button>
 
-      <button ngsIconButton
+      @if (showPageNumbers() && lengthKnown) {
+        @for (index of pageNumbers(); track index) {
+          @if (index < 0) {
+            <span class="page-gap" aria-hidden="true">…</span>
+          } @else {
+          <button [ngsButton]="index === pageIndex ? 'filled' : 'text'" size="sm" type="button"
+                  class="ngs-paginator-page" [attr.aria-current]="index === pageIndex ? 'page' : null"
+                  [disabled]="disabled()" (click)="goToPage(index)">{{ index + 1 }}</button>
+          }
+        }
+      }
+
+      <button ngsIconButton size="sm"
               type="button"
               class="ngs-paginator-navigation-next"
               (click)="nextPage()"
+              [attr.aria-label]="_intl.nextPageLabel || 'Next page'"
               [ngsTooltip]="_intl.nextPageLabel || 'Next page'"
               [disabled]="_nextButtonsDisabled()">
         <ngs-icon name="fluent:chevron-right-24-regular" />
       </button>
 
       @if (showFirstLastButtons() && lengthKnown) {
-        <button ngsIconButton
+        <button ngsIconButton size="sm"
                 type="button"
                 class="ngs-paginator-navigation-last"
                 (click)="lastPage()"
+                [attr.aria-label]="_intl.lastPageLabel || 'Last page'"
                 [ngsTooltip]="_intl.lastPageLabel || 'Last page'"
                 [disabled]="_nextButtonsDisabled()">
           <ngs-icon name="fluent:arrow-next-24-regular" />

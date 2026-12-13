@@ -3,7 +3,7 @@
 </div>
 
 @if (showButtonIfExpanded()) {
-  <button class="button" (click)="api.toggle()">
+  <button type="button" [attr.aria-expanded]="_expanded" class="button" (click)="api.toggle()">
     @if (!_expanded) {
       {{ expandLabel() }}
     } @else {
@@ -11,7 +11,7 @@
     }
   </button>
 } @else if (!showButtonIfExpanded() && !_expanded) {
-  <button class="button" (click)="api.toggle()">
+  <button type="button" [attr.aria-expanded]="_expanded" class="button" (click)="api.toggle()">
     {{ expandLabel() }}
   </button>
 }

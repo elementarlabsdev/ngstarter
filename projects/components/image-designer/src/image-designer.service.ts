@@ -36,6 +36,8 @@ import { ElementConfig, GradientConfig, ImageSize, LayerConfig, ImageDesignerSna
   providedIn: 'root'
 })
 export class ImageDesignerService implements OnDestroy {
+  static readonly defaultFontFamily = 'Manrope';
+
   private stage: Konva.Stage | undefined;
   private workspaceLayer: Konva.Layer | undefined;
   private uiLayer: Konva.Layer | undefined;
@@ -49,6 +51,7 @@ export class ImageDesignerService implements OnDestroy {
   private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private loadedFonts = new Set<string>();
   readonly fonts = signal<string[]>([
+    ImageDesignerService.defaultFontFamily,
     'Inter',
     'Roboto',
     'Open Sans',
@@ -122,7 +125,7 @@ export class ImageDesignerService implements OnDestroy {
     snapRange: 5
   };
 
-  private defaultFont = 'Inter';
+  private defaultFont: string = ImageDesignerService.defaultFontFamily;
 
   ngOnDestroy() {
     this.destroy();
@@ -131,7 +134,7 @@ export class ImageDesignerService implements OnDestroy {
   async init(
     container: HTMLDivElement,
     imageSize: ImageSize,
-    defaultFont = 'Inter',
+    defaultFont: string = ImageDesignerService.defaultFontFamily,
     scale = 1,
     minScale = 0.1,
     maxScale = 5
@@ -2019,12 +2022,19 @@ export class ImageDesignerService implements OnDestroy {
     await Promise.all(fontPromises);
   }
 
-  loadFont(fontFamily: string): Promise<void> {
-    if (!this.isBrowser || this.loadedFonts.has(fontFamily)) {
-      return Promise.resolve();
+  async loadFont(fontFamily: string): Promise<void> {
+    if (!this.isBrowser || this.loadedFonts.has(fontFamily)) return;
+
+    // Use the theme's @font-face before requesting a remote font for the canvas.
+    if (document.fonts) {
+      const faces = await document.fonts.load(`1em "${CSS.escape(fontFamily)}"`).catch(() => []);
+      if (faces.length) {
+        this.loadedFonts.add(fontFamily);
+        return;
+      }
     }
 
-    return new Promise((resolve) => {
+    return new Promise<void>((resolve) => {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
       link.href = `https://fonts.googleapis.com/css2?family=${fontFamily.replace(/ /g, '+')}:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap`;

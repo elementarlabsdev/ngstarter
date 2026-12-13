@@ -2,6 +2,7 @@
 
 :host {
   display: block;
+  line-height: var(--ngs-content-line-height, inherit);
   font-size: var(--ngs-timeline-title-font-size);
   font-weight: var(--ngs-timeline-title-font-weight);
 }

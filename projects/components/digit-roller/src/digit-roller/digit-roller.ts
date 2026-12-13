@@ -55,6 +55,8 @@ export class DigitRoller {
   value = input.required<number>();
   format = input<Intl.NumberFormatOptions>({});
   locales = input<string | string[] | undefined>(undefined);
+  /** Integer place to emphasize in tile mode, counting from zero at the units digit. */
+  readonly highlightedPlace = input<number | null>(null);
   prefix = input('');
   suffix = input('');
   animated = input(true);

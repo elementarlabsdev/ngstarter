@@ -30,6 +30,10 @@ export interface WhiteboardElement extends WhiteboardStyle {
   y: number;
   width: number;
   height: number;
+  /** Corner radius in canvas units for rectangles and notes. Clamped to half the shorter side. */
+  cornerRadius?: number;
+  /** CSS numeric weight for canvas labels and the inline editor. */
+  fontWeight?: number;
   rotation?: number;
   scaleX?: number;
   scaleY?: number;

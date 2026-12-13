@@ -96,7 +96,7 @@
                     </div>
                   }
                   @if (photos().length === 0 && !isLoadingPhotos()) {
-                    <div class="text-center p-4 text-sm text-neutral-500">
+                    <div class="text-center p-4 text-sm text-on-surface-variant">
                       No photos found
                     </div>
                   }
@@ -208,7 +208,7 @@
 
               @if (uploadedImages().length === 0 && assets().length === 0 && !isLoadingAssets()) {
                 <div class="h-full flex items-center justify-center">
-                  <div class="text-sm text-neutral-500">No images uploaded yet.</div>
+                  <div class="text-sm text-on-surface-variant">No images uploaded yet.</div>
                 </div>
               }
             </ngs-layout-content>

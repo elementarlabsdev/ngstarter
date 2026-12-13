@@ -1,145 +1,118 @@
-<ngs-layout>
-  <ngs-layout-header autoHeight class="pt-6 pb-2 px-6">
-    <div class="flex min-w-0 items-center gap-4">
-      <div class="bg-primary-container rounded-xl p-2 size-16 flex items-center justify-center">
-        <ngs-icon name="fluent:people-team-24-filled" class="text-primary"/>
-      </div>
-
+<ngs-card class="h-full overflow-hidden">
+  <ngs-layout>
+    <ngs-layout-header autoHeight flex class="justify-between gap-2">
       <div class="min-w-0">
-        <div class="flex min-w-0 items-center gap-2">
-          <h2 class="truncate text-2xl font-semibold">Staff List</h2>
-          <button type="button" ngsIconButton aria-label="Add Staff List to favorites" class="staff-star-button">
-            <ngs-icon name="fluent:star-24-regular"/>
+        <div class="heading flex items-center gap-2.5">
+          <h2 class="font-bold tracking-tight">Staff List</h2>
+          <ngs-chip tone="info" [showDot]="false">{{ filteredStaff().length }}</ngs-chip>
+          <button type="button" ngsIconButton size="sm" aria-label="Favorite Staff List"
+                  [attr.aria-pressed]="favorite()" (click)="favorite.set(!favorite())">
+            <ngs-icon name="aero:star"/>
           </button>
         </div>
-        <p class="mt-1 text-sm text-neutral-500">Auto-updates in 2 min</p>
-      </div>
-    </div>
-  </ngs-layout-header>
-  <ngs-layout-subheader autoHeight class="px-6">
-    <ngs-toolbar class="py-4">
-      <ngs-select
-        #staffTypeSelect
-        [formField]="staffType"
-        hideCheckIcon
-        clearable
-        aria-label="Staff type filter"
-        (selectionChange)="resetPage()">
-        <ngs-filter-trigger>All Staff</ngs-filter-trigger>
-
-        @for (staffTypeOption of staffTypes(); track staffTypeOption) {
-          <ngs-option [value]="staffTypeOption">{{ staffTypeOption }}</ngs-option>
-        }
-      </ngs-select>
-
-      <ngs-select
-        [formField]="position"
-        hideCheckIcon
-        clearable
-        aria-label="Position filter"
-        (selectionChange)="resetPage()">
-        <ngs-filter-trigger>All Position</ngs-filter-trigger>
-
-        @for (positionOption of positions(); track positionOption) {
-          <ngs-option [value]="positionOption">{{ positionOption }}</ngs-option>
-        }
-      </ngs-select>
-
-      <ngs-select
-        [formField]="status"
-        multiple
-        clearable
-        aria-label="Status filter"
-        (selectionChange)="resetPage()">
-        <ngs-filter-trigger>Status
-          <ng-template ngsFilterTriggerValue let-statuses let-count="count">
-            @if (count === 1) {
-              <div class="inline-flex min-w-0 items-center gap-2">
-                <span
-                  class="size-2 flex-none rounded-full"
-                  [class.bg-positive]="statuses[0].tone === 'active'"
-                  [class.bg-notice]="statuses[0].tone === 'pending'"
-                  [class.bg-negative]="statuses[0].tone === 'inactive'"></span>
-                {{ statuses[0].label }}
-              </div>
-            } @else {
-              {{ count }}
-            }
-          </ng-template>
-        </ngs-filter-trigger>
-
-        @for (statusOption of statuses(); track statusOption.id) {
-          <ngs-option [value]="statusOption.id" [data]="statusOption">
-            <span
-              class="size-2 flex-none rounded-full"
-              [class.bg-positive]="statusOption.tone === 'active'"
-              [class.bg-notice]="statusOption.tone === 'pending'"
-              [class.bg-negative]="statusOption.tone === 'inactive'"></span>
-            {{ statusOption.label }}
-          </ngs-option>
-        }
-      </ngs-select>
-
-      <ngs-toolbar-spacer/>
-
-      <div class="w-[300px]">
-        <ngs-form-field subscriptHiddenIfEmpty sameHeightAsButton>
-          <ngs-icon name="fluent:search-24-regular" ngsIconPrefix/>
-          <input
-            ngsInput
-            type="search"
-            placeholder="Search..."
-            [formField]="search"
-            (input)="resetPage()"
-            aria-label="Search staff">
-        </ngs-form-field>
+        <p class="mt-1 flex items-center gap-1.5 text-sm">
+          <ngs-icon name="aero:clock" class="size-4"/>
+          Auto-updates in 2 min
+        </p>
       </div>
 
       <button type="button" ngsButton="filled" [ngsMenuTriggerFor]="exportMenu">
-        <ngs-icon name="fluent:arrow-download-24-regular"/>
+        <ngs-icon name="aero:download"/>
         Export
       </button>
-
       <ngs-menu #exportMenu="ngsMenu">
         <button type="button" ngs-menu-item>
           <ngs-icon name="fluent:document-pdf-24-regular"/>
           Export PDF
         </button>
-
         <button type="button" ngs-menu-item>
           <ngs-icon name="fluent:data-bar-vertical-24-regular"/>
           Export Excel
         </button>
       </ngs-menu>
-    </ngs-toolbar>
-  </ngs-layout-subheader>
+    </ngs-layout-header>
 
-  <ngs-layout-content>
-    <ngs-data-view
-      [columnDefs]="columnDefs()"
-      [data]="filteredStaff()"
-      [cellRenderers]="cellRenderers()"
-      [paginator]="staffPaginator"
-      [pageSize]="pageSize()"
-      [pageIndex]="pageIndex()"
-      rowHeight="64"
-      headerHeight="56"
-      withSelection
-      withPagination
-      hoverRows
-      embedded
-      autoHeight
-      class="absolute inset-y-0 inset-x-6 border border-border rounded-2xl overflow-hidden"/>
-  </ngs-layout-content>
+    <ngs-layout-subheader autoHeight>
+      <ngs-toolbar>
+        <ngs-form-field class="search" subscriptHiddenIfEmpty sameHeightAsButton>
+          <ngs-icon name="aero:search" ngsIconPrefix/>
+          <input ngsInput type="search" placeholder="Search staff…" aria-label="Search staff"
+                 [formField]="search" (input)="resetPage()">
+        </ngs-form-field>
+        <button type="button" ngsIconButton class="filter-toggle" aria-label="Toggle filters"
+                [class.has-filters]="hasFilters()" [attr.aria-expanded]="filtersOpen()"
+                (click)="filtersOpen.set(!filtersOpen())">
+          <ngs-icon name="aero:sliders-horizontal"/>
+        </button>
 
-  <ngs-layout-footer flex class="justify-center py-4">
-    <ngs-paginator
-      #staffPaginator="ngsPaginator"
-      hidePageSize
-      [length]="filteredStaff().length"
-      [pageSize]="pageSize()"
-      [pageIndex]="pageIndex()"
-      (page)="onPageChange($event)"
-      aria-label="Staff list pages"/>
-  </ngs-layout-footer>
-</ngs-layout>
+        <div class="filters" [class.expanded]="filtersOpen()">
+          <ngs-form-field subscriptHiddenIfEmpty sameHeightAsButton>
+            <ngs-select [formField]="staffType" hideCheckIcon clearable placeholder="All staff"
+                        aria-label="Staff type filter" (selectionChange)="resetPage()">
+              @for (option of staffTypes(); track option) {
+                <ngs-option [value]="option">{{ option }}</ngs-option>
+              }
+            </ngs-select>
+          </ngs-form-field>
+
+          <ngs-form-field subscriptHiddenIfEmpty sameHeightAsButton>
+            <ngs-select [formField]="position" hideCheckIcon clearable placeholder="All positions"
+                        aria-label="Position filter" (selectionChange)="resetPage()">
+              @for (option of positions(); track option) {
+                <ngs-option [value]="option">{{ option }}</ngs-option>
+              }
+            </ngs-select>
+          </ngs-form-field>
+
+          <ngs-form-field subscriptHiddenIfEmpty sameHeightAsButton>
+            <ngs-select [formField]="status" multiple clearable placeholder="All statuses"
+                        aria-label="Status filter" (selectionChange)="resetPage()">
+              <ng-template ngsSelectValueDef let-label="label" let-count="count">
+                {{ count === 1 ? label : count + ' selected' }}
+              </ng-template>
+              @for (option of statuses(); track option.id) {
+                <ngs-option [value]="option.id" [data]="option">
+                  <span class="size-2 flex-none rounded-full"
+                        [class.bg-positive]="option.tone === 'active'"
+                        [class.bg-notice]="option.tone === 'pending'"
+                        [class.bg-negative]="option.tone === 'inactive'"></span>
+                  {{ option.label }}
+                </ngs-option>
+              }
+            </ngs-select>
+          </ngs-form-field>
+        </div>
+      </ngs-toolbar>
+    </ngs-layout-subheader>
+
+    <ngs-layout-content>
+      <ngs-data-view
+        [columnDefs]="columnDefs()"
+        [data]="filteredStaff()"
+        [cellRenderers]="cellRenderers()"
+        [paginator]="staffPaginator"
+        [pageSize]="pageSize()"
+        [pageIndex]="pageIndex()"
+        [rowHeight]="rowHeight()"
+        [headerHeight]="headerHeight"
+        [selectionWidth]="selectionWidth"
+        withSelection
+        withPagination
+        hoverRows
+        embedded
+        autoHeight
+        class="absolute inset-0"/>
+    </ngs-layout-content>
+
+    <ngs-layout-footer flex class="justify-center">
+      <ngs-paginator
+        #staffPaginator="ngsPaginator"
+        hidePageSize
+        [length]="filteredStaff().length"
+        [pageSize]="pageSize()"
+        [pageIndex]="pageIndex()"
+        (page)="onPageChange($event)"
+        aria-label="Staff list pages"/>
+    </ngs-layout-footer>
+  </ngs-layout>
+</ngs-card>

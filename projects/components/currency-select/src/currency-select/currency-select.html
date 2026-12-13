@@ -12,18 +12,22 @@
   <ngs-select-trigger class="select-trigger">
     @let selectedCurrency = selectedCurrencyDisplay();
     @if (selectedCurrency) {
-      <span class="ngs-select-trigger-content">
-        <span class="flag-icon inline-flex size-5.5 flex-none items-center justify-center text-[22px] leading-none" aria-hidden="true">{{ selectedCurrency.flag }}</span>
-        <span class="ngs-select-trigger-text">
-          <span class="currency-code uppercase">
-            {{ selectedCurrency.code }}
-            <span class="currency-symbol ms-0.5 inline-block text-neutral-500">{{ selectedCurrency.symbol }}</span>
+      @if (displayWith(); as format) {
+        <span class="ngs-select-trigger-text">{{ format(selectedCurrency.code) }}</span>
+      } @else {
+        <span class="ngs-select-trigger-content">
+          <span class="flag-icon inline-flex size-5.5 flex-none items-center justify-center text-[22px] leading-none" aria-hidden="true">{{ selectedCurrency.flag }}</span>
+          <span class="ngs-select-trigger-text">
+            <span class="currency-code uppercase">
+              {{ selectedCurrency.code }}
+              <span class="currency-symbol ms-0.5 inline-block text-on-surface-variant">{{ selectedCurrency.symbol }}</span>
+            </span>
+            @if (showCountryName()) {
+              &ndash; {{ selectedCurrency.name }}
+            }
           </span>
-          @if (showCountryName()) {
-            &ndash; {{ selectedCurrency.name }}
-          }
         </span>
-      </span>
+      }
     }
 
     @if (!selectedCurrencyDisplay() && placeholder) {
@@ -64,7 +68,7 @@
         <span class="select-option-text min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">
           <span class="currency-code uppercase">
             {{ currency.code }}
-            <span class="currency-symbol ms-0.5 inline-block text-neutral-500">{{ currency.symbol }}</span>
+            <span class="currency-symbol ms-0.5 inline-block text-on-surface-variant">{{ currency.symbol }}</span>
           </span>
           @if (showCountryName()) {
             &ndash; {{ currency.name }}

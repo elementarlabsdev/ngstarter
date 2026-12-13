@@ -4,7 +4,7 @@
   --ngs-mchart-bar-bar-bg: var(--ngs-color-primary);
   --ngs-mchart-bar-bar-gradient-start-color: var(--ngs-color-primary-500);
   --ngs-mchart-bar-bar-gradient-end-color: var(--ngs-color-primary);
-  --ngs-mchart-bar-highlight-bg: var(--ngs-color-neutral-200);
+  --ngs-mchart-bar-highlight-bg: var(--ngs-state-selected-bg);
 
   display: block;
   overflow: hidden;
@@ -42,7 +42,6 @@ svg {
     }
   }
 }
-
-:host-context(html.dark) {
-  --ngs-mchart-bar-highlight-bg: var(--ngs-color-neutral-700);
+:host ::ng-deep .bar.muted {
+  fill: var(--ngs-mchart-bar-muted-bg, var(--ngs-state-selected-bg));
 }

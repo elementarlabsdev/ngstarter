@@ -32,9 +32,9 @@
 }
 
 .font-button .typed-signature-font-trigger {
-  --ngs-button-text-color: color-mix(in srgb, var(--ngs-color-on-surface), transparent 38%);
+  --ngs-button-text-color: var(--ngs-color-on-surface-variant);
   --ngs-button-hover-bg: transparent;
-  --ngs-button-height: --spacing(8);
+  --ngs-button-height: var(--ngs-control-height-sm);
   --ngs-button-padding: --spacing(2);
   --ngs-button-content-gap: --spacing(1.5);
 
@@ -98,7 +98,7 @@
   --ngs-icon-button-size: --spacing(8);
   --ngs-button-hover-bg: var(--ngs-color-surface-container-low);
 
-  color: color-mix(in srgb, var(--ngs-color-on-surface), transparent 38%);
+  color: var(--ngs-color-on-surface-variant);
 }
 
 .typed-signature-font-sample {

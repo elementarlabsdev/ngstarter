@@ -1,0 +1,124 @@
+@switch (item().id) {
+  @case ('button') {
+    <button ngsButton="filled"><ngs-icon name="aero:plus" />New project</button>
+    <button ngsButton="tonal" ngsIconButton aria-label="Bookmark"><ngs-icon name="aero:bookmark" /></button>
+  }
+  @case ('input') {
+    <ngs-form-field subscriptHiddenIfEmpty>
+      <ngs-icon ngsIconPrefix name="aero:search" />
+      <input ngsInput placeholder="Search deals" readonly />
+    </ngs-form-field>
+  }
+  @case ('avatar') {
+    <ngs-avatar-group>
+      @for (person of ['figma', 'linear', 'vercel']; track person) {
+        <ngs-avatar [image]="'assets/avatars/cobalt-' + person + '.jpg'" />
+      }
+      <ngs-avatar-more>+4</ngs-avatar-more>
+    </ngs-avatar-group>
+  }
+  @case ('chips') {
+    <ngs-chip tone="review">Review</ngs-chip>
+    <ngs-chip tone="success">Won</ngs-chip>
+  }
+  @case ('calendar') {
+    <div class="week">
+      @for (day of ['Mo','Tu','We','Th','Fr','Sa','Su']; track day) {
+        <div>{{ day }}<b [class.today]="$index === 3">{{ $index + 7 }}</b></div>
+      }
+    </div>
+  }
+  @case ('segmented') {
+    <ngs-segmented value="Week">
+      @for (label of ['Day', 'Week', 'Month']; track label) {
+        <button ngs-segmented-button [value]="label">{{ label }}</button>
+      }
+    </ngs-segmented>
+  }
+  @case ('micro-chart') {
+    <ngs-mchart-bar [data]="[33, 58, 49, 73, 51, 92, 67, 43, 71, 84, 60, 98]" responsive radius="6" gap="0.36" />
+  }
+  @case ('checkbox') {
+    <div class="stack">
+      <ngs-checkbox [checked]="true">Email updates</ngs-checkbox>
+      <ngs-checkbox>Weekly digest</ngs-checkbox>
+    </div>
+  }
+  @case ('slide-toggle') {
+    <div class="stack preferences">
+      <div>Notifications <ngs-slide-toggle [checked]="true" /></div>
+      <div>Auto-save <ngs-slide-toggle /></div>
+    </div>
+  }
+  @case ('color-switcher') {
+    <ngs-color-switcher [colors]="colors" [selectedColor]="colors[0]" />
+  }
+  @case ('progress-bar') {
+    <div class="stack progress">
+      <div>Uploading <strong>72%</strong></div>
+      <ngs-progress-bar mode="determinate" [value]="72" />
+    </div>
+  }
+  @case ('badge') {
+    <button ngsIconButton ngsButton="tonal" size="lg" ngsBadge="3" aria-label="Notifications"><ngs-icon name="aero:bell" /></button>
+  }
+  @case ('select') {
+    <ngs-form-field subscriptHiddenIfEmpty>
+      <ngs-icon ngsIconPrefix name="aero:folder" />
+      <ngs-select value="workspace"><ngs-option value="workspace">Workspace</ngs-option></ngs-select>
+    </ngs-form-field>
+  }
+  @case ('pin-input') { <ngs-pin-input length="4" value="428" readonly /> }
+  @case ('alert') {
+    <ngs-alert variant="positive"><ngs-icon ngsAlertIcon name="aero:circle-check" />Changes saved</ngs-alert>
+  }
+  @case ('kbd') { <ngs-kbd>⌘</ngs-kbd><ngs-kbd>Shift</ngs-kbd><ngs-kbd>K</ngs-kbd> }
+  @case ('radio') {
+    <ngs-radio-group value="Monthly" class="stack">
+      <ngs-radio-button value="Monthly">Monthly</ngs-radio-button>
+      <ngs-radio-button value="Yearly">Yearly</ngs-radio-button>
+    </ngs-radio-group>
+  }
+  @case ('dialog') { <button ngsButton="outlined"><ngs-icon name="aero:panels-top-left" />Open dialog</button> }
+  @case ('upload') { <button ngsButton="tonal"><ngs-icon name="aero:cloud-upload" />Upload file</button> }
+  @case ('card') {
+    <ngs-avatar image="assets/avatars/cobalt-notion.jpg" />
+    <div><b>Noah James</b><small>Product Designer</small></div>
+  }
+  @case ('notifications') {
+    <ngs-avatar image="assets/avatars/cobalt-figma.jpg" />
+    <div><b>Olivia Chen</b><small>Shared a project</small></div>
+  }
+  @case ('slider') {
+    <ngs-slider><input ngsSliderThumb [value]="72" aria-label="Progress" /></ngs-slider>
+  }
+  @case ('number-input') {
+    <ngs-form-field subscriptHiddenIfEmpty><ngs-number-input [value]="42" /></ngs-form-field>
+  }
+  @case ('password-strength') {
+    <div class="stack progress strength">
+      <ngs-progress-bar mode="determinate" [value]="86" />
+      <b>Strong password</b>
+    </div>
+  }
+  @case ('button-toggle') {
+    <ngs-button-toggle-group value="layout-grid" hideSelectionIndicator onlyIcon>
+      @for (icon of ['layout-grid', 'list', 'calendar']; track icon) {
+        <ngs-button-toggle [value]="icon"><ngs-icon [name]="'aero:' + icon" /></ngs-button-toggle>
+      }
+    </ngs-button-toggle-group>
+  }
+  @default {
+    @if (fields[item().id]; as example) {
+      <ngs-form-field subscriptHiddenIfEmpty>
+        <ngs-icon ngsIconPrefix [name]="item().icon" />
+        <input ngsInput [placeholder]="example" readonly />
+        @if (item().id.endsWith('select') || item().id.endsWith('picker') || item().id === 'autocomplete') {
+          <ngs-icon ngsIconSuffix name="aero:chevron-down" />
+        }
+      </ngs-form-field>
+    } @else {
+      <div class="symbol"><ngs-icon [name]="item().icon" /></div>
+    }
+  }
+}

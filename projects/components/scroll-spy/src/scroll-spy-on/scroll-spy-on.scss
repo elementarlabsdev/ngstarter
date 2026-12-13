@@ -5,7 +5,7 @@
   width: max-content;
   padding: --spacing(2) --spacing(5);
   font-size: var(--ngs-font-size-sm);
-  border-left: 1px solid var(--ngs-color-subtle);
+  border-inline-start: 2px solid var(--ngs-color-border);
 
   &:hover {
     color: var(--ngs-color-primary);
@@ -13,6 +13,6 @@
 
   &.is-active {
     color: var(--ngs-color-primary);
-    border-left-color: var(--sys-outline);
+    border-inline-start-color: var(--ngs-color-primary);
   }
 }

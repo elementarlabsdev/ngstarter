@@ -1,14 +1,12 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-slide-toggle-width: 44px;
-  --ngs-slide-toggle-height: 24px;
-  --ngs-slide-toggle-thumb-size: 20px;
-  --ngs-slide-toggle-bar-color: var(--ngs-color-surface-container-highest);
+  --ngs-slide-toggle-bar-color: var(--ngs-slide-toggle-track, color-mix(in srgb, var(--ngs-color-outline) 65%, var(--ngs-color-surface)));
   --ngs-slide-toggle-bar-checked-color: var(--ngs-color-primary);
-  --ngs-slide-toggle-thumb-color: var(--ngs-color-surface);
+  --ngs-slide-toggle-thumb-color: var(--ngs-choice-thumb, var(--ngs-color-surface));
   --ngs-slide-toggle-thumb-checked-color: var(--ngs-color-on-primary);
-  --ngs-slide-toggle-transition-duration: 0.2s;
+  --ngs-slide-toggle-transition-duration: var(--ngs-motion-standard);
+  --ngs-slide-toggle-inset: calc((var(--ngs-slide-toggle-height, 24px) - var(--ngs-slide-toggle-thumb-size, 20px)) / 2);
 
   display: inline-block;
   cursor: pointer;
@@ -28,8 +26,8 @@
 }
 
 :host.ngs-slide-toggle-label-before .ngs-slide-toggle-content {
-  margin-left: 0;
-  margin-right: 8px;
+  margin-inline-start: 0;
+  margin-inline-end: 8px;
 }
 
 .ngs-slide-toggle-label {
@@ -40,10 +38,10 @@
 
 .ngs-slide-toggle-bar {
   position: relative;
-  width: var(--ngs-slide-toggle-width);
-  height: var(--ngs-slide-toggle-height);
+  width: var(--ngs-slide-toggle-width, 44px);
+  height: var(--ngs-slide-toggle-height, 24px);
   background: var(--ngs-slide-toggle-bar-color);
-  border-radius: calc(var(--ngs-slide-toggle-height) / 2);
+  border-radius: calc(var(--ngs-slide-toggle-height, 24px) / 2);
   transition: background-color var(--ngs-slide-toggle-transition-duration) ease;
   flex-shrink: 0;
 }
@@ -67,15 +65,15 @@
 .ngs-slide-toggle-thumb-container {
   position: absolute;
   top: 50%;
-  left: 2px;
+  inset-inline-start: var(--ngs-slide-toggle-inset);
   transform: translateY(-50%);
-  width: var(--ngs-slide-toggle-thumb-size);
-  height: var(--ngs-slide-toggle-thumb-size);
-  transition: left var(--ngs-slide-toggle-transition-duration) ease;
+  width: var(--ngs-slide-toggle-thumb-size, 20px);
+  height: var(--ngs-slide-toggle-thumb-size, 20px);
+  transition: inset-inline-start var(--ngs-slide-toggle-transition-duration) ease;
 }
 
 :host.ngs-slide-toggle-checked .ngs-slide-toggle-thumb-container {
-  left: calc(100% - var(--ngs-slide-toggle-thumb-size) - 2px);
+  inset-inline-start: calc(100% - var(--ngs-slide-toggle-thumb-size, 20px) - var(--ngs-slide-toggle-inset));
 }
 
 .ngs-slide-toggle-thumb {
@@ -83,7 +81,7 @@
   height: 100%;
   background: var(--ngs-slide-toggle-thumb-color);
   border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--ngs-switch-thumb-shadow, none);
 }
 
 :host.ngs-slide-toggle-checked .ngs-slide-toggle-thumb {
@@ -91,10 +89,18 @@
 }
 
 .ngs-slide-toggle-content {
-  margin-left: 8px;
+  font-size: var(--ngs-choice-label-size, inherit);
+  font-weight: var(--ngs-choice-label-weight, inherit);
+  line-height: var(--ngs-content-line-height, inherit);
+  margin-inline-start: 8px;
   display: inline-block;
 
   &:empty {
     display: none;
   }
+}
+
+.ngs-slide-toggle-bar:has(:focus-visible) {
+  outline: 2px solid var(--ngs-state-focus-ring);
+  outline-offset: 2px;
 }

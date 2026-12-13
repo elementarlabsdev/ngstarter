@@ -5,9 +5,16 @@
   --ngs-kanban-board-padding-x: --spacing(10);
   --ngs-kanban-board-column-gap: --spacing(5);
 
+  display: block;
   height: 100%;
 }
 
+.header-column {
+  background: var(--ngs-color-surface-container-low);
+  border-radius: var(--ngs-radius-lg) var(--ngs-radius-lg) 0 0;
+  padding-inline: var(--ngs-space-4) var(--ngs-space-2);
+  padding-block-start: var(--ngs-kanban-header-inset, 0px);
+}
 .header {
   padding: 0 var(--ngs-kanban-board-padding-x);
   overflow: hidden;
@@ -28,7 +35,7 @@
 }
 
 .column {
-  padding-bottom: var(--ngs-kanban-board-column-gap);
+  align-items: stretch;
   gap: var(--ngs-kanban-board-column-gap);
 
   &-container {
@@ -61,5 +68,42 @@
     flex: none;
     box-shadow: var(--ngs-shadow-sm);
     border-radius: var(--ngs-radius-xl);
+  }
+}
+
+.column-container {
+  background: var(--ngs-color-surface-container-low);
+  border-radius: 0 0 var(--ngs-radius-lg) var(--ngs-radius-lg);
+}
+
+.kanban-item {
+  padding: var(--ngs-kanban-item-padding, var(--ngs-space-5));
+  background: var(--ngs-card-bg);
+  color: var(--ngs-color-on-surface);
+  border-radius: var(--ngs-radius-lg);
+  box-shadow: var(--ngs-card-raised-shadow, var(--ngs-shadow-sm));
+  transition: box-shadow var(--ngs-motion-fast);
+
+  &:hover {
+    box-shadow: var(--ngs-shadow-md);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: 2px;
+  }
+}
+.header-column .column-color {
+  margin-inline-start: -3px;
+  margin-inline-end: 3px;
+}
+
+// Keep the add action stationary while secondary actions are revealed.
+@media (hover: hover) and (pointer: fine) {
+  .header-column:not(:hover, :focus-within, :has([aria-expanded='true'])) {
+    .column-count,
+    .column-actions button:first-child {
+      opacity: 0;
+    }
   }
 }

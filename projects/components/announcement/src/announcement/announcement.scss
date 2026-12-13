@@ -5,12 +5,14 @@
   align-items: center;
   justify-content: space-between;
   padding: --spacing(1) --spacing(4);
-  font-size: var(--ngs-font-size-sm);
+  border-radius: var(--ngs-announcement-radius, 0);
+  font-size: var(--ngs-announcement-font-size, var(--ngs-font-size-sm));
+  font-weight: var(--ngs-announcement-font-weight, inherit);
   min-height: --spacing(10);
 }
 
 .title {
-  font-weight: bold;
+  font-weight: 600;
   margin-inline-end: --spacing(3);
 
   &:empty {
@@ -26,7 +28,7 @@
 
   &[data-variant="informative"] {
     background: var(--ngs-color-info-container);
-    color: var(--ngs-color-on-info-container);
+    color: var(--ngs-announcement-color-info, var(--ngs-color-on-info-container));
   }
 
   &[data-variant="positive"] {
@@ -52,6 +54,8 @@
 }
 
 .message {
+  flex: var(--ngs-announcement-message-flex, 0 1 auto);
+  min-width: 0;
   margin-inline-end: --spacing(3);
 }
 

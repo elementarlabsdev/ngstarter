@@ -5,7 +5,7 @@
   width: --spacing(9);
   height: --spacing(9);
   flex: none;
-  border-radius: --spacing(8);
+  border-radius: var(--ngs-control-radius);
   background: linear-gradient(135deg, var(--ngs-color-primary), var(--ngs-color-tertiary));
   line-height: 0;
   overflow: hidden;

@@ -9,7 +9,7 @@ import { SliderThumb } from '../slider-thumb';
   standalone: true,
   imports: [Slider, SliderThumb],
   template: `
-    <ngs-slider [min]="min()" [max]="max()" [step]="step()" [disabled]="disabled()">
+    <ngs-slider [min]="min()" [max]="max()" [step]="step()" [showTickMarks]="ticks()" [disabled]="disabled()">
       <input ngsSliderThumb [value]="value()">
     </ngs-slider>
   `
@@ -20,6 +20,7 @@ class TestComponent {
   step = signal(1);
   disabled = signal(false);
   value = signal(50);
+  ticks = signal(false);
 }
 
 describe('Slider Integration Tests', () => {
@@ -36,6 +37,28 @@ describe('Slider Integration Tests', () => {
     component = fixture.componentInstance;
     fixture.detectChanges();
     slider = (fixture.debugElement.children[0].componentInstance) as Slider;
+  });
+
+  it('places the ticks and the thumb on the same scale starting at min', () => {
+    component.min.set(3);
+    component.max.set(25);
+    component.step.set(5);
+    component.value.set(13);
+    component.ticks.set(true);
+    fixture.detectChanges();
+
+    const root: HTMLElement = fixture.nativeElement;
+    const marks = root.querySelectorAll<HTMLElement>('.ngs-slider-tick-mark');
+    expect(marks).toHaveLength(5);
+    expect(root.querySelectorAll('.ngs-slider-tick-mark-active')).toHaveLength(3);
+    const track = root.querySelector('.ngs-slider-track')!.getBoundingClientRect();
+    expect(marks[0].getBoundingClientRect().left + 1).toBeCloseTo(track.left, 1);
+    expect(marks[4].getBoundingClientRect().left + 1).toBeCloseTo(track.left + track.width * 20 / 22, 1);
+    expect((slider as any)._calculateValueFromPercentage(10 / 22)).toBe(13);
+
+    component.value.set(8);
+    fixture.detectChanges();
+    expect(root.querySelectorAll('.ngs-slider-tick-mark-active')).toHaveLength(2);
   });
 
   it('calculates pointer position from the visible track', () => {

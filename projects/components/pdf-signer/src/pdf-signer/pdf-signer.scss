@@ -263,7 +263,7 @@ button[ngsIconButton].is-disabled {
   align-items: center;
   justify-content: flex-start;
   border: 1px solid color-mix(in srgb, var(--ngs-color-primary), transparent 54%);
-  border-radius: --spacing(1);
+  border-radius: var(--ngs-radius-xs);
   background: color-mix(in srgb, var(--ngs-color-primary), transparent 92%);
   color: var(--ngs-color-on-surface);
   cursor: pointer;

@@ -1,40 +1,203 @@
-.docs-landing-link {
+:host {
+  --ngs-card-shadow: 0 4px 14px rgb(62 99 159 / 5.5%), 0 1px 3px rgb(62 99 159 / 4%);
+  display: block;
+  max-width: 1590px;
+  margin-inline: auto;
+  padding: 36px var(--docs-gutter) 68px;
+  color: var(--ngs-color-on-surface);
+  font: 500 15px/1.42 var(--ngs-font-family-base);
+}
+
+:host-context(.dark) {
+  --ngs-card-shadow: 0 4px 20px rgb(4 9 16 / 21%);
+}
+
+header, h1, .filters, .categories, a {
   display: flex;
   align-items: center;
+}
+
+header {
+  gap: 20px;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1.5rem;
-  margin-top: 2rem;
-  padding: 1.5rem;
-  border: 1px solid var(--ngs-color-outline-variant);
-  border-radius: var(--ngs-radius-xl);
-  background: var(--ngs-color-surface-container-low);
+  margin-bottom: 27px;
 }
-.docs-landing-link p {
-  margin: 0 0 0.5rem;
-  color: var(--ngs-color-primary);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-.docs-landing-link h2 {
-  margin: 0;
-  color: var(--ngs-color-on-background);
-  font-size: 1.35rem;
-  font-weight: 650;
-}
-.docs-landing-link span {
-  display: block;
-  margin-top: 0.5rem;
-  color: var(--ngs-color-on-surface-variant);
-  font-size: 0.95rem;
-  line-height: 1.7;
-}
-.docs-landing-link a[ngsButton] {
-  flex: none;
-}
-@media (max-width: 768px) {
-  .docs-landing-link {
-    align-items: stretch;
-    flex-direction: column;
+
+h1 {
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -1.05px;
+  gap: 16px;
+  span {
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 22px;
+    letter-spacing: 0;
+    color: var(--ngs-color-on-surface-variant);
+    background: var(--ngs-color-surface);
+    padding: 5px 11px;
+    border-radius: 12px;
   }
+}
+
+ngs-form-field {
+  --ngs-form-field-bg: var(--ngs-color-surface);
+  --ngs-form-field-width: 355px;
+  --ngs-field-radius: 14px;
+  --ngs-kbd-shadow: none;
+  --ngs-kbd-font-size: 12px;
+  --ngs-kbd-radius: 7px;
+  width: 355px;
+  max-width: 100%;
+  border-radius: var(--ngs-field-radius);
+  box-shadow: var(--ngs-card-shadow);
+}
+
+.filters {
+  border-bottom: 1px solid var(--ngs-color-outline-variant);
+  margin-bottom: 26px;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.categories {
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 25px;
+  button[ngsButton] {
+    --ngs-button-text-color: var(--ngs-color-on-surface-variant);
+    --ngs-button-height: 44px;
+    --ngs-button-padding: 0 3px 12px;
+    --ngs-button-font-size: 15px;
+    --ngs-button-font-weight: 650;
+    border-radius: 0;
+    flex: none;
+    &:focus-visible { outline-offset: -2px; }
+    &[aria-pressed="true"], &:hover { color: var(--ngs-color-primary); }
+    &[aria-pressed="true"]::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--ngs-color-primary);
+    }
+  }
+}
+
+ngs-segmented {
+  flex: none;
+  margin-bottom: 10px;
+  --ngs-segmented-bg: var(--ngs-color-surface);
+  --ngs-segmented-button-height: 33px;
+  --ngs-segmented-button-radius: 10px;
+  --ngs-segmented-radius: 13px;
+  --ngs-segmented-gap: 3px;
+  --ngs-segmented-button-selected-bg: var(--ngs-color-primary-container);
+  --ngs-segmented-button-selected-shadow: none;
+  --ngs-segmented-button-selected-color: var(--ngs-color-primary);
+  --ngs-icon-size: 17px;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+ngs-card {
+  --ngs-card-padding: 0;
+  --ngs-card-radius: 24px;
+  min-width: 0;
+  padding: 22px 24px;
+  transition: transform 160ms, box-shadow 160ms;
+
+  &:has(a):is(:hover, :focus-within) {
+    box-shadow: var(--ngs-shadow-md);
+    .arrow { color: var(--ngs-color-primary); }
+    @media (prefers-reduced-motion: no-preference) { transform: translateY(-3px); }
+  }
+}
+
+ngs-card-content {
+  height: clamp(131px, 9.2vw, 165px);
+  pointer-events: none;
+}
+
+ngs-card-footer a {
+  gap: 12px;
+  border-top: 1px solid var(--ngs-color-border);
+  padding-top: 18px;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -.22px;
+  line-height: 1.2;
+  color: inherit;
+  --ngs-icon-size: 19px;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--ngs-card-radius);
+  }
+  &:focus-visible { outline: none; }
+  &:focus-visible::after { outline: 3px solid var(--ngs-color-primary); }
+}
+
+.arrow {
+  color: var(--ngs-color-outline);
+  margin-inline-start: auto;
+}
+
+.catalog.list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  ngs-card { padding: 18px 22px; }
+  a { padding: 0; border: 0; }
+}
+
+.empty {
+  align-items: center;
+  padding-block: 54px;
+  gap: 18px;
+  font-size: 20px;
+  font-weight: 750;
+  ngs-icon { --ngs-icon-size: 38px; color: var(--ngs-color-primary); }
+}
+
+@media (min-width: 1750px) {
+  .catalog { gap: 26px; }
+  ngs-card-content { height: 169px; }
+}
+@media (max-width: 1470px) {
+  .catalog { gap: 18px; }
+  ngs-card { padding: 18px; }
+  ngs-card-content { height: 136px; }
+}
+@media (max-width: 1400px) {
+  .categories { gap: 14px; }
+  .categories button[ngsButton] { --ngs-button-font-size: 14px; }
+}
+@media (max-width: 1370px) {
+  .catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  ngs-card-content { height: 146px; }
+}
+@media (max-width: 960px) {
+  .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  ngs-form-field { width: 285px; }
+}
+@media (max-width: 650px) {
+  :host { padding-top: 23px; }
+  header { gap: 15px; margin-bottom: 15px; }
+  h1 { font-size: 27px; gap: 8px; }
+  h1 span { font-size: 13px; line-height: 18px; }
+  ngs-form-field { width: 100%; --ngs-form-field-width: 100%; }
+  .catalog, .catalog.list { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .filters { margin-bottom: 16px; }
+  .categories { padding-right: 22px; mask-image: linear-gradient(to right, black 92%, transparent); }
+  ngs-card { padding: 16px 20px; }
+  ngs-card-content { height: 125px; }
+  ngs-card-footer a { padding-top: 13px; }
 }

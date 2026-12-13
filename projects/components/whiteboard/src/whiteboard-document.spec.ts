@@ -13,7 +13,7 @@ describe('Whiteboard document format', () => {
   it('round trips shape transforms, text and negative path coordinates', () => {
     const value: WhiteboardDocument = { version: 1, elements: [
       { ...rectangle, rotation: 45, scaleX: 2, scaleY: 0.5 },
-      { ...rectangle, id: 'note', type: 'note', text: 'Hello\nworld', fontFamily: 'Caveat', textAlign: 'center' },
+      { ...rectangle, id: 'note', type: 'note', cornerRadius: 12, text: 'Hello\nworld', fontFamily: 'Caveat', fontWeight: 700, textAlign: 'center' },
       { ...rectangle, id: 'path', type: 'pencil', points: [0, 0, -20, 10, 25, -40], pressures: [0.1, 0.6, 1] },
       { ...rectangle, id: 'curve', type: 'line', points: [0, 0, 70, 80], bend: [-20, 50] },
     ] };
@@ -24,6 +24,10 @@ describe('Whiteboard document format', () => {
       { version: 2, elements: [] }, { version: 1, elements: [rectangle, rectangle] },
       { version: 1, elements: [{ ...rectangle, type: 'pencil', points: [1, 2, 3] }] },
       { version: 1, elements: [{ ...rectangle, type: 'Image' }] },
+      { version: 1, elements: [{ ...rectangle, cornerRadius: -1 }] },
+      { version: 1, elements: [{ ...rectangle, cornerRadius: '10' }] },
+      { version: 1, elements: [{ ...rectangle, fontWeight: 1001 }] },
+      { version: 1, elements: [{ ...rectangle, fontWeight: '700' }] },
       { version: 1, elements: [{ ...rectangle, opacity: 2 }] },
       { version: 1, elements: [{ ...rectangle, scaleX: -1 }] },
       { version: 1, elements: [{ ...rectangle, type: 'pencil', points: [0, 0, 1, 2], pressures: [0.5] }] },

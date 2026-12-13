@@ -24,7 +24,7 @@ import { CARD_CONFIG, CardAppearance } from '../config';
 export class Card {
   private _config = inject(CARD_CONFIG, { optional: true });
 
-  appearance = input<CardAppearance>(this._config?.appearance || 'outlined');
+  appearance = input<CardAppearance>(this._config?.appearance ?? 'raised');
 
   readonly _footer = contentChild(CardFooter);
 

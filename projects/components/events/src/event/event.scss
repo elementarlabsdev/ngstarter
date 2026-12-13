@@ -1,14 +1,12 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-event-bg: transparent;
+  --ngs-event-bg: var(--ngs-card-bg);
   --ngs-event-border-color: var(--ngs-color-border);
-  --ngs-event-radius: theme(--radius-2xl);
+  --ngs-event-radius: var(--ngs-card-radius);
   --ngs-event-padding: --spacing(2);
-  --ngs-event-gap: --spacing(4.5);
   --ngs-event-min-height: --spacing(20);
-  --ngs-event-shadow: var(--ngs-shadow-xs);
-  --ngs-event-meta-gap: --spacing(3);
+  --ngs-event-shadow: var(--ngs-card-raised-shadow);
 
   display: flex;
   align-items: center;
@@ -18,7 +16,7 @@
   padding-inline-start: 0;
   padding-inline-end: --spacing(4);
   background: var(--ngs-event-bg);
-  border: 1px solid;
+  border: var(--ngs-card-raised-border-width) solid;
   border-color: var(--ngs-event-border-color);
   border-radius: var(--ngs-event-radius);
   box-shadow: var(--ngs-event-shadow);
@@ -60,5 +58,25 @@
 
   &:empty {
     display: none;
+  }
+}
+
+:host([data-tone]) {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border: none;
+  .content {
+    min-height: 6.375rem;
+    border-radius: 1.125rem;
+    padding: var(--ngs-space-4) var(--ngs-event-content-padding-x, 1.125rem);
+    flex-wrap: wrap;
+  }
+  .details { gap: 1.1875rem; padding-bottom: 0.4375rem; }
+}
+@each $tone in info, review, success, warning, danger {
+  :host([data-tone='#{$tone}']) .content {
+    background: var(--ngs-color-#{$tone}-container);
+    --ngs-event-tone-color: var(--ngs-color-on-#{$tone}-container);
   }
 }

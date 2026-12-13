@@ -1,5 +1,5 @@
-<div class="border border-border  rounded-xl overflow-hidden">
-  <table ngs-table [dataSource]="dataSource" class="">
+<div class="overflow-x-auto">
+  <table ngs-table [dataSource]="dataSource">
     <!-- Checkbox Column -->
     <ng-container ngsColumnDef="select">
       <th ngs-header-cell *ngsHeaderCellDef class="w-1">
@@ -18,30 +18,31 @@
 
     <!-- Position Column -->
     <ng-container ngsColumnDef="position">
-      <th ngs-header-cell *ngsHeaderCellDef class="text-neutral-500 dark:text-neutral-400"> No. </th>
+      <th ngs-header-cell *ngsHeaderCellDef class="text-on-surface-variant"> No. </th>
       <td ngs-cell *ngsCellDef="let element"> {{element.position}} </td>
     </ng-container>
 
     <!-- Name Column -->
     <ng-container ngsColumnDef="name">
-      <th ngs-header-cell *ngsHeaderCellDef class="text-neutral-500 dark:text-neutral-400"> Name </th>
+      <th ngs-header-cell *ngsHeaderCellDef class="text-on-surface-variant"> Name </th>
       <td ngs-cell *ngsCellDef="let element"> {{element.name}} </td>
     </ng-container>
 
     <!-- Weight Column -->
     <ng-container ngsColumnDef="weight">
-      <th ngs-header-cell *ngsHeaderCellDef class="text-neutral-500 dark:text-neutral-400"> Weight </th>
+      <th ngs-header-cell *ngsHeaderCellDef class="text-on-surface-variant"> Weight </th>
       <td ngs-cell *ngsCellDef="let element"> {{element.weight}} </td>
     </ng-container>
 
     <!-- Symbol Column -->
     <ng-container ngsColumnDef="symbol">
-      <th ngs-header-cell *ngsHeaderCellDef class="text-neutral-500 dark:text-neutral-400"> Symbol </th>
+      <th ngs-header-cell *ngsHeaderCellDef class="text-on-surface-variant"> Symbol </th>
       <td ngs-cell *ngsCellDef="let element"> {{element.symbol}} </td>
     </ng-container>
 
     <tr ngs-header-row *ngsHeaderRowDef="displayedColumns"></tr>
     <tr ngs-row *ngsRowDef="let row; columns: displayedColumns;"
+        [attr.aria-selected]="selection.isSelected(row)"
         (click)="selection.toggle(row)">
     </tr>
   </table>

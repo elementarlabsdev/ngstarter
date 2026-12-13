@@ -5,10 +5,17 @@
       <img [src]="_src()" [alt]="_alt()" ngsImageResizerImage [style.width.px]="_settings().width || null">
     </ngs-image-resizer>
   </div>
-  <ngs-form-field class="w-full mt-5">
-    <ngs-label>Alt text</ngs-label>
-    <input ngsInput [(ngModel)]="_alt" (ngModelChange)="_onAltChange()">
-  </ngs-form-field>
+  @let compact = builder.rootBuilder.compact();
+  @if (compact) {
+    <button ngsButton type="button" size="sm" [attr.aria-expanded]="editingAlt()"
+            (click)="editingAlt.set(!editingAlt())">Alt text</button>
+  }
+  @if (!compact || editingAlt()) {
+    <ngs-form-field class="w-full mt-5">
+      <ngs-label>Alt text</ngs-label>
+      <input ngsInput [(ngModel)]="_alt" (ngModelChange)="_onAltChange()">
+    </ngs-form-field>
+  }
 } @else if (!uploading()) {
   <ngs-upload-area #uploadArea="ngsUploadArea"
                    ngsUploadTrigger accept="image/*"

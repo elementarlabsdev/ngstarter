@@ -50,6 +50,7 @@ export class MchartBar extends BaseChartTooltip implements OnDestroy, AfterViewC
   private _destroyRef = inject(DestroyRef);
 
   data = input<number[]>([]);
+  readonly emphasizedIndex = input<number | null>(null);
   labels = input<string[]>([]);
   gap = input(0.2, {
     transform: numberAttribute
@@ -80,6 +81,9 @@ export class MchartBar extends BaseChartTooltip implements OnDestroy, AfterViewC
 
   constructor() {
     super();
+    effect(() => {
+      this._updateEmphasis(this.emphasizedIndex());
+    });
     effect(() => {
       this._currentTooltipPosition = this.tooltipPosition();
     });
@@ -214,6 +218,12 @@ export class MchartBar extends BaseChartTooltip implements OnDestroy, AfterViewC
         .attr('height', (d: any) => this._innerHeight - this._yScale(d))
       ;
     }
+    this._updateEmphasis(this.emphasizedIndex());
+  }
+
+  private _updateEmphasis(index: number | null): void {
+    this._dataContainer?.selectAll('rect')
+      .classed('muted', (_: number, i: number) => index !== null && index >= 0 && index < this.data().length && i !== index);
   }
 
   private _setupResizeObserver(): void {

@@ -5,7 +5,8 @@
   align-items: center;
   justify-content: flex-end;
   width: 100%;
-  gap: --spacing(0.5);
+  gap: var(--ngs-comment-composer-gap, --spacing(0.5));
+  --ngs-button-text-color: var(--ngs-color-on-surface-variant);
 }
 
 :host-context(.ngs-comment-editor.full-view) {

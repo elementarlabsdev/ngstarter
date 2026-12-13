@@ -15,16 +15,12 @@ import {
   ChangeDetectionStrategy
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { Icon } from '@ngstarter-ui/components/icon';
 import { fromEvent, merge, takeUntil } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'ngs-comparison-slider',
   exportAs: 'ngsComparisonSlider',
-  imports: [
-    Icon,
-  ],
   templateUrl: './comparison-slider.html',
   styleUrl: './comparison-slider.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -171,6 +167,26 @@ export class ComparisonSlider implements AfterViewInit, OnDestroy {
     let percentage = (x / rect.width) * 100;
     percentage = Math.max(0, Math.min(100, percentage));
     this.sliderPosition.set(percentage);
+  }
+
+  protected onHandleKeydown(event: KeyboardEvent): void {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+    let position = this.sliderPosition();
+    switch (event.key) {
+      case 'ArrowRight':
+      case 'ArrowUp': position++; break;
+      case 'ArrowLeft':
+      case 'ArrowDown': position--; break;
+      case 'PageUp': position += 10; break;
+      case 'PageDown': position -= 10; break;
+      case 'Home': position = 0; break;
+      case 'End': position = 100; break;
+      default: return;
+    }
+
+    event.preventDefault();
+    this.sliderPosition.set(Math.max(0, Math.min(100, position)));
   }
 
   protected onContextMenu(event: MouseEvent): void {

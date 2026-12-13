@@ -1,0 +1,136 @@
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 10px;
+  padding-bottom: 10px;
+  user-select: none;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: normal;
+  --ngs-field-radius: 14px;
+  --ngs-control-height-md: 44px;
+  --ngs-button-radius: 14px;
+  --ngs-button-padding-x: 18px;
+  --ngs-icon-size: 20px;
+  --ngs-choice-label-size: 15px;
+  --ngs-choice-label-weight: 500;
+  --ngs-pin-width: 42px;
+  --ngs-pin-height: 52px;
+  --ngs-pin-spacing: 7px;
+}
+
+ngs-form-field, ngs-segmented, .progress {
+  width: min(100%, 254px);
+}
+
+ngs-avatar-group {
+  --ngs-avatar-size: 56px;
+  --ngs-avatar-group-item-border: 3px solid var(--ngs-color-surface);
+  --ngs-avatar-group-item-offset: 15px;
+  --ngs-avatar-group-ring: none;
+}
+
+ngs-avatar-more {
+  --ngs-avatar-total-color: var(--ngs-color-primary);
+  --ngs-avatar-total-font-weight: 800;
+  --ngs-avatar-total-font-size: 14px;
+}
+
+ngs-chip { --ngs-chip-height: 30px; --ngs-chip-font-size: 14px; }
+
+ngs-segmented button {
+  flex: 1;
+  padding-inline: 4px;
+}
+
+ngs-color-switcher {
+  --ngs-brand-colors-color-size: 32px;
+  --ngs-brand-colors-gap: 10px;
+  --ngs-brand-colors-selected-outline: none;
+  --ngs-brand-colors-color-shadow: none;
+}
+
+ngs-mchart-bar {
+  width: 90%;
+  height: 89px;
+}
+
+:host ::ng-deep ngs-mchart-bar .bar {
+  &:nth-child(3n+1) { fill: var(--ngs-color-primary-container); }
+  &:nth-child(3n+2) { fill: color-mix(in srgb, var(--ngs-color-primary) 52%, var(--ngs-color-primary-container)); }
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  width: min(100%, 285px);
+  text-align: center;
+  color: var(--ngs-color-on-surface-variant);
+  font-size: 12px;
+  font-weight: 600;
+  b {
+    display: block;
+    margin: 9px auto 0;
+    width: min(100%, 34px);
+    padding-block: 7px;
+    border-radius: 11px;
+    color: var(--ngs-color-on-surface);
+    font-size: 14px;
+    font-weight: 750;
+  }
+  .today { color: var(--ngs-color-on-primary); background: var(--ngs-color-primary); }
+}
+
+.stack {
+  display: grid;
+  gap: 12px;
+  > div { display: flex; justify-content: space-between; align-items: center; }
+}
+.preferences { width: min(198px, 100%); }
+.progress {
+  font-weight: 750;
+  strong { color: var(--ngs-color-primary); }
+}
+.symbol {
+  display: grid;
+  place-items: center;
+  color: var(--ngs-color-primary);
+  background: var(--ngs-color-primary-container);
+  border-radius: 16px;
+  width: 54px;
+  height: 54px;
+  --ngs-icon-size: 27px;
+}
+small { display: block; color: var(--ngs-color-on-surface-variant); }
+
+ngs-slider { width: min(100%, 254px); }
+ngs-alert { width: auto; font-weight: 700; }
+.strength {
+  color: var(--ngs-color-success);
+  --ngs-color-primary: var(--ngs-color-success);
+}
+
+[ngsBadge] {
+  --ngs-badge-size: 24px;
+  --ngs-badge-font-size: 12px;
+  --ngs-badge-background-color: var(--ngs-status-danger-dot);
+  --ngs-badge-text-color: var(--ngs-color-on-danger);
+}
+
+:host ::ng-deep ngs-badge-content {
+  box-shadow: 0 0 0 3px var(--ngs-color-surface);
+}
+
+:host ::ng-deep ngs-color-switcher .color.is-selected::before {
+  width: 14px;
+  height: 8px;
+  background: transparent;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0;
+  box-shadow: none;
+  transform: translate(-50%, -70%) rotate(-45deg);
+}

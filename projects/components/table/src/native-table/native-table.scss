@@ -1,30 +1,36 @@
+@use '../selection';
+
 :host {
   background: var(--ngs-table-background);
   border-spacing: 0;
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
 }
 :host ::ng-deep {
   th {
+    @include selection.header-cells;
     font-size: var(--ngs-table-header-cell-font-size);
     font-weight: var(--ngs-table-header-cell-font-weight);
     color: var(--ngs-table-header-cell-color);
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
     overflow: hidden;
     vertical-align: middle;
     text-align: start;
     padding: var(--ngs-table-cell-padding);
-    height: var(--ngs-table-row-height);
-    background: var(--ngs-table-background);
-    border-bottom: 1px solid var(--ngs-table-border-color);
+    @include selection.checkbox-column;
+    height: var(--ngs-table-header-row-height);
+    background: var(--ngs-table-header-cell-background);
+    border-bottom: var(--ngs-table-header-divider, 1px solid var(--ngs-table-border-color));
   }
 
   td {
     text-align: start;
     padding: var(--ngs-table-cell-padding);
+    @include selection.checkbox-column;
     font-size: var(--ngs-table-cell-font-size);
     height: var(--ngs-table-row-height);
-    background: var(--ngs-table-background);
+    background: inherit;
+    font-variant-numeric: tabular-nums;
     vertical-align: middle;
     border-bottom: 1px solid var(--ngs-table-border-color);
   }
@@ -39,7 +45,23 @@
     min-height: var(--ngs-table-row-height);
   }
 
+  thead > tr {
+    background: transparent;
+  }
+
   tbody {
+    > tr:has(+ tr:is(.is-selected, [aria-selected="true"])) > td {
+      border-bottom-color: transparent;
+    }
+
+    > tr {
+      @include selection.row;
+    }
+
+    > tr:is(.is-selected, [aria-selected="true"]) > td {
+      @include selection.selected-cells;
+    }
+
     tr:last-child {
       td {
         border-bottom: none;

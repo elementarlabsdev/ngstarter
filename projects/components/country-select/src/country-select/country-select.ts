@@ -100,6 +100,7 @@ export class CountrySelect
   });
   readonly ariaDescribedby = input<string | null>(null, { alias: 'aria-describedby' });
 
+  readonly displayWith = input<(code: string) => string>();
   readonly showCountryCode = input(false, {
     transform: booleanAttribute
   });

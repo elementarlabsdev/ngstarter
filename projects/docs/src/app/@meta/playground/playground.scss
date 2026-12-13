@@ -3,6 +3,10 @@
 ngs-playground {
   display: block;
   margin-bottom: --spacing(20);
+
+  .playground-preview {
+    line-height: var(--ngs-line-height-base, 1.5);
+  }
 }
 
 ngs-sidenav-content:has(.playground-frame.playground-expanded) {

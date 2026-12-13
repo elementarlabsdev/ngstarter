@@ -26,7 +26,7 @@
     @if (selectedTabContent(); as content) {
       <ng-container [ngTemplateOutlet]="content"/>
     } @else if (activeTabId() && !selectedTabContent()) {
-      <p class="text-neutral-500">No content was found for this tab.</p>
+      <p class="text-on-surface-variant">No content was found for this tab.</p>
     }
   }
 </div>

@@ -6,10 +6,10 @@
       {{ periodButtonText() }}
     </button>
     <div class="ngs-calendar-header-actions">
-      <button type="button" ngsIconButton (click)="prevPage()" class="ngs-calendar-previous-button">
+      <button type="button" ngsIconButton aria-label="Previous period" i18n-aria-label (click)="prevPage()" class="ngs-calendar-previous-button">
         <ngs-icon name="fluent:chevron-left-24-regular" />
       </button>
-      <button type="button" ngsIconButton (click)="nextPage()" class="ngs-calendar-next-button">
+      <button type="button" ngsIconButton aria-label="Next period" i18n-aria-label (click)="nextPage()" class="ngs-calendar-next-button">
         <ngs-icon name="fluent:chevron-right-24-regular" />
       </button>
     </div>
@@ -20,6 +20,8 @@
   @if (currentView() === 'month') {
     @for (monthActiveDate of _monthViewActiveDates(); track _trackMonth($index, monthActiveDate)) {
       <ngs-month-view [activeDate]="monthActiveDate"
+        [showAdjacentDays]="showAdjacentDays()"
+        [markedDates]="markedDates()"
         [selected]="selected()"
         [rangePreviewDate]="_rangePreviewDate()"
         [sharedRangePreview]="true"

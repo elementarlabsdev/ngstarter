@@ -29,6 +29,17 @@ class SignalHost {
 }
 
 describe('NumberInput native control states', () => {
+  it('keeps the input usable when steppers are hidden', () => {
+    const fixture = TestBed.createComponent(NumberInput);
+    fixture.componentRef.setInput('hideControls', true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('button')).toBeNull();
+    expect(fixture.nativeElement.querySelector('input').disabled).toBe(false);
+    fixture.componentRef.setInput('hideControls', false);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('button')).toHaveLength(2);
+  });
+
   it('commits typed values on blur and follows Signal Forms constraints and reset', () => {
     const fixture = TestBed.createComponent(SignalHost);
     const host = fixture.componentInstance;

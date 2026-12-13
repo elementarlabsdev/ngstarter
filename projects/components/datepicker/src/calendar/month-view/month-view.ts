@@ -24,6 +24,8 @@ import { DateRange } from '../../core/datetime/date-range';
 export class MonthView<D> {
   private _dateAdapter = inject<DateAdapter<D>>(DateAdapter);
 
+  readonly showAdjacentDays = input(false);
+  readonly markedDates = input<readonly D[]>([]);
   readonly activeDate = input.required<D>();
   readonly selected = input<D | DateRange<D> | null>(null);
   readonly minDate = input<D | null>(null);
@@ -38,7 +40,9 @@ export class MonthView<D> {
   readonly hoveredDate = this._hoveredDate;
 
   readonly weekdays = computed(() => {
-    return this._dateAdapter.getDayOfWeekNames('short');
+    const days = this._dateAdapter.getDayOfWeekNames('short');
+    const start = this._dateAdapter.getFirstDayOfWeek();
+    return [...days.slice(start), ...days.slice(0, start)];
   });
 
   readonly weeks = computed(() => {
@@ -52,22 +56,30 @@ export class MonthView<D> {
       1
     );
     const daysInMonth = this._dateAdapter.getNumDaysInMonth(activeDate);
-    const firstDayOfWeek = this._dateAdapter.getDayOfWeek(firstDayOfMonth);
+    const firstDayOfWeek = (this._dateAdapter.getDayOfWeek(firstDayOfMonth) - this._dateAdapter.getFirstDayOfWeek() + 7) % 7;
 
     const weeks: {
       date: D | null;
       label: string;
       selected: boolean;
       current: boolean;
+      marked: boolean;
       inRange: boolean;
       rangeStart: boolean;
       rangeEnd: boolean;
     }[][] = [];
-    let currentWeek: any[] = [];
+    let currentWeek: (typeof weeks)[number] = [];
+    const outside = (offset: number) => ({
+      date: null,
+      label: this.showAdjacentDays()
+        ? String(this._dateAdapter.getDate(this._dateAdapter.addCalendarDays(firstDayOfMonth, offset)))
+        : '',
+      selected: false, current: false, marked: false, inRange: false, rangeStart: false, rangeEnd: false,
+    });
 
     // Offset for the first week
     for (let i = 0; i < firstDayOfWeek; i++) {
-      currentWeek.push({ date: null, label: '', selected: false, current: false, inRange: false, rangeStart: false, rangeEnd: false });
+      currentWeek.push(outside(i - firstDayOfWeek));
     }
 
     const today = this._dateAdapter.today();
@@ -121,6 +133,7 @@ export class MonthView<D> {
         label: i.toString(),
         selected: isSelected,
         current: this._dateAdapter.sameDate(date, today),
+        marked: this.markedDates().some(day => this._dateAdapter.sameDate(date, day)),
         inRange,
         rangeStart,
         rangeEnd
@@ -134,7 +147,7 @@ export class MonthView<D> {
 
     if (currentWeek.length > 0) {
       while (currentWeek.length < 7) {
-        currentWeek.push({ date: null, label: '', selected: false, current: false, inRange: false, rangeStart: false, rangeEnd: false });
+        currentWeek.push(outside(weeks.length * 7 + currentWeek.length - firstDayOfWeek));
       }
       weeks.push(currentWeek);
     }

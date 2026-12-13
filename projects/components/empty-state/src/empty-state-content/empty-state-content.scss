@@ -2,11 +2,9 @@
 
 :host {
   display: block;
-  font-size: var(--ngs-font-size-sm);
-  color: var(--ngs-color-neutral-600);
+  line-height: var(--ngs-content-line-height, inherit);
+  font-size: var(--ngs-empty-state-content-font-size, var(--ngs-font-size-sm));
+  font-weight: var(--ngs-empty-state-content-font-weight, inherit);
+  color: var(--ngs-color-on-surface-variant);
   text-align: center;
-}
-
-:host-context(html.dark) {
-  color: var(--ngs-color-neutral-500);
 }

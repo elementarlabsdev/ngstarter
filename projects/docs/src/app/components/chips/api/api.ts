@@ -33,6 +33,12 @@ import {
 export class Api {
   chipProperties = [
     {
+      name: 'tone',
+      description: 'Compact status with a leading dot and a semantic label color.',
+      type: "'info' | 'review' | 'success' | 'warning' | 'danger'",
+      default: 'undefined'
+    },
+    {
       name: 'appearance',
       description: 'The appearance of the chip.',
       type: 'string',

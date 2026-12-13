@@ -1,10 +1,10 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-empty-state-title-font-size: theme('fontSize.xl');
-  --ngs-empty-state-title-font-weight: theme('fontWeight.semibold');
+  --ngs-empty-state-title-font-weight: var(--ngs-card-title-font-weight);
 
   display: block;
-  font-size: var(--ngs-empty-state-title-font-size);
+  line-height: var(--ngs-content-line-height, inherit);
+  font-size: var(--ngs-empty-state-title-font-size, var(--ngs-font-size-xl));
   font-weight: var(--ngs-empty-state-title-font-weight);
 }

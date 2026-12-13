@@ -1,12 +1,11 @@
 import {
-  AfterContentChecked,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  input, model,
+  computed, input, model,
   numberAttribute,
   OnChanges,
-  OnInit, output,
+  output,
   SimpleChanges
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
@@ -32,7 +31,12 @@ import { ProgressBar } from '@ngstarter-ui/components/progress-bar';
     '[class.very-strong]': 'isVeryStrong',
   }
 })
-export class PasswordStrength implements OnInit, OnChanges, AfterContentChecked, FormValueControl<number> {
+export class PasswordStrength implements OnChanges, FormValueControl<number> {
+  readonly segments = input(4, { transform: numberAttribute });
+  protected readonly markers = computed(() => {
+    const count = Math.max(1, Math.min(20, Math.floor(this.segments())));
+    return Array.from({length: count}, (_, index) => 100 * (index + 0.5) / count);
+  });
   password = input.required<any>();
   externalError = input(false, {
     transform: booleanAttribute
@@ -83,40 +87,32 @@ export class PasswordStrength implements OnInit, OnChanges, AfterContentChecked,
   }
 
   get isLow(): boolean {
-    return this.strength === 20;
+    return this.strength > 0 && this.strength <= 25;
   }
 
   get isWeak(): boolean {
-    return this.strength === 40;
+    return this.strength > 25 && this.strength <= 50;
   }
 
   get isMedium(): boolean {
-    return this.strength === 60;
+    return this.strength > 50 && this.strength < 75;
   }
 
   get isStrong(): boolean {
-    return this.strength === 80;
+    return this.strength >= 75 && this.strength < 100;
   }
 
   get isVeryStrong(): boolean {
     return this.strength === 100;
   }
 
-  ngOnInit(): void {
-    this.setRulesAndValidators();
-  }
-
   ngOnChanges(changes: SimpleChanges): void {
-    if ((changes['externalError'] && changes['externalError'].firstChange) || (changes['password'] && changes['password'].firstChange)) {
-      return;
-    } else if (changes['externalError'] && changes['externalError'].currentValue) {
-      // this._color = 'weak';
-      return;
-    } else if (changes['password'] && changes['password'].previousValue === changes['password'].currentValue && !changes['password'].firstChange) {
+    if (changes['value'] && Object.keys(changes).length === 1) return;
+    this.setRulesAndValidators();
+    if (this.password() && !this.externalError()) {
       this.calculatePasswordStrength();
     } else {
-      this.password && this.password.length > 0 ?
-        this.calculatePasswordStrength() : this.reset();
+      this.reset();
     }
   }
 
@@ -218,9 +214,5 @@ export class PasswordStrength implements OnInit, OnChanges, AfterContentChecked,
     return this.containAtCustomChars;
   }
 
-  ngAfterContentChecked(): void {
-    if (this.password()) {
-      this.calculatePasswordStrength();
-    }
-  }
+
 }

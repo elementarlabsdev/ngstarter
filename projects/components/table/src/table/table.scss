@@ -1,3 +1,4 @@
+@use '../selection';
 @reference 'tailwindcss';
 
 :host {
@@ -5,7 +6,7 @@
   border-spacing: 0;
   width: 100%;
   display: table;
-  border-collapse: collapse;
+  border-collapse: separate;
 
   &.ngs-table-fixed-layout {
     table-layout: fixed;
@@ -16,14 +17,24 @@
 
 :host ::ng-deep {
   .ngs-header-cell {
+    @include selection.header-cells;
     font-size: var(--ngs-table-header-cell-font-size);
     font-weight: var(--ngs-table-header-cell-font-weight);
     color: var(--ngs-table-header-cell-color);
-    text-transform: uppercase;
+    height: var(--ngs-table-header-row-height);
+    background: var(--ngs-data-view-header-bg, var(--ngs-table-header-cell-background));
+    letter-spacing: 0.01em;
     overflow: hidden;
     display: table-cell;
     vertical-align: middle;
     text-align: start;
+  }
+
+  .ngs-cell, .ngs-footer-cell {
+    font-size: var(--ngs-table-cell-font-size);
+    height: var(--ngs-table-row-height);
+    background: inherit;
+    font-variant-numeric: tabular-nums;
   }
 
   .ngs-header-cell,
@@ -33,9 +44,8 @@
     vertical-align: middle;
     text-align: start;
     padding: var(--ngs-table-cell-padding);
-    font-size: var(--ngs-table-cell-font-size);
-    height: var(--ngs-table-row-height);
-    background: var(--ngs-table-background); // Ensure cells have background
+
+    @include selection.checkbox-column;
 
     &.ngs-table-sticky {
       position: sticky !important;

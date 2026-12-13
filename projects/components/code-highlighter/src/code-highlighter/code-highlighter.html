@@ -4,6 +4,11 @@
       @if (title()) {
         <span class="title">{{ title() }}</span>
       }
+      @if (showCopyButton()) {
+        <button type="button" ngsIconButton size="sm" aria-label="Copy code" i18n-aria-label (click)="copyCode()">
+          <ngs-icon [name]="copied() ? 'fluent:checkmark-24-regular' : 'fluent:copy-24-regular'" />
+        </button>
+      }
     </figcaption>
   }
 
@@ -12,15 +17,16 @@
       <div class="languageName">{{ displayedLanguage() }}</div>
     }
 
-    @if (showCopyButton()) {
-      <span class="absolute top-2 right-2">
+    @if (showCopyButton() && !title()) {
+      <span class="absolute top-2 right-2 z-1">
         <button
           ngsIconButton
+          type="button" aria-label="Copy code" i18n-aria-label
           (click)="copyCode()"
         >
           <ngs-icon
             [name]="copied() ? 'fluent:checkmark-24-regular' : 'fluent:copy-24-regular'"
-            [class.text-green-500]="copied()"
+            [class.text-positive]="copied()"
           />
         </button>
       </span>

@@ -103,8 +103,8 @@
 :host-context(.ngs-sidebar.compact:not(:hover)) .inner,
 :host-context(.ngs-sidebar.only-compact) .inner,
 :host-context(.ngs-sidenav.is-collapsed:not(:hover)) .inner {
-  justify-content: flex-start;
-  padding: var(--ngs-sidebar-nav-item-padding);
+  justify-content: center;
+  padding-inline: 0;
   gap: 0;
 }
 

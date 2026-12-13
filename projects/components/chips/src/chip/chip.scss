@@ -4,14 +4,10 @@
 :host {
   --ngs-chip-background: var(--ngs-color-surface-container-high);
   --ngs-chip-color: var(--ngs-color-on-surface);
-  --ngs-chip-radius: var(--ngs-radius-xl);
   --ngs-chip-padding: 0 --spacing(3);
-  --ngs-chip-font-size: var(--ngs-font-size-xs);
-  --ngs-chip-font-weight: 500;
-  --ngs-chip-height: --spacing(8);
+  --ngs-chip-font-size: var(--ngs-filter-chip-font-size, var(--ngs-font-size-xs));
+  --ngs-chip-font-weight: var(--ngs-filter-chip-font-weight, 500);
   --ngs-chip-border-color: var(--ngs-chip-outline-color, var(--ngs-color-outline-variant));
-  --ngs-chip-selected-background: var(--ngs-color-primary);
-  --ngs-chip-selected-color: var(--ngs-color-on-primary);
 
   display: inline-flex;
   align-items: center;
@@ -19,7 +15,7 @@
   padding: var(--ngs-chip-padding);
   font-size: var(--ngs-chip-font-size);
   font-weight: var(--ngs-chip-font-weight);
-  height: var(--ngs-chip-height);
+  height: var(--ngs-chip-height, 2rem);
   box-sizing: border-box;
   vertical-align: middle;
   white-space: nowrap;
@@ -44,20 +40,20 @@
     }
   }
 
-  &:not(.ngs-chip-selected):not(.ngs-chip-editing):hover {
+  &:not([data-ngs-tone]):not(.ngs-chip-selected):not(.ngs-chip-editing):hover {
     filter: brightness(97%);
   }
 
   &:has(.avatar:not(:empty)) {
-    padding-left: --spacing(1.5);
+    padding-inline-start: --spacing(1.5);
   }
 
   &:has(.shape:not(:empty)) {
-    padding-left: --spacing(1.5);
+    padding-inline-start: --spacing(1.5);
   }
 
   &:has(.ngs-chip-remove:not(:empty)) {
-    padding-right: --spacing(1.5);
+    padding-inline-end: --spacing(1.5);
   }
 }
 
@@ -116,6 +112,7 @@
 
 :host .controls {
   display: flex;
+  order: var(--ngs-chip-controls-order, 0);
   align-items: center;
   gap: --spacing(.5);
 
@@ -189,5 +186,78 @@
   &.ngs-chip-selected {
     --ngs-chip-background: var(--ngs-chip-selected-background);
     --ngs-chip-color: var(--ngs-chip-selected-color);
+  }
+}
+
+:host([data-ngs-tone='review']) {
+  --ngs-chip-background: var(--ngs-color-review-container);
+  --ngs-chip-color: var(--ngs-color-on-review-container);
+  --ngs-chip-dot-color: var(--ngs-status-review-dot, currentColor);
+}
+
+:host([data-ngs-tone='success']) {
+  --ngs-chip-background: var(--ngs-color-success-container);
+  --ngs-chip-color: var(--ngs-color-on-success-container);
+  --ngs-chip-dot-color: var(--ngs-status-success-dot, var(--ngs-color-success));
+}
+
+:host([data-ngs-tone='warning']) {
+  --ngs-chip-background: var(--ngs-color-warning-container);
+  --ngs-chip-color: var(--ngs-color-on-warning-container);
+  --ngs-chip-dot-color: var(--ngs-status-warning-dot, var(--ngs-color-warning));
+}
+
+:host([data-ngs-tone='danger']) {
+  --ngs-chip-background: var(--ngs-color-danger-container);
+  --ngs-chip-color: var(--ngs-color-on-danger-container);
+  --ngs-chip-dot-color: var(--ngs-status-danger-dot, var(--ngs-color-danger));
+}
+
+:host([data-ngs-tone='info']) {
+  --ngs-chip-background: var(--ngs-color-info-container);
+  --ngs-chip-color: var(--ngs-color-on-info-container);
+  --ngs-chip-dot-color: var(--ngs-status-info-dot, var(--ngs-color-info));
+}
+
+:host([data-ngs-tone='neutral']) {
+  --ngs-chip-background: var(--ngs-color-surface-container-low);
+  --ngs-chip-color: var(--ngs-color-on-surface-variant);
+  --ngs-chip-dot-color: currentColor;
+}
+
+:host([data-ngs-tone]) {
+  font-weight: var(--ngs-button-font-weight, 600);
+  --ngs-chip-height: var(--ngs-status-height, 1.75rem);
+  --ngs-chip-font-size: var(--ngs-status-font-size, var(--ngs-font-size-xs));
+  --ngs-chip-padding: 0 var(--ngs-space-3);
+  cursor: inherit;
+
+  &.ngs-chip-with-dot {
+    --ngs-chip-padding: 0 var(--ngs-status-end-inset, 0.75rem);
+    padding-inline-start: var(--ngs-status-dot-inset, 0.75rem);
+
+    .ngs-chip-label {
+      padding-block-end: var(--ngs-status-label-inset, 0px);
+    }
+  }
+
+  &.ngs-chip-with-dot .ngs-chip-content::before {
+    content: '';
+    width: var(--ngs-status-dot-size, 0.5rem);
+    height: var(--ngs-status-dot-size, 0.5rem);
+    margin-inline-end: calc(var(--ngs-status-dot-gap, 0.4375rem) - --spacing(1));
+    border-radius: 50%;
+    flex: none;
+    background: var(--ngs-chip-dot-color);
+  }
+}
+
+:host-context(ngs-select-trigger)[data-ngs-tone]:has(.ngs-chip-remove) {
+  --ngs-chip-controls-order: -1;
+  .ngs-chip-label { padding-block-end: var(--ngs-status-label-inset, 0px); }
+  padding-inline: --spacing(1.5) --spacing(3.25);
+
+  .ngs-chip-content {
+    gap: --spacing(0.25);
   }
 }

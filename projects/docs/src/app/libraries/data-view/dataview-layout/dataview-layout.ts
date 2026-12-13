@@ -1,6 +1,9 @@
-import { Component, computed, signal, ChangeDetectionStrategy } from '@angular/core';
+import { afterRenderEffect, ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { FormField as SignalFormField, form } from '@angular/forms/signals';
 import { Button } from '@ngstarter-ui/components/button';
+import { Card } from '@ngstarter-ui/components/card';
+import { Chip } from '@ngstarter-ui/components/chips';
+import { ResizeObserverService } from '@ngstarter-ui/components/core';
 import {
   cellRenderer,
   DataView,
@@ -13,25 +16,17 @@ import { Input } from '@ngstarter-ui/components/input';
 import { Menu, MenuItem, MenuTrigger } from '@ngstarter-ui/components/menu';
 import { PageEvent, Paginator } from '@ngstarter-ui/components/paginator';
 import { Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutSubheader } from '@ngstarter-ui/components/layout';
-import {
-  FilterTrigger,
-  FilterTriggerValueDirective,
-  Option,
-  Select
-} from '@ngstarter-ui/components/select';
-import { Page } from '@meta/page/page';
-import { PageContentDirective } from '@meta/page/page-content.directive';
-import { PageTitleDirective } from '@meta/page/page-title.directive';
+import { Option, Select, SelectValueDef } from '@ngstarter-ui/components/select';
+import { Toolbar } from '@ngstarter-ui/components/toolbar';
 import { STAFF_MEMBERS, STAFF_STATUSES, StaffMember, StaffStatus } from './staff-data';
-import {Toolbar, ToolbarSpacer} from "@ngstarter-ui/components/toolbar";
 
 @Component({
   selector: 'app-dataview-layout',
   imports: [
     Button,
+    Card,
+    Chip,
     DataView,
-    FilterTrigger,
-    FilterTriggerValueDirective,
     FormField,
     Icon,
     IconPrefix,
@@ -48,16 +43,38 @@ import {Toolbar, ToolbarSpacer} from "@ngstarter-ui/components/toolbar";
     SignalFormField,
     Select,
     LayoutSubheader,
-    Toolbar,
-    ToolbarSpacer
+    SelectValueDef,
+    Toolbar
   ],
   templateUrl: './dataview-layout.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './dataview-layout.scss'
 })
 export class DataViewLayout {
+  private readonly resizeObserver = inject(ResizeObserverService);
+  private readonly grid = viewChild.required(DataView, { read: ElementRef<HTMLElement> });
+  private readonly gridSize = signal({ width: 0, height: 0 });
+  readonly headerHeight = 48;
+  readonly selectionWidth = 60;
+  readonly rowHeight = computed(() => {
+    // Leave room for the gap below the pinned header.
+    const available = this.gridSize().height - this.headerHeight - 8;
+    return Math.max(48, Math.min(60, Math.floor(available / this.pageSize())));
+  });
+
+  constructor() {
+    afterRenderEffect(onCleanup => {
+      const subscription = this.resizeObserver.observe(this.grid().nativeElement).subscribe(([entry]) => {
+        this.gridSize.set(entry.contentRect);
+      });
+      onCleanup(() => subscription.unsubscribe());
+    });
+  }
+
   readonly staffTypes = signal(['Permanent staff', 'Contractors', 'Hourly staff', 'Interns']);
-  readonly positions = signal(['General Manager', 'Room Cleaner', 'Front Desk', 'Designer', 'Marketing Manager', 'Office Manager']);
+  readonly favorite = signal(false);
+  readonly filtersOpen = signal(false);
+  readonly positions = computed(() => [...new Set(this.staffMembers().map(member => member.position))].sort());
   readonly statuses = signal(STAFF_STATUSES);
   readonly pageSize = signal(10);
   readonly pageIndex = signal(0);
@@ -71,55 +88,57 @@ export class DataViewLayout {
   private readonly positionValue = this.position().value;
   private readonly statusValue = this.status().value;
   readonly searchValue = this.search().value;
+  readonly hasFilters = computed(() => !!(this.staffTypeValue() || this.positionValue() || this.statusValue().length));
 
-  readonly columnDefs = signal<DataViewColumnDef[]>([
-    {
-      name: 'Staff ID',
-      field: 'id',
-      width: '112px',
-      sortable: true
-    },
+  private readonly columns = [
     {
       name: 'Staff Name',
       field: 'name',
       cellRenderer: 'staffName',
+      width: 192,
+      sortable: true
+    },
+    {
+      name: 'Staff ID',
+      field: 'id',
+      width: 108,
       sortable: true
     },
     {
       name: 'Position',
       field: 'position',
-      width: '170px',
+      width: 160,
       sortable: true
     },
     {
       name: 'Hire Date',
       field: 'hireDate',
-      width: '142px',
+      width: 128,
       sortable: true
     },
     {
       name: 'Agreement',
       field: 'agreement',
-      width: '112px',
+      width: 98,
       sortable: true
     },
     {
       name: 'Hire Type',
       field: 'hireType',
-      width: '104px',
+      width: 90,
       sortable: true
     },
     {
       name: 'Salary Rate',
       field: 'salaryRate',
-      width: '126px',
+      width: 100,
       sortable: true
     },
     {
       name: 'Status',
       field: 'status',
       cellRenderer: 'staffStatus',
-      width: '160px',
+      width: 110,
       sortable: true,
       valueGetter: (status: StaffStatus) => status.label
     },
@@ -127,12 +146,21 @@ export class DataViewLayout {
       name: '',
       field: 'actions',
       cellRenderer: 'staffActions',
-      width: '80px',
+      width: 50,
       sortable: false,
       resizable: false,
       withColumnSettings: false,
     }
-  ]);
+  ] satisfies DataViewColumnDef[];
+
+  private readonly columnsWidth = this.columns.reduce((sum, column) => sum + column.width, 0);
+  private readonly wideTable = computed(() => this.gridSize().width >= this.columnsWidth + this.selectionWidth);
+
+  // Use the same proportions above the minimum width and horizontal scrolling below it.
+  readonly columnDefs = computed<DataViewColumnDef[]>(() => this.wideTable()
+    ? this.columns.map(column => ({ ...column, width: (column.width / this.columnsWidth * 100) + '%' }))
+    : this.columns
+  );
 
   readonly cellRenderers = signal<DataViewCellRendererDef[]>([
     cellRenderer('staffName', () => import('./renderers/staff-name-cell/staff-name-cell.renderer').then(c => c.StaffNameCellRenderer)),

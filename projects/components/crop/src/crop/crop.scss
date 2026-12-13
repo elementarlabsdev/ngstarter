@@ -10,7 +10,8 @@
   position: relative;
   width: 100%;
   height: 100%;
-  overflow: hidden; /* This is the key: it clips the box-shadow */
+  overflow: hidden;
+  border-radius: inherit;
 }
 
 /* The projected content dictates the size */
@@ -24,9 +25,28 @@
 .crop-selection-area {
   position: absolute;
   /* The selection is now defined by the box-shadow "hole" */
-  box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 2000px var(--ngs-crop-backdrop, var(--ngs-overlay-backdrop-bg));
+  &:not(.is-circle) {
+    // Three equal intervals. Draw the trailing edges separately so the grid
+    // never paints over the leading edges with a second stroke.
+    $edge: var(--ngs-crop-edge, white);
+    background-image:
+      linear-gradient(to right, $edge 1px, transparent 1px),
+      linear-gradient(to bottom, $edge 1px, transparent 1px);
+    background-size: calc(100% / 3) calc(100% / 3);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0 -1px -1px 0;
+      border-right: 1px solid $edge;
+      border-bottom: 1px solid $edge;
+      pointer-events: none;
+    }
+  }
 
   &.is-circle {
+    outline: 1px solid var(--ngs-crop-edge, white);
     border-radius: 50%;
   }
 }
@@ -43,8 +63,13 @@
   position: absolute;
   width: 14px;
   height: 14px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(0, 0, 0, 0.5);
+  background: var(--ngs-choice-thumb);
+  border: 2px solid var(--ngs-color-primary);
+  box-sizing: border-box;
+
+  &:not(.move-handle) {
+    box-shadow: var(--ngs-shadow-sm);
+  }
   border-radius: 50%;
 
   &.hidden {
@@ -82,3 +107,11 @@
 .bottom { bottom: -7px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
 
 .left { top: 50%; left: -7px; transform: translateY(-50%); cursor: ew-resize; }
+:host(:not(:hover):not(:focus-within)) .crop-handle:not(.move-handle) {
+  border-color: transparent;
+  border-radius: 5px;
+  background-clip: padding-box;
+  box-shadow: none;
+
+  &:is(.top, .bottom, .left, .right) { opacity: 0; }
+}

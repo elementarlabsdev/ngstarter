@@ -3,9 +3,9 @@
 :host {
   display: block;
   white-space: nowrap;
-  font-weight: var(--ngs-toolbar-title-font-weight, 700);
+  font-weight: var(--ngs-toolbar-title-font-weight, 650);
 
   &.appearance-large {
-    font-size: var(--ngs-toolbar-title-font-size, var(--ngs-font-size-lg));
+    font-size: var(--ngs-toolbar-title-font-size, var(--ngs-font-size-xl));
   }
 }

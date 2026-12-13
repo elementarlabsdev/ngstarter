@@ -8,7 +8,6 @@
   --ngs-list-item-active-bg: var(--ngs-nav-item-active-bg);
   --ngs-list-item-active-color: var(--ngs-nav-item-active-color);
   --ngs-list-item-disabled-opacity: 0.38;
-  --ngs-list-item-title-font-size: 1rem;
   --ngs-list-item-font-size: var(--ngs-nav-item-font-size);
   --ngs-list-item-gap: var(--ngs-nav-item-gap);
   --ngs-list-item-radius: var(--ngs-nav-item-radius);
@@ -16,6 +15,29 @@
   --ngs-list-item-hover-color: var(--ngs-nav-item-hover-color);
   --ngs-list-gap: --spacing(1);
   --ngs-list-item-line-color: var(--ngs-color-on-surface-variant);
+
+  &[data-ngs-size="lg"] {
+    --ngs-avatar-size: 2.625rem;
+    --ngs-list-item-font-size: 1.0625rem;
+    --ngs-list-line-gap: var(--ngs-list-large-line-gap, 0.125rem);
+    --ngs-list-item-title-font-size: 1rem;
+    --ngs-list-item-line-font-size: 0.875rem;
+    --ngs-list-title-weight: 700;
+    --ngs-list-item-gap: var(--ngs-space-4);
+    --ngs-list-item-radius: var(--ngs-selection-radius, var(--ngs-radius-lg));
+    --ngs-list-item-active-color: var(--ngs-state-selected-color);
+    --ngs-list-item-padding: 0 1.125rem;
+    --ngs-list-gap: 0.125rem;
+  }
+
+  &[data-ngs-size="sm"] {
+    --ngs-list-avatar-row-height: 3.25rem;
+    --ngs-avatar-size: 2.25rem;
+    --ngs-list-item-title-font-size: var(--ngs-font-size-sm);
+    --ngs-list-item-line-font-size: var(--ngs-font-size-xs);
+    --ngs-status-height: 1.5rem;
+    --ngs-status-font-size: var(--ngs-font-size-xs);
+  }
 
   display: flex;
   flex-direction: column;

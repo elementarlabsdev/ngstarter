@@ -2,12 +2,7 @@
 
 :host {
   display: block;
-  background: var(--ngs-color-neutral-200);
+  background: var(--ngs-color-surface-container-low);
   padding: --spacing(1.5) --spacing(2);
   font-weight: 500;
-}
-
-:host-context(html.dark) {
-  background: var(--ngs-color-neutral-300);
-  color: var(--ngs-color-neutral-900);
 }

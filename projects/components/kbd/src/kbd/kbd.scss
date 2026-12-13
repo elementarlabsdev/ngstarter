@@ -11,12 +11,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--ngs-font-size-xs);
+  font-size: var(--ngs-kbd-font-size, 0.8125rem);
+  font-weight: var(--ngs-kbd-font-weight, 700);
   padding: --spacing(1.5);
-  height: --spacing(6);
-  border-radius: var(--ngs-radius-lg);
-  background: var(--ngs-color-surface-container);
-  min-width: --spacing(6);
+  height: var(--ngs-kbd-height, 1.5rem);
+  border-radius: var(--ngs-kbd-radius, var(--ngs-radius-xs));
+  background: var(--ngs-color-surface-container-low);
+  box-shadow: var(--ngs-kbd-shadow, inset 0 0 0 1px var(--ngs-color-border));
+  color: var(--ngs-color-on-surface-variant);
+  min-width: var(--ngs-kbd-min-width, 1.75rem);
   line-height: 0;
   flex: none;
   gap: --spacing(0.5);
@@ -24,7 +27,8 @@
 
 .plus {
   display: none;
-  font-size: var(--ngs-font-size-xs);
+  font-size: var(--ngs-kbd-font-size, 0.8125rem);
+  font-weight: var(--ngs-kbd-font-weight, 700);
 }
 
 :host-context(.ngs-kdb-group):not(:last-child) .plus {

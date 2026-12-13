@@ -9,6 +9,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: --spacing(6);
+  gap: var(--ngs-space-3);
+  text-align: center;
   padding: var(--ngs-empty-state-padding);
 }

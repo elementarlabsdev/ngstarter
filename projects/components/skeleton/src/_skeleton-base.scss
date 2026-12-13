@@ -1,8 +1,8 @@
 @mixin skeleton-base {
   :host {
-    --ngs-skeleton-item-border-radius: var(--ngs-radius-xl);
-    --ngs-skeleton-from-bg: var(--ngs-color-neutral-200);
-    --ngs-skeleton-to-bg: var(--ngs-color-neutral-300);
+    --ngs-skeleton-item-border-radius: var(--ngs-control-radius);
+    --ngs-skeleton-from-bg: var(--ngs-color-surface-container-low);
+    --ngs-skeleton-to-bg: var(--ngs-color-surface-container-highest);
 
     display: block;
     background: linear-gradient(90deg, var(--ngs-skeleton-from-bg), var(--ngs-skeleton-to-bg));
@@ -21,8 +21,4 @@
     }
   }
 
-  :host-context(html.dark) {
-    --ngs-skeleton-from-bg: var(--ngs-color-neutral-500);
-    --ngs-skeleton-to-bg: var(--ngs-color-neutral-600);
-  }
 }

@@ -18,14 +18,24 @@
   align-items: center;
   padding-bottom: var(--ngs-calendar-header-padding);
   flex-shrink: 0;
-  margin-inline-start: --spacing(2);
+  margin-inline-start: --spacing(0.5);
+}
+
+.ngs-calendar-header-actions {
+  display: flex;
+  gap: --spacing(1);
+
+  button {
+    --ngs-icon-size: 1.125rem;
+  }
 }
 
 .ngs-calendar-period-button {
   background: transparent;
   border: none;
   cursor: pointer;
-  font-weight: bold;
+  font-size: var(--ngs-calendar-period-size, inherit);
+  font-weight: var(--ngs-calendar-period-weight, bold);
 
   &:hover {
     color: var(--ngs-color-primary);

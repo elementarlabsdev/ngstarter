@@ -14,7 +14,7 @@
         <span class="country-selector-code">{{ selectedCountry()?.phoneCode }}</span>
       }
     }
-    <ngs-icon name="fluent:chevron-down-24-regular" class="text-neutral-500 size-4 relative ms-0.5"/>
+    <ngs-icon name="fluent:chevron-down-24-regular" class="text-on-surface-variant size-4 relative ms-0.5"/>
   </button>
 
   <input
@@ -72,7 +72,7 @@
         {{ countryFlagEmoji(country.shortCode) }}
       </span>
       <span class="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{{ country.name }}</span>
-      <span class="ms-auto shrink-0 text-neutral-500">{{ country.phoneCode }}</span>
+      <span class="ms-auto shrink-0 text-on-surface-variant">{{ country.phoneCode }}</span>
     </button>
   }
 
@@ -90,7 +90,7 @@
         {{ countryFlagEmoji(country.shortCode) }}
       </span>
       <span class="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{{ country.name }}</span>
-      <span class="ms-auto shrink-0 text-neutral-500">{{ country.phoneCode }}</span>
+      <span class="ms-auto shrink-0 text-on-surface-variant">{{ country.phoneCode }}</span>
     </button>
   } @empty {
     @if (searchTerm()) {

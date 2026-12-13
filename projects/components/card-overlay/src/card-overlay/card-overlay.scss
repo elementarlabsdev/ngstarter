@@ -11,14 +11,14 @@
 }
 
 .background {
-  background: rgb(0 0 0 / 0.3);
+  background: var(--ngs-overlay-backdrop-bg);
   position: absolute;
   inset: 0;
   z-index: 0;
   opacity: 0;
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+  transition-duration: var(--ngs-motion-fast);
   border-radius: inherit;
 }
 
@@ -29,11 +29,11 @@
 }
 
 :host.with-translate .background {
-  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all var(--ngs-motion-fast) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 :host.with-blur .background {
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(var(--ngs-overlay-backdrop-blur));
 }
 
 :host {
@@ -48,9 +48,5 @@
 }
 
 :host-context(.ngs-card-overlay-container:hover):not(.is-disabled).with-translate .background {
-  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-:host-context(html.dark) .background {
-  background: rgb(255 255 255 / 0.2);
+  transition: all var(--ngs-motion-fast) cubic-bezier(0.4, 0, 0.2, 1);
 }

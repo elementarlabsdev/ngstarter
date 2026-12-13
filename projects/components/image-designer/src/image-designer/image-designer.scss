@@ -13,11 +13,11 @@ ngs-tab-panel {
 
 ngs-list {
   --ngs-list-padding: 0;
-  --ngs-list-item-radius: 0;
+  --ngs-list-item-radius: var(--ngs-nav-item-radius);
 }
 
 ngs-tab-group {
-  --ngs-tab-label-padding: 16px 16px;
+  --ngs-tab-label-padding: 0 var(--ngs-space-4);
 }
 
 .masonry-grid {

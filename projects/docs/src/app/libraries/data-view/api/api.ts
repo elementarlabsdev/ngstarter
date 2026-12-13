@@ -191,7 +191,7 @@ export class Api {
       name: 'selectionWidth',
       description: 'Width of the selection column in pixels.',
       type: 'number',
-      default: '52'
+      default: '60'
     },
     {
       name: 'minColumnWidth',
@@ -513,7 +513,7 @@ export class Api {
       name: 'rowHeight / headerHeight',
       description: 'Default row and header heights.',
       type: 'number',
-      default: '50'
+      default: '50 / 50'
     },
     {
       name: 'bufferRows',
@@ -549,7 +549,7 @@ export class Api {
       name: 'selectionWidth',
       description: 'Default selection column width.',
       type: 'number',
-      default: '52'
+      default: '60'
     },
     {
       name: 'stickyHeader',

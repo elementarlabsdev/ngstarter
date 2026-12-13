@@ -1,0 +1,13 @@
+@reference 'tailwindcss';
+
+ngs-card {
+  min-width: 0;
+}
+
+ngs-tab-group {
+  height: auto;
+}
+
+ngs-avatar-group {
+  --ngs-avatar-size: --spacing(8);
+}

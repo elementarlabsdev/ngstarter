@@ -37,7 +37,7 @@ export class ApiComponent {
       name: 'appearance',
       description: 'The visual appearance of the card.',
       type: "'raised' | 'outlined' | 'filled'",
-      default: "'outlined'"
+      default: "'raised'"
     }
   ];
 

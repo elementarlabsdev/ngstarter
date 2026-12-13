@@ -1,5 +1,6 @@
-import { Component, inject, input, LOCALE_ID, OnInit, output, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, inject, input, LOCALE_ID, OnInit, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { EMOJI_PICKER_TRIGGER_FOR } from '../types';
+import { Icon } from '@ngstarter-ui/components/icon';
 import { Skeleton } from '@ngstarter-ui/components/skeleton';
 
 const loadedEmoji = new Map<string, { groups: any[] }>();
@@ -81,7 +82,8 @@ const loadData = (language: string) => {
   templateUrl: './emoji-picker.html',
   styleUrl: './emoji-picker.scss',
   imports: [
-    Skeleton
+    Skeleton,
+    Icon
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
   host: {
@@ -99,6 +101,24 @@ export class EmojiPicker implements OnInit {
 
   protected loaded = signal(false);
   protected groups = signal<any[]>([]);
+  readonly search = input('');
+  /** Optional frequently used shortcuts. Searching still covers the full emoji set. */
+  readonly shortcuts = input<readonly {
+    emoji: string;
+    label: string;
+    icon: string;
+    tone?: 'info' | 'review' | 'warning' | 'success' | 'danger';
+  }[]>([]);
+  readonly selectedEmoji = input('');
+  protected readonly filteredGroups = computed(() => {
+    const query = this.search().trim().toLowerCase();
+    if (!query) return this.groups();
+    return this.groups().map(group => ({
+      ...group,
+      emoji: group.emoji.filter((item: { label: string; emoji: string; tags?: string[] }) =>
+        [item.label, item.emoji, ...(item.tags ?? [])].some(text => text?.toLowerCase().includes(query))),
+    })).filter(group => group.emoji.length);
+  });
   protected _hoveredEmoji = signal<any>(null);
   protected _skeletonEmoji = signal(Array(42).fill(1).map((x, y) => x + y));
 

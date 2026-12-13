@@ -1,15 +1,15 @@
-<div class="border border-border  rounded-xl max-h-[200px] overflow-auto max-w-full" tabindex="0">
+<div class="rounded-3xl bg-surface shadow-sm max-h-[200px] overflow-auto max-w-full" tabindex="0">
   <table ngs-table [dataSource]="transactions" class="">
     <!-- Item Column -->
     <ng-container ngsColumnDef="item">
-      <th ngs-header-cell *ngsHeaderCellDef class="text-neutral-500 dark:text-neutral-400"> Item </th>
+      <th ngs-header-cell *ngsHeaderCellDef class="text-on-surface-variant"> Item </th>
       <td ngs-cell *ngsCellDef="let transaction"> {{ transaction.item }} </td>
       <td ngs-footer-cell *ngsFooterCellDef class="font-semibold"> Total </td>
     </ng-container>
 
     <!-- Cost Column -->
     <ng-container ngsColumnDef="cost">
-      <th ngs-header-cell *ngsHeaderCellDef class="text-neutral-500 dark:text-neutral-400"> Cost </th>
+      <th ngs-header-cell *ngsHeaderCellDef class="text-on-surface-variant"> Cost </th>
       <td ngs-cell *ngsCellDef="let transaction"> {{ transaction.cost | currency }} </td>
       <td ngs-footer-cell *ngsFooterCellDef class="font-semibold"> {{ getTotalCost() | currency }} </td>
     </ng-container>

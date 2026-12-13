@@ -1,0 +1,56 @@
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+  <p class="text-sm text-on-surface-variant">
+    Open a design to zoom in or select a component name for live examples.
+  </p>
+  <ngs-form-field subscriptHiddenIfEmpty class="max-w-sm">
+    <ngs-icon ngsIconPrefix name="fluent:search-24-regular" />
+    <input
+      ngsInput
+      #query
+      type="search"
+      aria-label="Find a design"
+      placeholder="Find a component or group"
+      [value]="search()"
+      (input)="search.set(query.value)"
+    />
+  </ngs-form-field>
+</div>
+<div class="grid gap-6 @min-[960px]:grid-cols-2">
+  @for (sheet of sheets(); track sheet.title) {
+    <ngs-card [class.col-span-full]="sheets().length === 1">
+      <ngs-card-header
+        ><h2 ngs-card-title>{{ sheet.title }}</h2></ngs-card-header
+      >
+      <ngs-card-content>
+        <a
+          [href]="sheet.image"
+          target="_blank"
+          rel="noopener"
+          class="block cursor-zoom-in overflow-hidden rounded-xl"
+        >
+          <img
+            [src]="sheet.image"
+            width="1440"
+            height="1000"
+            class="w-full"
+            [alt]="sheet.title + ' · ' + scheme()"
+            [attr.loading]="$index < 2 ? 'eager' : 'lazy'"
+          />
+        </a>
+        <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          @for (item of sheet.items; track item.name) {
+            @if (item.docsPath) {
+              <a class="font-semibold text-primary hover:underline" [routerLink]="item.docsPath">{{
+                item.title
+              }}</a>
+            } @else {
+              <span class="text-on-surface-variant">{{ item.title }}</span>
+            }
+          }
+        </div>
+      </ngs-card-content>
+    </ngs-card>
+  } @empty {
+    <p role="status">No matching designs</p>
+  }
+</div>

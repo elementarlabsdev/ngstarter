@@ -5,7 +5,7 @@ import {
   OnInit,
   OnDestroy,
   NgZone,
-  AfterContentInit,
+  afterNextRender,
   signal,
   input,
   inject,
@@ -29,8 +29,9 @@ function easeOutQuad(t: number): number {
     '[class.dragging-active]': 'isDragging()'
   }
 })
-export class DraggableCarouselDirective implements OnInit, AfterContentInit, OnDestroy {
+export class DraggableCarouselDirective implements OnInit, OnDestroy {
   cardSelector = input<string>('.ngs-carousel-card');
+  readonly initialIndex = input(0);
   snapToCenter = input<boolean>(true);
   snapDebounceTime = input<number>(50);
   snapDuration = input<number>(300);
@@ -64,24 +65,38 @@ export class DraggableCarouselDirective implements OnInit, AfterContentInit, OnD
   private hostElement!: HTMLElement;
   private cards: HTMLElement[] = [];
 
+  private resizeObserver?: ResizeObserver;
+
+  constructor() {
+    afterNextRender(() => {
+      let previousWidth = 0;
+      this.resizeObserver = new ResizeObserver(() => {
+        const width = this.hostElement.clientWidth;
+        if (!width || width === previousWidth || this.isDragging()) return;
+        const firstLayout = !previousWidth;
+        previousWidth = width;
+        const current = this.findCurrentCenterIndex();
+        const index = firstLayout ? this.initialIndex() : this.lastEmittedIndex();
+        if (index !== null && Number.isInteger(index) && index >= 0 && index < this.cards.length &&
+            (firstLayout ? index > 0 : this.snapToCenter())) {
+          this.scrollToCard(index, true);
+        } else {
+          this.emitActiveIndex(current);
+          this.updateCardVisibilityClasses();
+        }
+      });
+      this.resizeObserver.observe(this.hostElement);
+    });
+  }
+
   ngOnInit(): void {
     this.hostElement = this.el.nativeElement;
     this.renderer.setStyle(this.hostElement, 'cursor', 'grab');
     this.hostElement.style.scrollBehavior = 'auto';
   }
 
-  ngAfterContentInit(): void {
-    this.cards = Array.from(this.hostElement.querySelectorAll<HTMLElement>(this.cardSelector()));
-
-    // Initial state calculation after content is initialized and layout is stable
-    setTimeout(() => {
-      const actualInitialIndex = this.findCurrentCenterIndex();
-      this.emitActiveIndex(actualInitialIndex);
-      this.updateCardVisibilityClasses();
-    }, 0);
-  }
-
   ngOnDestroy(): void {
+    this.resizeObserver?.disconnect();
     this.clearSnapTimeout();
     this.cancelScrollAnimation();
     this.cancelTransformAnimation();

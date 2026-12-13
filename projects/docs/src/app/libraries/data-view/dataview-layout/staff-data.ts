@@ -31,17 +31,17 @@ type StaffMemberRow = [
 export const STAFF_STATUSES: StaffStatus[] = [
   {
     id: 'active',
-    label: 'Active Staff',
+    label: 'Active',
     tone: 'active'
   },
   {
     id: 'pending',
-    label: 'Pending Staff',
+    label: 'Pending',
     tone: 'pending'
   },
   {
     id: 'inactive',
-    label: 'Inactive Staff',
+    label: 'Inactive',
     tone: 'inactive'
   }
 ];
