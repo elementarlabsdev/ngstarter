@@ -3,7 +3,7 @@
   "generatedBy": "scripts/generate-ai-metadata.mjs",
   "package": "@ngstarter-ui/components",
   "description": "AI-readable registry for NgStarter UI Angular secondary entry points.",
-  "componentCount": 127,
+  "componentCount": 126,
   "conventions": {
     "importPattern": "@ngstarter-ui/components/<component>",
     "selectorPrefix": "ngs",
@@ -10981,77 +10981,6 @@
         "--ngs-stepper-pending-bg",
         "--ngs-stepper-track",
         "--ngs-stepper-track-width"
-      ],
-      "example": null
-    },
-    {
-      "name": "suggestions",
-      "title": "Suggestions",
-      "overviewName": "Suggestions",
-      "category": "components",
-      "package": "@ngstarter-ui/components",
-      "importPath": "@ngstarter-ui/components/suggestions",
-      "publicApi": "projects/components/suggestions/public-api.ts",
-      "sourceRoot": "projects/components/suggestions/src",
-      "docsPath": "/components/suggestions",
-      "docsOverviewSource": "projects/docs/src/app/components/suggestions/overview/overview.html",
-      "purpose": "Render a grouped visual list of contextual suggestions, search results, recent items, or shortcuts.",
-      "useWhen": "Use ngs-suggestions as the visual list inside search dropdowns, assistant inputs, command-like panels, or contextual suggestion popovers. Group related rows with ngs-suggestion-block, use ngs-suggestion for each clickable row, place icons with ngsSuggestionIcon, thumbnails or avatars with ngsSuggestionThumb, and use inline blocks for quick actions such as create buttons. Good for recently viewed items, users, files, pages, matching search results, and quick create shortcuts. Do not use Suggestions as a form value picker; use Autocomplete or Select. Do not use it for a short contextual command menu; use Menu. Do not use it for persistent app navigation; use Navigation, Sidebar, Sidenav, or RailNav. Do not use it as a complete command palette by itself; it can provide the grouped visual result list, but search state, keyboard handling, filtering, and command execution belong to the surrounding feature. Do not use it for page-level empty-state recommendations or assistant cards; compose those with EmptyState, Card, Alert, or the page layout.",
-      "exampleTopics": [
-        "Basic suggestions"
-      ],
-      "minimalExample": "<ngs-suggestions class=\"rounded-b border border-border w-[600px] p-4 flex flex-col gap-4\">\n  <ngs-suggestion-block heading=\"Recently Viewed\">\n    <ngs-suggestion>\n      <ngs-icon name=\"fluent:options-24-regular\" ngsSuggestionIcon/>\n      <span>Settings</span> &ndash; <span class=\"text-on-surface-variant\">My Profile</span>\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <ngs-icon name=\"fluent:data-usage-24-regular\" ngsSuggestionIcon/>\n      <span>Application statistics</span> &ndash; <span class=\"text-on-surface-variant\">Admin Panel</span>\n    </ngs-suggestion>\n  </ngs-suggestion-block>\n  <ngs-suggestion-block heading=\"Users\">\n    <ngs-suggestion>\n      <ngs-avatar label=\"PS\" ngsSuggestionThumb class=\"size-8\"/>\n      Pavel Salauyou\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <ngs-avatar image=\"assets/avatars/8.svg\" label=\"JJ\" ngsSuggestionThumb class=\"size-8\"/>\n      Jessica Jones\n    </ngs-suggestion>\n  </ngs-suggestion-block>\n  <ngs-suggestion-block heading=\"Files\">\n    <ngs-suggestion>\n      <div class=\"size-8 rounded-full bg-surface-container text-on-surface shadow-sm\n                    flex items-center justify-center\" ngsSuggestionThumb>\n        <ngs-icon name=\"fluent:image-24-regular\"/>\n      </div>\n      <span>Application flow.png</span> &ndash; <span class=\"text-on-surface-variant\">30KB</span>\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <div class=\"size-8 rounded-full bg-surface-container text-on-surface shadow-sm\n                    flex items-center justify-center\" ngsSuggestionThumb>\n        <ngs-icon name=\"fluent:document-text-24-regular\"/>\n      </d\n...",
-      "exampleFiles": [
-        {
-          "name": "basic-suggestions-example",
-          "title": "Basic suggestions",
-          "file": "projects/docs/src/app/components/suggestions/_examples/basic-suggestions-example/basic-suggestions-example.html",
-          "source": "<ngs-suggestions class=\"rounded-b border border-border w-[600px] p-4 flex flex-col gap-4\">\n  <ngs-suggestion-block heading=\"Recently Viewed\">\n    <ngs-suggestion>\n      <ngs-icon name=\"fluent:options-24-regular\" ngsSuggestionIcon/>\n      <span>Settings</span> &ndash; <span class=\"text-on-surface-variant\">My Profile</span>\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <ngs-icon name=\"fluent:data-usage-24-regular\" ngsSuggestionIcon/>\n      <span>Application statistics</span> &ndash; <span class=\"text-on-surface-variant\">Admin Panel</span>\n    </ngs-suggestion>\n  </ngs-suggestion-block>\n  <ngs-suggestion-block heading=\"Users\">\n    <ngs-suggestion>\n      <ngs-avatar label=\"PS\" ngsSuggestionThumb class=\"size-8\"/>\n      Pavel Salauyou\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <ngs-avatar image=\"assets/avatars/8.svg\" label=\"JJ\" ngsSuggestionThumb class=\"size-8\"/>\n      Jessica Jones\n    </ngs-suggestion>\n  </ngs-suggestion-block>\n  <ngs-suggestion-block heading=\"Files\">\n    <ngs-suggestion>\n      <div class=\"size-8 rounded-full bg-surface-container text-on-surface shadow-sm\n                    flex items-center justify-center\" ngsSuggestionThumb>\n        <ngs-icon name=\"fluent:image-24-regular\"/>\n      </div>\n      <span>Application flow.png</span> &ndash; <span class=\"text-on-surface-variant\">30KB</span>\n    </ngs-suggestion>\n    <ngs-suggestion>\n      <div class=\"size-8 rounded-full bg-surface-container text-on-surface shadow-sm\n                    flex items-center justify-center\" ngsSuggestionThumb>\n        <ngs-icon name=\"fluent:document-text-24-regular\"/>\n      </d\n..."
-        }
-      ],
-      "previewAsset": "projects/components/suggestions/preview.svg",
-      "selectors": [
-        "[ngs-suggestion]",
-        "[ngsSuggestionIcon]",
-        "[ngsSuggestionThumb]",
-        "ngs-suggestion",
-        "ngs-suggestion-block",
-        "ngs-suggestions"
-      ],
-      "exportedSymbols": [
-        "Suggestion",
-        "SuggestionBlock",
-        "SuggestionIconDirective",
-        "Suggestions",
-        "SuggestionThumbDirective"
-      ],
-      "inputs": [
-        "heading",
-        "inline",
-        "showDivider"
-      ],
-      "outputs": [],
-      "cssTokens": [
-        "--ngs-avatar-size",
-        "--ngs-color-on-surface-variant",
-        "--ngs-color-primary",
-        "--ngs-color-surface-container-lowest",
-        "--ngs-control-text-size",
-        "--ngs-font-size-sm",
-        "--ngs-state-selected-bg",
-        "--ngs-suggestion-block-content-padding",
-        "--ngs-suggestion-block-font-size",
-        "--ngs-suggestion-block-font-weight",
-        "--ngs-suggestion-block-heading-color",
-        "--ngs-suggestion-border-radius",
-        "--ngs-suggestion-font-weight",
-        "--ngs-suggestion-heading-padding",
-        "--ngs-suggestion-height",
-        "--ngs-suggestion-hover-bg",
-        "--ngs-suggestion-item-gap",
-        "--ngs-suggestion-padding",
-        "--ngs-suggestion-row-gap",
-        "--ngs-suggestions-bg"
       ],
       "example": null
     },

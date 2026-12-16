@@ -250,7 +250,6 @@
   --ngs-card-border-color: #ddd;
   --ngs-stepper-compact-label: #686868;
   --ngs-card-filled-bg: var(--ngs-color-surface-container-high);
-  --ngs-nav-row-hover-surface: var(--ngs-nav-item-hover-bg);
   --ngs-nav-hover-filter: brightness(0.94);
   --ngs-nav-pressed-filter: brightness(0.82);
   --ngs-nav-pressed-scale: 0.97;
@@ -576,9 +575,6 @@
   --ngs-event-title-font-size: 1.0625rem;
   --ngs-event-title-font-weight: 600;
   --ngs-event-time-font-weight: 400;
-  --ngs-suggestion-block-content-padding: 0.9375rem 0 0;
-  --ngs-suggestion-padding: 0 1.5rem 0 1.0625rem;
-  --ngs-suggestion-border-radius: 0.8125rem;
   --ngs-timeline-title-font-size: 1rem;
   --ngs-timeline-description-gap: 0.125rem;
   --ngs-timeline-title-font-weight: 600;
@@ -643,10 +639,6 @@
   --ngs-badge-separated-offset: 0.75rem;
   --ngs-nav-badge-font-size: 0.875rem;
   --ngs-nav-badge-font-weight: 500;
-  --ngs-suggestion-item-gap: 1.0625rem;
-  --ngs-suggestion-row-gap: 0.4375rem;
-  --ngs-suggestion-font-weight: 500;
-  --ngs-suggestion-heading-padding: 0 0.625rem;
   --ngs-step-tracker-check-size: 1.1875rem;
   --ngs-workspace-title-size: 1.25rem;
   --ngs-workspace-title-large-size: 1.75rem;
@@ -659,7 +651,6 @@
   --ngs-digit-roller-default-min-width: 0;
   --ngs-digit-roller-number-variant: normal;
   --ngs-digit-roller-features: normal;
-  --ngs-nav-group-hover-radius: 0;
   --ngs-sort-arrow-gap: 0.5625rem;
   --ngs-sort-arrow-size: 1.125rem;
 
@@ -673,7 +664,7 @@
   --ngs-sort-header-type: 610 0.9375rem/1.35 var(--ngs-font-family-base);
   --ngs-sort-header-tracking: var(--ngs-control-letter-spacing);
   --ngs-sort-hover-filter: var(--ngs-nav-hover-filter);
-  --ngs-sort-hover-bg: var(--ngs-nav-row-hover-surface);
+  --ngs-sort-hover-bg: var(--ngs-nav-item-hover-bg);
   --ngs-autocomplete-label-leading: calc(0.875rem * 1.3);
   --ngs-autocomplete-focus-shadow: 0 0 0 1.6px var(--ngs-color-primary),
     0 0 0 4px color-mix(in srgb, var(--ngs-color-primary) 6.67%, transparent);

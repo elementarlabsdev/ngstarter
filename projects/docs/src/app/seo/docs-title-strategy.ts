@@ -115,7 +115,6 @@ const COMPONENT_TITLES: Record<string, SeoTitleConfig> = {
   stepper: { label: 'Stepper', detail: 'Multi-step Flows' },
   'step-tracker': { label: 'Step Tracker', detail: 'Step Status Display' },
   'headless-stepper': { label: 'Headless Stepper', detail: 'Custom Multi-step Flows' },
-  suggestions: { label: 'Suggestions', detail: 'Suggested Actions' },
   table: {
     label: 'Table',
     detail: 'Data Grids for Admin Dashboards',

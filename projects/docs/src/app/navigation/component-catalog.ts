@@ -184,7 +184,6 @@ export const catalogGroups: CatalogGroup[] = [
       { id: 'expand', title: 'Expand', path: '/components/expand', icon: 'lucide:maximize' },
       { id: 'marquee', title: 'Marquee', path: '/components/marquee', icon: 'lucide:move-horizontal' },
       { id: 'scrollbar-area', title: 'Scrollbar Area', path: '/components/scrollbar-area', reference: true, icon: 'lucide:move-vertical' },
-      { id: 'suggestions', title: 'Suggestions', path: '/components/suggestions', icon: 'lucide:sparkles' },
     ],
   },
 ];

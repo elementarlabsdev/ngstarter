@@ -294,7 +294,6 @@ discovery and AI-assisted development.
 - [Split Pane](https://docs.ngstarter.com/components/split-pane)
 - [Step Tracker](https://docs.ngstarter.com/components/step-tracker)
 - [Stepper](https://docs.ngstarter.com/components/stepper)
-- [Suggestions](https://docs.ngstarter.com/components/suggestions)
 - [Table](https://docs.ngstarter.com/components/table)
 - [Tabs](https://docs.ngstarter.com/components/tabs)
 - [Thumbnail Maker](https://docs.ngstarter.com/components/thumbnail-maker)

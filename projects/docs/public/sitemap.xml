@@ -521,14 +521,6 @@
     <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://docs.ngstarter.com/components/suggestions</loc>
-    <priority>0.70</priority>
-  </url>
-  <url>
-    <loc>https://docs.ngstarter.com/components/suggestions/api</loc>
-    <priority>0.60</priority>
-  </url>
-  <url>
     <loc>https://docs.ngstarter.com/components/table</loc>
     <priority>0.70</priority>
   </url>

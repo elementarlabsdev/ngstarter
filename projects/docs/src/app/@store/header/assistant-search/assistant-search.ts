@@ -11,11 +11,7 @@ import { Icon } from '@ngstarter-ui/components/icon';
 import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 import { FormsModule } from '@angular/forms';
-import {
-  SuggestionBlock,
-  Suggestion, SuggestionIconDirective,
-  Suggestions, SuggestionThumbDirective
-} from '@ngstarter-ui/components/suggestions';
+import { List, ListItem, ListItemAvatar, ListItemIcon, Subheader } from '@ngstarter-ui/components/list';
 import { Avatar } from '@ngstarter-ui/components/avatar';
 import { Button } from '@ngstarter-ui/components/button';
 
@@ -23,11 +19,11 @@ import { Button } from '@ngstarter-ui/components/button';
   selector: 'ngs-assistant-search',
   imports: [
     Icon,
-    Suggestions,
-    SuggestionBlock,
-    Suggestion,
-    SuggestionIconDirective,
-    SuggestionThumbDirective,
+    List,
+    ListItem,
+    ListItemAvatar,
+    ListItemIcon,
+    Subheader,
     FormsModule,
     Avatar,
     Button,

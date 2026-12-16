@@ -168,7 +168,6 @@ Must use:
 - split: `@ngstarter-ui/components/split` docs: /components/split-pane
 - step-tracker: `@ngstarter-ui/components/step-tracker` docs: /components/step-tracker
 - stepper: `@ngstarter-ui/components/stepper` docs: /components/stepper
-- suggestions: `@ngstarter-ui/components/suggestions` docs: /components/suggestions
 - tab-panel: `@ngstarter-ui/components/tab-panel` docs: /navigation/tab-panel
 - table: `@ngstarter-ui/components/table` docs: /components/table
 - tabs: `@ngstarter-ui/components/tabs` docs: /components/tabs

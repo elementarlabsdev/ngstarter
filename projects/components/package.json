@@ -197,7 +197,6 @@
     "./split": "./split/index.ts",
     "./step-tracker": "./step-tracker/index.ts",
     "./stepper": "./stepper/index.ts",
-    "./suggestions": "./suggestions/index.ts",
     "./tab-panel": "./tab-panel/index.ts",
     "./table": "./table/index.ts",
     "./tabs": "./tabs/index.ts",

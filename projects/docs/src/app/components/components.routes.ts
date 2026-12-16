@@ -306,11 +306,6 @@ export const routes: Routes = [
     title: 'Layout'
   },
   {
-    path: 'suggestions',
-    loadChildren: () => import('./suggestions/routes').then(m => m.routes),
-    title: 'Suggestions'
-  },
-  {
     path: 'announcement',
     loadChildren: () => import('./announcement/routes').then(m => m.routes),
     title: 'Announcement'
