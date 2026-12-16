@@ -6,7 +6,7 @@
   --ngs-button-bg: transparent;
   --ngs-button-color: var(--ngs-color-on-surface);
   --ngs-button-hover-bg: color-mix(in srgb, var(--ngs-button-bg), var(--ngs-button-color) 8%);
-  --ngs-button-content-gap: var(--ngs-control-gap, --spacing(2));
+  --ngs-button-content-gap: var(--ngs-button-gap, var(--ngs-control-gap, --spacing(2)));
 
   position: relative;
   flex: none;
@@ -23,6 +23,7 @@
   color: var(--ngs-button-color);
   text-decoration: none;
   outline: none;
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
   font-size: var(--ngs-button-font-size, var(--ngs-font-size-sm));
   font-weight: var(--ngs-button-font-weight, 500);
   padding: var(--ngs-button-padding);
@@ -69,7 +70,7 @@
 .content {
   line-height: var(--ngs-button-label-line-height, 1.25);
   white-space: nowrap;
-  text-box: trim-both cap alphabetic;
+  text-box: var(--ngs-button-text-box, trim-both cap alphabetic);
 
   &:empty {
     display: none;
@@ -78,18 +79,22 @@
 
 .ngs-button-loading-spinner {
   position: absolute;
-  width: var(--ngs-icon-size);
-  height: var(--ngs-icon-size);
+  width: var(--ngs-button-spinner-size, var(--ngs-icon-size));
+  height: var(--ngs-button-spinner-size, var(--ngs-icon-size));
   animation: rotate 2s linear infinite;
 
   & .path {
     stroke: currentColor;
     stroke-linecap: round;
+    // Keep a visible gap when animation is reduced or paused.
+    stroke-dasharray: 90, 150;
     animation: dash 1.5s ease-in-out infinite;
   }
 }
 
 :host.ngs-button-loading {
+  opacity: var(--ngs-button-loading-opacity, 1);
+
   .icon, .content {
     opacity: 0;
   }
@@ -126,26 +131,28 @@
 }
 
 :host([data-ngs-size='sm']) {
-  --ngs-button-height: var(--ngs-control-height-sm);
+  --ngs-button-height: var(--ngs-button-sm-height, var(--ngs-control-height-sm));
   --ngs-button-padding-x: var(--ngs-space-3);
   --ngs-button-font-size: var(--ngs-font-size-sm);
   --ngs-button-radius: var(--ngs-radius-sm);
+  --ngs-button-text-icon-radius: var(--ngs-button-outlined-icon-radius);
   --ngs-button-outlined-icon-radius: var(--ngs-button-radius);
-  --ngs-icon-size: 1rem;
+  --ngs-icon-size: var(--ngs-button-icon-size, 1rem);
 }
 
 :host([data-ngs-size='md']) {
-  --ngs-button-height: var(--ngs-control-height-md);
-  --ngs-icon-size: 1.25rem;
+  --ngs-button-height: var(--ngs-button-md-height, var(--ngs-control-height-md));
+  --ngs-icon-size: var(--ngs-button-icon-size, 1.25rem);
 }
 
 :host([data-ngs-size='lg']) {
   --ngs-button-height: var(--ngs-control-height-lg);
-  --ngs-button-padding-x: var(--ngs-space-5);
-  --ngs-button-radius: var(--ngs-radius-lg);
+  --ngs-button-padding-x: var(--ngs-button-lg-padding-x, var(--ngs-space-5));
+  --ngs-button-radius: var(--ngs-button-lg-radius, var(--ngs-radius-lg));
+  --ngs-button-text-icon-radius: var(--ngs-button-outlined-icon-radius);
   --ngs-button-outlined-icon-radius: var(--ngs-button-radius);
-  --ngs-button-font-size: 1.0625rem;
-  --ngs-icon-size: 1.5rem;
+  --ngs-button-font-size: var(--ngs-button-lg-text-size, 1.0625rem);
+  --ngs-icon-size: var(--ngs-button-icon-size, 1.5rem);
 }
 
 :host {
@@ -202,7 +209,7 @@
     border: 1px solid var(--ngs-button-outlined-frame, var(--_outline-color));
     --ngs-button-color: var(--ngs-button-outlined-color, var(--ngs-color-on-surface));
 
-    // Center Aero's hairline on the outer edge. Keep the button's intrinsic size
+    // Center the hairline on the outer edge. Keep the button's intrinsic size
     // and leave its own shadow and keyboard outline free for interaction states.
     &::before {
       content: '';
@@ -225,7 +232,7 @@
 :host.ngs-icon-button {
   --ngs-button-content-gap: 0px;
   --ngs-button-padding: 0;
-  --ngs-button-border-radius: 50%;
+  --ngs-button-border-radius: var(--ngs-button-text-icon-radius, 50%);
   min-width: var(--ngs-button-height);
   width: var(--ngs-button-height);
 }
@@ -237,6 +244,10 @@
   justify-content: center;
   line-height: 0;
   text-box: normal;
+}
+
+:host.ngs-icon-button.is-full-width {
+  width: 100%;
 }
 
 :host.ngs-icon-button:is(.ngs-button-outlined, .ngs-button-primary, .ngs-button-tonal) {

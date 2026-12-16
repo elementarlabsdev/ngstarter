@@ -29,15 +29,12 @@
     <div class="ngs-checkbox-ripple-container"></div>
     <div class="ngs-checkbox-background">
       @if (indeterminate()) {
-        <div class="ngs-checkbox-mixedmark"></div>
+        <svg class="ngs-checkbox-mixedmark" focusable="false" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M3.754 12.5h16.492a.75.75 0 0 0 0-1.5H3.754a.75.75 0 0 0 0 1.5"/>
+        </svg>
       } @else if (checked()) {
-        <svg class="ngs-checkbox-checkmark"
-             focusable="false"
-             viewBox="0 0 24 24"
-             aria-hidden="true">
-          <path class="ngs-checkbox-checkmark-path"
-                fill="none"
-                d="M5 12l4 4L19 6"/>
+        <svg class="ngs-checkbox-checkmark" focusable="false" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M4.53 12.97a.75.75 0 0 0-1.06 1.06l4.5 4.5a.75.75 0 0 0 1.06 0l11-11a.75.75 0 0 0-1.06-1.06L8.5 16.94z"/>
         </svg>
       }
     </div>

@@ -6,7 +6,7 @@
       @for (count of [2, 3, 4]; track count) { <button ngs-segmented-button class="flex-1" [value]="count" [attr.aria-label]="count + ' columns'">{{count}}</button> }
     </ngs-segmented>
   </div>
-  <ngs-form-field labelMode="external" subscriptHiddenIfEmpty>
+  <ngs-form-field subscriptHiddenIfEmpty>
     <ngs-label>Gap</ngs-label>
     <ngs-select [value]="settings().gap" (valueChange)="settingsChanged.emit({gap: $event})" aria-label="Grid gap">
       <ngs-option value="small">Small</ngs-option><ngs-option value="medium">Medium</ngs-option><ngs-option value="large">Large</ngs-option>

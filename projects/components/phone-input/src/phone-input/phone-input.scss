@@ -2,7 +2,7 @@
 
 :host {
   --ngs-phone-input-color: var(--ngs-color-on-surface-variant);
-  --ngs-phone-input-opacity: 0;
+  --ngs-phone-input-opacity: 1;
 
   @media print {
     --ngs-phone-input-flag-display: none;
@@ -17,10 +17,6 @@
   margin-inline-end: --spacing(1);
   font-size: 22px;
   line-height: 1;
-}
-
-:host.is-floating .country-selector {
-  opacity: 1;
 }
 
 .phone-input-container {
@@ -70,7 +66,7 @@
   color: var(--ngs-phone-input-color);
   flex-shrink: 0;
   height: initial;
-  opacity: var(--ngs-phone-input-opacity, 0);
+  opacity: var(--ngs-phone-input-opacity, 1);
   transition: opacity 200ms;
   border: unset;
 

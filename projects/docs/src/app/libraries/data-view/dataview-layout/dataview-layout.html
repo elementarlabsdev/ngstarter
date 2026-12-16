@@ -7,17 +7,17 @@
           <ngs-chip tone="info" [showDot]="false">{{ filteredStaff().length }}</ngs-chip>
           <button type="button" ngsIconButton size="sm" aria-label="Favorite Staff List"
                   [attr.aria-pressed]="favorite()" (click)="favorite.set(!favorite())">
-            <ngs-icon name="aero:star"/>
+            <ngs-icon name="lucide:star"/>
           </button>
         </div>
         <p class="mt-1 flex items-center gap-1.5 text-sm">
-          <ngs-icon name="aero:clock" class="size-4"/>
+          <ngs-icon name="lucide:clock" class="size-4"/>
           Auto-updates in 2 min
         </p>
       </div>
 
       <button type="button" ngsButton="filled" [ngsMenuTriggerFor]="exportMenu">
-        <ngs-icon name="aero:download"/>
+        <ngs-icon name="lucide:download"/>
         Export
       </button>
       <ngs-menu #exportMenu="ngsMenu">
@@ -35,14 +35,14 @@
     <ngs-layout-subheader autoHeight>
       <ngs-toolbar>
         <ngs-form-field class="search" subscriptHiddenIfEmpty sameHeightAsButton>
-          <ngs-icon name="aero:search" ngsIconPrefix/>
+          <ngs-icon name="lucide:search" ngsIconPrefix/>
           <input ngsInput type="search" placeholder="Search staff…" aria-label="Search staff"
                  [formField]="search" (input)="resetPage()">
         </ngs-form-field>
         <button type="button" ngsIconButton class="filter-toggle" aria-label="Toggle filters"
                 [class.has-filters]="hasFilters()" [attr.aria-expanded]="filtersOpen()"
                 (click)="filtersOpen.set(!filtersOpen())">
-          <ngs-icon name="aero:sliders-horizontal"/>
+          <ngs-icon name="lucide:sliders-horizontal"/>
         </button>
 
         <div class="filters" [class.expanded]="filtersOpen()">

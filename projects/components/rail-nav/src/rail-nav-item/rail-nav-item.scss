@@ -12,6 +12,9 @@
 }
 
 .icon {
+  background: var(--ngs-nav-rail-surface, transparent);
+  font-size: var(--ngs-nav-item-font-size);
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
   padding: var(--ngs-rail-nav-item-icon-padding);
   border-radius: var(--ngs-rail-nav-item-icon-radius);
   color: var(--ngs-rail-nav-bg-item-icon-color);
@@ -24,18 +27,26 @@
   }
 }
 
+:host ::ng-deep .icon > .ngs-ripple-element {
+  opacity: var(--ngs-nav-rail-ripple-opacity, 0.12);
+}
+
+:host:focus-visible {
+  border-radius: var(--ngs-rail-nav-item-icon-radius);
+  outline: 2px solid var(--ngs-state-focus-ring);
+  outline-offset: 2px;
+}
+
 :host:hover .icon {
   background: var(--ngs-rail-nav-bg-item-icon-hover-bg);
-
-  ::ng-deep * {
-    scale: 1.025;
-    transition-property: all;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 250ms;
-  }
+  filter: var(--ngs-nav-hover-filter, none);
 }
 
 :host:active .icon {
+  filter: var(--ngs-nav-pressed-filter, none);
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(var(--ngs-nav-pressed-scale, 1));
+  }
   background: var(--ngs-rail-nav-bg-item-icon-active-bg);
 }
 
@@ -44,6 +55,7 @@
 }
 
 :host.is-active .icon {
+  color: var(--ngs-rail-nav-bg-item-icon-is-active-color);
   background: var(--ngs-rail-nav-bg-item-icon-is-active-bg);
 }
 

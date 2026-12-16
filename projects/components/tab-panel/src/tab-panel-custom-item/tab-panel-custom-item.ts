@@ -18,10 +18,11 @@ export class TabPanelCustomItem {
   for = input<any>();
 
   protected _handleClick() {
-    if (!this.for()) {
+    const id = this.for();
+    if (id == null) {
       return;
     }
 
-    this.api.activate(this.for());
+    this.api.activate(id);
   }
 }

@@ -12,6 +12,9 @@
   align-items: center;
   min-width: 0;
   white-space: nowrap;
+  text-align: start;
+  line-height: var(--ngs-nav-item-line-height, inherit);
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
   flex: none;
   cursor: pointer;
   user-select: none;
@@ -27,12 +30,14 @@
   gap: var(--ngs-sidebar-nav-item-gap);
 }
 
-:host:hover {
-  text-decoration: none;
+:host:focus-visible {
+  outline: none;
 }
 
-:host:hover .inner {
-  transition: background-color .2s;
+:host:focus-visible .inner {
+  border-radius: var(--ngs-nav-focus-radius, var(--ngs-sidebar-nav-item-radius));
+  outline: 2px solid var(--ngs-state-focus-ring);
+  outline-offset: var(--ngs-nav-focus-offset, -2px);
 }
 
 .text {
@@ -47,18 +52,21 @@
 
   display: inline-flex;
   flex: none;
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--ngs-nav-badge-radius, calc(infinity * 1px));
   height: var(--ngs-nav-badge-size);
   min-width: var(--ngs-nav-badge-size);
   align-items: center;
   justify-content: center;
-  font-size: var(--ngs-font-size-xs);
+  font-size: var(--ngs-nav-badge-font-size, var(--ngs-font-size-xs));
+  font-weight: var(--ngs-nav-badge-font-weight, inherit);
   padding: var(--ngs-nav-badge-padding);
+  letter-spacing: var(--ngs-nav-badge-tracking, inherit);
   background: var(--ngs-nav-badge-bg, var(--ngs-color-primary));
   color: var(--ngs-nav-badge-color, var(--ngs-color-on-primary));
 }
 
 .icon {
+  --ngs-icon-size: var(--ngs-sidebar-nav-item-icon-size);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -74,9 +82,12 @@
 
 :host:hover {
   text-decoration: none;
+  background: var(--ngs-nav-row-hover-surface, transparent);
+  filter: var(--ngs-nav-hover-filter, none);
 }
 
 :host:hover .inner {
+  transition: background-color .2s;
   background: var(--ngs-sidebar-nav-item-hover-bg);
   color: var(--ngs-sidebar-nav-item-hover-color);
 }

@@ -41,7 +41,7 @@ class CurrencySelectHost {
 @Component({
   imports: [CurrencySelect, FormField, Label],
   template: `
-    <ngs-form-field class="currency-gap-test-field" labelMode="external">
+    <ngs-form-field class="currency-gap-test-field">
       <ngs-label>Currency</ngs-label>
       <ngs-currency-select />
     </ngs-form-field>

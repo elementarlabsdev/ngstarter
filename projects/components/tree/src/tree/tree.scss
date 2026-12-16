@@ -1,8 +1,8 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-tree-padding: --spacing(3) 0;
-  --ngs-tree-node-padding: 0;
+  --ngs-tree-padding: var(--ngs-tree-inset, --spacing(3) 0);
+  --ngs-tree-node-padding: var(--ngs-tree-row-inset, 0);
   --ngs-tree-node-hover-bg: var(--ngs-nav-item-hover-bg);
   --ngs-tree-node-active-bg: var(--ngs-nav-item-active-bg);
   --ngs-tree-node-active-color: var(--ngs-nav-item-active-color);
@@ -13,7 +13,7 @@
   --ngs-tree-node-radius: var(--ngs-nav-item-radius);
   --ngs-tree-node-color: var(--ngs-nav-item-color);
   --ngs-tree-node-hover-color: var(--ngs-nav-item-hover-color);
-  --ngs-tree-gap: --spacing(1);
+  --ngs-tree-gap: var(--ngs-tree-row-gap, --spacing(1));
   --ngs-tree-node-line-color: var(--ngs-color-on-surface-variant);
 
   display: flex;

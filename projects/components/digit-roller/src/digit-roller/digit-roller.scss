@@ -27,7 +27,7 @@
 :host {
   --ngs-digit-roller-mask-height: 0.25em;
   --ngs-digit-roller-mask-width: 0.5em;
-  --ngs-digit-roller-min-digit-width: 0.6em;
+  --ngs-digit-roller-min-digit-width: var(--ngs-digit-roller-default-min-width, 0.6em);
 
   display: inline-block;
   position: relative;
@@ -54,8 +54,8 @@
 
   display: inline-block;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum';
+  font-variant-numeric: var(--ngs-digit-roller-number-variant, tabular-nums);
+  font-feature-settings: var(--ngs-digit-roller-features, 'tnum');
   position: relative;
   transform-origin: left top;
   transform: translateX(var(--_ngs-digit-roller-dx)) scaleX(var(--_ngs-digit-roller-scale-x));
@@ -90,7 +90,12 @@
   mask-repeat: no-repeat;
 }
 
+:host:not(.tiles) .ngs-digit-roller__number:not(:has(.ngs-digit-roller__digit--spinning)) {
+  mask-image: none;
+}
+
 .ngs-digit-roller__number-inner {
+  gap: var(--ngs-digit-roller-glyph-gap, 0);
   display: inline-flex;
   align-items: baseline;
   padding: var(--_ngs-digit-roller-half-mask-height) var(--ngs-digit-roller-mask-width);
@@ -101,6 +106,8 @@
 
 .ngs-digit-roller__section {
   display: inline-flex;
+  gap: var(--ngs-digit-roller-glyph-gap, 0);
+  letter-spacing: var(--ngs-digit-roller-glyph-tracking, inherit);
   align-items: baseline;
 }
 
@@ -179,6 +186,10 @@
 }
 :host(.tiles) {
   --ngs-digit-roller-min-digit-width: 1.68em;
+  --ngs-digit-roller-number-variant: tabular-nums;
+  --ngs-digit-roller-features: 'tnum';
+  --ngs-digit-roller-glyph-gap: 0;
+  --ngs-digit-roller-glyph-tracking: inherit;
   --ngs-digit-roller-mask-height: 0.9em;
   // Clip the moving digits within their tiles without fading the tile backgrounds.
   .ngs-digit-roller__number { mask-image: none; }

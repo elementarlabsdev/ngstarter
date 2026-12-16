@@ -2,12 +2,13 @@
 
 :host {
   --ngs-rail-nav-bg: none;
-  --ngs-rail-nav-bg-item-icon-is-active-bg: var(--ngs-nav-item-active-bg);
+  --ngs-icon-size: var(--ngs-nav-item-icon-size);
+  --ngs-rail-nav-bg-item-icon-is-active-bg: var(--ngs-nav-rail-current, var(--ngs-nav-item-active-bg));
   --ngs-rail-nav-bg-item-icon-is-active-active-bg: var(--ngs-nav-item-active-bg);
-  --ngs-rail-nav-bg-item-icon-hover-bg: var(--ngs-nav-item-hover-bg);
-  --ngs-rail-nav-bg-item-icon-active-bg: var(--ngs-nav-item-hover-bg);
+  --ngs-rail-nav-bg-item-icon-hover-bg: var(--ngs-nav-rail-hover, var(--ngs-nav-item-hover-bg));
+  --ngs-rail-nav-bg-item-icon-active-bg: var(--ngs-nav-rail-pressed, var(--ngs-nav-item-hover-bg));
   --ngs-rail-nav-bg-item-icon-color: var(--ngs-nav-item-icon-color);
-  --ngs-rail-nav-bg-item-icon-is-active-color: var(--ngs-nav-item-active-icon-color);
+  --ngs-rail-nav-bg-item-icon-is-active-color: var(--ngs-nav-rail-current-icon, var(--ngs-nav-item-active-icon-color));
   --ngs-rail-nav-bg-item-active-color: var(--ngs-nav-item-active-color);
   --ngs-rail-nav-bg-item-color: var(--ngs-nav-item-color);
   --ngs-rail-nav-width: --spacing(24);
@@ -15,7 +16,7 @@
   --ngs-rail-nav-padding: --spacing(0);
   --ngs-rail-nav-label-font-size: var(--ngs-font-size-xs);
   --ngs-rail-nav-item-gap: --spacing(0.5);
-  --ngs-rail-nav-item-icon-padding: --spacing(2) --spacing(3.5);
+  --ngs-rail-nav-item-icon-padding: var(--ngs-nav-rail-padding, --spacing(2) --spacing(3.5));
   --ngs-rail-nav-item-icon-radius: var(--ngs-nav-item-radius);
 
   display: flex;

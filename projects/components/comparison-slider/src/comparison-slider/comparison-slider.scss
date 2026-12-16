@@ -74,7 +74,7 @@
 
   .handle-grip {
     background: #fff;
-    color: #132340;
+    color: var(--ngs-comparison-grip-color, #132340);
     flex: none;
     width: var(--ngs-control-height-md);
     height: var(--ngs-control-height-md);

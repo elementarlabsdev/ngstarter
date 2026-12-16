@@ -1,28 +1,21 @@
-<div class="flex items-center gap-2.5">
-  <div class="icon">
-    <ng-content select="[ngsFileIcon]"/>
-  </div>
-  <div>
-    <div class="text-sm overflow-hidden text-ellipsis whitespace-nowrap max-w-[220px]">{{ name() }}</div>
-    @if (size()) {
-      <div class="text-xs text-on-surface-variant overflow-hidden text-ellipsis whitespace-nowrap max-w-[220px]">{{ size() }}</div>
-    }
-  </div>
-</div>
-<div class="flex items-center gap-1">
+<div class="icon"><ng-content select="[ngsFileIcon]"/></div>
+<div class="content">
+  <div class="name">{{ name() }}</div>
+  @if (size()) { <div class="info">{{ size() }}</div> }
   @if (state() === 'uploading') {
-    <ngs-gauge class="size-10" [value]="progress()">
-      <ngs-gauge-value class="text-2xs">{{ progress() }}%</ngs-gauge-value>
-    </ngs-gauge>
+    @if (progressingMessage()) { <div class="info">{{ progressingMessage() }}</div> }
+    @if (remainingTime()) { <div class="info">{{ remainingTime() }}</div> }
   }
-
-  <div class="controls">
-    <ng-content select="[ngsGridFileControl]"/>
-  </div>
+  @if (state() === 'paused' || state() === 'ready') {
+    <div class="info">{{ progressingMessage() || (state() === 'paused' ? 'Paused' : 'Ready') }}</div>
+  }
+  @if (state() === 'error' || state() === 'rejected') {
+    <div class="error">{{ errorMessage() || (state() === 'rejected' ? 'Rejected' : 'Upload failed') }}</div>
+  }
 </div>
-
-@if (state() === 'error' && errorMessage()) {
-  <div class="error">
-    {{ errorMessage() }}
-  </div>
+@if (state() === 'uploading') {
+  <ngs-gauge class="size-10 shrink-0" [value]="progress()">
+    <ngs-gauge-value class="text-2xs">{{ progress() }}%</ngs-gauge-value>
+  </ngs-gauge>
 }
+<div class="controls"><ng-content select="[ngsGridFileControl]"/></div>

@@ -1,10 +1,10 @@
-import { afterNextRender, Component, inject, model, OnInit, ChangeDetectionStrategy, viewChild } from '@angular/core';
+import { afterNextRender, Component, computed, signal, effect, inject, untracked, model, OnInit, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PageLoadingBar } from '@ngstarter-ui/components/page-loading-bar';
 import {
-  AnalyticsService, SoundEffectDirective,
+  AnalyticsService, SoundEffectDirective, ThemeManagerService,
 } from '@ngstarter-ui/components/core';
 import { AnnouncementGlobal } from '@ngstarter-ui/components/announcement';
 import { IncidentsContainer } from '@ngstarter-ui/components/incidents';
@@ -19,6 +19,8 @@ import {
   ColorSchemeLightDirective,
   ColorSchemeSwitcher,
 } from '@ngstarter-ui/components/color-scheme';
+import { FormField, IconPrefix } from '@ngstarter-ui/components/form-field';
+import { Input } from '@ngstarter-ui/components/input';
 import { Button } from '@ngstarter-ui/components/button';
 import {
   Sidenav,
@@ -38,7 +40,7 @@ import {
   SidebarNavItemIconDirective
 } from '@ngstarter-ui/components/sidebar';
 import { Location } from '@angular/common';
-import './theme/aero-icons';
+import './navigation/lucide-icons';
 import { catalogGroups } from './navigation/component-catalog';
 import { ScrollbarArea } from '@ngstarter-ui/components/scrollbar-area';
 import {
@@ -57,6 +59,7 @@ interface DocsNavItem {
   icon?: string;
   link?: string;
   children?: DocsNavItem[];
+  sections?: DocsNavItem[];
 }
 
 const navItemNameCollator = new Intl.Collator(undefined, { sensitivity: 'base' });
@@ -88,22 +91,48 @@ function link(name: string, path: string, icon?: string): DocsNavItem {
   return { type: 'link', name, link: path, key: path, icon };
 }
 
+function formSections(items: DocsNavItem[]): DocsNavItem[] {
+  const remaining = new Map(items.map(item => [item.name, item]));
+  const sections: DocsNavItem[] = [];
+  const add = (name: string, names: string[]) => {
+    const children: DocsNavItem[] = [];
+    for (const title of names) {
+      const item = remaining.get(title);
+      if (item) {
+        children.push(item);
+        remaining.delete(title);
+      }
+    }
+    if (children.length) sections.push({ type: 'group', name, children });
+  };
+  add('Selection', ['Autocomplete', 'Select', 'Tree Select', 'Option', 'Country Select', 'Currency Select', 'Timezone Select', 'Filter Select']);
+  add('Text inputs', ['Input', 'Number Input', 'Phone Input', 'Pin Input', 'Input Mask', 'Inline Text Edit']);
+  add('Date & time', ['Calendar', 'Datepicker', 'Timepicker', 'Date Format Select']);
+  add('Editors', ['Code Highlighter', 'Comment Editor', 'Color Picker']);
+  add('Other controls', [...remaining.keys()]);
+  return sections;
+}
+
 function componentNavigation(): DocsNavItem[] {
   return catalogGroups.map(group => {
     const children = group.items
-      .filter(item => !item.section && (!item.path.startsWith('/libraries/') || item.id === 'visual-builder'))
-      .map(item => link(item.title, item.path));
+      .filter(item => !item.path.startsWith('/libraries/') || item.id === 'visual-builder')
+      .map(item => link(item.title, item.path, item.icon));
     if (group.category === 'Forms') {
-      children.push(link('Filter Select', '/forms/filter-select'));
+      children.push(link('Filter Select', '/forms/filter-select', 'lucide:list-filter'));
     }
     if (group.category === 'Layout') {
-      children.push(link('Typed Signature Pad', '/components/typed-signature-pad'));
+      children.push(link('Typed Signature Pad', '/components/typed-signature-pad', 'lucide:signature'));
     }
     if (group.category === 'Data') {
       children.push(link('Line Chart', '/micro-charts/line-chart'), link('Bar Chart', '/micro-charts/bar-chart'),
         link('Pie Chart', '/micro-charts/pie-chart'));
     }
-    return { type: 'group', name: group.label, icon: group.icon, children: children.sort(compareDocsNavItemsByName) };
+    children.sort(compareDocsNavItemsByName);
+    return {
+      type: 'group', name: group.label, icon: group.icon, children,
+      sections: group.category === 'Forms' ? formSections(children) : undefined,
+    };
   });
 }
 
@@ -125,7 +154,7 @@ function componentNavigation(): DocsNavItem[] {
     ColorSchemeLightDirective,
     ColorSchemeDarkDirective,
     SoundEffectDirective,
-    Button,
+    Button, FormField, IconPrefix, Input,
     Sidenav,
     SidenavContainer,
     SidenavContent,
@@ -166,20 +195,25 @@ export class App implements OnInit {
   router = inject(Router);
   location = inject(Location);
   readonly docsSidenav = viewChild(Sidenav);
-  protected readonly standaloneDemo = toSignal(this.router.events.pipe(
+  private readonly themeManager = inject(ThemeManagerService);
+  private readonly docsPath = toSignal(this.router.events.pipe(
     filter((event): event is NavigationEnd => event instanceof NavigationEnd),
     map(event => event.urlAfterRedirects),
     // Resolve the chrome before hydration; the route outlet always stays in one place.
     startWith(this.location.path()),
-    map(url => ['/components/whiteboard/demo', '/theme/aero'].includes(url.split(/[?#]/)[0])),
-  ), { initialValue: false });
+    map(url => url.split(/[?#]/)[0] || '/'),
+  ), { initialValue: '/' });
+  protected readonly overview = computed(() => this.docsPath() === '/');
+  protected readonly standaloneDemo = computed(() =>
+    this.docsPath() === '/components/whiteboard/demo'
+  );
   sidebarExpanded = model(true);
   opened = model(true);
 
   private readonly libraries = ([
     {
       key: 'kanban-board',
-      icon: 'aero:columns-3',
+      icon: 'lucide:columns-3',
       type: 'group',
       name: 'Kanban Board',
       children: [
@@ -199,7 +233,7 @@ export class App implements OnInit {
     },
     {
       key: 'image-designer',
-      icon: 'aero:image',
+      icon: 'lucide:image',
       type: 'group',
       name: 'Image Designer',
       children: [
@@ -219,7 +253,7 @@ export class App implements OnInit {
     },
     {
       key: 'form-builder',
-      icon: 'aero:clipboard-list',
+      icon: 'lucide:clipboard-list',
       type: 'group',
       name: 'Form Builder',
       children: [
@@ -257,7 +291,7 @@ export class App implements OnInit {
     },
     {
       key: 'pdf-viewer',
-      icon: 'aero:file-text',
+      icon: 'lucide:file-text',
       type: 'group',
       name: 'PDF Viewer',
       children: [
@@ -283,7 +317,7 @@ export class App implements OnInit {
     },
     {
       key: 'pdf-builder',
-      icon: 'aero:files',
+      icon: 'lucide:files',
       type: 'group',
       name: 'PDF Builder',
       children: [
@@ -303,7 +337,7 @@ export class App implements OnInit {
     },
     {
       key: 'pdf-signer',
-      icon: 'aero:signature',
+      icon: 'lucide:signature',
       type: 'group',
       name: 'PDF Signer',
       children: [
@@ -323,7 +357,7 @@ export class App implements OnInit {
     },
     {
       key: 'video-player',
-      icon: 'aero:film',
+      icon: 'lucide:film',
       type: 'group',
       name: 'Video Player',
       children: [
@@ -355,7 +389,7 @@ export class App implements OnInit {
     },
     {
       key: 'content-editor',
-      icon: 'aero:file-pen-line',
+      icon: 'lucide:file-pen-line',
       type: 'group',
       name: 'Content Editor',
       children: [
@@ -387,7 +421,7 @@ export class App implements OnInit {
     },
     {
       key: 'headless-editor',
-      icon: 'aero:code',
+      icon: 'lucide:code',
       type: 'group',
       name: 'Headless Editor',
       children: [
@@ -409,7 +443,7 @@ export class App implements OnInit {
     },
     {
       key: 'data-view',
-      icon: 'aero:table-2',
+      icon: 'lucide:table-2',
       type: 'group',
       name: 'Data View',
       children: [
@@ -547,19 +581,43 @@ export class App implements OnInit {
 
   readonly navItems: DocsNavItem[] = [
     { type: 'heading', name: 'Getting started' },
-    link('Overview', '/', 'aero:layout-grid'),
-    link('Installation', '/installation', 'aero:download'),
-    link('Aero UI Kit', '/theme/aero', 'aero:palette'),
+    link('Overview', '/', 'lucide:layout-grid'),
+    link('Installation', '/installation', 'lucide:download'),
     { type: 'heading', name: 'Foundations' },
-    link('Colors', '/theme/colors', 'aero:swatch-book'),
-    link('Typography', '/theme/typography', 'aero:type'),
-    link('Playground', '/theme/playground', 'aero:sliders-horizontal'),
+    link('Colors', '/theme/colors', 'lucide:swatch-book'),
+    link('Typography', '/theme/typography', 'lucide:type'),
+    link('Playground', '/theme/playground', 'lucide:sliders-horizontal'),
     { type: 'heading', name: 'Components' },
     ...componentNavigation(),
     { type: 'heading', name: 'Libraries' },
     ...this.libraries
   ];
   private readonly navItemLinks = this.navItems.flatMap(item => item.children ?? [item]);
+  readonly menuQuery = signal('');
+  readonly menuItems = computed(() => {
+    const query = this.menuQuery().trim().toLowerCase();
+    if (!query) return this.navItems;
+    return this.navItems.flatMap(item => {
+      if (item.type === 'heading') return [];
+      if (!item.children) return item.name.toLowerCase().includes(query) ? [item] : [];
+      return item.children
+        .filter(child => (item.name + ' ' + child.name).toLowerCase().includes(query))
+        .map(child => ({ ...child, name: item.name + ' / ' + child.name, icon: child.icon ?? item.icon }));
+    });
+  });
+  readonly openSections = signal(new Set<string>());
+
+  activateGroup(event: Event) {
+    event.preventDefault();
+    if (event.currentTarget instanceof HTMLElement) event.currentTarget.click();
+  }
+
+  toggleSection(name: string) {
+    const next = new Set(this.openSections());
+    if (!next.delete(name)) next.add(name);
+    this.openSections.set(next);
+  }
+
   activeTitle = 'Overview';
   activeKey: null | string = null;
 
@@ -571,10 +629,23 @@ export class App implements OnInit {
       .sort((a, b) => (b.link?.length ?? 0) - (a.link?.length ?? 0))[0];
 
     this.activeKey = activeLink?.key ?? null;
+    this.menuQuery.set('');
+    const section = this.navItems.flatMap(item => item.sections ?? [])
+      .find(group => activeLink && group.children?.includes(activeLink));
+    this.openSections.set(new Set(section ? [section.name] : []));
     this.activeTitle = activeLink?.name ?? 'Documentation';
   }
 
   constructor() {
+    // Theme previews belong to the playground. Keep its saved choice and the global color scheme.
+    let previewTheme = this.themeManager.theme();
+    effect(onCleanup => {
+      const playground = this.docsPath() === '/theme/playground';
+      this.themeManager.setTheme(playground ? previewTheme : 'default', false);
+      if (playground) {
+        onCleanup(() => { previewTheme = untracked(this.themeManager.theme); });
+      }
+    });
     this.docsNavigation.registerNavItems(this.navItems);
 
     afterNextRender(() => {

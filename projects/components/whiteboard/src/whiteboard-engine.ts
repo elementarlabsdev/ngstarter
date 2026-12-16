@@ -61,16 +61,11 @@ export class WhiteboardEngine {
   });
   private readonly eraserTrailAnimation = new Konva.Animation(() => this.drawEraserTrail(), this.ui);
   private readonly transformer: Konva.Transformer;
-  private readonly marquee = new Konva.Rect({ visible: false, listening: false, fill: '#245bff18', stroke: '#245bff', strokeWidth: 1 });
-  private readonly connectorHandles = {
-    start: new Konva.Circle({ name: 'connector-start', visible: false, fill: '#ffffff', stroke: '#245bff' }),
-    end: new Konva.Circle({ name: 'connector-end', visible: false, fill: '#ffffff', stroke: '#245bff' }),
-    bend: new Konva.Circle({ name: 'connector-bend', visible: false, fill: '#245bff', stroke: '#245bff' }),
-  };
-  private readonly bindingHints = {
-    start: new Konva.Circle({ visible: false, listening: false, stroke: '#245bff', fill: '#245bff22' }),
-    end: new Konva.Circle({ visible: false, listening: false, stroke: '#245bff', fill: '#245bff22' }),
-  };
+  private readonly marquee: Konva.Rect;
+  private readonly connectorHandles: Record<ConnectorHandle, Konva.Circle>;
+  private readonly bindingHints: Record<ConnectorEnd, Konva.Circle>;
+  private readonly paper: string;
+  private readonly noteFill: string;
   private readonly history: WhiteboardHistory;
   private nodes = new Map<string, Konva.Group>();
   private elements = new Map<string, WhiteboardElement>();
@@ -107,16 +102,35 @@ export class WhiteboardEngine {
     if (event.type === 'lostpointercapture' && event.target !== this.stage.content) return;
     if (event.pointerId === this.pointerId) this.cancelGesture();
   };
-  style: WhiteboardStyle = { stroke: '#245bff', fill: 'transparent', strokeWidth: 2, opacity: 1, lineStyle: 'solid', fontSize: 24 };
+  style: WhiteboardStyle;
 
   constructor(container: HTMLDivElement, document: WhiteboardDocument, private readonly callbacks: EngineCallbacks) {
+    const css = getComputedStyle(container);
+    const color = (name: string) => css.getPropertyValue('--ngs-whiteboard-' + name).trim();
+    const accent = color('accent') || css.color;
+    const handle = color('handle') || 'Canvas';
+    this.paper = color('paper') || 'Canvas';
+    this.noteFill = color('note') || handle;
+    this.style = { stroke: accent, fill: 'transparent', strokeWidth: 2, opacity: 1, lineStyle: 'solid', fontSize: 24 };
+    this.marquee = new Konva.Rect({
+      visible: false, listening: false, fill: `color-mix(in srgb, ${accent} 10%, transparent)`,
+      stroke: accent, strokeWidth: 1,
+    });
+    const connector = (name: ConnectorHandle) => new Konva.Circle({
+      name: 'connector-' + name, visible: false, fill: name === 'bend' ? accent : handle, stroke: accent,
+    });
+    this.connectorHandles = { start: connector('start'), end: connector('end'), bend: connector('bend') };
+    const hint = () => new Konva.Circle({
+      visible: false, listening: false, stroke: accent, fill: `color-mix(in srgb, ${accent} 14%, transparent)`,
+    });
+    this.bindingHints = { start: hint(), end: hint() };
     this.history = new WhiteboardHistory({ ...document, elements: resolveBindings(document.elements) });
     this.stage = new Konva.Stage({ container, width: Math.max(container.clientWidth, 1), height: Math.max(container.clientHeight, 1) });
     this.stage.add(this.layer, this.ui);
     // Konva keeps Transformer controls in screen coordinates, independent of stage zoom.
     this.transformer = new Konva.Transformer({
-      flipEnabled: false, rotateEnabled: true, rotateLineVisible: false, borderStroke: '#245bff', anchorStroke: '#245bff',
-      anchorFill: '#ffffff', anchorSize: selectionHandleSize, anchorCornerRadius: selectionHandleSize / 2, padding: selectionPadding,
+      flipEnabled: false, rotateEnabled: true, rotateLineVisible: false, borderStroke: accent, anchorStroke: accent,
+      anchorFill: handle, anchorSize: selectionHandleSize, anchorCornerRadius: selectionHandleSize / 2, padding: selectionPadding,
       enabledAnchors: ['top-left', 'top-right', 'bottom-left', 'bottom-right'],
       rotateAnchorOffset: 24 + 2 * selectionPadding,
       anchorStyleFunc: anchor => anchor.hitStrokeWidth(10),
@@ -335,7 +349,7 @@ export class WhiteboardEngine {
       const padding = Math.max(0, options.padding ?? 32);
       const x = bounds.x - padding, y = bounds.y - padding;
       const width = Math.max(1, bounds.width + padding * 2), height = Math.max(1, bounds.height + padding * 2);
-      const background = new Konva.Rect({ x, y, width, height, fill: options.backgroundColor ?? '#ffffff', listening: false });
+      const background = new Konva.Rect({ x, y, width, height, fill: options.backgroundColor ?? this.paper, listening: false });
       layer.add(background);
       background.moveToBottom();
       const pixelRatio = Math.min(Math.max(0.1, options.pixelRatio ?? 2), 4,
@@ -357,7 +371,7 @@ export class WhiteboardEngine {
   }
   private createNote(point: Point): WhiteboardElement {
     const note = this.createElement('note', point);
-    return { ...note, width: 220, height: 180, fill: note.fill === 'transparent' ? '#fff1b8' : note.fill };
+    return { ...note, width: 220, height: 180, fill: note.fill === 'transparent' ? this.noteFill : note.fill };
   }
   private createNoteText(note: WhiteboardElement): Konva.Text {
     return new Konva.Text({
@@ -503,7 +517,7 @@ export class WhiteboardEngine {
     const [x, y] = element.bend ?? [(points[0] + points[end]) / 2, (points[1] + points[end + 1]) / 2];
     const positions = { start: { x: points[0], y: points[1] }, end: { x: points[end], y: points[end + 1] }, bend: { x, y } };
     const zoom = this.viewport.zoom;
-    this.connectorHandles.bend.fill(element.bend ? '#ffffff' : '#245bff');
+    this.connectorHandles.bend.fill(element.bend ? this.transformer.anchorFill() : this.transformer.anchorStroke());
     for (const handle of [...connectorEnds, 'bend'] as const) {
       const point = group.getTransform().point(positions[handle]);
       this.connectorHandles[handle].setAttrs({

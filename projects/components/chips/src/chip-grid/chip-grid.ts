@@ -80,11 +80,6 @@ export class ChipGrid implements AfterContentInit, FormFieldControl<any[]>, Form
   });
   get empty(): boolean { return this._empty(); }
 
-  private _shouldLabelFloat = computed(() => {
-    return !this.empty || this.focused;
-  });
-  get shouldLabelFloat(): boolean { return this._shouldLabelFloat(); }
-
   private _isInputFocused = signal(false);
   private _isInputEmpty = signal(true);
   private _chipInput: any;

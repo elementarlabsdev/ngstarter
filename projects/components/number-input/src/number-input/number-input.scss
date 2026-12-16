@@ -7,7 +7,7 @@
   --ngs-number-input-control-hover-color: var(--ngs-color-primary);
   --ngs-number-input-control-active-color: var(--ngs-color-primary);
   --ngs-number-input-control-hover-bg: var(--ngs-state-selected-bg);
-  --ngs-number-input-control-active-bg: var(--ngs-color-primary-container);
+  --ngs-number-input-control-active-bg: var(--ngs-state-active-bg);
   --ngs-number-input-control-font-size: 1.5rem;
   --ngs-number-input-control-border-radius: var(--ngs-radius-sm);
   --ngs-number-input-suffix-gap: --spacing(3);
@@ -87,12 +87,17 @@
     }
   }
 
-  &:hover {
+  &:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: 1px;
+  }
+
+  &:hover:not(:disabled) {
     background: var(--ngs-number-input-control-hover-bg);
     color: var(--ngs-number-input-control-hover-color);
   }
 
-  &:active {
+  &:active:not(:disabled) {
     background: var(--ngs-number-input-control-active-bg);
     color: var(--ngs-number-input-control-active-color);
   }

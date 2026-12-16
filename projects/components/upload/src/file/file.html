@@ -1,34 +1,27 @@
+<div class="icon"><ng-content select="[ngsFileIcon]"/></div>
 <div class="content">
-  <div class="flex items-center min-w-0">
-    <div class="overflow-hidden overflow-ellipsis whitespace-nowrap grow name">{{ name() }}</div>
-    <div class="controls">
-      <ng-content select="ngs-file-control,[ngs-file-control]"/>
-    </div>
+  <div class="name">{{ name() }}</div>
+  <div class="info">
+    @if (size()) { <span>{{ size() }}</span> }
+    @if (state() === 'uploading') {
+      <span>{{ progress() }}%</span>
+      @if (progressingMessage()) { <span>{{ progressingMessage() }}</span> }
+      @if (remainingTime()) { <span>{{ remainingTime() }}</span> }
+    }
   </div>
-  @if (size() || (state() === 'uploading' && progress())) {
-    <div class="info">
-      @if (size()) {
-        <span class="uppercase">{{ size() }}</span>
-      }
-      @if (size() && progress()) {
-        ,
-      }
-      @if (progress()) {
-        {{ progress() }}%
-      }
-      @if (remainingTime()) {
-        {{ remainingTime() }}
-      }
-    </div>
-  }
-  @if (progress()) {
-    <div class="progress">
+  @if (state() === 'uploading') {
+    <div class="progress" role="progressbar" [attr.aria-label]="name()"
+         [attr.aria-valuenow]="progress()">
       <div class="progress-bar" [style.width.%]="progress()"></div>
     </div>
   }
-  @if (state() === 'error' && errorMessage()) {
-    <div class="error">
-      {{ errorMessage() }}
-    </div>
+  @if (state() === 'paused' || state() === 'ready') {
+    <div class="info">{{ progressingMessage() || (state() === 'paused' ? 'Paused' : 'Ready') }}</div>
   }
+  @if (state() === 'error' || state() === 'rejected') {
+    <div class="error">{{ errorMessage() || (state() === 'rejected' ? 'Rejected' : 'Upload failed') }}</div>
+  }
+</div>
+<div class="controls">
+  <ng-content select="ngs-file-control,[ngs-file-control]"/>
 </div>

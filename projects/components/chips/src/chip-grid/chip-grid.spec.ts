@@ -211,19 +211,17 @@ describe('ChipGrid', () => {
     expect(input().value).toBe('');
   });
 
-  it('updates empty, focused, and floating label states from the chip input', () => {
+  it('updates empty and focused states from the chip input', () => {
     fixture.componentInstance.fruits.set([]);
     fixture.detectChanges();
 
     expect(grid().empty).toBe(true);
-    expect(grid().shouldLabelFloat).toBe(false);
 
     input().dispatchEvent(new FocusEvent('focus'));
     fixture.detectChanges();
 
     expect(grid().focused).toBe(true);
     expect(grid().empty).toBe(false);
-    expect(grid().shouldLabelFloat).toBe(true);
 
     input().dispatchEvent(new FocusEvent('blur'));
     fixture.detectChanges();

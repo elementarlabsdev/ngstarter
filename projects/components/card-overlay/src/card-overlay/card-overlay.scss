@@ -11,7 +11,7 @@
 }
 
 .background {
-  background: var(--ngs-overlay-backdrop-bg);
+  background: var(--ngs-card-overlay-background, var(--ngs-overlay-backdrop-bg));
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -28,25 +28,23 @@
   border-radius: inherit;
 }
 
-:host.with-translate .background {
-  transition: all var(--ngs-motion-fast) cubic-bezier(0.4, 0, 0.2, 1);
+:host.with-translate {
+  align-items: var(--ngs-card-overlay-alignment, center);
+  padding: var(--ngs-card-overlay-inset, 0);
 }
 
 :host.with-blur .background {
-  backdrop-filter: blur(var(--ngs-overlay-backdrop-blur));
+  backdrop-filter: blur(var(--ngs-card-overlay-blur, var(--ngs-overlay-backdrop-blur)));
 }
 
-:host {
-  &.is-disabled {
-    z-index: -1;
+:host.is-disabled {
+  z-index: -1;
+}
+
+:host-context(.ngs-card-overlay-container:hover):not(.is-disabled),
+:host(:focus-within):not(.is-disabled) {
+  .background,
+  .content {
+    opacity: 1;
   }
-}
-
-:host-context(.ngs-card-overlay-container:hover):not(.is-disabled) .background,
-:host-context(.ngs-card-overlay-container:hover):not(.is-disabled) .content {
-  opacity: 100%;
-}
-
-:host-context(.ngs-card-overlay-container:hover):not(.is-disabled).with-translate .background {
-  transition: all var(--ngs-motion-fast) cubic-bezier(0.4, 0, 0.2, 1);
 }

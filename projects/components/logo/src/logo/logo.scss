@@ -2,7 +2,7 @@
 
 :host {
   --ngs-logo-text-font-size: var(--ngs-font-size-xl);
-  --ngs-logo-text-font-weight: 800;
+  --ngs-logo-text-font-weight: var(--ngs-workspace-title-weight, 800);
   --ngs-logo-text-color: var(--ngs-color-primary);
 
   display: inline-flex;

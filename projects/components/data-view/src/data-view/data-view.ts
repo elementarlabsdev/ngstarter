@@ -239,7 +239,13 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   datasource = input<DataViewDatasource | null>(null);
   private readonly defaultRowHeight = this._config?.rowHeight ?? 50;
   rowHeight = input(this.defaultRowHeight, { transform: (v: any) => parseInt(v, 10) || this.defaultRowHeight });
-  headerHeight = input(this._config?.headerHeight ?? 50, { transform: (v: any) => parseInt(v, 10) || this._config?.headerHeight || 50 });
+  // Leave the CSS token in control unless the consumer supplied a height.
+  headerHeight = input(this._config?.headerHeight, {
+    transform: (value: unknown) => {
+      const pixels = Number.parseFloat(String(value));
+      return Number.isFinite(pixels) && pixels > 0 ? pixels : this._config?.headerHeight;
+    },
+  });
   bufferRows = input(this._config?.bufferRows ?? 10, { transform: (v: any) => parseInt(v, 10) || this._config?.bufferRows || 10 });
   withSelection = input(false, {
     transform: booleanAttribute

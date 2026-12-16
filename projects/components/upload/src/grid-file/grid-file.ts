@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { fileProgress } from '../file-progress';
 import { UploadFileState } from '../types';
 import { Gauge, GaugeValue } from '@ngstarter-ui/components/gauge';
 
@@ -14,14 +15,15 @@ import { Gauge, GaugeValue } from '@ngstarter-ui/components/gauge';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'ngs-grid-file not-prose',
-    '[class.has-error]': "state() === 'error'"
+    '[class.has-error]': "state() === 'error' || state() === 'rejected'",
+    '[class.is-uploaded]': "state() === 'uploaded'"
   }
 })
 export class GridFile {
   name = input.required();
   size = input();
   progress = input(0, {
-    transform: numberAttribute
+    transform: fileProgress
   });
   progressingMessage = input();
   errorMessage = input();

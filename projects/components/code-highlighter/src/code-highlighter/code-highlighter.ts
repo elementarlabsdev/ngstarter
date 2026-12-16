@@ -40,36 +40,6 @@ const diffTransformer: ShikiTransformer = {
   }
 };
 
-const aeroNumber = '#F2CA87';
-
-// In the Aero palette a numeric property and its value share one color.
-const aeroNumericProperties: ShikiTransformer = {
-  tokens(lines) {
-    for (const tokens of lines) {
-      const value = tokens.findIndex(token => token.color?.toUpperCase() === aeroNumber);
-      if (value < 1) continue;
-      const key = tokens.slice(0, value).map(token => token.content).join('');
-      if (!/^\s*(?:[\w$]+|"[^"]+"|'[^']+')\s*:\s*$/.test(key)) continue;
-      for (const token of tokens.slice(0, value)) token.color = aeroNumber;
-    }
-  }
-};
-
-const aeroDarkTheme = {
-  name: 'aero-dark',
-  type: 'dark' as const,
-  bg: '#0B1429',
-  fg: '#A6C0FF',
-  settings: [
-    {
-      scope: ['string', 'meta.object-literal.key', 'variable.other.property', 'punctuation.separator.key-value', 'punctuation.separator.comma'],
-      settings: { foreground: '#8CEAC3' }
-    },
-    { scope: ['constant.numeric', 'constant.language'], settings: { foreground: aeroNumber } },
-    { scope: ['comment'], settings: { foreground: '#879ABD' } }
-  ]
-};
-
 @Component({
   selector: 'ngs-code-highlighter',
   exportAs: 'ngsCodeHighlighter',
@@ -82,7 +52,6 @@ const aeroDarkTheme = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'ngs-code-highlighter not-prose',
-    '[class.ngs-code-aero]': "theme() === 'aero-dark'",
     '[class.with-line-numbers]': 'showLineNumbers()',
     '[class.overflow-disabled]': 'disableOverflow()',
   }
@@ -92,7 +61,7 @@ export class CodeHighlighter implements OnChanges {
 
   code = input.required<string>();
   language = input<string>('none');
-  theme = input<string>('aero-dark');
+  theme = input<string>('github-light');
   title = input<string | null>(null);
   diff = input<boolean>(false);
   highlightLines = input<number[] | number[][]>([]);
@@ -355,13 +324,11 @@ export class CodeHighlighter implements OnChanges {
         code,
         {
           lang: this.language(),
-          theme: this.theme() === 'aero-dark' ? aeroDarkTheme : this.theme(),
+          theme: this.theme(),
           colorReplacements: {
-            'aero-dark': { '#0b1429': 'var(--ngs-code-highlighter-bg)' },
             'github-light': { '#fff': 'light-dark(var(--ngs-code-highlighter-bg), #f6f8fa)' }
           },
           transformers: [
-            ...(this.theme() === 'aero-dark' ? [aeroNumericProperties] : []),
             diffTransformer,
             this.getHighlightTransformer()
           ],

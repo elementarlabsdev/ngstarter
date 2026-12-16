@@ -1,5 +1,10 @@
 import {
   Component,
+  afterNextRender,
+  computed,
+  ElementRef,
+  inject,
+  signal,
   input,
   output,
   linkedSignal,
@@ -9,10 +14,8 @@ import {
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 
-const defaultColors = [
-  '#35d1b3', '#08b0fe', '#8268f2', '#ae52d3', '#eb4ea3',
-  '#fb811e', '#fac624', '#c2c2c2', '#4ed7ff'
-];
+// An explicit empty list must still render no swatches.
+const useThemeColors: string[] = [];
 
 @Component({
   selector: 'ngs-color-switcher',
@@ -40,7 +43,23 @@ export class ColorSwitcher implements FormValueControl<string | null> {
 
   readonly value = model<string | null>(null);
 
-  colors = input<string[]>(defaultColors);
+  colors = input<string[]>(useThemeColors);
+  private readonly themeColors = signal<string[]>([]);
+  protected readonly swatches = computed(() => {
+    const colors = this.colors();
+    return colors === useThemeColors ? this.themeColors() : colors;
+  });
+
+  constructor() {
+    const host = inject(ElementRef<HTMLElement>).nativeElement;
+    afterNextRender({
+      read: () => {
+        const value = getComputedStyle(host).getPropertyValue('--ngs-brand-colors').trim();
+        if (value) this.themeColors.set(value.split(/\s+/));
+      },
+    });
+  }
+
   selectedColor = input<string>();
   disabled = input(false, {
     transform: booleanAttribute

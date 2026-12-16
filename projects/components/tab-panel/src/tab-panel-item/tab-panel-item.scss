@@ -3,18 +3,28 @@
 
 :host {
   display: flex;
-  flex-direction: column;
+  flex-direction: var(--ngs-panel-tab-direction, column);
+  font-size: var(--ngs-nav-item-font-size, inherit);
+  line-height: var(--ngs-nav-item-line-height, inherit);
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
+  border-block-end: var(--ngs-panel-tab-indicator, 0px) solid transparent;
   cursor: pointer;
   align-items: center;
   justify-content: center;
   flex: none;
   user-select: none;
   width: var(--ngs-tab-panel-item-width);
+  max-width: 100%;
   height: var(--ngs-tab-panel-item-height);
   padding: var(--ngs-tab-panel-item-padding);
   border-radius: var(--ngs-tab-panel-item-border-radius);
   color: var(--ngs-tab-panel-item-color);
   gap: var(--ngs-tab-panel-item-gap);
+
+  &:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: -2px;
+  }
 
   &:not(.is-active):hover {
     background: var(--ngs-tab-panel-item-hover-bg);
@@ -22,12 +32,23 @@
   }
 
   &.is-active {
+    border-block-end-color: var(--ngs-panel-tab-underline, currentColor);
     background: var(--ngs-tab-panel-item-active-bg);
     color: var(--ngs-tab-panel-item-active-color);
   }
 }
 
+:host:hover {
+  filter: var(--ngs-nav-hover-filter, none);
+}
+
+:host.is-active:hover {
+  background: var(--ngs-panel-tab-hover, var(--ngs-tab-panel-item-active-bg));
+}
+
 .icon {
+  flex: none;
+  --ngs-icon-size: var(--ngs-tab-panel-item-icon-font-size);
   line-height: 0;
   display: inline-block;
 
@@ -37,14 +58,14 @@
 }
 
 .text {
-  top: -1px;
+  min-width: 0;
   white-space: nowrap;
   position: relative;
-  line-height: 1;
-  overflow: hidden;
+  line-height: var(--ngs-nav-item-line-height, 1);
+  overflow: clip;
+  overflow-clip-margin: 1px;
   text-overflow: ellipsis;
-  width: var(--ngs-tab-panel-item-width);
-  padding: 0 --spacing(1);
+  max-width: 100%;
   text-align: center;
 }
 

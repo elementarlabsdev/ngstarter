@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { fileProgress } from '../file-progress';
 import { UploadFileState } from '../types';
 
 @Component({
@@ -9,14 +10,15 @@ import { UploadFileState } from '../types';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'ngs-file not-prose',
-    '[class.has-error]': "state() === 'error'"
+    '[class.has-error]': "state() === 'error' || state() === 'rejected'",
+    '[class.is-uploaded]': "state() === 'uploaded'"
   }
 })
 export class File {
   name = input.required();
   size = input();
   progress = input(0, {
-    transform: numberAttribute
+    transform: fileProgress
   });
   progressingMessage = input();
   errorMessage = input();

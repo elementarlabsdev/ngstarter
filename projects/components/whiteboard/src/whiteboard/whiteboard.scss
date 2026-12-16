@@ -1,6 +1,8 @@
 @reference 'tailwindcss';
 
 :host {
+  --ngs-whiteboard-note: #fff1b8;
+  --ngs-whiteboard-paper: #fff;
   --ngs-whiteboard-bg: var(--ngs-color-surface, #ffffff);
   --ngs-whiteboard-grid-color: color-mix(in srgb, var(--ngs-color-primary) 16%, transparent);
   --ngs-whiteboard-panel-bg: var(--ngs-color-surface, #ffffff);

@@ -53,7 +53,6 @@ export type CountrySelectValue = string | string[] | null;
   host: {
     '[attr.aria-readonly]': 'readonly() || null',
     'class': 'ngs-country-select',
-    '[class.floating]': 'shouldLabelFloat',
     '[id]': 'id',
     'tabindex': '-1',
     '(focus)': 'onFocusIn()',
@@ -239,10 +238,6 @@ export class CountrySelect
     }
 
     return !value;
-  }
-
-  get shouldLabelFloat(): boolean {
-    return this.focused || !this.empty;
   }
 
   get errorState(): boolean {

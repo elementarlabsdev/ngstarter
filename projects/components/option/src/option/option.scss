@@ -11,3 +11,26 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+:host-context(.ngs-autocomplete-panel) {
+  ngs-icon {
+    --ngs-icon-size: var(--ngs-option-icon-size, 1.25rem);
+  }
+
+  &.ngs-option-disabled:only-of-type {
+    min-height: var(--ngs-option-single-disabled-height);
+    padding: var(--ngs-option-single-disabled-padding);
+    letter-spacing: var(--ngs-autocomplete-placeholder-tracking, inherit);
+    color: var(--ngs-field-label-color);
+
+    .ngs-option-text {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  &.ngs-option-active.ngs-option-selected:not(.ngs-option-multiple, .ngs-option-disabled) {
+    box-shadow: var(--ngs-option-selected-active-shadow);
+    background: var(--ngs-option-selected-active-background, var(--ngs-option-selected-background));
+  }
+}

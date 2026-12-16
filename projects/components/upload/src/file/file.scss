@@ -1,4 +1,7 @@
+@use '../file-status';
 @reference 'tailwindcss';
+
+@include file-status.status;
 
 :host {
   --ngs-file-padding: --spacing(4);
@@ -30,24 +33,14 @@
   background: var(--ngs-file-bg);
 }
 
-.name {
-  font-size: var(--ngs-file-name-font-size);
-}
-
-.info {
-  font-size: var(--ngs-file-info-font-size);
-  color: var(--ngs-file-info-color);
-}
-
-.content {
-  min-width: 0;
-  flex-grow: 1;
+.icon {
+  width: 2.5rem;
 }
 
 .controls {
   display: flex;
   align-items: center;
-  gap: var(--ngs-file-controls-gap)
+  gap: var(--ngs-file-controls-gap);
 }
 
 .progress {

@@ -13,6 +13,7 @@
 .align-justify { text-align: justify; }
 
 .content-html {
+  letter-spacing: var(--ngs-content-editor-text-tracking, inherit);
   margin: 0; outline: none;
   font-weight: var(--ngs-content-editor-heading-weight, 650);
   line-height: var(--ngs-content-editor-heading-line-height, 1.2);

@@ -32,11 +32,11 @@
       </div>
     </div>
     <div class="flex flex-col gap-3">
-      <ngs-form-field labelMode="external" subscriptHiddenIfEmpty class="gallery-field">
+      <ngs-form-field subscriptHiddenIfEmpty class="gallery-field">
         <ngs-label>Caption</ngs-label>
         <input ngsInput [value]="captionText(image.caption)" placeholder="Add a caption" (input)="changeCaption(image.id, $any($event.target).value)">
       </ngs-form-field>
-      <ngs-form-field labelMode="external" class="gallery-field">
+      <ngs-form-field class="gallery-field">
         <ngs-label>Alt text</ngs-label>
         <input ngsInput [value]="image.alt" placeholder="Describe this image" (input)="changeAlt(image.id, $event)">
         <ngs-hint>Describe the image for screen readers</ngs-hint>

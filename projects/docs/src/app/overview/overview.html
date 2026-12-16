@@ -1,58 +1,65 @@
-<header>
-  <h1>Components <span aria-live="polite">{{ items().length }}</span></h1>
-  <ngs-form-field subscriptHiddenIfEmpty>
-    <ngs-icon name="aero:search" ngsIconPrefix />
-    <input #search ngsInput type="search" placeholder="Search components" aria-label="Search components"
-           aria-keyshortcuts="Meta+K Control+K" [value]="query()" (input)="query.set(search.value)" />
-    @if (!query()) {
-      <ngs-kbd ngsTextSuffix>⌘ K</ngs-kbd>
-    }
-  </ngs-form-field>
-</header>
-
-<div class="filters">
-  <div class="categories" role="group" aria-label="Component categories">
-    @for (label of categories; track label) {
-      <button ngsButton="text" [attr.aria-pressed]="category() === label" (click)="category.set(label)">
-        {{ label }}
-      </button>
-    }
-  </div>
-  <ngs-segmented [(value)]="view" aria-label="Catalog view">
-    <button ngs-segmented-button value="grid" iconOnly aria-label="Grid view">
-      <ngs-icon ngsSegmentedIcon name="aero:layout-grid" />
-    </button>
-    <button ngs-segmented-button value="list" iconOnly aria-label="List view">
-      <ngs-icon ngsSegmentedIcon name="aero:list" />
-    </button>
-  </ngs-segmented>
-</div>
-
-@if (items().length) {
-  <div class="catalog" [class.list]="view() === 'list'">
-    @for (item of items(); track item.id) {
-      <ngs-card>
-        @if (view() === 'grid') {
-          <ngs-card-content withoutPadding inert aria-hidden="true">
-            <app-component-preview [item]="item" />
-          </ngs-card-content>
+<ngs-layout>
+  <ngs-layout-header autoHeight>
+    <header>
+      <h1>Components <span aria-live="polite">{{ items().length }}</span></h1>
+      <ngs-form-field subscriptHiddenIfEmpty>
+        <ngs-icon name="lucide:search" ngsIconPrefix />
+        <input #search ngsInput type="search" placeholder="Search components" aria-label="Search components"
+               aria-keyshortcuts="Meta+K Control+K" [value]="query()" (input)="query.set(search.value)" />
+        @if (!query()) {
+          <ngs-kbd ngsTextSuffix>⌘ K</ngs-kbd>
         }
-        <ngs-card-footer>
-          <a [routerLink]="item.path" [queryParams]="item.section ? { section: item.section } : null">
-            @if (view() === 'list') {
-              <ngs-icon [name]="item.icon" />
-            }
-            {{ item.title }}
-            <ngs-icon class="arrow" name="aero:arrow-up-right" />
-          </a>
-        </ngs-card-footer>
-      </ngs-card>
-    }
-  </div>
-} @else {
-  <ngs-card class="empty" role="status">
-    <ngs-icon name="aero:folder-search" />
-    <h2>No matching components</h2>
-    <button ngsButton="tonal" (click)="reset()">Clear filters</button>
-  </ngs-card>
-}
+      </ngs-form-field>
+    </header>
+
+    <div class="filters">
+      <div class="categories">
+        <ngs-segmented [(value)]="category" role="group" aria-label="Component categories">
+          @for (label of categories; track label) {
+            <button ngs-segmented-button [value]="label">{{ label }}</button>
+          }
+        </ngs-segmented>
+      </div>
+      <ngs-segmented [(value)]="view" aria-label="Catalog view">
+        <button ngs-segmented-button value="grid" iconOnly aria-label="Grid view">
+          <ngs-icon ngsSegmentedIcon name="lucide:layout-grid" />
+        </button>
+        <button ngs-segmented-button value="list" iconOnly aria-label="List view">
+          <ngs-icon ngsSegmentedIcon name="lucide:list" />
+        </button>
+      </ngs-segmented>
+    </div>
+  </ngs-layout-header>
+  <ngs-layout-content>
+    <ngs-scrollbar-area absolute>
+      @if (items().length) {
+        <div class="catalog" [class.list]="view() === 'list'">
+          @for (item of items(); track item.id) {
+            <ngs-card>
+              @if (view() === 'grid') {
+                <ngs-card-content withoutPadding inert aria-hidden="true">
+                  <app-component-preview [item]="item" />
+                </ngs-card-content>
+              }
+              <ngs-card-footer>
+                <a [routerLink]="item.path">
+                  @if (view() === 'list') {
+                    <ngs-icon [name]="item.icon" />
+                  }
+                  {{ item.title }}
+                  <ngs-icon class="arrow" name="lucide:arrow-up-right" />
+                </a>
+              </ngs-card-footer>
+            </ngs-card>
+          }
+        </div>
+      } @else {
+        <ngs-card class="empty" role="status">
+          <ngs-icon name="lucide:folder-search" />
+          <h2>No matching components</h2>
+          <button ngsButton="tonal" (click)="reset()">Clear filters</button>
+        </ngs-card>
+      }
+    </ngs-scrollbar-area>
+  </ngs-layout-content>
+</ngs-layout>

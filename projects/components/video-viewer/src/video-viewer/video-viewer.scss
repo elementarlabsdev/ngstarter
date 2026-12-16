@@ -116,23 +116,33 @@
   max-height: 90%;
   max-width: 90%;
 
-  ngs-video-player {
-    opacity: 0;
-  }
+  container-type: size;
 
-  &.is-loaded {
-    ngs-video-player {
-      opacity: 100;
+  ngs-video-player {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--ngs-radius-lg);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+
+    &.aspect-video {
+      width: min(100%, 100cqh * 16 / 9);
+      height: auto;
+    }
+
+    &.aspect-portrait {
+      width: min(100%, 100cqh * 9 / 16);
+      height: auto;
+    }
+
+    &.aspect-square {
+      width: min(100%, 100cqh);
+      height: auto;
     }
   }
 
-  .loader-container {
-    @apply absolute inset-0 flex items-center justify-center z-[5];
-  }
-
-  ngs-video-player {
-    max-height: 90%;
-    max-width: 90%;
-    transition: opacity 0.3s ease-in-out;
+  &.is-loaded ngs-video-player {
+    opacity: 1;
   }
 }

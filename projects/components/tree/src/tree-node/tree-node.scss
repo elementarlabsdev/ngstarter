@@ -3,6 +3,8 @@
 :host {
   color: var(--ngs-tree-node-color);
   font-size: var(--ngs-tree-node-font-size);
+  line-height: var(--ngs-tree-leading, inherit);
+  letter-spacing: var(--ngs-tree-tracking, inherit);
   position: relative;
 
   &.ngs-tree-node {

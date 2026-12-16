@@ -1,6 +1,7 @@
 @reference 'tailwindcss';
 
 :host {
+  --ngs-brand-colors: var(--ngs-swatch-colors, #35d1b3 #08b0fe #8268f2 #ae52d3 #eb4ea3 #fb811e #fac624 #c2c2c2 #4ed7ff);
   --ngs-brand-colors-color-size: --spacing(7);
   --ngs-brand-colors-gap: --spacing(3);
 
@@ -58,6 +59,7 @@
 }
 
 :host {
+  --ngs-brand-colors: var(--ngs-swatch-colors, #35d1b3 #08b0fe #8268f2 #ae52d3 #eb4ea3 #fb811e #fac624 #c2c2c2 #4ed7ff);
   &.is-disabled {
     pointer-events: none;
     opacity: 60%;

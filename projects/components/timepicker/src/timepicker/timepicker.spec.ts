@@ -9,7 +9,7 @@ import { Timepicker } from './timepicker';
 @Component({
   imports: [FormField, Label, Timepicker, TimepickerInput],
   template: `
-    <ngs-form-field labelMode="external">
+    <ngs-form-field>
       <ngs-label>Pick a time</ngs-label>
       <input [ngsTimepicker]="picker">
       <ngs-timepicker #picker/>

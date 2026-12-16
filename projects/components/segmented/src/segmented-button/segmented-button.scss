@@ -7,7 +7,7 @@
   justify-content: center;
   color: var(--ngs-segmented-button-color);
   font-size: var(--ngs-segmented-button-font-size);
-  font-weight: 600;
+  font-weight: var(--ngs-segmented-label-weight, 600);
   min-width: var(--ngs-segmented-button-min-width);
   border-radius: var(--ngs-segmented-button-radius, var(--ngs-radius-sm));
   gap: var(--ngs-segmented-button-gap);
@@ -57,14 +57,14 @@
     outline-offset: 1px;
   }
 
-  &:hover:not(.is-selected) {
+  &:hover:not(.is-selected, .is-disabled, :disabled) {
     background: var(--ngs-segmented-button-hover-bg);
     color: var(--ngs-segmented-button-hover-color);
     text-decoration-line: none;
   }
 
   &.is-selected {
-    font-weight: 700;
+    font-weight: var(--ngs-segmented-selected-weight, 700);
     color: var(--ngs-segmented-button-selected-color);
   }
 

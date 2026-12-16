@@ -5,6 +5,8 @@ import { Card, CardContent, CardFooter } from '@ngstarter-ui/components/card';
 import { FormField, IconPrefix, TextSuffix } from '@ngstarter-ui/components/form-field';
 import { Icon } from '@ngstarter-ui/components/icon';
 import { Input } from '@ngstarter-ui/components/input';
+import { Layout, LayoutHeader, LayoutContent } from '@ngstarter-ui/components/layout';
+import { ScrollbarArea } from '@ngstarter-ui/components/scrollbar-area';
 import { Kbd } from '@ngstarter-ui/components/kbd';
 import { Segmented, SegmentedButton, SegmentedIconDirective } from '@ngstarter-ui/components/segmented';
 import { catalogGroups } from '../navigation/component-catalog';
@@ -26,7 +28,7 @@ const catalog = catalogGroups.flatMap(group => group.items.map(item => ({
 @Component({
   imports: [
     RouterLink, Button, Card, CardContent, CardFooter, FormField, IconPrefix, TextSuffix, Icon,
-    Input, Kbd, Segmented, SegmentedButton, SegmentedIconDirective, ComponentPreview,
+    Input, Kbd, Layout, LayoutHeader, LayoutContent, ScrollbarArea, Segmented, SegmentedButton, SegmentedIconDirective, ComponentPreview,
   ],
   host: { '(document:keydown)': 'focusSearch($event)' },
   templateUrl: './overview.html',

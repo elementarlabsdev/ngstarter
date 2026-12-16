@@ -9,7 +9,6 @@ export abstract class FormFieldControl<T> {
   abstract readonly ngControl: any;
   abstract readonly focused: boolean;
   abstract readonly empty: boolean;
-  abstract readonly shouldLabelFloat: boolean;
   abstract readonly required: boolean | Signal<boolean>;
   abstract readonly disabled: boolean | Signal<boolean>;
   abstract readonly errorState: boolean;

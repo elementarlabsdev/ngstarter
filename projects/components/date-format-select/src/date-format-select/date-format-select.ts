@@ -69,10 +69,6 @@ export class DateFormatSelect implements FormFieldControl<string>, FormValueCont
     return !this.value();
   }
 
-  get shouldLabelFloat(): boolean {
-    return this.focused || !this.empty;
-  }
-
   get errorState(): boolean {
     return !!(this.invalid() || this.ngControl?.invalid) && this.touched();
   }

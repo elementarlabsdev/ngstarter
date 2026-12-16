@@ -138,7 +138,7 @@
     background: var(--color-background);
     color: var(--color-on-background);
     font-family: var(--font-sans), serif;
-    -webkit-font-smoothing: antialiased;
+    -webkit-font-smoothing: var(--ngs-font-smoothing, antialiased);
   }
 }
 

@@ -43,7 +43,6 @@ import { NgTemplateOutlet } from '@angular/common';
   styleUrl: './number-input.scss',
   host: {
     'class': 'ngs-number-input',
-    '[class.floating]': 'shouldLabelFloat',
     'id': 'id'
   }
 })
@@ -114,11 +113,6 @@ export class NumberInput implements FormFieldControl<number | undefined>, FormVa
   id = '';
   private _id = signal(`ngs-number-input${NumberInput.nextId++}`);
 
-  shouldLabelFloat = false;
-  private _shouldLabelFloat = computed(() => {
-    return this._focused() || !this._empty();
-  });
-
   empty = true;
   private _empty = computed(() => {
     const value = this.value();
@@ -136,7 +130,6 @@ export class NumberInput implements FormFieldControl<number | undefined>, FormVa
       this.focused = this._focused();
       this.errorState = this._errorState();
       this.empty = this._empty();
-      this.shouldLabelFloat = this._shouldLabelFloat();
       this.stateChanges.next();
     });
   }

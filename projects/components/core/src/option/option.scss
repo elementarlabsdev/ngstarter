@@ -21,6 +21,7 @@
   }
 
   &.ngs-option-active:not(.ngs-option-disabled) {
+    box-shadow: inset 0 0 0 1px var(--ngs-state-focus-ring);
     background: var(--ngs-option-active-background, var(--ngs-dropdown-item-active-bg, var(--ngs-color-surface-container-highest)));
   }
 
@@ -29,7 +30,7 @@
     color: var(--ngs-option-selected-color, var(--ngs-dropdown-item-selected-color, var(--ngs-color-on-primary-container)));
   }
 
-  &.ngs-option-multiple.ngs-option-selected {
+  &.ngs-option-multiple.ngs-option-selected:not(.ngs-option-active) {
     background: transparent;
 
     &:hover:not(.ngs-option-disabled) {
@@ -37,7 +38,8 @@
     }
   }
 
-  &.ngs-option-disabled {
+  &.ngs-option-disabled,
+  &.ngs-option-disabled.ngs-option-selected {
     color: var(--ngs-option-disabled-color, var(--ngs-dropdown-item-disabled-color, var(--ngs-color-on-surface-variant)));
     cursor: default;
     pointer-events: none;

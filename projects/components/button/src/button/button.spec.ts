@@ -20,12 +20,14 @@ class ButtonHost {
   imports: [Button, Icon, NgTemplateOutlet],
   template: `
     <ng-template #icon><ngs-icon name="fluent:add-24-regular" /></ng-template>
-    <button ngsIconButton [size]="size()" aria-label="Add">
+    <button ngsIconButton [fullWidth]="wide()" [loading]="busy()" loadingLabel="Saving" [size]="size()" aria-label="Add">
       <ng-container [ngTemplateOutlet]="icon" />
     </button>
   `,
 })
 class TemplateIconHost {
+  readonly wide = signal(false);
+  readonly busy = signal(false);
   readonly size = signal<ButtonSize | undefined>(undefined);
 }
 
@@ -47,6 +49,20 @@ describe('Button', () => {
       expect(icon.x + icon.width / 2).toBeCloseTo(button.x + button.width / 2, 1);
       expect(icon.y + icon.height / 2).toBeCloseTo(button.y + button.height / 2, 1);
     }
+  });
+
+  it('keeps a full-width icon action centered during loading', () => {
+    const fixture = TestBed.createComponent(TemplateIconHost);
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.display = 'block';
+    host.style.width = '248px';
+    fixture.componentInstance.wide.set(true);
+    fixture.componentInstance.busy.set(true);
+    fixture.detectChanges();
+    const button = host.querySelector('button')!;
+    expect(button.offsetWidth).toBe(248);
+    expect(button.querySelector('.loading-label')).toBeNull();
+    expect(button.querySelector('.ngs-button-loading-spinner')).toBeTruthy();
   });
 
   it('inherits the default size until the caller chooses a size', () => {

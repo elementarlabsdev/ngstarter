@@ -1,18 +1,18 @@
 @switch (item().id) {
   @case ('button') {
-    <button ngsButton="filled"><ngs-icon name="aero:plus" />New project</button>
-    <button ngsButton="tonal" ngsIconButton aria-label="Bookmark"><ngs-icon name="aero:bookmark" /></button>
+    <button ngsButton="filled"><ngs-icon name="lucide:plus" />New project</button>
+    <button ngsButton="tonal" ngsIconButton aria-label="Bookmark"><ngs-icon name="lucide:bookmark" /></button>
   }
   @case ('input') {
     <ngs-form-field subscriptHiddenIfEmpty>
-      <ngs-icon ngsIconPrefix name="aero:search" />
+      <ngs-icon ngsIconPrefix name="lucide:search" />
       <input ngsInput placeholder="Search deals" readonly />
     </ngs-form-field>
   }
   @case ('avatar') {
     <ngs-avatar-group>
-      @for (person of ['figma', 'linear', 'vercel']; track person) {
-        <ngs-avatar [image]="'assets/avatars/cobalt-' + person + '.jpg'" />
+      @for (person of ['designer', 'engineer', 'manager']; track person) {
+        <ngs-avatar [image]="'assets/avatars/chip-avatar-' + person + '.png'" />
       }
       <ngs-avatar-more>+4</ngs-avatar-more>
     </ngs-avatar-group>
@@ -51,7 +51,7 @@
     </div>
   }
   @case ('color-switcher') {
-    <ngs-color-switcher [colors]="colors" [selectedColor]="colors[0]" />
+    <ngs-color-switcher />
   }
   @case ('progress-bar') {
     <div class="stack progress">
@@ -60,17 +60,17 @@
     </div>
   }
   @case ('badge') {
-    <button ngsIconButton ngsButton="tonal" size="lg" ngsBadge="3" aria-label="Notifications"><ngs-icon name="aero:bell" /></button>
+    <button ngsIconButton ngsButton="tonal" size="lg" ngsBadge="3" aria-label="Notifications"><ngs-icon name="lucide:bell" /></button>
   }
   @case ('select') {
     <ngs-form-field subscriptHiddenIfEmpty>
-      <ngs-icon ngsIconPrefix name="aero:folder" />
+      <ngs-icon ngsIconPrefix name="lucide:folder" />
       <ngs-select value="workspace"><ngs-option value="workspace">Workspace</ngs-option></ngs-select>
     </ngs-form-field>
   }
   @case ('pin-input') { <ngs-pin-input length="4" value="428" readonly /> }
   @case ('alert') {
-    <ngs-alert variant="positive"><ngs-icon ngsAlertIcon name="aero:circle-check" />Changes saved</ngs-alert>
+    <ngs-alert variant="positive"><ngs-icon ngsAlertIcon name="lucide:circle-check" />Changes saved</ngs-alert>
   }
   @case ('kbd') { <ngs-kbd>⌘</ngs-kbd><ngs-kbd>Shift</ngs-kbd><ngs-kbd>K</ngs-kbd> }
   @case ('radio') {
@@ -79,14 +79,14 @@
       <ngs-radio-button value="Yearly">Yearly</ngs-radio-button>
     </ngs-radio-group>
   }
-  @case ('dialog') { <button ngsButton="outlined"><ngs-icon name="aero:panels-top-left" />Open dialog</button> }
-  @case ('upload') { <button ngsButton="tonal"><ngs-icon name="aero:cloud-upload" />Upload file</button> }
+  @case ('dialog') { <button ngsButton="outlined"><ngs-icon name="lucide:panels-top-left" />Open dialog</button> }
+  @case ('upload') { <button ngsButton="tonal"><ngs-icon name="lucide:cloud-upload" />Upload file</button> }
   @case ('card') {
-    <ngs-avatar image="assets/avatars/cobalt-notion.jpg" />
+    <ngs-avatar image="assets/avatars/chip-avatar-engineer.png" />
     <div><b>Noah James</b><small>Product Designer</small></div>
   }
   @case ('notifications') {
-    <ngs-avatar image="assets/avatars/cobalt-figma.jpg" />
+    <ngs-avatar image="assets/avatars/chip-avatar-designer.png" />
     <div><b>Olivia Chen</b><small>Shared a project</small></div>
   }
   @case ('slider') {
@@ -104,7 +104,7 @@
   @case ('button-toggle') {
     <ngs-button-toggle-group value="layout-grid" hideSelectionIndicator onlyIcon>
       @for (icon of ['layout-grid', 'list', 'calendar']; track icon) {
-        <ngs-button-toggle [value]="icon"><ngs-icon [name]="'aero:' + icon" /></ngs-button-toggle>
+        <ngs-button-toggle [value]="icon"><ngs-icon [name]="'lucide:' + icon" /></ngs-button-toggle>
       }
     </ngs-button-toggle-group>
   }
@@ -114,7 +114,7 @@
         <ngs-icon ngsIconPrefix [name]="item().icon" />
         <input ngsInput [placeholder]="example" readonly />
         @if (item().id.endsWith('select') || item().id.endsWith('picker') || item().id === 'autocomplete') {
-          <ngs-icon ngsIconSuffix name="aero:chevron-down" />
+          <ngs-icon ngsIconSuffix name="lucide:chevron-down" />
         }
       </ngs-form-field>
     } @else {

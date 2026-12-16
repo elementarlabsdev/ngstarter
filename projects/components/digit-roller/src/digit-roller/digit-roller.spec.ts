@@ -39,6 +39,17 @@ type DigitRollerHostState = {
 };
 
 describe('DigitRoller', () => {
+  it('preserves every visible digit across grouped integers and decimal locales', async () => {
+    const fixture = await createFixture({ value: 12864, locales: 'en-US', animated: false });
+    expect(srText(fixture)).toBe('12,864');
+    expect(integerDigitValues(fixture)).toEqual(['1', '2', '8', '6', '4']);
+    fixture.componentInstance.value.set(12.86);
+    fixture.componentInstance.locales.set('de-DE');
+    fixture.detectChanges();
+    expect(srText(fixture)).toBe('12,86');
+    expect(integerDigitValues(fixture)).toEqual(['1', '2']);
+  });
+
   it('renders formatted value for assistive technology and hides animated number columns', async () => {
     const fixture = await createFixture();
     const host = rollerHost(fixture);

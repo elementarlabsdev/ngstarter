@@ -19,7 +19,7 @@
   --ngs-sidebar-nav-item-color: var(--ngs-nav-item-color);
   --ngs-sidebar-nav-item-hover-bg: var(--ngs-nav-item-hover-bg);
   --ngs-sidebar-nav-item-hover-color: var(--ngs-nav-item-hover-color);
-  --ngs-sidebar-nav-item-active-bg: var(--ngs-nav-item-active-bg);
+  --ngs-sidebar-nav-item-active-bg: var(--ngs-sidebar-active-bg, var(--ngs-nav-item-active-bg));
   --ngs-sidebar-nav-item-active-color: var(--ngs-nav-item-active-color);
   --ngs-sidebar-nav-item-icon-font-size: var(--ngs-nav-item-icon-font-size);
   --ngs-sidebar-nav-item-icon-color: var(--ngs-nav-item-icon-color);

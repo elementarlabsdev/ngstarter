@@ -237,11 +237,6 @@ export class Select implements FormValueControl<any>, OnDestroy, AfterContentIni
   readonly hasValue = computed(() => !this._empty());
   protected readonly showClearButton = computed(() => this.clearable() && this.hasValue() && !this.disabled() && !this.readonly());
 
-  private _shouldLabelFloat = computed(() => {
-    return this.panelOpen() || !this.empty || this.focused;
-  });
-  get shouldLabelFloat(): boolean { return this._shouldLabelFloat(); }
-
   constructor() {
     this._selectionModel = new SelectionModel<_Option>(this.multiple());
     this._keyManager.change.pipe(takeUntil(this._destroy)).subscribe(() => {
@@ -326,7 +321,6 @@ export class Select implements FormValueControl<any>, OnDestroy, AfterContentIni
       });
     });
   }
-
 
   get selected(): _Option | _Option[] {
     return this.multiple() ? this._selectionModel.selected : this._selectionModel.selected[0];

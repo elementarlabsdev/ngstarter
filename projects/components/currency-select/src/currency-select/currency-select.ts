@@ -41,7 +41,6 @@ import { Button } from '@ngstarter-ui/components/button';
   host: {
     '[attr.aria-readonly]': 'readonly() || null',
     'class': 'ngs-currency-select',
-    '[class.floating]': 'shouldLabelFloat',
     '[id]': 'id',
     'tabindex': '-1',
     '(focus)': 'onFocusIn()',
@@ -189,10 +188,6 @@ export class CurrencySelect
 
   get empty(): boolean {
     return !this.value();
-  }
-
-  get shouldLabelFloat(): boolean {
-    return this.focused || !this.empty;
   }
 
   get errorState(): boolean {

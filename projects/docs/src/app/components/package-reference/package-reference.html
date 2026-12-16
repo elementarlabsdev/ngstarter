@@ -1,0 +1,25 @@
+<app-page wide>
+  <h1 appPageTitle>{{ title }}</h1>
+  <div appPageContent>
+    @if (entry(); as item) {
+      <p>{{ item.purpose }}</p>
+      @if (item.useWhen && item.useWhen !== item.purpose) {
+        <p>{{ item.useWhen }}</p>
+      }
+      <h2>Import path</h2>
+      <code class="break-all">{{ item.importPath }}</code>
+      @for (section of sections(); track section.title) {
+        <h2>{{ section.title }}</h2>
+        <div class="flex flex-wrap gap-3">
+          @for (value of section.values; track $index) {
+            <code class="break-all">{{ value }}</code>
+          }
+        </div>
+      }
+    } @else if (registry.isLoading()) {
+      <p role="status">Loading API reference…</p>
+    } @else {
+      <p role="alert">The API reference is unavailable.</p>
+    }
+  </div>
+</app-page>

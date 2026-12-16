@@ -97,10 +97,6 @@ export class TimezoneSelect implements OnInit, FormFieldControl<string>, FormVal
     return !this.value() || this.value()?.trim() === '';
   }
 
-  get shouldLabelFloat() {
-    return this.focused || !this.empty;
-  }
-
   get userAriaDescribedBy() {
     return this._userAriaDescribedBy();
   }

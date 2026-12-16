@@ -62,6 +62,7 @@ export class ThemePlayground {
     { value: 'default', label: 'Default' },
     { value: 'chalk', label: 'Chalk' },
     { value: 'mono', label: 'Mono' },
+    { value: 'ledger', label: 'Ledger' },
   ];
   readonly schemes: SchemeName[] = ['light', 'dark', 'auto'];
 

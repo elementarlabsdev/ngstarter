@@ -3,9 +3,12 @@
 :host {
   display: block;
   white-space: nowrap;
+  font-size: var(--ngs-workspace-title-size, inherit);
+  line-height: var(--ngs-workspace-title-leading, inherit);
+  letter-spacing: var(--ngs-workspace-title-tracking, inherit);
   font-weight: var(--ngs-toolbar-title-font-weight, 650);
 
   &.appearance-large {
-    font-size: var(--ngs-toolbar-title-font-size, var(--ngs-font-size-xl));
+    font-size: var(--ngs-toolbar-title-font-size, var(--ngs-workspace-title-large-size, var(--ngs-font-size-xl)));
   }
 }

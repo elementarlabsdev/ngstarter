@@ -34,9 +34,20 @@
   --ngs-color-on-review-container: var(--ngs-color-on-tertiary-container);
 
   // Reset component defaults at a theme boundary, including nested previews.
+  --ngs-whiteboard-accent: var(--ngs-color-primary);
+  --ngs-whiteboard-handle: var(--ngs-color-surface);
+  --ngs-whiteboard-strokes: #12203b #e7333f #29a34a #245bff #e9aa16;
+  --ngs-whiteboard-fills: #ffccd2 #b4efc3 #bde3ff #ffedaa;
+  --ngs-swatch-colors: initial;
   --ngs-button-filled-shadow: none;
+  --ngs-button-spinner-size: initial;
+  --ngs-button-loading-opacity: 1;
+  --ngs-button-lg-text-size: 1.0625rem;
+  --ngs-button-text-icon-radius: 50%;
+  --ngs-radio-disabled-selected-bg: initial;
   --ngs-button-outlined-icon-radius: 50%;
   --ngs-card-padding: var(--ngs-space-4);
+  --ngs-card-featured-radius: var(--ngs-space-6);
   --ngs-card-raised-border-width: 0;
   --ngs-card-raised-shadow: var(--ngs-shadow-sm);
   --ngs-card-subtitle-color: var(--ngs-color-on-surface-variant);
@@ -93,6 +104,8 @@
   --ngs-comparison-line-width: 4px;
   --ngs-comparison-line-color: var(--ngs-color-surface);
   --ngs-comparison-line-edge: inset 1px 0 var(--ngs-color-on-surface), inset -1px 0 var(--ngs-color-on-surface);
+  --ngs-comparison-grip-color: #132340;
+  --ngs-video-play-color: #142342;
   --ngs-comparison-grip-shadow: var(--ngs-shadow-sm);
   --ngs-comparison-grip-icon-size: 0.875rem;
   --ngs-event-gap: 1.125rem;
@@ -158,6 +171,8 @@
   --ngs-tab-label-padding: 0 var(--ngs-space-4);
   --ngs-tab-label-active-border-bottom: 2px solid var(--ngs-color-primary);
   --ngs-segmented-button-height: 2rem;
+  --ngs-segmented-label-weight: 600;
+  --ngs-segmented-selected-weight: 700;
   --ngs-segmented-button-radius: var(--ngs-radius-sm);
   --ngs-progress-bar-height: 0.25rem;
   --ngs-dialog-actions-gap: var(--ngs-space-3);
@@ -337,6 +352,7 @@
 
   --ngs-field-color: var(--ngs-color-primary);
   --ngs-field-bg: var(--ngs-color-surface-container-lowest);
+  --ngs-field-hover-bg: initial;
   --ngs-field-focus-halo: 0px;
   --ngs-field-focus-bg: var(--ngs-field-bg);
   --ngs-field-disabled-bg: var(--ngs-color-surface-container);
@@ -351,9 +367,7 @@
   --ngs-field-radius: 0.5rem;
   --ngs-field-font-size: 0.875rem;
   --ngs-field-line-height: var(--ngs-line-height-base);
-  --ngs-field-label-float-font-size: 0.75rem;
   --ngs-field-container-height: 2.5rem;
-  --ngs-field-floating-container-height: 3.5rem;
   --ngs-field-infix-height: 2.5rem;
   --ngs-field-input-height: 1.5rem;
   --ngs-field-infix-padding-top: 1.5rem;
@@ -482,6 +496,7 @@
   --ngs-nav-heading-height: --spacing(6);
   --ngs-nav-divider-height: 1px;
   --ngs-nav-divider-margin: --spacing(6) 0;
+  --ngs-sidebar-active-bg: initial;
   --ngs-sidebar-width: var(--ngs-sidenav-width, 17.5rem);
 
   --ngs-loader-overlay-bg: var(--ngs-color-surface-loading);
@@ -612,7 +627,6 @@
   --input-text: var(--ngs-field-text);
   --input-caret: var(--ngs-field-caret-color);
   --input-label-color: var(--ngs-field-label-color);
-  --input-label-float-font-size: var(--ngs-field-label-float-font-size);
   --input-label-focus: var(--ngs-field-label-focus-color);
   --input-error: var(--ngs-field-error-color);
   --input-radius: var(--ngs-field-radius);

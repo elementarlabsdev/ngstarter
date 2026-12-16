@@ -4,7 +4,6 @@ export interface FormFieldDefaultOptions {
   appearance?: 'fill' | 'outline';
   color?: string;
   hideRequiredMarker?: boolean;
-  floatLabel?: 'always' | 'auto';
   subscriptHiddenIfEmpty?: boolean;
 }
 

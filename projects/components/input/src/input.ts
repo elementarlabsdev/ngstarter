@@ -27,7 +27,6 @@ import { AUTOFOCUSABLE, ErrorStateMatcher } from '@ngstarter-ui/components/core'
     '[disabled]': 'disabled',
     '[required]': 'required',
     '[attr.readonly]': 'readonly() || null',
-    '[class.ngs-input-floating]': 'shouldLabelFloat',
     '(focus)': 'onFocus()',
     '(blur)': 'onBlur()',
     '(input)': 'onInput($event)',
@@ -107,18 +106,11 @@ export class Input implements OnInit, DoCheck, FormFieldControl<string> {
   private _empty = computed(() => !this._value());
   get empty(): boolean { return this._empty(); }
 
-  shouldLabelFloatValue = false;
-  private _shouldLabelFloat = computed(() => {
-    return !!this._value() || this._focused();
-  });
-  get shouldLabelFloat(): boolean { return this._shouldLabelFloat(); }
-
   constructor() {
     effect(() => {
       this.focusedValue = this._focused();
       this.errorStateValue = this._errorState();
       this.emptyValue = this._empty();
-      this.shouldLabelFloatValue = this._shouldLabelFloat();
     });
   }
 

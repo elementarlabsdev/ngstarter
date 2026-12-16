@@ -98,6 +98,20 @@ describe('ChipListbox', () => {
     expect(listbox().getAttribute('aria-disabled')).toBe('false');
   });
 
+  it('supports keyboard selection and skips disabled options', () => {
+    const [active, pending, disabled] = chips();
+    expect(active.getAttribute('role')).toBe('option');
+    expect(pending.tabIndex).toBe(0);
+    expect(disabled.tabIndex).toBe(-1);
+    pending.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+    fixture.detectChanges();
+    expect(pending.getAttribute('aria-selected')).toBe('true');
+    active.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    expect(active.getAttribute('aria-selected')).toBe('true');
+    expect(pending.getAttribute('aria-selected')).toBe('false');
+  });
+
   it('selects the option that matches a single FormControl value', () => {
     const [active, pending] = chips();
 
@@ -172,6 +186,9 @@ describe('ChipListbox', () => {
     disabledChips[1].click();
     disabledFixture.detectChanges();
 
+    expect(disabledChips[1].getAttribute('aria-disabled')).toBe('true');
+    expect(disabledChips[1].tabIndex).toBe(-1);
+    expect(disabledChips[1].classList.contains('ngs-chip-disabled')).toBe(true);
     expect(disabledListbox.getAttribute('aria-disabled')).toBe('true');
     expect(disabledChips[0].classList.contains('ngs-chip-selected')).toBe(true);
     expect(disabledChips[1].classList.contains('ngs-chip-selected')).toBe(false);

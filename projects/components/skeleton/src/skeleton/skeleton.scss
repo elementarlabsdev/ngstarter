@@ -4,6 +4,7 @@
 
 :host {
   &.rounded-full {
+    --ngs-skeleton-static-bg: var(--ngs-skeleton-round-bg, var(--ngs-skeleton-from-bg));
     --ngs-skeleton-item-border-radius: var(--ngs-radius-full);
   }
 }

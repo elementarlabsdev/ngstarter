@@ -23,6 +23,7 @@
   }
 
   &.is-root {
+    background-color: var(--ngs-layout-canvas, transparent);
     width: 100dvw;
     height: 100dvh;
   }

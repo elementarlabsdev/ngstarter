@@ -1,12 +1,12 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-checkbox-checked-color: var(--ngs-color-primary);
+  --ngs-checkbox-checked-color: var(--ngs-choice-selected-bg, var(--ngs-color-primary));
   --ngs-checkbox-disabled-color: var(--ngs-color-on-surface-variant);
   --ngs-checkbox-checkmark-color: var(--ngs-color-on-primary);
   --ngs-checkbox-description-font-size: var(--ngs-font-size-sm);
   --ngs-checkbox-description-color: var(--ngs-choice-description-color, var(--ngs-color-neutral-500));
-  --ngs-checkbox-gap: var(--ngs-control-gap);
+  --ngs-checkbox-gap: var(--ngs-choice-label-gap, var(--ngs-control-gap));
   --ngs-checkbox-label-font-size: var(--ngs-choice-label-size, var(--ngs-control-text-size, var(--ngs-font-size-sm)));
 
   display: inline-block;
@@ -85,44 +85,33 @@
   padding: 1px;
 }
 
-.ngs-checkbox-checkmark {
-  width: 100%;
-  height: 100%;
-}
-
-.ngs-checkbox-checkmark-path {
-  stroke: var(--ngs-checkbox-checkmark-color);
-  stroke-width: 2.25px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 29.7833385;
-  stroke-dashoffset: 0;
-}
-
+.ngs-checkbox-checkmark,
 .ngs-checkbox-mixedmark {
-  width: 12px;
-  height: 2px;
-  background: var(--ngs-checkbox-checkmark-color);
+  width: var(--ngs-checkbox-mark-size, 100%);
+  height: var(--ngs-checkbox-mark-size, 100%);
+  flex: none;
+  color: var(--ngs-checkbox-checkmark-color);
 }
 
-// States
-
-// Keep the fractional part of the stroke outside the frame. Browsers snap borders to device pixels.
 :host:not(.ngs-checkbox-checked, .ngs-checkbox-indeterminate, .ngs-checkbox-disabled, :hover) .ngs-checkbox-background {
-  border-width: min(1px, var(--ngs-choice-stroke, 1px));
-  box-shadow: 0 0 0 max(0px, calc(var(--ngs-choice-stroke, 1px) - 1px))
+  border-width: 0;
+  box-shadow: inset 0 0 0 var(--ngs-choice-stroke, 1px)
     var(--ngs-checkbox-unchecked-color, var(--ngs-field-border-color));
 }
 
 :host.ngs-checkbox-checked .ngs-checkbox-background,
 :host.ngs-checkbox-indeterminate .ngs-checkbox-background {
   background: var(--ngs-checkbox-checked-color);
-  border-color: var(--ngs-checkbox-checked-color);
+  border-width: 0;
 }
 
 :host.ngs-checkbox-disabled {
   cursor: default;
   color: color-mix(in srgb, var(--ngs-color-on-surface), transparent 62%);
+}
+
+:host.ngs-checkbox-disabled .description {
+  color: inherit;
 }
 
 :host.ngs-checkbox-disabled .ngs-checkbox-layout {
@@ -155,7 +144,8 @@
 .ngs-checkbox-label {
   font-size: var(--ngs-checkbox-label-font-size);
   font-weight: var(--ngs-choice-label-weight, inherit);
-  line-height: var(--ngs-content-line-height, inherit);
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
+  line-height: var(--ngs-choice-label-line-height, var(--ngs-content-line-height, inherit));
   cursor: inherit;
 
   &:has(.description:empty):has(.content:empty) {

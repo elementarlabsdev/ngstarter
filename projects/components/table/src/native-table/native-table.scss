@@ -3,16 +3,25 @@
 :host {
   background: var(--ngs-table-background);
   border-spacing: 0;
+  line-height: var(--ngs-table-cell-leading, inherit);
+  letter-spacing: var(--ngs-table-cell-tracking, inherit);
+
   width: 100%;
   border-collapse: separate;
 }
 :host ::ng-deep {
+  @include selection.table-sections;
+
+  > tbody > tr > td > ngs-avatar {
+    --ngs-avatar-size: var(--ngs-table-avatar-size, 2.5rem);
+  }
+
   th {
     @include selection.header-cells;
     font-size: var(--ngs-table-header-cell-font-size);
     font-weight: var(--ngs-table-header-cell-font-weight);
     color: var(--ngs-table-header-cell-color);
-    letter-spacing: 0.01em;
+    letter-spacing: var(--ngs-table-cell-tracking, 0.01em);
     overflow: hidden;
     vertical-align: middle;
     text-align: start;
@@ -30,9 +39,9 @@
     font-size: var(--ngs-table-cell-font-size);
     height: var(--ngs-table-row-height);
     background: inherit;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: var(--ngs-table-number-variant, tabular-nums);
     vertical-align: middle;
-    border-bottom: 1px solid var(--ngs-table-border-color);
+    border-bottom: var(--ngs-table-divider-width, 1px) solid var(--ngs-table-border-color);
   }
 
   tr {

@@ -1,6 +1,7 @@
 import {
   Component,
   ChangeDetectionStrategy,
+  inject,
   input,
   booleanAttribute,
   forwardRef,
@@ -9,6 +10,7 @@ import {
   signal
 } from '@angular/core';
 import { AutoFocusDirective } from '@ngstarter-ui/components/core';
+import { CHIP_LISTBOX_STATE } from '../chip-listbox-state';
 import { Chip } from '../chip/chip';
 
 @Component({
@@ -29,16 +31,20 @@ import { Chip } from '../chip/chip';
   host: {
     'class': 'ngs-chip ngs-chip-option',
     '[class.ngs-chip-selected]': 'isSelected',
-    '[class.ngs-chip-disabled]': 'disabled()',
+    '[class.ngs-chip-disabled]': 'isDisabled()',
     '[class.ngs-chip-filled]': 'appearance() === "filled"',
     '[class.ngs-chip-outlined]': 'appearance() === "outlined"',
     '[attr.aria-selected]': 'isSelected',
-    '[attr.aria-disabled]': 'disabled()',
+    '[attr.aria-disabled]': 'isDisabled()',
+    'role': 'option',
+    '[attr.tabindex]': 'isDisabled() ? -1 : 0',
+    '(keydown)': 'onActivate($event)',
     '(click)': 'toggleSelected()',
   },
 })
 export class ChipOption extends Chip {
   selected = input(false, { transform: booleanAttribute });
+  private readonly listbox = inject(CHIP_LISTBOX_STATE, { optional: true });
   private readonly _internalSelected = signal(false);
 
   constructor() {
@@ -60,8 +66,19 @@ export class ChipOption extends Chip {
     selected: boolean;
   }>();
 
+  protected isDisabled(): boolean {
+    return this.disabled() || !!this.listbox?.disabled();
+  }
+
+  protected onActivate(event: KeyboardEvent): void {
+    if (event.target !== event.currentTarget || (event.key !== ' ' && event.key !== 'Enter')) return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    if (!event.repeat) this.toggleSelected();
+  }
+
   toggleSelected(): void {
-    if (!this.disabled()) {
+    if (!this.isDisabled() && !this.listbox?.readonly()) {
       this._setSelected(!this.isSelected);
       this.selectionChange.emit({ source: this, selected: this.isSelected });
     }

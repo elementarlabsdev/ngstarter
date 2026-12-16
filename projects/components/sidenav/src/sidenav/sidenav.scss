@@ -1,8 +1,9 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-sidenav-background-color: var(--ngs-color-background);
+  --ngs-sidenav-background-color: var(--ngs-panel-rail-bg, var(--ngs-color-background));
   --ngs-sidenav-divider-color: var(--ngs-color-border);
+  --ngs-sidebar-active-bg: var(--ngs-panel-rail-selected, var(--ngs-nav-item-active-bg));
   --ngs-sidenav-z-index: 5;
   --ngs-sidenav-transition-duration: 400ms;
   --ngs-sidenav-transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -19,6 +20,7 @@
   transform: translate3d(-100%, 0, 0);
   width: var(--ngs-sidenav-width);
   background: var(--ngs-sidenav-background-color);
+  border-radius: var(--ngs-panel-rail-radius, 0);
 
   &.is-settled {
     transition: transform var(--ngs-sidenav-transition-duration) var(--ngs-sidenav-transition-timing-function);

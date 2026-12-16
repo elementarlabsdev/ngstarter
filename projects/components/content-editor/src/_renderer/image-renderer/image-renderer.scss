@@ -11,7 +11,10 @@ figure {
 img {
   display: block;
   max-width: 100%;
-  height: auto;
+  height: var(--ngs-content-editor-image-height, auto);
+
+  object-fit: var(--ngs-content-editor-image-fit, fill);
+  border-radius: var(--ngs-content-editor-image-radius, 0);
 }
 
 figcaption {

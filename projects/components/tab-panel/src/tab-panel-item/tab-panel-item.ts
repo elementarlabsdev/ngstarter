@@ -16,6 +16,10 @@ import { Ripple } from '@ngstarter-ui/components/core';
   host: {
     'class': 'ngs-tab-panel-item',
     '[class.is-active]': 'api.isActive(this.for())',
+    'role': 'button',
+    'tabindex': '0',
+    '[attr.aria-pressed]': 'api.isActive(this.for())',
+    '(keydown)': '_handleKey($event)',
     '(click)': '_handleClick()'
   }
 })
@@ -25,11 +29,18 @@ export class TabPanelItem {
 
   for = input<any>(this._nav ? this._nav.nextId++ : null);
 
+  protected _handleKey(event: KeyboardEvent) {
+    if (event.currentTarget !== event.target || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    if (!event.repeat) this._handleClick();
+  }
+
   protected _handleClick() {
-    if (!this.for()) {
+    const id = this.for();
+    if (id == null) {
       return;
     }
 
-    this.api.activate(this.for());
+    this.api.activate(id);
   }
 }

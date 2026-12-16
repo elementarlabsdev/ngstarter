@@ -35,23 +35,23 @@ class SpecializedSelectsHost {
   ],
   template: `
     <button class="before">Before</button>
-    <ngs-form-field class="ordinary" labelMode="floating">
+    <ngs-form-field class="ordinary">
       <ngs-label>Ordinary</ngs-label>
       <ngs-select [formControl]="ordinary" placeholder="Choose a value"><ngs-option value="one">One</ngs-option></ngs-select>
     </ngs-form-field>
-    <ngs-form-field class="country" labelMode="floating">
+    <ngs-form-field class="country">
       <ngs-label>Country</ngs-label>
       <ngs-country-select [formControl]="country" placeholder="Choose country" />
     </ngs-form-field>
-    <ngs-form-field class="currency" labelMode="floating">
+    <ngs-form-field class="currency">
       <ngs-label>Currency</ngs-label>
       <ngs-currency-select [formControl]="currency" placeholder="Choose currency" />
     </ngs-form-field>
-    <ngs-form-field class="format" labelMode="floating">
+    <ngs-form-field class="format">
       <ngs-label>Date format</ngs-label>
       <ngs-date-format-select [formControl]="format" placeholder="Choose format" />
     </ngs-form-field>
-    <ngs-form-field class="timezone" labelMode="floating">
+    <ngs-form-field class="timezone">
       <ngs-label>Timezone</ngs-label>
       <ngs-timezone-select [formControl]="timezone" placeholder="Choose timezone" />
     </ngs-form-field>
@@ -61,7 +61,6 @@ class SpecializedSelectsHost {
     --ngs-field-border-focus-color: rgb(17, 34, 51);
     --ngs-field-border-color: rgb(120, 120, 120);
     --ngs-field-container-height: 40px;
-    --ngs-field-floating-container-height: 56px;
     --ngs-field-input-height: 24px;
     --ngs-field-border-width: 1px;
   }`],
@@ -134,7 +133,8 @@ describe('Specialized select keyboard access', () => {
       expect(document.activeElement).toBe(select);
       expect(select.getAttribute('aria-expanded')).toBe('false');
       expect(field.classList.contains('ngs-form-field-focused')).toBe(true);
-      expect(field.classList.contains('ngs-form-field-should-float')).toBe(true);
+      const label = field.querySelector('label') as HTMLLabelElement;
+      expect(label.getBoundingClientRect().bottom).toBeLessThanOrEqual(container.getBoundingClientRect().top);
       await expect.poll(() => getComputedStyle(container).boxShadow).toBe('rgb(17, 34, 51) 0px 0px 0px 1px');
       if (previous) {
         expect(previous.classList.contains('ngs-form-field-focused')).toBe(false);

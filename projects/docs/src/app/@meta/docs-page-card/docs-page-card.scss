@@ -1,0 +1,11 @@
+:host {
+  display: contents;
+}
+
+ngs-card.docs-page {
+  display: block;
+  min-height: 100%;
+  background: var(--ngs-color-surface);
+  border-radius: var(--docs-page-radius, 0);
+  box-shadow: none;
+}

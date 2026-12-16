@@ -9,6 +9,20 @@ describe('Whiteboard Angular integration', () => {
   });
   afterEach(() => TestBed.resetTestingModule());
 
+  it('reads swatches from the host and respects an explicit empty list', async () => {
+    const fixture = TestBed.createComponent(Whiteboard);
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.setProperty('--ngs-whiteboard-strokes', 'CanvasText Highlight');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const labels = () => Array.from(host.querySelectorAll('ngs-color-switcher button'), b => b.ariaLabel);
+    expect(labels()).toEqual(['CanvasText', 'Highlight']);
+    fixture.componentRef.setInput('colors', []);
+    fixture.detectChanges();
+    expect(labels()).toEqual([]);
+  });
+
   it('reacts to tool and readonly signal changes after canvas initialization', async () => {
     const fixture = TestBed.createComponent(Whiteboard);
     fixture.componentRef.setInput('showToolbar', false);

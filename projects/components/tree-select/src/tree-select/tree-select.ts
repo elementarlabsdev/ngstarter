@@ -168,9 +168,6 @@ export class TreeSelect implements FormFieldControl<TreeSelectValue>, FormValueC
   get empty(): boolean {
     return this.selectedValues().length === 0;
   }
-  get shouldLabelFloat(): boolean {
-    return this.focused || !this.empty;
-  }
   get errorState(): boolean {
     return !!(this.invalid() || this.ngControl?.invalid) && this.touched();
   }

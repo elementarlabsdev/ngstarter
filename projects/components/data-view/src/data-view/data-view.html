@@ -52,7 +52,6 @@
              ngsSort
              [ngsSortActive]="sortState().active"
              [ngsSortDirection]="sortState().direction"
-             [style.height.px]="headerHeight()"
              [ngsSortDisabled]="!isSortingEnabled() || blockingLoading()"
              (ngsSortChange)="onSortChange($event)">
           @if (pinnedLeftColumns().length > 0 || withSelection()) {
@@ -352,6 +351,8 @@
                          (page)="onPageChange($event)"/>
         }
 
+  } @else if (rowModelType() === 'serverSide' && !error()) {
+    <div class="waiting-for-data" role="status" i18n>Waiting for data</div>
   }
 </div>
 

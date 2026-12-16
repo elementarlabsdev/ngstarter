@@ -101,6 +101,26 @@ class VerticalStepperHost {}
 class HiddenHeaderBorderStepperHost {}
 
 describe('Stepper', () => {
+  it('fits the label above or below the compact indicator and retains wide sizing', async () => {
+    for (const component of [InteractiveStepperHost, BottomLabelStepperHost]) {
+      const fixture = await createFixture(component);
+      const host = hostElement(fixture);
+      host.style.setProperty('--ngs-stepper-header-container', 'stepper-header / inline-size');
+      host.style.setProperty('--ngs-step-size', '42px');
+      host.style.setProperty('--ngs-stepper-compact-size', '28px');
+      host.style.display = 'block';
+      host.style.width = '350px';
+      const icon = host.querySelector<HTMLElement>('.ngs-stepper-icon')!;
+      const label = host.querySelector<HTMLElement>('.ngs-stepper-label')!;
+      expect(icon.offsetWidth).toBe(28);
+      expect(label.scrollWidth).toBeLessThanOrEqual(label.clientWidth);
+      expect(label.offsetTop < icon.offsetTop).toBe(component === InteractiveStepperHost);
+      host.style.width = '640px';
+      expect(icon.offsetWidth).toBe(42);
+      fixture.destroy();
+    }
+  });
+
   it('should render a custom step label from ngsStepLabel', async () => {
     const fixture = await createFixture(CustomStepLabelHost);
 

@@ -26,6 +26,8 @@ import { parseWhiteboardDocument } from '../whiteboard-document';
 import { WHITEBOARD_LABELS } from '../whiteboard-labels';
 import type { WhiteboardDocument, WhiteboardElement, WhiteboardExportOptions, WhiteboardLocale, WhiteboardStyle, WhiteboardTool, WhiteboardViewport } from '../whiteboard.models';
 
+const themeSwatches: string[] = [];
+
 @Component({
   selector: 'ngs-whiteboard',
   exportAs: 'ngsWhiteboard',
@@ -54,12 +56,12 @@ export class Whiteboard {
   readonly locale = input<WhiteboardLocale>('en');
   readonly toolLocked = model(true);
   readonly pressureSensitive = model(false);
-  readonly drawingStyle = model<WhiteboardStyle>({ stroke: '#245bff', fill: 'transparent', strokeWidth: 2, opacity: 1, lineStyle: 'solid', fontSize: 24 });
+  readonly drawingStyle = model<WhiteboardStyle>({ stroke: 'currentColor', fill: 'transparent', strokeWidth: 2, opacity: 1, lineStyle: 'solid', fontSize: 24 });
   readonly readOnly = input(false, { alias: 'readonly', transform: booleanAttribute });
   readonly showToolbar = input(true, { transform: booleanAttribute });
   readonly showGrid = model(true);
   readonly showProperties = model(true);
-  readonly colors = input<string[]>(['#12203b', '#e7333f', '#29a34a', '#245bff', '#e9aa16']);
+  readonly colors = input<string[]>(themeSwatches);
   readonly selectionChange = output<readonly WhiteboardElement[]>();
   readonly viewportChange = output<WhiteboardViewport>();
   readonly exported = output<string>();
@@ -70,9 +72,15 @@ export class Whiteboard {
   readonly selectedElements = signal<readonly WhiteboardElement[]>([]);
   readonly viewport = signal<WhiteboardViewport>({ x: 0, y: 0, zoom: 1 });
   protected readonly zoomLabel = computed(() => `${Math.round(this.viewport().zoom * 100)}%`);
-  protected readonly style = this.drawingStyle;
+  private readonly defaultStroke = signal('currentColor');
+  private readonly themeStrokes = signal<string[]>([]);
+  protected readonly strokes = computed(() => this.colors() === themeSwatches ? this.themeStrokes() : this.colors());
+  protected readonly style = computed(() => {
+    const style = this.drawingStyle();
+    return style.stroke === 'currentColor' ? { ...style, stroke: this.defaultStroke() } : style;
+  });
   protected readonly labels = computed(() => WHITEBOARD_LABELS[this.locale()]);
-  protected readonly fills = ['#ffccd2', '#b4efc3', '#bde3ff', '#ffedaa'];
+  protected readonly fills = signal<string[]>([]);
   protected readonly textDraft = signal('');
   protected readonly textEdit = signal<WhiteboardElement | undefined>(undefined);
   protected readonly textEditorLayout = computed(() => {
@@ -209,6 +217,11 @@ export class Whiteboard {
         return;
       }
       this.zone.runOutsideAngular(() => {
+        const css = getComputedStyle(container);
+        const swatches = (token: string) => css.getPropertyValue(token).trim().split(/\s+/).filter(Boolean);
+        this.themeStrokes.set(swatches('--ngs-whiteboard-strokes'));
+        this.fills.set(swatches('--ngs-whiteboard-fills'));
+        this.defaultStroke.set(css.getPropertyValue('--ngs-whiteboard-accent').trim() || css.color);
         this.lastDocument = this.value();
         this.engine = new WhiteboardEngine(this.canvas().nativeElement, this.value(), {
           change: (value, undo, redo) => this.zone.run(() => {
@@ -221,7 +234,7 @@ export class Whiteboard {
               const { stroke, fill, strokeWidth, opacity, lineStyle } = elements[0];
               const { fontSize, fontFamily, textAlign } = this.selectedText() ?? this.style();
               const style = { stroke, fill, strokeWidth, opacity, lineStyle, fontSize, fontFamily, textAlign };
-              this.style.set(style);
+              this.drawingStyle.set(style);
               if (this.engine) this.engine.style = style;
             }
             this.selectionChange.emit(elements);
@@ -276,12 +289,12 @@ export class Whiteboard {
 
   protected updateStyle(style: Partial<WhiteboardStyle>): void {
     if (this.readOnly()) return;
-    this.style.update(current => ({ ...current, ...style }));
+    this.drawingStyle.set({ ...this.style(), ...style });
     this.engine?.applyStyle(style);
   }
   protected updateTypography(style: Partial<WhiteboardTypography>): void {
     if (this.readOnly()) return;
-    this.style.update(current => ({ ...current, ...style }));
+    this.drawingStyle.set({ ...this.style(), ...style });
     const element = this.engine?.applyTypography(style);
     if (element) this.textEdit.set(element);
   }

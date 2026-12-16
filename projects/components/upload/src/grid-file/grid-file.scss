@@ -1,9 +1,12 @@
+@use '../file-status';
 @reference 'tailwindcss';
 @reference '../../../styles/_common.scss';
 
+@include file-status.status;
+
 :host {
   --ngs-file-padding: --spacing(3) --spacing(2) --spacing(3) --spacing(3);
-  --ngs-file-gap: --spacing(4);
+  --ngs-file-gap: --spacing(3);
   --ngs-file-border-radius: var(--ngs-radius-xl);
   --ngs-file-bg: var(--ngs-color-surface-container);
   --ngs-file-error-bg: var(--ngs-color-danger-container-low);
@@ -12,10 +15,9 @@
   --ngs-file-error-color: var(--ngs-color-danger);
 
   display: flex;
-  min-width: 240px;
   align-items: center;
   justify-content: space-between;
-  position: relative;
+  min-width: min(240px, 100%);
   padding: var(--ngs-file-padding);
   gap: var(--ngs-file-gap);
   border-radius: var(--ngs-file-border-radius);
@@ -23,10 +25,6 @@
 }
 
 .icon {
-  &:empty {
-    display: none;
-  }
-
   width: 32px;
   max-height: 40px;
 }
@@ -34,19 +32,11 @@
 .controls {
   display: flex;
   gap: var(--ngs-file-controls-gap);
-
-  &:empty {
-    display: none;
-  }
 }
 
 .error {
   font-size: var(--ngs-file-error-font-size);
   color: var(--ngs-file-error-color);
-  position: absolute;
-  bottom: 0;
-  transform: translateY(100%);
-  left: --spacing(2);
 }
 
 :host {

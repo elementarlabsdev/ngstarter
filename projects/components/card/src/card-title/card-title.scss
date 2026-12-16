@@ -5,7 +5,7 @@
   overflow-wrap: anywhere;
   margin-bottom: 8px;
   font-size: var(--ngs-card-title-font-size, 20px);
-  font-weight: var(--ngs-card-title-font-weight, 500);
+  font-weight: var(--ngs-card-heading-weight, var(--ngs-card-title-font-weight, 500));
   line-height: var(--ngs-card-title-line-height, 32px);
   letter-spacing: var(--ngs-card-title-letter-spacing, 0.0125em);
 

@@ -42,5 +42,4 @@ export class ComponentPreview {
     'date-format-select': 'DD/MM/YYYY', 'tree-select': 'Projects', 'phone-input': '+1 212 555 0123',
     'input-mask': '1234  ••••  6723', 'form-field': 'Enter a name',
   };
-  readonly colors = ['#2058f6', '#935af7', '#f3728a', '#ffaf29', '#14b47a'];
 }

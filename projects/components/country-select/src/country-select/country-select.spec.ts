@@ -242,13 +242,12 @@ describe('CountrySelect', () => {
     expect(getSelect(fixture).textContent).toContain('(PL)');
   });
 
-  it('keeps the form field label resting when empty and a placeholder is configured', async () => {
+  it('keeps the label above an empty country selector', async () => {
     const fixture = await createHost(CountrySelectFormFieldHost);
     const formField = fixture.nativeElement.querySelector('ngs-form-field') as HTMLElement;
 
     expect(formField.classList.contains('ngs-form-field-empty')).toBe(true);
-    expect(formField.classList.contains('ngs-form-field-should-float')).toBe(false);
-    expect(formField.textContent).toContain('Country');
+    expect(formField.querySelector('label')?.textContent).toContain('Country');
     expect(formField.textContent).not.toContain('Select country');
   });
 

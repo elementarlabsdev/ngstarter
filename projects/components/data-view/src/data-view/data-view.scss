@@ -1,7 +1,7 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-data-view-header-height: var(--ngs-table-header-row-height);
+  --_ngs-data-view-header-height: var(--ngs-data-view-header-height, 50px);
   --ngs-data-view-selection-column-width: var(--ngs-selection-column-width, 60px);
   --ngs-data-view-header-bg: var(--ngs-table-header-bg);
   --ngs-data-view-body-bg: var(--ngs-table-bg);
@@ -176,18 +176,19 @@ ngs-form-field.view-selector {
 .grid-header {
   display: flex;
   user-select: text;
+  height: var(--_ngs-data-view-header-height);
   background-color: var(--ngs-data-view-header-bg);
   color: var(--ngs-table-header-cell-color);
-  font-size: var(--ngs-table-header-cell-font-size);
-  font-weight: var(--ngs-table-header-cell-font-weight);
+  font-size: var(--ngs-data-view-text-size, var(--ngs-table-header-cell-font-size));
+  font-weight: var(--ngs-data-view-header-weight, var(--ngs-table-header-cell-font-weight));
   position: sticky;
   top: 0;
   z-index: 20;
-  border-radius: var(--ngs-table-header-radius, 0);
+  border-radius: var(--ngs-data-view-header-radius, var(--ngs-table-header-radius, 0));
   border-bottom: var(--ngs-table-header-divider, 1px solid var(--ngs-data-view-border-color));
 
   .header-cell {
-    height: var(--ngs-data-view-header-height);
+    height: var(--_ngs-data-view-header-height);
     .column-label { padding-block-end: var(--ngs-table-header-label-inset, 0px); }
     position: relative;
 
@@ -248,7 +249,7 @@ ngs-form-field.view-selector {
   margin-block-start: var(--ngs-data-view-header-gap, 0px);
   display: flex;
   position: relative;
-  font-size: var(--ngs-table-cell-font-size);
+  font-size: var(--ngs-data-view-text-size, var(--ngs-table-cell-font-size));
   font-variant-numeric: tabular-nums;
   overflow: hidden;
   flex: 1 1 auto;
@@ -458,3 +459,11 @@ ngs-paginator {
 //  }
 
 //}
+
+.waiting-for-data {
+  display: grid;
+  place-items: center;
+  min-height: 6.875rem;
+  font-size: var(--ngs-font-size-sm);
+  color: var(--ngs-color-on-surface-variant);
+}

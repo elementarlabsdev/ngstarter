@@ -1,6 +1,7 @@
 <ng-template>
   <div class="ngs-autocomplete-panel"
        role="listbox"
+       [class.ngs-autocomplete-auto-active]="autoActiveFirstOption()"
        [id]="id"
        [attr.aria-label]="ariaLabel()"
        [attr.aria-labelledby]="ariaLabelledby()"

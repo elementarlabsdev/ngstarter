@@ -1,177 +1,84 @@
 @reference 'tailwindcss';
 
 :host {
-  &.ngs-primary {
-    --ngs-badge-background: var(--ngs-color-primary);
-    --ngs-badge-text-color: var(--ngs-color-on-primary);
-  }
-
-  &.ngs-accent {
-    --ngs-badge-background: var(--ngs-color-secondary);
-    --ngs-badge-text-color: var(--ngs-color-on-secondary);
-  }
-
-  &.ngs-warn {
-    --ngs-badge-background: var(--ngs-color-danger);
-    --ngs-badge-text-color: var(--ngs-color-on-danger);
-  }
-
   position: absolute;
   display: flex;
   justify-content: center;
   align-content: center;
   align-items: center;
   border-radius: var(--ngs-radius-full);
-  font-family: var(--font-sans), serif;
+  font-family: var(--ngs-font-family-base, var(--font-sans)), sans-serif;
   font-size: var(--ngs-badge-font-size, 10px);
-  font-weight: 600 !important;
+  font-weight: var(--ngs-badge-font-weight, 600);
   white-space: nowrap;
   padding: 0 4px;
   text-overflow: ellipsis;
-  background: var(--ngs-badge-background-color, var(--ngs-color-primary));
+  background: var(--ngs-badge-background-color, var(--ngs-badge-background, var(--ngs-color-primary)));
   color: var(--ngs-badge-text-color, var(--ngs-color-on-primary));
   --_ngs-badge-current-size: var(--ngs-badge-size, 16px);
   min-width: var(--_ngs-badge-current-size);
   height: var(--_ngs-badge-current-size);
-  line-height: var(--_ngs-badge-current-size);
+  line-height: var(--ngs-badge-line-height, var(--_ngs-badge-current-size));
   transition: transform 200ms ease-in-out;
   pointer-events: none;
   z-index: 1;
+  box-shadow: var(--ngs-badge-shadow, none);
+  --_ngs-badge-x: var(--ngs-badge-inline-inset, 2px);
+  --_ngs-badge-y: var(--ngs-badge-block-inset, 6px);
+  --_ngs-badge-offset: var(--ngs-badge-overlap-offset, 50%);
+  transform: translate(var(--_ngs-badge-dx), var(--_ngs-badge-dy));
 }
 
-:host-context(.ngs-badge-small) :host {
+:host-context(.ngs-badge.ngs-accent) {
+  --ngs-badge-background: var(--ngs-color-secondary);
+  --ngs-badge-text-color: var(--ngs-color-on-secondary);
+}
+
+:host-context(.ngs-badge.ngs-warn) {
+  --ngs-badge-background: var(--ngs-color-danger);
+  --ngs-badge-text-color: var(--ngs-color-on-danger);
+}
+
+:host-context(.ngs-badge-small) {
   --_ngs-badge-current-size: var(--ngs-badge-small-size, 6px);
-  min-width: var(--_ngs-badge-current-size);
-  height: var(--_ngs-badge-current-size);
-  line-height: var(--_ngs-badge-current-size);
-  font-size: 0;
-  color: transparent;
+  font-size: var(--ngs-badge-small-font-size, 0);
   padding: 0;
-
-  &::after {
-    content: none;
-  }
 }
 
-:host-context(.ngs-badge-small) :host * {
+:host-context(.ngs-badge-large) {
+  --_ngs-badge-current-size: var(--ngs-badge-large-size, 18px);
+  font-size: var(--ngs-badge-large-font-size, 12px);
+}
+
+:host-context(.ngs-badge-hidden) {
   display: none;
 }
 
-:host {
-  :host-context(.ngs-badge-large) & {
-    --_ngs-badge-current-size: var(--ngs-badge-large-size, 18px);
-    min-width: var(--_ngs-badge-current-size);
-    height: var(--_ngs-badge-current-size);
-    line-height: var(--_ngs-badge-current-size);
-    font-size: 12px;
-  }
-
-  :host-context(.ngs-badge-hidden) & {
-    display: none;
-  }
-
-  :host-context(.ngs-badge-disabled) & {
-    background: var(--ngs-color-surface-container-high);
-    color: var(--ngs-color-on-surface-variant);
-  }
-
-  /* Positions */
-  :host-context(.ngs-badge-above) & {
-    top: 6px;
-  }
-
-  :host-context(.ngs-badge-below) & {
-    bottom: 6px;
-  }
-
-  :host-context(.ngs-badge-before) & {
-    left: 2px;
-  }
-
-  :host-context(.ngs-badge-after) & {
-    right: 2px;
-  }
-
-  :host-context(.ngs-badge:not(.ngs-badge-overlap)) & {
-    &.ngs-badge-above {
-      top: 0;
-    }
-    &.ngs-badge-below {
-      bottom: 0;
-    }
-    &.ngs-badge-before {
-      left: 0;
-    }
-    &.ngs-badge-after {
-      right: 0;
-    }
-  }
-
-  /* Overlap (Default) */
-  :host-context(.ngs-badge-overlap.ngs-badge-above:not(.ngs-badge-before):not(.ngs-badge-after)) & {
-    transform: translateY(-50%);
-  }
-
-  :host-context(.ngs-badge-overlap.ngs-badge-below:not(.ngs-badge-before):not(.ngs-badge-after)) & {
-    transform: translateY(50%);
-  }
-
-  :host-context(.ngs-badge-overlap.ngs-badge-before:not(.ngs-badge-above):not(.ngs-badge-below)) & {
-    transform: translateX(-50%);
-  }
-
-  :host-context(.ngs-badge-overlap.ngs-badge-after:not(.ngs-badge-above):not(.ngs-badge-below)) & {
-    transform: translateX(50%);
-  }
-
-  :host-context(.ngs-badge-overlap.ngs-badge-above.ngs-badge-before) & {
-    transform: translate(-50%, -50%);
-  }
-
-  :host-context(.ngs-badge-overlap.ngs-badge-above.ngs-badge-after) & {
-    transform: translate(50%, -50%);
-  }
-
-  :host-context(.ngs-badge-overlap.ngs-badge-below.ngs-badge-before) & {
-    transform: translate(-50%, 50%);
-  }
-
-  :host-context(.ngs-badge-overlap.ngs-badge-below.ngs-badge-after) & {
-    transform: translate(50%, 50%);
-  }
-
-  /* Non-Overlap (Shifted out) */
-  :host-context(.ngs-badge:not(.ngs-badge-overlap).ngs-badge-above:not(.ngs-badge-before):not(.ngs-badge-after)) & {
-    transform: translateY(-100%);
-  }
-
-  :host-context(.ngs-badge:not(.ngs-badge-overlap).ngs-badge-below:not(.ngs-badge-before):not(.ngs-badge-after)) & {
-    transform: translateY(100%);
-  }
-
-  :host-context(.ngs-badge:not(.ngs-badge-overlap).ngs-badge-before:not(.ngs-badge-above):not(.ngs-badge-below)) & {
-    transform: translateX(-100%);
-  }
-
-  :host-context(.ngs-badge:not(.ngs-badge-overlap).ngs-badge-after:not(.ngs-badge-above):not(.ngs-badge-below)) & {
-    transform: translateX(100%);
-  }
-
-  :host-context(.ngs-badge:not(.ngs-badge-overlap).ngs-badge-above.ngs-badge-before) & {
-    transform: translate(-100%, -100%);
-  }
-
-  :host-context(.ngs-badge:not(.ngs-badge-overlap).ngs-badge-above.ngs-badge-after) & {
-    transform: translate(100%, -100%);
-  }
-
-  :host-context(.ngs-badge:not(.ngs-badge-overlap).ngs-badge-below.ngs-badge-before) & {
-    transform: translate(-100%, 100%);
-  }
-
-  :host-context(.ngs-badge:not(.ngs-badge-overlap).ngs-badge-below.ngs-badge-after) & {
-    transform: translate(100%, 100%);
-  }
+:host-context(.ngs-badge-disabled) {
+  background: var(--ngs-badge-disabled-bg, var(--ngs-color-surface-container-high));
+  color: var(--ngs-badge-disabled-color, var(--ngs-color-on-surface-variant));
 }
 
+:host-context(.ngs-badge:not(.ngs-badge-overlap)) {
+  --_ngs-badge-offset: var(--ngs-badge-separated-offset, 100%);
+}
 
+:host-context(.ngs-badge-above) {
+  top: var(--_ngs-badge-y);
+  --_ngs-badge-dy: calc(-1 * var(--_ngs-badge-offset));
+}
+
+:host-context(.ngs-badge-below) {
+  bottom: var(--_ngs-badge-y);
+  --_ngs-badge-dy: var(--_ngs-badge-offset);
+}
+
+:host-context(.ngs-badge-before) {
+  left: var(--_ngs-badge-x);
+  --_ngs-badge-dx: calc(-1 * var(--_ngs-badge-offset));
+}
+
+:host-context(.ngs-badge-after) {
+  right: var(--_ngs-badge-x);
+  --_ngs-badge-dx: var(--_ngs-badge-offset);
+}

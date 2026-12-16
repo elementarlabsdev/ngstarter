@@ -36,11 +36,22 @@
     border: 1px solid var(--ngs-chip-border-color);
 
     &.ngs-chip-selected {
-      border-color: var(--ngs-chip-selected-background);
+      border-color: currentColor;
+      color: var(--ngs-chip-selected-background);
+    }
+
+    &[data-ngs-tone] {
+      color: var(--ngs-chip-color);
     }
   }
 
-  &:not([data-ngs-tone]):not(.ngs-chip-selected):not(.ngs-chip-editing):hover {
+  &:focus-visible,
+  &.ngs-chip-editing:focus-within {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: 2px;
+  }
+
+  &:not([data-ngs-tone], .ngs-chip-selected, .ngs-chip-editing, .ngs-chip-disabled):hover {
     filter: brightness(97%);
   }
 
@@ -183,6 +194,17 @@
 }
 
 :host {
+  &.ngs-chip-selected .ngs-chip-label::before {
+    content: '';
+    display: inline-block;
+    width: 0.45em;
+    height: 0.8em;
+    margin-inline: 0.2em 0.65em;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-0.07em) rotate(45deg);
+  }
+
   &.ngs-chip-selected {
     --ngs-chip-background: var(--ngs-chip-selected-background);
     --ngs-chip-color: var(--ngs-chip-selected-color);
@@ -190,14 +212,14 @@
 }
 
 :host([data-ngs-tone='review']) {
-  --ngs-chip-background: var(--ngs-color-review-container);
-  --ngs-chip-color: var(--ngs-color-on-review-container);
+  --ngs-chip-background: var(--ngs-status-review-bg, var(--ngs-color-review-container));
+  --ngs-chip-color: var(--ngs-status-review-color, var(--ngs-color-on-review-container));
   --ngs-chip-dot-color: var(--ngs-status-review-dot, currentColor);
 }
 
 :host([data-ngs-tone='success']) {
-  --ngs-chip-background: var(--ngs-color-success-container);
-  --ngs-chip-color: var(--ngs-color-on-success-container);
+  --ngs-chip-background: var(--ngs-status-success-bg, var(--ngs-color-success-container));
+  --ngs-chip-color: var(--ngs-status-success-color, var(--ngs-color-on-success-container));
   --ngs-chip-dot-color: var(--ngs-status-success-dot, var(--ngs-color-success));
 }
 
@@ -220,16 +242,17 @@
 }
 
 :host([data-ngs-tone='neutral']) {
-  --ngs-chip-background: var(--ngs-color-surface-container-low);
-  --ngs-chip-color: var(--ngs-color-on-surface-variant);
+  --ngs-chip-background: var(--ngs-status-neutral-bg, var(--ngs-color-surface-container-low));
+  --ngs-chip-color: var(--ngs-status-neutral-color, var(--ngs-color-on-surface-variant));
   --ngs-chip-dot-color: currentColor;
 }
 
 :host([data-ngs-tone]) {
-  font-weight: var(--ngs-button-font-weight, 600);
+  font-weight: var(--ngs-status-font-weight, var(--ngs-button-font-weight, 600));
+  letter-spacing: var(--ngs-status-letter-spacing, inherit);
   --ngs-chip-height: var(--ngs-status-height, 1.75rem);
   --ngs-chip-font-size: var(--ngs-status-font-size, var(--ngs-font-size-xs));
-  --ngs-chip-padding: 0 var(--ngs-space-3);
+  --ngs-chip-padding: 0 var(--ngs-status-padding-x, var(--ngs-space-3));
   cursor: inherit;
 
   &.ngs-chip-with-dot {

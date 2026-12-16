@@ -31,14 +31,14 @@
          [class.hidden]="(isFullscreen() && hasStarted() && !isPaused()) || error()">
       <div class="center-controls flex-1 flex justify-center items-center pointer-events-none absolute inset-0">
         <button
-          class="play-button size-[72px] rounded-full bg-white shadow-lg flex justify-center items-center cursor-pointer transition-[transform,background-color] duration-200 pointer-events-auto hover:scale-110 active:scale-95"
+          class="play-button flex justify-center items-center cursor-pointer transition-[transform,background-color] duration-200 pointer-events-auto hover:scale-110 active:scale-95"
           type="button" [attr.aria-label]="isPaused() ? 'Play' : 'Pause'"
           (click)="togglePlay(); $event.stopPropagation()"
         >
           @if (!isPaused()) {
-            <ngs-icon name="fluent:pause-24-filled" class="size-8"/>
+            <ngs-icon name="fluent:pause-24-filled" />
           } @else {
-            <ngs-icon name="fluent:play-24-regular" class="size-8"/>
+            <ngs-icon name="fluent:play-24-regular" />
           }
         </button>
       </div>

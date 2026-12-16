@@ -1,22 +1,22 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-tab-panel-width: --spacing(20);
-  --ngs-tab-panel-item-width: --spacing(15);
-  --ngs-tab-panel-item-height: --spacing(15);
-  --ngs-tab-panel-item-padding: --spacing(2);
-  --ngs-tab-panel-item-gap: --spacing(1);
+  --ngs-tab-panel-width: var(--ngs-panel-tab-width, --spacing(20));
+  --ngs-tab-panel-item-width: var(--ngs-panel-tab-item-width, --spacing(15));
+  --ngs-tab-panel-item-height: var(--ngs-panel-tab-height, --spacing(15));
+  --ngs-tab-panel-item-padding: var(--ngs-panel-tab-padding, --spacing(2));
+  --ngs-tab-panel-item-gap: var(--ngs-panel-tab-gap, --spacing(1));
   --ngs-tab-panel-item-color: var(--ngs-nav-item-color);
   --ngs-tab-panel-item-hover-bg: var(--ngs-nav-item-hover-bg);
   --ngs-tab-panel-item-hover-color: var(--ngs-nav-item-hover-color);
-  --ngs-tab-panel-item-active-bg: var(--ngs-nav-item-active-bg);
-  --ngs-tab-panel-item-active-color: var(--ngs-nav-item-active-color);
-  --ngs-tab-panel-item-border-radius: var(--ngs-nav-item-radius);
+  --ngs-tab-panel-item-active-bg: var(--ngs-panel-tab-surface, var(--ngs-nav-item-active-bg));
+  --ngs-tab-panel-item-active-color: var(--ngs-panel-tab-active-color, var(--ngs-nav-item-active-color));
+  --ngs-tab-panel-item-border-radius: var(--ngs-panel-tab-radius, var(--ngs-nav-item-radius));
   --ngs-tab-panel-aside-width: --spacing(75);
   --ngs-tab-panel-nav-padding: 0;
   --ngs-tab-panel-nav-gap: --spacing(3);
   --ngs-tab-panel-item-text-font-size: var(--ngs-font-size-sm);
-  --ngs-tab-panel-item-icon-font-size: 1.5rem;
+  --ngs-tab-panel-item-icon-font-size: var(--ngs-nav-item-icon-font-size, 1.5rem);
 
   // compact state
   --ngs-tab-panel-compact-width: --spacing(14);
@@ -33,6 +33,13 @@
   flex-direction: column;
   width: var(--ngs-tab-panel-width);
   flex: none;
+}
+
+:host.is-compact {
+  --ngs-tab-panel-item-padding: --spacing(2);
+  --ngs-tab-panel-item-active-bg: var(--ngs-nav-item-active-bg);
+  --ngs-panel-tab-indicator: 0px;
+  --ngs-tab-panel-item-border-radius: var(--ngs-nav-item-radius);
 }
 
 :host.is-compact .panel {

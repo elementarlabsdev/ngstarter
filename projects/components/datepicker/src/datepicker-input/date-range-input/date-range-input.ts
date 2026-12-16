@@ -128,7 +128,6 @@ export class EndDate<D> {
   host: {
     'class': 'ngs-date-range-input',
     '[attr.id]': 'id',
-    '[class.ngs-date-range-input-floating]': 'shouldLabelFloat',
     '(click)': 'focus()',
   },
   providers: [
@@ -170,13 +169,6 @@ export class DateRangeInput<D> implements OnDestroy, FormFieldControl<DateRange<
   });
   get empty(): boolean {
     return this._empty();
-  }
-
-  private _shouldLabelFloat = computed(() => {
-    return this.focused || !this.empty;
-  });
-  get shouldLabelFloat(): boolean {
-    return this._shouldLabelFloat();
   }
 
   readonly stateChanges = new Subject<void>();

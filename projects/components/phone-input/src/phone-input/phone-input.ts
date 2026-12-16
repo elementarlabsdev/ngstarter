@@ -63,7 +63,6 @@ import { Button } from '@ngstarter-ui/components/button';
   changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     'class': 'ngs-phone-input',
-    '[class.is-floating]': 'shouldLabelFloat',
     '[class.selector-end]': "countrySelectorPosition() === 'end'",
   }
 })
@@ -138,10 +137,6 @@ export class PhoneInput implements OnInit, AfterViewInit, DoCheck, OnDestroy, Fo
 
   get empty(): boolean {
     return !this.phoneNumber;
-  }
-
-  get shouldLabelFloat(): boolean {
-    return this._focused() || !this.empty;
   }
 
   autocomplete = input<AutoFill>('on');

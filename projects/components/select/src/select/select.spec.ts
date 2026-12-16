@@ -962,7 +962,7 @@ describe('Select', () => {
     expect(getSelect(fixture).panelOpen()).toBe(false);
   });
 
-  it('tracks focus, blur, touched state, and shouldLabelFloat', async () => {
+  it('tracks focus, blur, touched state, and changes to the selection', async () => {
     const fixture = await createHost(SingleSelectHost);
     const component = fixture.componentInstance;
     const select = getSelect(fixture);
@@ -971,7 +971,7 @@ describe('Select', () => {
     host.dispatchEvent(new FocusEvent('focus'));
     fixture.detectChanges();
     expect(select.focused).toBe(true);
-    expect(select.shouldLabelFloat).toBe(true);
+    expect(select.empty).toBe(true);
 
     host.dispatchEvent(new FocusEvent('blur'));
     fixture.detectChanges();
@@ -980,7 +980,7 @@ describe('Select', () => {
 
     component.status().setValue('active');
     fixture.detectChanges();
-    expect(select.shouldLabelFloat).toBe(true);
+    expect(select.empty).toBe(false);
   });
 
   it('reflects required validation errors on the host', async () => {

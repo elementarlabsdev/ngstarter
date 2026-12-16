@@ -51,6 +51,9 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
   private _pieData: any;
 
   data = input<number[]>([]);
+  /** Fraction of the outer radius to leave empty for a doughnut chart. */
+  readonly innerRadiusRatio = input(0, { transform: numberAttribute });
+  readonly colors = input<readonly string[]>(schemeTableau10);
   labels = input<string[] | number[]>([]);
   valueAccessor = input((d: any) => d);
   dataItemStrokeWidth = input(1, {
@@ -119,7 +122,11 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
       return;
     }
 
-    if (changes['data'] && !changes['data'].firstChange) {
+    if (changes['colors'] || changes['innerRadiusRatio']) {
+      this._setGenerators();
+      this._setLegend();
+      this._draw();
+    } else if (changes['data'] && !changes['data'].firstChange) {
       this._draw(true);
     }
   }
@@ -169,14 +176,14 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
   private _setGenerators(): void {
     const self = this;
     this._arcGenerator = arc()
-      .innerRadius(0)
+      .innerRadius(this._radius * Math.max(0, Math.min(1, this.innerRadiusRatio() || 0)))
       .outerRadius(this._radius)
     ;
     this._pieGenerator = pie()
       .value(this.valueAccessor())
     ;
-    this._colorsGenerator = scaleOrdinal(schemeTableau10)
-      .domain(this.data().map((d: number, i: number) => i.toString()))
+    this._colorsGenerator = scaleOrdinal<number, string>(this.colors().length ? this.colors() : schemeTableau10)
+      .domain(this.data().map((_, i) => i))
     ;
     this._arcTweenGenerator = function(d: number) {
         // @ts-ignore
@@ -253,7 +260,7 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
   private _draw(isUpdate = false): void {
     if (isUpdate) {
       this._colorsGenerator
-        .domain(this.data().map((d: number, i: number) => i.toString()))
+        .domain(this.data().map((_, i) => i))
       ;
     }
 
@@ -273,8 +280,8 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
       .attr('class', 'data-item')
       .attr('stroke-width', this.dataItemStrokeWidth())
       .attr('d', (d: any) => this._arcGenerator(d))
-      .style('fill', (d: any) => this._colorsGenerator(d.index))
-      .attr('data-index', (d: any) => d.index)
+      .style('fill', (d: any, i: number) => this._colorsGenerator(i))
+      .attr('data-index', (d: any, i: number) => i)
       .transition()
       .duration(this.showDataAnimation() ? 1000 : 0)
       .attrTween('d', this._arcTweenGenerator)

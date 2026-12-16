@@ -1,6 +1,15 @@
 import { Routes } from '@angular/router';
+import { catalogGroups } from '../navigation/component-catalog';
 
 export const routes: Routes = [
+  ...catalogGroups.flatMap(group => group.items)
+    .filter(item => item.reference)
+    .map(item => ({
+      path: item.id,
+      title: item.title,
+      data: { packageId: item.id },
+      loadComponent: () => import('./package-reference/package-reference').then(m => m.PackageReference),
+    })),
   {
     path: 'whiteboard',
     loadChildren: () => import('./whiteboard/routes').then(m => m.routes),

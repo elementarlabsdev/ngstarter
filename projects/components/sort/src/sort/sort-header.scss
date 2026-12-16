@@ -13,7 +13,8 @@
   border: none;
   background: transparent;
   padding: 0;
-  font: inherit;
+  font: var(--ngs-sort-header-type, inherit);
+  letter-spacing: var(--ngs-sort-header-tracking, inherit);
   color: inherit;
   cursor: pointer;
   display: flex;
@@ -35,8 +36,8 @@
   align-items: center;
   justify-content: center;
   margin-inline-start: var(--ngs-sort-arrow-gap, var(--ngs-space-2));
-  color: var(--ngs-color-primary);
-  opacity: 0;
+  color: inherit;
+  opacity: var(--ngs-sort-idle-opacity, 0);
   transition: transform var(--ngs-motion-standard) cubic-bezier(0.4, 0, 0.2, 1), opacity var(--ngs-motion-standard) cubic-bezier(0.4, 0, 0.2, 1);
 
   &.ngs-sort-header-arrow-asc {
@@ -46,28 +47,41 @@
 
   &.ngs-sort-header-arrow-desc {
     opacity: 1;
-    transform: translateY(0) rotate(180deg);
+    transform: translateY(0);
   }
 
   &.ngs-sort-header-arrow-hint {
-    opacity: 0;
+    opacity: var(--ngs-sort-idle-opacity, 0);
   }
 }
 
 :host:hover:not(.ngs-sort-header-disabled) .ngs-sort-header-arrow {
   &.ngs-sort-header-arrow-hint {
-    opacity: 0.54;
+    opacity: var(--ngs-sort-hover-opacity, 0.54);
   }
 }
 
 .ngs-sort-header-arrow-svg {
   width: var(--ngs-sort-arrow-size, 1rem);
   height: var(--ngs-sort-arrow-size, 1rem);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.85;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  .sort-idle + .sort-direction {
+    display: none;
+  }
+}
+
+:host:hover:not(.ngs-sort-header-disabled) {
+  .ngs-sort-header-button {
+    filter: var(--ngs-sort-hover-filter, none);
+    background: var(--ngs-sort-hover-bg, transparent);
+  }
+
+  .sort-idle {
+    display: none;
+  }
+
+  .sort-direction {
+    display: block;
+  }
 }
 
 :host.ngs-sort-header-disabled {
@@ -75,11 +89,13 @@
 }
 
 :host.ngs-sort-header-disabled .ngs-sort-header-button {
+  opacity: var(--ngs-sort-disabled-opacity, 1);
+  background: var(--ngs-table-background, transparent);
   cursor: default;
 }
 
 :host.ngs-sort-header-disabled:hover .ngs-sort-header-arrow {
   &.ngs-sort-header-arrow-hint {
-    opacity: 0;
+    opacity: var(--ngs-sort-idle-opacity, 0);
   }
 }

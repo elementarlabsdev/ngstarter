@@ -27,48 +27,62 @@
             </a>
             <button ngsIconButton size="sm" id="collapse-sidebar" (click)="toggleSidebar()"
                     [attr.aria-label]="sidenav.isMobile() ? 'Close menu' : sidebarExpanded() ? 'Collapse sidebar' : 'Expand sidebar'">
-              <ngs-icon [name]="sidenav.isMobile() ? 'aero:x' : sidebarExpanded() ? 'aero:panel-left-close' : 'aero:panel-left-open'" />
+              <ngs-icon [name]="sidenav.isMobile() ? 'lucide:x' : sidebarExpanded() ? 'lucide:panel-left-close' : 'lucide:panel-left-open'" />
             </button>
+            <ngs-form-field *ngsSidenavExpanded class="menu-search" subscriptHiddenIfEmpty>
+              <ngs-icon name="lucide:search" ngsIconPrefix/>
+              <input ngsInput type="search" placeholder="Find component…" aria-label="Find component"
+                     #menuInput [value]="menuQuery()" (input)="menuQuery.set(menuInput.value)" (keydown.escape)="menuQuery.set('')"/>
+            </ngs-form-field>
           </ngs-sidebar-header>
           <ngs-sidebar-body>
             <ngs-scrollbar-area>
-              <ngs-sidebar-nav [activeKey]="activeKey"
-                               [dataSource]="navItems"
-                               autoScrollToActiveItem>
-                <ng-container *ngsSidebarNavItemDef="'link'; let navItem">
-                  <a ngs-sidebar-nav-item [routerLink]="navItem.link" [key]="navItem.key" [attr.aria-label]="navItem.name">
-                    @if (navItem.icon) {
-                      <ngs-icon [name]="navItem.icon" ngsSidebarNavItemIcon />
-                    }
-                    {{ navItem.name }}
-                  </a>
-                </ng-container>
-
-                <ng-container *ngsSidebarNavItemDef="'heading'; let navItem">
-                  <ngs-sidebar-heading>{{ navItem.name }}</ngs-sidebar-heading>
-                </ng-container>
-
-                <ng-container *ngsSidebarNavItemDef="'group'; let navItem">
-                  <ngs-sidebar-nav-group>
-                    <ngs-sidebar-nav-group-toggle [attr.aria-label]="navItem.name">
-                      @if (navItem.icon) {
-                        <ngs-icon [name]="navItem.icon" ngsSidebarNavItemIcon />
-                      }
-                      {{ navItem.name }}
-                      <ngs-icon name="aero:chevron-right" class="size-4" ngsSidebarNavGroupToggleIcon/>
-                    </ngs-sidebar-nav-group-toggle>
-                    <ngs-sidebar-nav-group-menu [dataSource]="navItem.children">
-                      <ng-container *ngsSidebarNavItemDef="let child">
-                        <a ngs-sidebar-nav-item
-                           [routerLink]="child.link"
-                           [key]="child.key">{{ child.name }}</a>
-                      </ng-container>
-                    </ngs-sidebar-nav-group-menu>
-                  </ngs-sidebar-nav-group>
-                </ng-container>
-                <ng-container *ngsSidebarNavItemDef="let navItem">
-                  <ngs-sidebar-nav-item>{{ navItem.name }}</ngs-sidebar-nav-item>
-                </ng-container>
+              <ngs-sidebar-nav [activeKey]="activeKey" autoScrollToActiveItem>
+                @for (item of menuItems(); track item) {
+                  @if (item.type === 'heading') {
+                    <ngs-sidebar-heading>{{ item.name }}</ngs-sidebar-heading>
+                  } @else if (item.type === 'link') {
+                    <a ngs-sidebar-nav-item [routerLink]="item.link" [key]="item.key" [attr.aria-label]="item.name"
+                       [attr.title]="menuQuery() ? item.name : null" [attr.aria-current]="activeKey === item.key ? 'page' : null">
+                      <ngs-icon [name]="item.icon || 'lucide:file-text'" ngsSidebarNavItemIcon/>
+                      {{ item.name }}
+                    </a>
+                  } @else {
+                    <ngs-sidebar-nav-group>
+                      <ngs-sidebar-nav-group-toggle #toggle role="button" tabindex="0" [attr.aria-label]="item.name"
+                          [attr.aria-expanded]="toggle.active" (keydown.enter)="activateGroup($event)" (keydown.space)="activateGroup($event)">
+                        <ngs-icon [name]="item.icon || 'lucide:folder'" ngsSidebarNavItemIcon/>
+                        {{ item.name }}
+                        <ngs-icon name="lucide:chevron-right" class="size-4" ngsSidebarNavGroupToggleIcon/>
+                      </ngs-sidebar-nav-group-toggle>
+                      <ngs-sidebar-nav-group-menu [dataSource]="item.sections || item.children">
+                        <ng-container *ngsSidebarNavItemDef="let child">
+                          @if (child.children) {
+                            <div class="tree-row">
+                              <button type="button" ngsButton="text" class="section-toggle"
+                                      [attr.aria-expanded]="openSections().has(child.name)" (click)="toggleSection(child.name)">
+                                <ngs-icon [name]="openSections().has(child.name) ? 'lucide:chevron-down' : 'lucide:chevron-right'"/>
+                                {{ child.name }}
+                              </button>
+                            </div>
+                          }
+                          @if (!child.children || openSections().has(child.name)) {
+                            @for (entry of child.children || [child]; track entry.key) {
+                              <div class="tree-row" [class.section-link]="child.children">
+                                <a ngs-sidebar-nav-item [routerLink]="entry.link" [key]="entry.key"
+                                   [attr.aria-current]="activeKey === entry.key ? 'page' : null">
+                                  {{ entry.name }}
+                                </a>
+                              </div>
+                            }
+                          }
+                        </ng-container>
+                      </ngs-sidebar-nav-group-menu>
+                    </ngs-sidebar-nav-group>
+                  }
+                } @empty {
+                  <p class="px-3 py-4 text-sm">No results</p>
+                }
               </ngs-sidebar-nav>
               <div class="project-links" *ngsSidenavExpanded>
                 <a href="https://ngstarter.com">Home</a>
@@ -85,7 +99,7 @@
           <ngs-layout-header class="docs-header">
             <ngs-toolbar>
               <button ngsIconButton aria-label="Toggle navigation" class="menu-toggle" (click)="toggleSidebar()">
-                <ngs-icon name="aero:menu" />
+                <ngs-icon name="lucide:menu" />
               </button>
               <a routerLink="/" class="wordmark mobile">
                 <span class="brand" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -94,7 +108,7 @@
               <div class="path">
                 <a routerLink="/">Documentation</a>
                 @if (activeTitle !== 'Documentation') {
-                  <ngs-icon name="aero:chevron-right" class="size-4" />
+                  <ngs-icon name="lucide:chevron-right" class="size-4" />
                   <span>{{ activeTitle }}</span>
                 }
               </div>
@@ -103,21 +117,21 @@
                 <a ngs-toolbar-nav-link href="https://ngstarter.com/templates" target="_blank" rel="noopener noreferrer">Templates</a>
                 <a ngs-toolbar-nav-link href="https://ngstarter.com/license" target="_blank" rel="noopener noreferrer">License</a>
                 <a ngs-toolbar-nav-link href="https://github.com/elementarlabsdev/ngstarter" target="_blank" rel="noopener noreferrer">
-                  GitHub <ngs-icon class="ms-2 size-4" name="aero:arrow-up-right" />
+                  GitHub <ngs-icon class="ms-2 size-4" name="lucide:arrow-up-right" />
                 </a>
               </ngs-toolbar-nav>
               <ngs-toolbar-item>
                 <ngs-color-scheme-switcher ngsTooltip="Color Theme"
                                            ngsSoundEffect
                                            (colorSchemeChanged)="onColorSchemeChanged($event)">
-                  <ngs-icon name="aero:sun" *ngsColorSchemeLight/>
-                  <ngs-icon name="aero:moon" *ngsColorSchemeDark/>
+                  <ngs-icon name="lucide:sun" *ngsColorSchemeLight/>
+                  <ngs-icon name="lucide:moon" *ngsColorSchemeDark/>
                 </ngs-color-scheme-switcher>
               </ngs-toolbar-item>
             </ngs-toolbar>
           </ngs-layout-header>
           }
-          <ngs-layout-content class="bg-background">
+          <ngs-layout-content class="bg-background" [class.docs-body]="!overview() && !standaloneDemo()">
             <router-outlet/>
           </ngs-layout-content>
         </ngs-layout>

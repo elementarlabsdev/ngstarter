@@ -2,7 +2,7 @@
 
 :host {
   --ngs-slide-toggle-bar-color: var(--ngs-slide-toggle-track, color-mix(in srgb, var(--ngs-color-outline) 65%, var(--ngs-color-surface)));
-  --ngs-slide-toggle-bar-checked-color: var(--ngs-color-primary);
+  --ngs-slide-toggle-bar-checked-color: var(--ngs-choice-selected-bg, var(--ngs-color-primary));
   --ngs-slide-toggle-thumb-color: var(--ngs-choice-thumb, var(--ngs-color-surface));
   --ngs-slide-toggle-thumb-checked-color: var(--ngs-color-on-primary);
   --ngs-slide-toggle-transition-duration: var(--ngs-motion-standard);
@@ -27,7 +27,7 @@
 
 :host.ngs-slide-toggle-label-before .ngs-slide-toggle-content {
   margin-inline-start: 0;
-  margin-inline-end: 8px;
+  margin-inline-end: var(--ngs-choice-label-gap, 8px);
 }
 
 .ngs-slide-toggle-label {
@@ -91,8 +91,9 @@
 .ngs-slide-toggle-content {
   font-size: var(--ngs-choice-label-size, inherit);
   font-weight: var(--ngs-choice-label-weight, inherit);
-  line-height: var(--ngs-content-line-height, inherit);
-  margin-inline-start: 8px;
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
+  line-height: var(--ngs-choice-label-line-height, var(--ngs-content-line-height, inherit));
+  margin-inline-start: var(--ngs-choice-label-gap, 8px);
   display: inline-block;
 
   &:empty {

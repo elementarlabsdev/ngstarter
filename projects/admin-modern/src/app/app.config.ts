@@ -16,7 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
     provideNgsTheme({
-      theme: 'default',
+      theme: 'ledger',
       colorScheme: 'light',
       colorPreset: 'default',
       persist: false,

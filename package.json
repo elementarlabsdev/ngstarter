@@ -37,7 +37,6 @@
     "build:components:schematics": "tsc -p projects/components/tsconfig.schematics.json && copyfiles -u 3 \"projects/components/schematics/**/*.json\" dist/components/schematics",
     "generate:icons": "node scripts/generate-ui-icons.mjs",
     "generate:ai": "node scripts/generate-ai-metadata.mjs",
-    "verify:aero": "node scripts/verify-aero.mjs",
     "verify:dialog:close": "node scripts/verify-dialog-close.mjs",
     "verify:admin:components": "node scripts/verify-admin-components.mjs",
     "verify:components:package": "node scripts/verify-components-package.mjs",

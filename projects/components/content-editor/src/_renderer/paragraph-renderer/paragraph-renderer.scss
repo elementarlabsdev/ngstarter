@@ -5,8 +5,9 @@
 }
 
 .content-html {
+  letter-spacing: var(--ngs-content-editor-text-tracking, inherit);
   margin: 0;
-  line-height: var(--ngs-content-editor-line-height, 1.6);
+  line-height: var(--ngs-content-editor-paragraph-line-height, var(--ngs-content-editor-line-height, 1.6));
 }
 
 .align-left {

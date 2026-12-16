@@ -8,8 +8,8 @@
 
   &:focus-visible {
     outline: 2px solid var(--ngs-state-focus-ring);
-    outline-offset: -2px;
-    border-radius: var(--ngs-navigation-item-border-radius);
+    outline-offset: var(--ngs-nav-focus-offset, -2px);
+    border-radius: var(--ngs-nav-focus-radius, var(--ngs-navigation-item-border-radius));
   }
 }
 
@@ -18,6 +18,9 @@
   align-items: center;
   min-width: 0;
   white-space: nowrap;
+  text-align: start;
+  line-height: var(--ngs-nav-item-line-height, inherit);
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
   flex: none;
   cursor: pointer;
   user-select: none;
@@ -36,11 +39,24 @@
 
 :host:hover {
   text-decoration: none;
+  background: var(--ngs-nav-row-hover-surface, transparent);
+  filter: var(--ngs-nav-hover-filter, none);
 }
 
 :host:hover .inner {
   background: var(--ngs-navigation-item-hover-bg);
   color: var(--ngs-navigation-item-hover-color);
+}
+
+.active-mark {
+  display: var(--ngs-nav-check-display, none);
+  flex: none;
+  width: var(--ngs-navigation-item-icon-size);
+  height: var(--ngs-navigation-item-icon-size);
+}
+
+.icon:not(:empty) + .active-mark {
+  display: none;
 }
 
 .text {
@@ -55,14 +71,23 @@
 
   display: inline-flex;
   flex: none;
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--ngs-nav-badge-radius, calc(infinity * 1px));
   height: var(--ngs-nav-badge-size);
   min-width: var(--ngs-nav-badge-size);
   align-items: center;
   justify-content: center;
   font-size: var(--ngs-font-size-xs);
   padding: var(--ngs-nav-badge-padding);
-  font-weight: bold;
+  letter-spacing: var(--ngs-nav-badge-tracking, inherit);
+  font-weight: var(--ngs-nav-item-font-weight, bold);
+}
+
+:host(.is-badge-text-only) .badge {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  font-size: inherit;
+  letter-spacing: inherit;
 }
 
 :host:not(.is-badge-text-only) .badge {
@@ -73,6 +98,7 @@
 }
 
 .icon {
+  --ngs-icon-size: var(--ngs-navigation-item-icon-size);
   position: relative;
   display: inline-flex;
   align-items: center;

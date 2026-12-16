@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   input,
   booleanAttribute,
+  forwardRef,
   AfterContentInit,
   contentChildren,
   model,
@@ -12,6 +13,7 @@ import {
 } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { FormValueControl } from '@angular/forms/signals';
+import { CHIP_LISTBOX_STATE } from '../chip-listbox-state';
 import { ChipOption } from '../chip-option/chip-option';
 
 @Component({
@@ -19,6 +21,7 @@ import { ChipOption } from '../chip-option/chip-option';
   templateUrl: './chip-listbox.html',
   styleUrl: './chip-listbox.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [{ provide: CHIP_LISTBOX_STATE, useExisting: forwardRef(() => ChipListbox) }],
   host: {
     '(focusout)': 'onFocusOut($event)',
     '[attr.aria-readonly]': 'readonly() || null',

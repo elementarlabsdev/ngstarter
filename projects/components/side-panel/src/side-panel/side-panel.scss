@@ -6,7 +6,7 @@
   --ngs-side-panel-offset-y: 0;
   --ngs-side-panel-content-bg: var(--ngs-color-surface);
   --ngs-side-panel-transition-timing: var(--ngs-motion-standard);
-  --ngs-side-panel-button-active-bg: var(--ngs-nav-item-active-bg);
+  --ngs-side-panel-button-active-bg: var(--ngs-panel-rail-selected, var(--ngs-nav-item-active-bg));
   --ngs-side-panel-button-active-color: var(--ngs-nav-item-active-icon-color);
 
   display: block;
@@ -34,7 +34,16 @@
   }
 }
 
+.button {
+  --ngs-button-height: var(--ngs-panel-action-size, var(--ngs-control-height-md));
+  --ngs-button-text-icon-radius: var(--ngs-nav-item-radius);
+  --ngs-icon-size: var(--ngs-nav-item-icon-size);
+}
+
 .button-strip {
+  padding-block: var(--ngs-panel-rail-radius, 0);
+  background: var(--ngs-panel-rail-bg, transparent);
+  border-radius: var(--ngs-panel-rail-radius, 0);
   position: absolute;
   top: var(--ngs-side-panel-offset-y);
   left: 0;
@@ -44,6 +53,7 @@
 }
 
 .wrapper {
+  border-radius: var(--ngs-panel-content-radius, 0);
   position: absolute;
   top: var(--ngs-side-panel-offset-y);
   bottom: var(--ngs-side-panel-offset-y);

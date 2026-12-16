@@ -6,6 +6,9 @@
   align-items: center;
   min-width: 0;
   white-space: nowrap;
+  text-align: start;
+  line-height: var(--ngs-nav-item-line-height, inherit);
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
   position: relative;
   flex: none;
   cursor: pointer;
@@ -33,14 +36,23 @@
 
   display: inline-flex;
   flex: none;
-  border-radius: calc(infinity * 1px);
+  border-radius: var(--ngs-nav-badge-radius, calc(infinity * 1px));
   height: var(--ngs-nav-badge-size);
   min-width: var(--ngs-nav-badge-size);
   align-items: center;
   justify-content: center;
   font-size: var(--ngs-font-size-xs);
   padding: var(--ngs-nav-badge-padding);
-  font-weight: bold;
+  letter-spacing: var(--ngs-nav-badge-tracking, inherit);
+  font-weight: var(--ngs-nav-item-font-weight, bold);
+}
+
+:host(.is-badge-text-only) .badge {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  font-size: inherit;
+  letter-spacing: inherit;
 }
 
 :host:not(.is-badge-text-only) .badge {
@@ -51,6 +63,7 @@
 }
 
 .icon {
+  --ngs-icon-size: var(--ngs-navigation-item-icon-size);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -81,6 +94,8 @@
   &:hover {
     background: var(--ngs-navigation-item-hover-bg);
     color: var(--ngs-navigation-item-hover-color);
+    border-radius: var(--ngs-nav-group-hover-radius, var(--ngs-navigation-item-border-radius));
+    filter: var(--ngs-nav-hover-filter, none);
     transition: background-color .2s;
   }
 

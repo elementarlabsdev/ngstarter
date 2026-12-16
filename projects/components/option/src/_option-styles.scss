@@ -8,6 +8,8 @@
     var(--ngs-dropdown-item-radius, var(--ngs-control-radius))
   );
   font-weight: var(--ngs-option-font-weight, inherit);
+  letter-spacing: var(--ngs-option-tracking, inherit);
+  line-height: var(--ngs-option-leading, inherit);
   font-size: var(
     --ngs-option-font-size,
     var(--ngs-dropdown-item-font-size, var(--ngs-font-size-sm))
@@ -59,7 +61,8 @@
     }
   }
 
-  &.ngs-option-disabled {
+  &.ngs-option-disabled,
+  &.ngs-option-disabled.ngs-option-selected {
     color: var(
       --ngs-option-disabled-color,
       var(--ngs-dropdown-item-disabled-color, var(--ngs-color-on-surface-variant))

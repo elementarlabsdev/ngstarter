@@ -1,0 +1,7 @@
+interface:
+  display_name: "NgStarter UI"
+  short_description: "Build Angular admin UI with NgStarter components"
+  default_prompt: "Use $ngstarter-ui to build an Angular admin screen with NgStarter UI components."
+
+policy:
+  allow_implicit_invocation: true

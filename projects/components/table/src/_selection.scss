@@ -52,3 +52,24 @@
     border-end-end-radius: var(--ngs-table-header-radius, 0);
   }
 }
+
+@mixin table-sections {
+  // Keep gaps outside sticky cells and omit them alongside hidden sections.
+  > thead:not(.hidden):has(+ tbody:not(.hidden))::after,
+  > tbody:not(.hidden) + tfoot:not(.hidden)::before,
+  > thead:not(.hidden) + tbody.hidden + tfoot:not(.hidden)::before {
+    content: "";
+    display: table-row;
+    height: var(--ngs-table-section-gap, 0);
+  }
+
+  > tfoot > tr {
+    min-height: var(--ngs-table-footer-height, var(--ngs-table-row-height));
+  }
+
+  > tfoot > tr > td,
+  > tfoot > tr > .ngs-footer-cell {
+    height: var(--ngs-table-footer-height, var(--ngs-table-row-height));
+    padding: var(--ngs-table-footer-padding, var(--ngs-table-cell-padding));
+  }
+}

@@ -13,6 +13,10 @@
   align-items: center;
   padding: var(--ngs-toolbar-nav-link-padding);
   height: 100%;
+  justify-content: space-between;
+  line-height: var(--ngs-nav-item-line-height, inherit);
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
+  gap: var(--ngs-nav-item-gap);
   cursor: pointer;
   color: var(--ngs-toolbar-nav-link-color);
   font-size: var(--ngs-toolbar-nav-link-font-size);
@@ -23,15 +27,24 @@
 
   &:hover {
     color: var(--ngs-toolbar-nav-link-hover-color);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    text-decoration-thickness: 1px;
+    background: var(--ngs-nav-item-hover-bg);
+    filter: var(--ngs-nav-hover-filter, none);
+    text-decoration: none;
   }
 
   &.ngs-toolbar-nav-link-active {
     color: var(--ngs-toolbar-nav-link-active-color);
-    font-weight: 500;
+    background: var(--ngs-nav-item-active-bg);
+    font-weight: var(--ngs-nav-item-active-font-weight, 500);
   }
+}
+
+:host ::ng-deep > ngs-chip[appearance="filled"]:not([data-ngs-tone]) {
+  --ngs-chip-height: var(--ngs-nav-badge-size);
+  --ngs-chip-padding: var(--ngs-nav-badge-padding);
+  --ngs-chip-font-size: var(--ngs-nav-badge-font-size);
+  --ngs-chip-background: var(--ngs-nav-count-surface, var(--ngs-color-surface-container-high));
+  letter-spacing: var(--ngs-nav-badge-tracking, inherit);
 }
 
 :host-context(.ngs-toolbar-overflow-dialog-content) {

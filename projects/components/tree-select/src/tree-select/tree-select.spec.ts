@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { OverlayContainer } from '@angular/cdk/overlay';
-import { FormField, Label, type FormFieldLabelMode } from '@ngstarter-ui/components/form-field';
+import { FormField, Label } from '@ngstarter-ui/components/form-field';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TreeSelect } from './tree-select';
 import { TreeSelectNode } from '../tree-select.types';
@@ -33,15 +33,13 @@ class FormHost {
 @Component({
   imports: [TreeSelect, FormField, Label, ReactiveFormsModule],
   template: `
-    <ngs-form-field [labelMode]="labelMode">
+    <ngs-form-field>
       <ngs-label>Department</ngs-label>
       <ngs-tree-select [nodes]="nodes" [formControl]="control" clearable />
     </ngs-form-field>
   `,
 })
-class FormFieldHost extends FormHost {
-  labelMode: FormFieldLabelMode = 'floating';
-}
+class FormFieldHost extends FormHost {}
 
 describe('TreeSelect', () => {
   beforeEach(() => TestBed.configureTestingModule({}));
@@ -56,7 +54,6 @@ describe('TreeSelect', () => {
 
   it('uses the select gap token for the upward-opening panel', async () => {
     const fixture = TestBed.createComponent(FormFieldHost);
-    fixture.componentInstance.labelMode = 'external';
     fixture.detectChanges();
     const field: HTMLElement = fixture.nativeElement.querySelector('ngs-form-field');
     const container = field.querySelector<HTMLElement>('.ngs-form-field-container')!;

@@ -186,7 +186,7 @@ export class ThemeManagerService {
   }
 
   private _isThemeName(theme: NgsThemeName | undefined): theme is NgsThemeName {
-    return theme === 'default' || theme === 'chalk' || theme === 'mono';
+    return theme === 'default' || theme === 'chalk' || theme === 'mono' || theme === 'ledger';
   }
 
   private get _storageKey(): string {

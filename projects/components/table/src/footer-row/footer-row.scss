@@ -1,5 +1,5 @@
 :host {
-  min-height: var(--ngs-table-row-height);
+  min-height: var(--ngs-table-footer-height, var(--ngs-table-row-height));
   display: table-row;
 }
 :host:last-child ::ng-deep .ngs-footer-cell,

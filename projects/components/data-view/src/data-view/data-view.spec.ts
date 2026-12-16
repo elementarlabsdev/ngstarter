@@ -14,6 +14,17 @@ async function create(options: Record<string, unknown> = {}, configure = true) {
 describe('DataView row sizing', () => {
   afterEach(() => TestBed.resetTestingModule());
 
+  it('uses the theme header height until an explicit height is supplied', async () => {
+    const fixture = await create();
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.setProperty('--ngs-data-view-header-height', '36.25px');
+    const header = host.querySelector<HTMLElement>('.grid-header')!;
+    expect(header.getBoundingClientRect().height).toBe(36.25);
+    fixture.componentRef.setInput('headerHeight', 55);
+    await fixture.whenStable();
+    expect(header.getBoundingClientRect().height).toBe(55);
+  });
+
   it('uses compact rows by default and keeps custom heights local to the grid', async () => {
     const fixture = await create({ withSelection: true });
     const heights = () => Array.from(fixture.nativeElement.querySelectorAll('.grid-row'),
@@ -31,6 +42,17 @@ describe('DataView row sizing', () => {
 
 describe('DataView query correctness', () => {
   afterEach(() => TestBed.resetTestingModule());
+  it('shows a waiting message only before the server source starts loading', async () => {
+    const fixture = await create({ rowModelType: 'serverSide', withPagination: true });
+    const host: HTMLElement = fixture.nativeElement;
+    expect(host.querySelector('.waiting-for-data')?.textContent).toContain('Waiting for data');
+    expect(host.querySelector('[role="grid"], ngs-paginator')).toBeNull();
+    fixture.componentRef.setInput('loading', true);
+    await fixture.whenStable();
+    expect(host.querySelector('.waiting-for-data')).toBeNull();
+    expect(host.querySelector('[role="grid"]')).not.toBeNull();
+  });
+
   it('resets a later page on search and clamps it after records shrink', async () => {
     const f = await create({ withPagination: true, pageIndex: 2 });
     expect(f.componentInstance.pageIndex()).toBe(2);
