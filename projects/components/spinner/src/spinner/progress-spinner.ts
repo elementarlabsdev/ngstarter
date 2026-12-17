@@ -8,12 +8,8 @@ import {
   numberAttribute,
   ChangeDetectionStrategy
 } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
 
 export type SpinnerMode = 'determinate' | 'indeterminate';
-
-const BASE_SIZE = 100;
-const BASE_STROKE_WIDTH = 10;
 
 @Component({
   selector: 'ngs-progress-spinner',
@@ -28,7 +24,7 @@ const BASE_STROKE_WIDTH = 10;
     '[style.width.px]': 'diameter()',
     '[style.height.px]': 'diameter()',
     '[style.--ngs-progress-spinner-size]': 'diameter() + "px"',
-    '[style.--ngs-progress-spinner-active-indicator-width]': 'diameter() + "px"',
+    '[style.--ngs-progress-spinner-active-indicator-width]': '_actualStrokeWidth() + "px"',
     '[class]': '"ngs-" + color()',
     '[attr.aria-valuemin]': '0',
     '[attr.aria-valuemax]': '100',
@@ -38,8 +34,7 @@ const BASE_STROKE_WIDTH = 10;
   templateUrl: './progress-spinner.html',
   styleUrl: './progress-spinner.scss',
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NgTemplateOutlet]
+  changeDetection: ChangeDetectionStrategy.Eager
 })
 export class ProgressSpinner {
   readonly color = input<string>('primary');
@@ -50,14 +45,14 @@ export class ProgressSpinner {
 
   public readonly _elementRef = inject(ElementRef);
 
-  readonly _actualStrokeWidth = computed(() => this.strokeWidth() || this.diameter() / 10);
+  readonly _actualStrokeWidth = computed(() => Math.min(this.strokeWidth() || this.diameter() / 10, this.diameter() / 2));
 
   _circleRadius() {
-    return (this.diameter() - BASE_STROKE_WIDTH) / 2;
+    return (this.diameter() - this._actualStrokeWidth()) / 2;
   }
 
   _viewBox() {
-    const viewBox = this._circleRadius() * 2 + this._actualStrokeWidth();
+    const viewBox = this.diameter();
     return `0 0 ${viewBox} ${viewBox}`;
   }
 

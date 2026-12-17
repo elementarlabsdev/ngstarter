@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { DIALOG_DATA, DialogRef, DialogTitle, DialogContent, DialogActions } from '@ngstarter-ui/components/dialog';
+import { DIALOG_DATA, DialogRef, DialogClose, DialogTitle, DialogContent, DialogActions } from '@ngstarter-ui/components/dialog';
 import { Button } from '@ngstarter-ui/components/button';
 import { FormField, Label, IconButtonSuffix } from '@ngstarter-ui/components/form-field';
 import { Input } from '@ngstarter-ui/components/input';
@@ -14,8 +14,19 @@ import { dataViewDateKey, normalizeDataViewFilter } from '../filters';
 export interface DataViewFilterDialogData { column: DataViewColumnDef; filter?: DataViewColumnFilter; }
 @Component({
   selector: 'ngs-data-view-column-filter-dialog',
+  styles: `
+    :host { display: contents; }
+    @media (max-width: 22rem) {
+      .ngs-dialog-actions {
+        --ngs-button-padding-x: var(--ngs-space-2);
+        --ngs-dialog-actions-gap: var(--ngs-space-1);
+      }
+    }
+    form.ngs-dialog-content { display: flex; flex-direction: column; gap: var(--ngs-space-3); }
+    form.ngs-dialog-content > * { flex-shrink: 0; }
+  `,
   templateUrl: './column-filter-dialog.html',
-  imports: [FormsModule, DialogTitle, DialogContent, DialogActions, Button, FormField, Label,
+  imports: [FormsModule, DialogClose, DialogTitle, DialogContent, DialogActions, Button, FormField, Label,
     Input, Select, Option, NumberInput, DateRangeInput, DateRangePicker, StartDate, EndDate,
     DatepickerToggle, IconButtonSuffix, Alert],
   providers: [provideNativeDateAdapter()],
@@ -55,6 +66,4 @@ export class DataViewColumnFilterDialog {
       this.dialog.close({ filter: filter ? normalizeDataViewFilter(filter) : null });
     } catch (error) { this.error.set(error instanceof Error ? error.message : 'Invalid filter'); }
   }
-  clear(): void { this.dialog.close({ filter: null }); }
-  cancel(): void { this.dialog.close(); }
 }

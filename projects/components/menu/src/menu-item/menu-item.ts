@@ -31,7 +31,9 @@ import { Menu } from '../menu/menu';
     }
   ],
   host: {
-    '[attr.role]': 'role()',
+    '[attr.role]': 'role().replace("-", "")',
+    '[attr.aria-checked]': 'role() === "menuitem" ? null : selected()',
+    '[class.ngs-menu-item-selected]': 'selected()',
     '[class.ngs-menu-item]': 'true',
     '[class.ngs-menu-item-highlighted]': '_isHighlighted() || selected()',
     '[attr.disabled]': 'disabled() || null',

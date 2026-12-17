@@ -57,6 +57,12 @@ export class Api {
       default: '1'
     },
     {
+      name: 'fitOnLoad',
+      description: 'Fit the page to the available width up to the configured scale. Manual zoom takes precedence until another document loads.',
+      type: 'boolean',
+      default: 'false'
+    },
+    {
       name: 'scale',
       description: 'Initial or controlled render scale. A value of 1 equals 100%. Values are clamped between minScale and maxScale.',
       type: 'number',

@@ -8,7 +8,7 @@
          [showPlayButton]="false"
          [showFullscreen]="false"
          [orientation]="video.orientation"
-         class="flex items-center justify-center border border-border rounded p-2 cursor-pointer">
+         class="flex max-w-full min-w-0 items-center justify-center overflow-hidden rounded-xl cursor-pointer">
       <ngs-video-player [src]="video.src"
                         [muted]="true"
                         [showFullscreen]="false"
@@ -16,7 +16,7 @@
                         [showDurationSlider]="false"
                         [orientation]="video.orientation"
                         [disableClickToPlay]="true"
-                        class="h-[200px]"/>
+                        class="max-w-full min-w-0 h-[200px]"/>
     </div>
   }
 </div>

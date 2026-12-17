@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   forwardRef,
+  inject,
   input,
   output,
   booleanAttribute,
@@ -10,6 +11,7 @@ import {
   effect,
   contentChildren
 } from '@angular/core';
+import { _IdGenerator } from '@angular/cdk/a11y';
 import { FormValueControl } from '@angular/forms/signals';
 import { RadioButton } from '../radio-button/radio-button';
 
@@ -46,7 +48,7 @@ export class RadioGroup implements FormValueControl<any>, AfterContentInit {
 
   disabled = input(false, { transform: booleanAttribute });
 
-  name = input('');
+  name = input(inject(_IdGenerator).getId('ngs-radio-group-'));
   orientation = input<RadioGroupOrientation>('horizontal');
   value = model<any>();
 

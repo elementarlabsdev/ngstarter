@@ -1,5 +1,4 @@
 import {
-  AfterViewInit,
   booleanAttribute,
   Component,
   computed,
@@ -8,15 +7,12 @@ import {
   inject,
   input,
   OnChanges,
-  OnInit,
   SimpleChanges,
   ChangeDetectionStrategy
 } from '@angular/core';
 import { AVATAR_ACCESSOR, AvatarAppearance, AvatarKey, AvatarPresenceIndicator, AvatarVariant } from '../types';
 import { AVATAR_CONFIG } from '../config';
 import { AvatarGenerator, GeneratedAvatar } from './avatar-generator';
-
-const alreadyLoadedImages: string[] = [];
 
 @Component({
   selector: 'ngs-avatar,[ngs-avatar]',
@@ -43,7 +39,7 @@ const alreadyLoadedImages: string[] = [];
     '[class.is-plain]': 'variant() === "plain"',
   }
 })
-export class Avatar implements OnInit, OnChanges, AfterViewInit {
+export class Avatar implements OnChanges {
   private _elementRef = inject(ElementRef);
   private _config = inject(AVATAR_CONFIG, { optional: true });
   private readonly _avatarGenerator = new AvatarGenerator();
@@ -62,8 +58,7 @@ export class Avatar implements OnInit, OnChanges, AfterViewInit {
   automaticColor = input();
   presenceIndicator = input<AvatarPresenceIndicator>(null);
 
-  protected imageLoaded: boolean;
-  protected showLabel = false;
+  protected imageLoaded = false;
   protected readonly generatedAvatar = computed<GeneratedAvatar | null>(() => {
     return this._avatarGenerator.generate({
       appearance: this.appearance() || this._config?.appearance || 'default',
@@ -74,23 +69,9 @@ export class Avatar implements OnInit, OnChanges, AfterViewInit {
     });
   });
 
-  ngOnInit() {
-    if (!this.image()) {
-      return;
-    }
-
-    this.imageLoaded = alreadyLoadedImages.includes(<string>this.image());
-  }
-
-  ngAfterViewInit() {
-    setTimeout(() => {
-      this.showLabel = true;
-    }, 0);
-  }
-
   ngOnChanges(changes: SimpleChanges) {
     if (changes['image']) {
-      this.imageLoaded = alreadyLoadedImages.includes(<string>this.image());
+      this.imageLoaded = false;
     }
 
     if (changes['automaticColor'] && changes['automaticColor'].currentValue) {
@@ -99,11 +80,6 @@ export class Avatar implements OnInit, OnChanges, AfterViewInit {
   }
 
   onImageLoaded(): void {
-    if (this.imageLoaded) {
-      return;
-    }
-
-    alreadyLoadedImages.push(<string>this.image());
     this.imageLoaded = true;
   }
 

@@ -7,7 +7,7 @@ import {
   ElementRef,
   inject,
   input,
-  numberAttribute, OnDestroy,
+  numberAttribute, OnChanges, OnDestroy, SimpleChanges,
   PLATFORM_ID,
   TemplateRef,
 } from '@angular/core';
@@ -44,7 +44,7 @@ let nextId = 0;
     '[class.fill-area-gradient]': 'fillAreaGradient()',
   }
 })
-export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterViewChecked {
+export class MchartLine extends BaseChartTooltip implements OnChanges, OnDestroy, AfterViewChecked {
   private _initialized = false;
   private _host: any;
   private _svg: any;
@@ -62,8 +62,7 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
     'curveStep': curveStep
   };
   private _resizeObserver: ResizeObserver;
-  private _tooltipDot: HTMLElement;
-  private _area: any;
+  private _trackingPointer = false;
   private _line: any;
   private _platformId = inject(PLATFORM_ID);
   private _destroyRef = inject(DestroyRef);
@@ -113,15 +112,15 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
     effect(() => {
       this._currentTooltipPosition = this.tooltipPosition();
     });
-    effect(() => {
-      // Track data changes even when the first check precedes measurement.
-      this.data();
-      this.xAccessor();
-      this.yAccessor();
-      this.xScale();
-      this.yDomain();
-      if (this._initialized) this._setupData(true);
-    });
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!this._initialized) return;
+    if (changes['responsive']) {
+      this._resizeObserver?.disconnect();
+      this._setupResizeObserver();
+    }
+    this._setupData();
   }
 
   ngAfterViewChecked() {
@@ -142,6 +141,7 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
   }
 
   ngOnDestroy() {
+    this._overlayRef?.dispose();
     this._resizeObserver?.disconnect();
   }
 
@@ -168,19 +168,9 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
       .select('svg')
       .attr('viewBox', `0 0 ${this._hostWidth} ${this._hostHeight}`)
     ;
-
-    if (this.tooltip()) {
-      this._tooltipDot = this._renderer.createElement('div');
-      this._renderer.setStyle(this._tooltipDot, 'width', '10px');
-      this._renderer.setStyle(this._tooltipDot, 'height', '10px');
-      this._renderer.setStyle(this._tooltipDot, 'z-index', '-1');
-      this._renderer.setStyle(this._tooltipDot, 'position', 'fixed');
-      this._renderer.setStyle(this._tooltipDot, 'opacity', '0');
-      this._renderer.appendChild(this._document.body, this._tooltipDot);
-    }
   }
 
-  private _setupData(isUpdate = false): void {
+  private _setupData(): void {
     let markerDotSize = this.markerDotSize();
 
     if (!this.showMarkers()) {
@@ -212,21 +202,15 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
         .curve(this._curveMap[this.curve()])
       ;
 
-      if (!this._area) {
-        // add area
-        this._area = this._svg
-          .append('path')
-          .datum(this.data())
-          .attr('d', areaGenerator)
-          .attr('class', 'area')
-        ;
-
-        if (this.fillAreaGradient()) {
-          this._area.attr('fill', `url(#${this.gradientId})`);
-        }
-      } else {
-        this._area.datum(this.data()).attr('d', areaGenerator);
-      }
+      this._svg.selectAll('path.area')
+        .data([this.data()])
+        .join('path')
+        .attr('class', 'area')
+        .attr('d', areaGenerator)
+        .attr('fill', this.fillAreaGradient() ? `url(#${this.gradientId})` : null)
+        .lower();
+    } else {
+      this._svg.selectAll('path.area').remove();
     }
 
     const lineGenerator = line()
@@ -249,11 +233,16 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
         .attr('d', lineGenerator.curve(this._curveMap[this.curve()]));
     }
 
-    if (isUpdate) {
+    if (this.tooltip() && !this._tooltipOrigin) this._createTooltipOrigin();
+    if (!this.tooltip() || !this.data().length) this._hideTooltip();
+    if (this._trackingPointer) {
+      this._svg.select('.marker-line').attr('y2', this._innerHeight - markerDotSize).attr('opacity', 0);
+      this._svg.select('.marker-dot').attr('r', markerDotSize).attr('opacity', 0);
       return;
     }
 
     if (this.showMarkers() || this.tooltip()) {
+      this._trackingPointer = true;
       const markerLine = this._svg
         .append('line')
         .attr('x1', 0)
@@ -277,15 +266,12 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
       let label: any;
       let value: any;
 
-      if (this.tooltip()) {
-        this._createTooltipOrigin();
-      }
-
       fromEvent<MouseEvent>(this._document, 'mousemove')
         .pipe(
           takeUntilDestroyed(this._destroyRef)
         )
         .subscribe((e: MouseEvent) => {
+          if (!this.showMarkers() && !this.tooltip()) return;
           const target = e.target as HTMLElement;
           const oldXPosition = +markerDot.attr('cx');
           const pointerCoords = pointer(e, this._svg.node());
@@ -370,7 +356,7 @@ export class MchartLine extends BaseChartTooltip implements OnDestroy, AfterView
         this._svg
           .attr("viewBox", `0 0 ${this._hostWidth} ${this._hostHeight}`)
         ;
-        this._setupData(true);
+        this._setupData();
       }
     });
     this._resizeObserver.observe(this._elementRef.nativeElement);

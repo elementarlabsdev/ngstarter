@@ -300,3 +300,40 @@
     bottom: 1px;
   }
 }
+
+:host {
+  container-type: inline-size;
+}
+
+@container (width < 22rem) {
+  .ngs-calendar-header:has(.ngs-calendar-today-button) {
+    grid-template-columns: 1fr auto;
+    row-gap: 0;
+
+    .ngs-calendar-period {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      text-align: center;
+      font-size: var(--ngs-calendar-period-size, 1rem);
+    }
+  }
+
+  .ngs-calendar-weekdays, .ngs-calendar-grid { column-gap: 0; }
+  .ngs-calendar-weekday { text-transform: none; }
+  :host button.ngs-calendar-day {
+    --ngs-button-padding: 0;
+    --ngs-calendar-day-min-height: 2.25rem;
+    font-size: var(--ngs-calendar-date-size, 0.875rem);
+  }
+}
+
+@container (width < 17rem) {
+  .ngs-calendar-weekday, :host.ngs-calendar-compact .ngs-calendar-weekday {
+    font-size: 0.6875rem;
+  }
+  .ngs-calendar-header:not(:has(.ngs-calendar-today-button)) {
+    --ngs-calendar-header-gap: 0;
+    --ngs-button-height: 1.875rem;
+    .ngs-calendar-period { font-size: 0.875rem; white-space: normal; }
+  }
+}

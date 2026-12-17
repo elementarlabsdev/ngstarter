@@ -4,7 +4,7 @@
      [class.has-started]="hasStarted()"
      (click)="!disableClickToPlay() && togglePlay()">
 
-  @if (isLoading()) {
+  @if (isLoading() && (!showPlayButton() || hasStarted())) {
     <div class="loader-container">
       <ngs-progress-spinner mode="indeterminate" [diameter]="48" />
     </div>
@@ -23,19 +23,21 @@
     </div>
   }
 
-  @if (showPlayButton()) {
+  @if (showPlayButton() && !error()) {
     <div class="controls-overlay absolute inset-0 w-full h-full flex flex-col transition-all
               duration-300 z-[10] pointer-events-auto opacity-100 [&.has-started]:opacity-0 [&.is-paused]:group-hover/video:opacity-100"
          [class.has-started]="hasStarted()"
          [class.is-paused]="isPaused()"
-         [class.hidden]="(isFullscreen() && hasStarted() && !isPaused()) || error()">
+         [class.hidden]="isFullscreen() && hasStarted() && !isPaused()">
       <div class="center-controls flex-1 flex justify-center items-center pointer-events-none absolute inset-0">
         <button
           class="play-button flex justify-center items-center cursor-pointer transition-[transform,background-color] duration-200 pointer-events-auto hover:scale-110 active:scale-95"
           type="button" [attr.aria-label]="isPaused() ? 'Play' : 'Pause'"
           (click)="togglePlay(); $event.stopPropagation()"
         >
-          @if (!isPaused()) {
+          @if (isLoading() && !hasStarted()) {
+            <ngs-progress-spinner mode="indeterminate" [diameter]="18" />
+          } @else if (!isPaused()) {
             <ngs-icon name="fluent:pause-24-filled" />
           } @else {
             <ngs-icon name="fluent:play-24-regular" />

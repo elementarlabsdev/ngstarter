@@ -24,7 +24,7 @@
   background: var(--ngs-upload-area-bg);
   padding: var(--ngs-upload-area-padding);
 
-  &.is-allow-hover:hover {
+  &.is-allow-hover:not(.is-drop-invalid):hover {
     cursor: pointer;
     border: var(--ngs-upload-area-drop-active-border);
     color: var(--ngs-upload-area-drop-active-color);

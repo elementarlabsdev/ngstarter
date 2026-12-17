@@ -1,7 +1,12 @@
 @reference 'tailwindcss';
 
+.text text {
+  // Initials use a 50-unit SVG viewBox and scale with the avatar.
+  font-size: var(--ngs-avatar-initials-size, 20px);
+}
+
 :host {
-  --ngs-avatar-font-weight: 500;
+  --ngs-avatar-font-weight: var(--ngs-avatar-label-weight, 500);
   --ngs-avatar-border-radius: calc(infinity * 1px);
   --ngs-avatar-bg: var(--ngs-color-surface-container-highest);
   --ngs-avatar-color: var(--ngs-color-on-surface);
@@ -84,8 +89,8 @@
   border-radius: inherit;
 }
 
-:host.has-loaded-image .text {
-  display: none;
+:host:not(.has-loaded-image) .image {
+  opacity: 0;
 }
 
 :host {

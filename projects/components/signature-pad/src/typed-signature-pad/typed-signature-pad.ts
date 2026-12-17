@@ -1,3 +1,4 @@
+import { defaultInks, signatureColors } from '../signature-colors';
 import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -84,7 +85,8 @@ export class TypedSignaturePad {
   readonly fontFamily = model('Brush Script MT, Segoe Script, cursive');
   readonly penColor = model('#000');
   readonly placeholder = input('Type signature');
-  readonly colors = input<string[]>(['#000', '#0059ff', '#ff0000']);
+  readonly colors = input<string[]>(defaultInks);
+  protected readonly availableColors = signatureColors(this.colors);
   readonly fonts = input<readonly TypedSignatureFont[]>(TYPED_SIGNATURE_DEFAULT_FONTS);
 
   readonly signatureSaved = output<string>();
@@ -103,6 +105,8 @@ export class TypedSignaturePad {
     effect(() => {
       this.setCssVar('--ngs-typed-signature-font', this.fontFamily());
       this.setCssVar('--ngs-typed-signature-color', this.penColor());
+      const width = this.measureSignatureText(this.value(), 80).width;
+      this.setCssVar('--ngs-signature-width-em', String(Math.max(1, width / 80)));
     });
 
     effect(() => {

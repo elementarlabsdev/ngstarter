@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { DIALOG_DATA, DialogRef, DialogTitle, DialogContent, DialogActions } from '@ngstarter-ui/components/dialog';
+import { DIALOG_DATA, DialogClose, DialogTitle, DialogContent, DialogActions } from '@ngstarter-ui/components/dialog';
 import { Checkbox } from '@ngstarter-ui/components/checkbox';
 import { Button } from '@ngstarter-ui/components/button';
 import { Icon } from '@ngstarter-ui/components/icon';
@@ -21,6 +21,7 @@ export interface ColumnSettingsDialogResult {
   styleUrl: './column-settings-dialog.scss',
   imports: [
     DialogTitle,
+    DialogClose,
     DialogContent,
     DialogActions,
     Checkbox,
@@ -35,7 +36,6 @@ export interface ColumnSettingsDialogResult {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DataViewColumnSettingsDialog {
-  private _dialogRef = inject(DialogRef<DataViewColumnSettingsDialog, ColumnSettingsDialogResult>);
   private _data = inject<ColumnSettingsDialogData>(DIALOG_DATA);
 
   columns = signal<DataViewColumnDef[]>(this._data.columns
@@ -71,14 +71,5 @@ export class DataViewColumnSettingsDialog {
       updated[index] = { ...updated[index], pinned: true, pinAlign: align };
     }
     this.columns.set(updated);
-  }
-
-  apply() {
-    if (!this.canApply()) return;
-    this._dialogRef.close({ columns: this.columns() });
-  }
-
-  cancel() {
-    this._dialogRef.close();
   }
 }

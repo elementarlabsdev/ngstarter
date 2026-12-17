@@ -18,11 +18,14 @@
 .inputs {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--ngs-pin-gap);
 }
 
 ngs-form-field {
   --ngs-field-container-height: var(--ngs-pin-height, var(--ngs-pin-input-width));
   --ngs-field-infix-height: var(--ngs-field-container-height);
+  flex: 1 1 1.375rem;
+  max-width: var(--ngs-pin-input-width);
   min-width: 0;
 }

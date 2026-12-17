@@ -75,6 +75,7 @@
 .content {
   display: flex;
   min-width: 0;
+  overflow-wrap: anywhere;
   flex-direction: column;
   gap: calc(--spacing(1) + var(--ngs-step-tracker-label-inset, 0px));
   padding: calc(4px - var(--ngs-step-tracker-label-inset, 0px)) 0 --spacing(6);
@@ -146,7 +147,8 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: var(--ngs-step-tracker-indicator-size) auto;
   justify-items: stretch;
-  min-width: --spacing(32);
+  min-width: min(--spacing(32), calc((100% - var(--ngs-step-tracker-gap)) / 2));
+  scroll-snap-align: start;
   min-height: 0;
   position: relative;
   text-align: center;
@@ -171,13 +173,13 @@
     var(--ngs-step-tracker-connector-top,
     calc(var(--ngs-step-tracker-indicator-size) / 2)) - var(--ngs-step-tracker-connector-width) / 2
   );
-  left: var(
+  inset-inline-start: var(
     --ngs-step-tracker-connector-left,
     calc(
       50% + var(--ngs-step-tracker-indicator-size) / 2 + var(--ngs-step-tracker-connector-gap)
     )
   );
-  right: var(
+  inset-inline-end: var(
     --ngs-step-tracker-connector-right,
     calc(
       -50% - var(--ngs-step-tracker-gap) + var(--ngs-step-tracker-indicator-size) / 2 +

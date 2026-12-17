@@ -1,5 +1,6 @@
 <button type="button"
         ngsRipple
+        [ngsRippleDisabled]="isDisabled || !!buttonToggleGroup?.readonly()"
         class="ngs-button-toggle-button"
         [attr.id]="id() + '-button'"
         [disabled]="isDisabled"

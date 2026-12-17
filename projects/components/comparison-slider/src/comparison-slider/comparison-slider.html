@@ -11,6 +11,7 @@
     #handle
     class="slider-handle"
     [style.left]="handleLeftStyle()"
+    [style.--grip-position]="sliderPosition() + 'cqi'"
     role="slider"
     tabindex="0"
     (keydown)="onHandleKeydown($event)"

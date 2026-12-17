@@ -16,7 +16,7 @@
         <span class="ngs-select-trigger-text">{{ format(selectedCurrency.code) }}</span>
       } @else {
         <span class="ngs-select-trigger-content">
-          <span class="flag-icon inline-flex size-5.5 flex-none items-center justify-center text-[22px] leading-none" aria-hidden="true">{{ selectedCurrency.flag }}</span>
+          <span class="flag-icon inline-flex size-5.5 flex-none items-center justify-center text-[22px] leading-none" aria-hidden="true">{{ displayFlag(selectedCurrency) }}</span>
           <span class="ngs-select-trigger-text">
             <span class="currency-code uppercase">
               {{ selectedCurrency.code }}
@@ -38,14 +38,16 @@
   </ngs-select-trigger>
 
   <ngs-select-header>
-    <div class="sticky top-0 z-1 bg-surface-container-lowest">
+    <div class="ngs-select-search">
+      <ngs-icon name="fluent:search-24-regular" class="ngs-select-search-icon" />
       <input #searchInput
              type="text"
-             placeholder="Search..."
+             placeholder="Search"
+             aria-label="Search currencies"
              autocomplete="off"
              [ngModel]="searchTerm()"
              (ngModelChange)="onCurrencySearch($event)"
-             class="h-10 w-full border-b border-surface-container-high px-3 text-sm focus:border-b-primary focus:outline-none">
+             class="ngs-select-search-input">
       @if (searchTerm().trim()) {
         <div class="absolute end-1 top-1/2 -translate-y-1/2">
           <button
@@ -64,7 +66,7 @@
   @for (currency of visibleCurrencies(); track currency.code) {
     <ngs-option [value]="currency.code">
       <div class="select-option-content flex h-full w-full min-w-0 items-center gap-(--ngs-dropdown-item-gap) overflow-hidden whitespace-nowrap">
-        <span class="flag-icon inline-flex size-5.5 flex-none items-center justify-center text-[22px] leading-none" aria-hidden="true">{{ currency.flag }}</span>
+        <span class="flag-icon inline-flex size-5.5 flex-none items-center justify-center text-[22px] leading-none" aria-hidden="true">{{ displayFlag(currency) }}</span>
         <span class="select-option-text min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">
           <span class="currency-code uppercase">
             {{ currency.code }}
@@ -78,9 +80,7 @@
     </ngs-option>
   } @empty {
     @if (searchTerm()) {
-      <div class="text-sm px-4 py-3">
-        <span i18n>Currency not found</span>.
-      </div>
+      <div class="ngs-select-empty text-center text-on-surface-variant" role="status" i18n>Currency not found</div>
     }
   }
 

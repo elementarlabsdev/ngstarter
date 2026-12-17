@@ -1,8 +1,10 @@
 @reference 'tailwindcss';
 
 :host {
+  container-type: inline-size;
   display: flex;
   width: 100%;
+  min-width: 0;
 }
 
 .ngs-date-range-input-container {
@@ -10,6 +12,13 @@
   align-items: center;
   gap: --spacing(2);
   width: 100%;
+  min-width: 0;
+}
+
+.ngs-date-range-input-start-wrapper,
+.ngs-date-range-input-end-wrapper {
+  min-width: 0;
+  flex: 0 1 var(--ngs-range-input-width, 86px);
 }
 
 .ngs-date-range-input-separator {
@@ -22,10 +31,26 @@
     background: transparent;
     border: none;
     outline: none;
-    width: var(--ngs-range-input-width, 86px);
+    width: 100%;
+    min-width: 0;
 
     &::placeholder {
       color: var(--ngs-field-label-color);
     }
+  }
+}
+
+@container (width < 12.5rem) {
+  .ngs-date-range-input-container {
+    display: grid;
+    gap: --spacing(1);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ngs-date-range-input-separator {
+    height: 1px;
+    background: var(--ngs-color-border);
+    overflow: hidden;
+    font-size: 0;
   }
 }

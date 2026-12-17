@@ -26,6 +26,7 @@ export class DragImageDirective implements OnInit, OnChanges {
   private _destroyRef = inject(DestroyRef);
   private _renderer = inject(Renderer2);
   private _dragging = false;
+  private _dragScale = 1;
   private _startClientY = 0;
   private _startClientX = 0;
   private _offsetY = 0;
@@ -50,6 +51,9 @@ export class DragImageDirective implements OnInit, OnChanges {
         takeUntilDestroyed(this._destroyRef)
       )
       .subscribe((event: any) => {
+        if (!image.width) return;
+        this._dragScale = image.getBoundingClientRect().width / image.width;
+        if (!this._dragScale) return;
         this._dragging = true;
         this._startClientY = event.clientY;
         this._startClientX = event.clientX;
@@ -61,7 +65,7 @@ export class DragImageDirective implements OnInit, OnChanges {
       )
       .subscribe((event: any) => {
         if (this._dragging) {
-          const scaleFactor = (1 / this.scale());
+          const scaleFactor = 1 / this._dragScale;
           let offsetY = (event.clientY - this._startClientY) * scaleFactor;
           let offsetX = (event.clientX - this._startClientX) * scaleFactor;
           this._transform(offsetY, offsetX);

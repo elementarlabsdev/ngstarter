@@ -1,6 +1,7 @@
 import {
   Component,
   ChangeDetectionStrategy,
+  ViewEncapsulation,
   input,
   signal,
   inject,
@@ -17,6 +18,7 @@ import {
 } from '@angular/core';
 import { Overlay, OverlayRef, OverlayModule } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
+import { connectPickerKeyboard } from '../calendar/picker-keyboard';
 import { Calendar } from '../calendar/calendar/calendar';
 import { DateAdapter } from '../core/datetime/date-adapter';
 import { DateRange } from '../core/datetime/date-range';
@@ -36,6 +38,7 @@ import { DATEPICKER_ACTION_TARGET } from '../datepicker-action-target';
   templateUrl: './date-range-picker.html',
   styleUrl: './date-range-picker.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
   host: {
     'class': 'ngs-date-range-picker',
   }
@@ -116,6 +119,7 @@ export class DateRangePicker<D> implements OnDestroy {
     const strategy = this._overlay
       .position()
       .flexibleConnectedTo(this._datepickerInput.getConnectedOverlayOrigin())
+      .withViewportMargin(8)
       .withPositions([
         { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
         { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom' },
@@ -135,6 +139,7 @@ export class DateRangePicker<D> implements OnDestroy {
 
     const portal = new TemplatePortal(this._portalTemplate()!, this._viewContainerRef);
     this._overlayRef.attach(portal);
+    connectPickerKeyboard(this._overlayRef, () => this.close());
   }
 
   close() {

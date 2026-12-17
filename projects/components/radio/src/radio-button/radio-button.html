@@ -6,6 +6,7 @@
       class="ngs-radio-button-input"
       [id]="id() + '-input'"
       [name]="name() || (radioGroup ? radioGroup.name() : null)"
+      [required]="required()"
       [checked]="checked()"
       [disabled]="disabled()"
       [value]="value()"

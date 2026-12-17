@@ -1,6 +1,12 @@
 @reference 'tailwindcss';
 
 :host {
+  flex: none;
+
+  &.ngs-toolbar-item-hidden {
+    display: none;
+  }
+
   display: flex;
   align-items: center;
   height: 100%;

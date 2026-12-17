@@ -1,6 +1,8 @@
 @reference 'tailwindcss';
 
 .ngs-sort-header-container {
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
   cursor: pointer;
@@ -10,6 +12,8 @@
 }
 
 .ngs-sort-header-button {
+  min-width: 0;
+  max-width: 100%;
   border: none;
   background: transparent;
   padding: 0;
@@ -24,14 +28,16 @@
   border-radius: var(--ngs-radius-xs);
 
   &:focus-visible {
+    border-radius: var(--ngs-sort-focus-radius, var(--ngs-radius-xs));
     outline: 2px solid var(--ngs-state-focus-ring);
-    outline-offset: 2px;
+    outline-offset: var(--ngs-sort-focus-offset, 2px);
   }
   justify-content: inherit;
   user-select: text;
 }
 
 .ngs-sort-header-arrow {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -64,7 +70,7 @@
 .ngs-sort-header-arrow-svg {
   width: var(--ngs-sort-arrow-size, 1rem);
   height: var(--ngs-sort-arrow-size, 1rem);
-  .sort-idle + .sort-direction {
+  :where(.sort-idle) + .sort-direction {
     display: none;
   }
 }

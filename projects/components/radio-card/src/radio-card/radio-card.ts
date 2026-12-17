@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, ElementRef, inject, input, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import {
   RadioCardGroup
 } from '../radio-card-group/radio-card-group';
@@ -20,13 +20,50 @@ import { RadioButton } from '@ngstarter-ui/components/radio';
     '(click)': 'selectCard()',
     'role': 'radio',
     '[attr.aria-checked]': 'isSelected()',
-    '[attr.tabindex]': 'parentGroup.disabled() ? -1 : 0',
+    '[attr.aria-disabled]': 'parentGroup.disabled() || null',
+    '[class.is-readonly]': 'parentGroup.readonly()',
+    '[attr.tabindex]': 'parentGroup.tabStop() === this ? 0 : -1',
+    '(keydown)': 'onKeydown($event)',
   },
 })
-export class RadioCard {
+export class RadioCard implements OnInit {
   value = input.required<any>();
   protected parentGroup = inject(RadioCardGroup);
   readonly isSelected = computed(() => this.parentGroup.value() === this.value());
+
+  // A card can be queried before Angular binds its required value inside an @for.
+  private readonly initialized = signal(false);
+  readonly ready = this.initialized.asReadonly();
+
+  ngOnInit(): void {
+    this.initialized.set(true);
+  }
+
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  focus(): void {
+    this.element.nativeElement.focus();
+  }
+
+  protected onKeydown(event: KeyboardEvent): void {
+    if (event.target !== this.element.nativeElement || event.altKey || event.ctrlKey || event.metaKey) return;
+    const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'Enter'];
+    if (!keys.includes(event.key)) return;
+    event.preventDefault();
+    if (this.parentGroup.disabled() || this.parentGroup.readonly()) return;
+    if (event.key === ' ' || event.key === 'Enter') {
+      this.selectCard();
+      return;
+    }
+
+    const cards = this.parentGroup.cards();
+    let step = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1;
+    if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') &&
+        getComputedStyle(this.element.nativeElement).direction === 'rtl') step *= -1;
+    const next = cards[(cards.indexOf(this) + step + cards.length) % cards.length];
+    next?.selectCard();
+    next?.focus();
+  }
 
   selectCard(): void {
     this.parentGroup.selectValue(this.value());

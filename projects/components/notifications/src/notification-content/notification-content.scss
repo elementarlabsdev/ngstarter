@@ -7,3 +7,11 @@
   margin: var(--ngs-notification-content-margin);
   line-height: 1.25rem;
 }
+
+:host ::ng-deep button[ngsButton] {
+  --ngs-button-label-white-space: normal;
+  max-width: 100%;
+  min-height: var(--ngs-button-height);
+  height: auto;
+  overflow-wrap: anywhere;
+}

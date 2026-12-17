@@ -1,8 +1,8 @@
 @if (image()) {
-  <img class="image" loading="lazy" [src]="image()" [alt]="alt()" (load)="onImageLoaded()">
+  <img class="image" loading="lazy" [src]="image()" [alt]="alt()" (load)="onImageLoaded()" (error)="imageLoaded = false">
 }
 
-@if (!image() && generatedAvatar(); as avatar) {
+@if (!imageLoaded && generatedAvatar(); as avatar) {
   @if (avatar.kind === 'identicon') {
     <svg class="generated-avatar" viewBox="0 0 9 9" fill="none" shape-rendering="crispEdges" aria-hidden="true">
       <rect width="9" height="9" x="0" y="0" [attr.fill]="avatar.background"></rect>
@@ -42,7 +42,7 @@
        [class.is-away]="presenceIndicator() === 'away'"></div>
 }
 
-@if (label() && showLabel && !generatedAvatar()) {
+@if (label() && !imageLoaded && !generatedAvatar()) {
   <svg viewBox="0 0 50 50" class="text">
     <text
       x="50%"

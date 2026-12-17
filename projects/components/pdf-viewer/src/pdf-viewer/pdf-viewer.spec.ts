@@ -383,6 +383,43 @@ describe('PdfViewer', () => {
     expect(component.zoom()).toBeGreaterThan(1);
   });
 
+  it('recalculates fitted width on resize until the user chooses a zoom level', async () => {
+    const host: HTMLElement = fixture.nativeElement;
+    const component = fixture.componentInstance as unknown as {
+      pdfDocument: unknown;
+      zoom(): number;
+      fitToWidth(): void;
+    };
+    component.pdfDocument = {
+      pageCount: 1,
+      pages: [{ index: 0, rotation: 0, size: { width: 600, height: 800 } }],
+    };
+    host.style.width = '360px';
+    component.fitToWidth();
+    const initial = component.zoom();
+    expect(initial).toBeLessThan(1);
+    host.style.width = '480px';
+    await expect.poll(() => component.zoom()).toBeGreaterThan(initial);
+    fixture.componentInstance.zoomIn();
+    const manual = component.zoom();
+    host.style.width = '320px';
+    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    expect(component.zoom()).toBe(manual);
+    component.pdfDocument = null;
+  });
+
+  it('returns to the document after choosing a page from a compact panel', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.width = '320px';
+    fixture.componentInstance.togglePageList();
+    fixture.detectChanges();
+    expect(host.querySelector('ngs-layout-sidebar')).not.toBeNull();
+    const component = fixture.componentInstance as unknown as { selectPanelPage(page: number): void };
+    component.selectPanelPage(1);
+    fixture.detectChanges();
+    expect(host.querySelector('ngs-layout-sidebar')).toBeNull();
+  });
+
   it('should floor fit zoom values so fit-to-width does not overflow horizontally', () => {
     const component = fixture.componentInstance as unknown as {
       floorFitZoom(value: number): number;

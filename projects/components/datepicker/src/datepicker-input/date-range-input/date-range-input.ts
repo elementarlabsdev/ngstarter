@@ -138,6 +138,8 @@ export class EndDate<D> {
   ]
 })
 export class DateRangeInput<D> implements OnDestroy, FormFieldControl<DateRange<D>>, FormValueControl<DateRange<D> | null> {
+  // Allow the form field to grow when the two dates cannot share one line.
+  readonly multiline = true;
   readonly displayFormat = input<object>({ year: 'numeric', month: '2-digit', day: '2-digit' });
   private _elementRef = inject(ElementRef);
   private _formField = inject(FormField, { optional: true });

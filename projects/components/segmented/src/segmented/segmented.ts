@@ -113,6 +113,7 @@ export class Segmented implements OnInit, OnChanges, AfterContentInit, FormValue
 
   private _updateThumb() {
     setTimeout(() => {
+      if (this._isDestroyed) return;
       const buttons = this._buttons();
       if (!buttons) {
         return;
@@ -124,12 +125,16 @@ export class Segmented implements OnInit, OnChanges, AfterContentInit, FormValue
         this._thumbWidth = element.offsetWidth;
         this._thumbLeft = element.offsetLeft;
         this._thumbOpacity = 1;
+        const host: HTMLElement = this._elementRef.nativeElement;
+        if (host.scrollWidth > host.clientWidth) {
+          const bounds = host.getBoundingClientRect();
+          const selected = element.getBoundingClientRect();
+          if (selected.left < bounds.left) host.scrollLeft += selected.left - bounds.left;
+          else if (selected.right > bounds.right) host.scrollLeft += selected.right - bounds.right;
+        }
       } else {
         this._thumbWidth = 0;
         this._thumbOpacity = 0;
-      }
-      if (this._isDestroyed) {
-        return;
       }
       this._cdr.detectChanges();
     });

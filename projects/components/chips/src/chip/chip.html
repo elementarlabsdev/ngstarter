@@ -5,16 +5,17 @@
   <span class="shape">
     <ng-content select="ngs-chip-shape, [ngsChipShape]"/>
   </span>
-  <span
-    #editInput
-    class="ngs-chip-label"
-    [attr.contenteditable]="_editing || null"
-    (blur)="_handleBlur()"
-    (keydown)="_handleKeydown($event)"
-    [ngsAutoFocus]="_editing"
-  >
-    <ng-content/>
-  </span>
+  <span #label [class.ngs-chip-label]="!_editing" [hidden]="_editing"><ng-content/></span>
+  @if (_editing) {
+    <span
+      #editInput
+      class="ngs-chip-label"
+      contenteditable="true"
+      (blur)="_handleBlur()"
+      (keydown)="_handleKeydown($event)"
+      [ngsAutoFocus]="true"
+    >{{ label.textContent?.trim() }}</span>
+  }
   <div class="controls">
     <ng-content select="ngs-chip-remove, [ngsChipRemove], [ngsChipControl], [ngsChipEdit]"/>
   </div>

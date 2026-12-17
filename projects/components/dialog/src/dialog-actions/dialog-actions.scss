@@ -3,12 +3,23 @@
 :host {
   display: flex;
   flex-wrap: wrap;
-  min-height: var(--ngs-control-height-md);
+  --ngs-button-height: var(--ngs-dialog-action-height, var(--ngs-control-height-md));
+  --ngs-button-font-size: var(--ngs-dialog-action-size, var(--ngs-control-text-size));
+  min-height: var(--ngs-button-height);
+  position: relative;
   align-items: center;
   box-sizing: content-box;
   gap: var(--ngs-dialog-actions-gap, --spacing(3));
   padding: var(--ngs-dialog-actions-padding, --spacing(4) --spacing(6));
   flex: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 --spacing(4.5) auto;
+    height: 1px;
+    background: var(--ngs-dialog-actions-divider, transparent);
+  }
 
   &.ngs-dialog-actions-align-center {
     justify-content: center;

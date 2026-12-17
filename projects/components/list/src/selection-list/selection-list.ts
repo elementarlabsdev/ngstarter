@@ -1,5 +1,9 @@
 import {
   Component,
+  computed,
+  signal,
+  effect,
+  untracked,
   input,
   output,
   booleanAttribute,
@@ -34,6 +38,15 @@ import { ListOption } from '../list-option/list-option';
 export class SelectionList extends List implements OnInit {
   readonly options = contentChildren(forwardRef(() => ListOption), { descendants: true });
 
+  readonly _focused = signal<ListOption | null>(null);
+  readonly tabStop = computed((): ListOption | undefined => {
+    if (this.disabled()) return undefined;
+    const enabled = this.options().filter(option => !option.disabled());
+    const focused = this._focused();
+    if (focused && enabled.includes(focused)) return focused;
+    return enabled.find(option => option.selected()) ?? enabled[0];
+  });
+
   multiple = input(false, {
     transform: booleanAttribute
   });
@@ -44,6 +57,12 @@ export class SelectionList extends List implements OnInit {
 
   constructor() {
     super();
+    effect(() => {
+      const selected = this.options().filter(option => option.selected());
+      untracked(() => {
+        this.selectedOptions.setSelection(...(this.multiple() ? selected : selected.slice(0, 1)));
+      });
+    });
   }
 
   ngOnInit() {

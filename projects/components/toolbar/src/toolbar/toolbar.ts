@@ -152,7 +152,7 @@ export class Toolbar implements AfterViewInit, OnDestroy {
         // Identify other elements taking up space (title, spacer, etc.)
         const children = Array.from(container.children) as HTMLElement[];
         let staticWidth = 0;
-        const gap = 16;
+        const gap = parseFloat(getComputedStyle(container).columnGap) || 0;
         let staticCount = 0;
 
         children.forEach(child => {
@@ -177,7 +177,8 @@ export class Toolbar implements AfterViewInit, OnDestroy {
 
           if (!isItem && !containsManagedItem && !isOverflowButton && !isMenu && isVisible) {
             if (!isSpacer) {
-              staticWidth += child.offsetWidth;
+              // A truncated title must still reserve its intrinsic width before restoring actions.
+              staticWidth += tagName === 'ngs-toolbar-title' ? child.scrollWidth : child.offsetWidth;
             }
             staticCount++;
           }

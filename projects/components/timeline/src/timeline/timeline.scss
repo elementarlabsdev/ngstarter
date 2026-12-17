@@ -29,10 +29,10 @@
   --ngs-timeline-indicator-line-offset: 16px;
 
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   column-gap: var(--ngs-timeline-column-gap, 16px);
 
   &:has(.ngs-timeline-timestamp) {
-    grid-template-columns: auto auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr) fit-content(32%);
   }
 }

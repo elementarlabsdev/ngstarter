@@ -1,13 +1,19 @@
 @use "../_common";
 @use "../_global";
-@use "../inter";
 @use "../manrope"; // Bundled display face for Image Designer.
 
 // Workspace uses a neutral canvas and reserves chromatic colors for status and data.
 @mixin default-light {
   color-scheme: light;
 
-  --ngs-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --ngs-font-family-base: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --ngs-font-family-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ngs-font-size-base: 1rem;
+  --ngs-font-size-2xl: 1.5rem;
+  --ngs-font-size-3xl: 1.875rem;
+  --ngs-transition-transform: transform var(--ngs-motion-fast) ease;
+  --ngs-shadow-xs: 0 0 0 1px var(--ngs-color-outline-variant);
+  --ngs-color-border-strong: var(--ngs-color-outline);
   --ngs-radius-xs: 0.375rem;
   --ngs-radius-sm: 0.5rem;
   --ngs-radius-md: 0.625rem;
@@ -22,8 +28,8 @@
   --ngs-status-success-dot: #14b47a;
   --ngs-status-warning-dot: #ef990e;
   --ngs-status-danger-dot: #e44766;
-  --ngs-button-filled-hover-bg: #404040;
-  --ngs-button-filled-pressed-bg: #090909;
+  --ngs-button-filled-hover-bg: #444;
+  --ngs-button-filled-pressed-bg: #444;
   --ngs-color-primary-seed: #222222;
   --ngs-color-primary: #222222;
   --ngs-color-on-primary: #ffffff;
@@ -152,6 +158,7 @@
   --ngs-choice-selected-bg: #242424;
   --ngs-choice-outline: #b1b1b1;
   --ngs-field-invalid-surface: #fff7f8;
+  --ngs-tooltip-surface: #222;
   --ngs-button-filled-bg: #242424;
   --ngs-button-filled-color: var(--ngs-color-on-primary);
   --ngs-button-tonal-bg: var(--ngs-color-primary-container);
@@ -167,7 +174,9 @@
   --ngs-field-caret-color: var(--ngs-color-primary);
   --ngs-field-label-color: #686868;
   --ngs-field-label-focus-color: var(--ngs-color-primary);
-  --ngs-field-error-color: #c74643;
+  --ngs-field-error-color: #ba3044;
+  --ngs-field-error-stroke: #dc4256;
+  --ngs-data-view-highlight: #e7e7e7;
   --ngs-field-border-color: transparent;
   --ngs-field-border-focus-color: var(--ngs-color-primary);
   --ngs-field-border-width: 0px;
@@ -228,7 +237,12 @@
   --ngs-table-header-cell-font-size: 0.9375rem;
   --ngs-table-header-cell-font-weight: 610;
 
-  --ngs-chip-height: 2rem;
+  --ngs-avatar-size: 2rem;
+  --ngs-avatar-label-weight: 550;
+  --ngs-avatar-initials-size: 18px;
+  --ngs-chip-height: var(--ngs-status-height);
+  --ngs-chip-padding-x: 0.625rem;
+  --ngs-chip-surface: var(--ngs-color-primary-200);
   --ngs-chip-controls-order: 0;
   --ngs-chip-radius: var(--ngs-radius-sm);
   --ngs-chip-selected-background: var(--ngs-color-primary);
@@ -240,10 +254,15 @@
   --ngs-slide-toggle-height: 1.5625rem;
   --ngs-slide-toggle-thumb-size: 1.1875rem;
 
-  --ngs-segmented-label-weight: 400;
-  --ngs-segmented-selected-weight: 600;
-  --ngs-segmented-bg: var(--ngs-color-surface-container-high);
-  --ngs-segmented-button-selected-bg: var(--ngs-color-surface);
+  --ngs-segmented-label-weight: 560;
+  --ngs-segmented-selected-weight: 560;
+  --ngs-segmented-bg: transparent;
+  --ngs-segmented-inset: 0px;
+  --ngs-segmented-item-bg: var(--ngs-color-surface-container-high);
+  --ngs-segmented-item-color: var(--ngs-color-on-surface);
+  --ngs-segmented-item-icon-gap: 0.5625rem;
+  --ngs-segmented-item-icon-size: 1.125rem;
+  --ngs-segmented-button-selected-bg: var(--ngs-button-filled-bg);
   --ngs-segmented-button-selected-shadow: none;
 
   --ngs-card-bg: var(--ngs-color-surface);
@@ -266,6 +285,8 @@
   --ngs-card-radius: 1rem;
 
   --ngs-nav-heading-font-size: 0.875rem;
+  --ngs-sidebar-nav-heading-font-size: var(--ngs-nav-heading-font-size);
+  --ngs-navigation-item-space-y: var(--ngs-nav-items-gap);
   --ngs-nav-heading-text-transform: none;
   --ngs-nav-heading-font-weight: 400;
   --ngs-font-smoothing: auto;
@@ -295,6 +316,9 @@
   --ngs-panel-content-radius: 0.75rem;
   --ngs-nav-item-height: 2.265625rem;
   --ngs-nav-item-icon-size: 1.125rem;
+  --ngs-breadcrumb-gap: var(--ngs-nav-item-gap);
+  --ngs-breadcrumb-weight: var(--ngs-nav-item-font-weight);
+  --ngs-breadcrumbs-active-item-font-weight: 400;
   --ngs-nav-item-gap: 0.5625rem;
   --ngs-nav-item-active-font-weight: 400;
   --ngs-nav-item-radius: 0.5rem;
@@ -332,11 +356,14 @@
   --ngs-status-success-dot: #35d4a7;
   --ngs-status-warning-dot: #ffb53e;
   --ngs-status-danger-dot: #f3728a;
+  --ngs-tooltip-surface: var(--ngs-color-on-surface);
   --ngs-button-filled-bg: var(--ngs-color-primary);
   --ngs-button-outlined-border: var(--ngs-color-outline-variant);
   --ngs-choice-selected-bg: var(--ngs-color-primary);
   --ngs-field-invalid-surface: var(--ngs-field-bg);
   --ngs-field-error-color: var(--ngs-color-danger);
+  --ngs-field-error-stroke: var(--ngs-color-danger);
+  --ngs-data-view-highlight: var(--ngs-color-surface-container-high);
   --ngs-button-filled-hover-bg: #dedede;
   --ngs-button-filled-pressed-bg: #c7c7c7;
   --ngs-color-primary-seed: #f4f4f4;
@@ -455,38 +482,146 @@
   --ngs-type-body: 400 1rem/1.5rem var(--ngs-font-family-base);
   --ngs-type-caption: 400 0.875rem/1.25rem var(--ngs-font-family-base);
   --ngs-card-header-optical-inset: 0.25rem;
+  --ngs-list-item-padding: var(--ngs-nav-item-padding);
+  --ngs-list-item-min-height: var(--ngs-nav-item-height);
+  --ngs-list-item-gap: var(--ngs-nav-item-gap);
+  --ngs-list-item-radius: var(--ngs-nav-item-radius);
+  --ngs-list-item-font-size: var(--ngs-nav-item-font-size);
+  --ngs-list-item-hover-bg: var(--ngs-nav-item-hover-bg);
+  --ngs-list-item-active-bg: var(--ngs-nav-item-active-bg);
+  --ngs-list-item-disabled-opacity: 0.38;
   --ngs-list-item-line-weight: 400;
+  --ngs-list-item-line-font-size: var(--ngs-font-size-sm);
+  --ngs-list-title-weight: 610;
+  --ngs-list-item-title-line-height: var(--ngs-control-line-height);
   --ngs-field-subscript-gap: 0.4375rem;
   --ngs-field-subscript-inset: 0;
-  --ngs-field-subscript-type: var(--ngs-type-caption);
+  --ngs-field-subscript-type: 400 0.8125rem/1.35 var(--ngs-font-family-base);
   --ngs-field-focus-ring-color: var(--ngs-state-selected-bg);
-  --ngs-field-invalid-shadow: inset 0 0 0 0.5px var(--ngs-field-error-color),
-    0 0 0 0.5px var(--ngs-field-error-color);
+  --ngs-field-invalid-shadow: inset 0 0 0 1.5px var(--ngs-field-error-stroke);
+  ngs-form-field {
+    .ngs-form-field-required-marker {
+      color: inherit;
+      margin-inline-start: 0.0625rem;
+    }
+
+    .subscript-wrapper {
+      letter-spacing: -0.01em;
+    }
+
+    :is(input, textarea).ngs-input::placeholder {
+      letter-spacing: -0.01em;
+    }
+
+    &.ngs-form-field-invalid,
+    &.ngs-form-field-disabled {
+      --ngs-field-external-state-color: var(--ngs-color-on-surface);
+    }
+
+    &.ngs-form-field-disabled {
+      --ngs-field-disabled-overlay: transparent;
+      // The whole field is already dimmed, including the select trigger.
+      --ngs-select-disabled-opacity: 1;
+      --ngs-field-disabled-value-color: var(--ngs-color-on-surface);
+      opacity: var(--ngs-choice-disabled-opacity);
+    }
+
+    &.ngs-form-field-focused:not(.ngs-form-field-invalid) .ngs-form-field-container {
+      box-shadow: var(--ngs-autocomplete-focus-shadow);
+      outline: var(--ngs-autocomplete-focus-outline) solid var(--ngs-color-primary);
+      outline-offset: 1px;
+
+      &::before {
+        box-shadow: none;
+      }
+
+      @media (forced-colors: active) {
+        outline: 2px solid Highlight;
+      }
+    }
+
+    @media (hover: hover) {
+      &.ngs-form-field-focused:not(.ngs-form-field-disabled, .ngs-form-field-invalid):hover {
+        --ngs-field-focus-bg: var(--ngs-field-hover-bg);
+
+        ngs-chip-grid {
+          --ngs-chip-surface: var(--ngs-color-surface);
+        }
+      }
+
+      &:has(ngs-number-input):not(.ngs-form-field-disabled) {
+        &.ngs-form-field-invalid:hover {
+          --ngs-field-error-bg: var(--ngs-field-hover-bg);
+        }
+
+        &:is(.ngs-form-field-focused, .ngs-form-field-invalid):active {
+          --ngs-field-focus-bg: var(--ngs-color-surface);
+          --ngs-field-error-bg: var(--ngs-field-invalid-surface);
+        }
+      }
+    }
+  }
+
+  .ngs-form-field-wrapper:has(ngs-number-input .controls) {
+    container-name: ngs-stepper-field;
+    container-type: inline-size;
+  }
+
+  @container ngs-stepper-field (width < 13rem) {
+    .ngs-form-field-container {
+      --ngs-form-field-padding-x: 0.5rem;
+      --ngs-form-field-affix-gap: 0.375rem;
+      --ngs-step-control-size: 1.625rem;
+      --ngs-step-control-margin: -0.25rem;
+      --ngs-step-control-focus-offset: -2px;
+      --ngs-step-gap: 0.4375rem;
+      --ngs-step-value-offset: calc(1.125rem + var(--ngs-step-gap));
+    }
+  }
+
+  @container ngs-stepper-field (width < 10.5rem) {
+    .ngs-form-field-container {
+      --ngs-form-field-padding-x: 0.375rem;
+      --ngs-field-font-size: 0.875rem;
+      --ngs-step-control-size: 1.5rem;
+      --ngs-step-control-margin: -0.1875rem;
+      --ngs-step-gap: 0.25rem;
+      --ngs-step-value-offset: calc(1.125rem + var(--ngs-step-gap));
+    }
+  }
+
+  ngs-form-field.ngs-form-field-multiline:has(textarea:not(.ngs-textarea-autosize)) {
+    --ngs-form-field-infix-padding-top: 0px;
+    --ngs-form-field-infix-padding-bottom: 0px;
+    --ngs-form-field-no-label-padding-y: 0px;
+    --ngs-field-textarea-padding: 0.5rem 0 0.59375rem;
+  }
   --ngs-field-focus-width: 1.5px;
   --ngs-segmented-radius: var(--ngs-radius-lg);
-  --ngs-segmented-active-color: var(--ngs-color-primary);
-  --ngs-tooltip-radius: 0.625rem;
-  --ngs-tooltip-font-size: 0.8125rem;
-  --ngs-tooltip-font-weight: 500;
-  --ngs-tooltip-line-height: 1rem;
+  --ngs-segmented-active-color: var(--ngs-button-filled-color);
+  --ngs-tooltip-radius: 0.5rem;
+  --ngs-tooltip-font-size: var(--ngs-control-text-size);
+  --ngs-tooltip-font-weight: 400;
+  --ngs-tooltip-line-height: var(--ngs-control-line-height);
   --ngs-guided-tour-step-radius: var(--ngs-dropdown-radius);
   --ngs-guided-tour-step-padding: var(--ngs-space-6);
   --ngs-guided-tour-step-shadow: var(--ngs-dropdown-shadow);
   --ngs-guided-tour-title-size: 1.25rem;
   --ngs-guided-tour-title-weight: 600;
-  --ngs-snack-bar-bg: var(--ngs-color-on-surface);
-  --ngs-snack-bar-color: var(--ngs-color-surface);
+  --ngs-snack-bar-bg: var(--ngs-color-primary);
+  --ngs-snack-bar-color: var(--ngs-color-on-primary);
   --ngs-snack-bar-radius: var(--ngs-dropdown-radius);
-  --ngs-snack-bar-min-height: 5rem;
-  --ngs-snack-bar-inset: 1.75rem;
+  --ngs-snack-bar-min-height: 3.375rem;
+  --ngs-snack-bar-inset: 1rem;
   --ngs-snack-bar-text-size: 1rem;
   --ngs-snack-bar-text-weight: 500;
-  --ngs-announcement-radius: var(--ngs-dropdown-radius);
+  --ngs-snack-bar-shadow: var(--ngs-shadow-sm);
+  --ngs-snack-bar-action-weight: var(--ngs-action-weight);
+  --ngs-announcement-radius: var(--ngs-radius-sm);
   --ngs-announcement-color-info: var(--ngs-color-info);
-  --ngs-announcement-font-size: var(--ngs-control-text-size);
+  --ngs-announcement-font-size: var(--ngs-notice-size);
   --ngs-announcement-font-weight: 500;
   --ngs-events-section-item-gap: 1.25rem;
-  --ngs-calendar-number-inset: 2px;
   --ngs-step-tracker-label-inset: 1px;
   --ngs-expand-preview-secondary: var(--ngs-color-on-surface-variant);
   --ngs-expand-preview-muted: var(--ngs-color-outline);
@@ -494,8 +629,9 @@
   --ngs-menu-item-icon-opacity: 1;
   --ngs-switch-thumb-shadow: none;
   --ngs-field-textarea-padding: 0.5rem 0 0.25rem;
-  --ngs-field-input-end-padding: 0.125rem;
-  --ngs-segmented-label-end-padding: 0.125rem;
+  --ngs-number-input-placeholder-tracking: -0.01em;
+  --ngs-field-input-end-padding: 0.0625rem;
+  --ngs-segmented-label-end-padding: 0px;
   --ngs-choice-card-stroke: 1.5px;
   --ngs-choice-card-frame: transparent;
   --ngs-choice-card-half-stroke: 0.5px;
@@ -503,8 +639,34 @@
   --ngs-whiteboard-handle: var(--ngs-color-surface);
   --ngs-whiteboard-strokes: var(--ngs-color-primary) #cc3859 #11825a #7756bd #ad6610;
   --ngs-whiteboard-fills: #ffccd2 #b4efc3 #bde3ff #ffedaa;
+  --ngs-signature-background: #f4f4f4;
+  --ngs-signature-muted: #595959;
+  --ngs-signature-hover: #e6e6e6;
+  --ngs-signature-line: #d0d0d0;
+  --ngs-signature-pen-colors: #000 #304b91 #b23146;
+  --ngs-signature-radius: var(--ngs-radius-xl);
   --ngs-swatch-colors: #222222 #7864db #d567a3 #ea8067 #ecaa39 #36b78d #429aca;
   --ngs-brand-colors-color-shadow: none;
+  --ngs-brand-colors-selected-dot-size: 0.625rem;
+  --ngs-brand-colors-selected-outline-offset: 2px;
+
+  ngs-color-switcher {
+    --ngs-brand-colors-color-size: 2rem;
+    --ngs-brand-colors-gap: var(--ngs-nav-item-gap);
+  }
+
+  ngs-expand {
+    --ngs-expand-button-box-shadow: none;
+    --ngs-expand-layout: flex;
+    --ngs-expand-action-position: static;
+    --ngs-expand-action-transform: none;
+    --ngs-expand-fade-display: none;
+    --ngs-expand-action-bg: transparent;
+    --ngs-expand-action-padding: 0.375rem 0.625rem;
+    --ngs-expand-action-space: 2.25rem;
+    --ngs-expand-action-weight: 600;
+    --ngs-expand-chevron: "";
+  }
   --ngs-builder-selection-stroke: 1.5px;
   --ngs-builder-selection-inset: -9px -12px -12px;
   --ngs-builder-padding: 13px 16px 18px;
@@ -514,14 +676,58 @@
   --ngs-builder-canvas-radius: 1.125rem;
   --ngs-filter-chip-font-size: 0.875rem;
   --ngs-filter-chip-font-weight: 500;
-  --ngs-avatar-group-ring: 0 0 0 1px var(--ngs-color-surface);
+  --ngs-avatar-group-ring: none;
+
+  ngs-avatar-group {
+    --ngs-avatar-group-item-offset: -0.1875rem;
+    --ngs-avatar-group-item-border: none;
+  }
+
+  :is(ngs-avatar-more, ngs-avatar-total) {
+    --ngs-avatar-total-font-size: var(--ngs-status-font-size);
+    --ngs-avatar-total-bg: var(--ngs-chip-surface);
+    --ngs-avatar-total-color: var(--ngs-color-on-surface);
+    --ngs-avatar-border-radius: var(--ngs-radius-sm);
+    line-height: var(--ngs-control-line-height);
+    letter-spacing: -0.005em;
+
+    &:not([class*="size-"], [class*="w-"], [class*="h-"]) {
+      width: auto;
+      height: auto;
+      padding: 0.3125rem 0.625rem;
+      white-space: nowrap;
+    }
+  }
+  --ngs-kbd-font-weight: 500;
+  --ngs-kbd-font-size: 0.8125rem;
   --ngs-kbd-height: 1.75rem;
   --ngs-kbd-min-width: 1.875rem;
   --ngs-kbd-radius: 0.5rem;
   --ngs-kbd-shadow: inset 0 0 0 1px var(--ngs-color-outline-variant);
   --ngs-button-focus-offset: 3px;
   --ngs-button-outlined-frame: transparent;
-  --ngs-button-outlined-half-stroke: 0.5px;
+  --ngs-button-outline-width: 0px;
+  --ngs-button-outline-inset: 0;
+  --ngs-button-outline-stroke: 1px;
+  --ngs-button-outlined-surface: var(--ngs-color-surface);
+  --ngs-button-outlined-hover-border: var(--ngs-button-outlined-border);
+  --ngs-button-variant-hover-bg: var(--ngs-color-surface-container-high);
+  --ngs-button-hover-filter: var(--ngs-nav-hover-filter);
+  --ngs-button-active-scale: 0.97;
+  --ngs-button-active-filter: brightness(0.82);
+  --ngs-button-focus-radius: var(--ngs-radius-md);
+  --ngs-button-disabled-opacity: 0.46;
+  --ngs-button-loading-min-width: 6.125rem;
+  --ngs-button-spinner-fill: conic-gradient(currentColor 64%, var(--ngs-button-outlined-border) 0);
+  --ngs-button-spinner-mask: radial-gradient(closest-side, transparent 67%, #000 70%);
+  --ngs-button-spinner-path: none;
+
+  .ngs-button {
+    --ngs-button-pressed-surface: var(--ngs-button-bg);
+    --ngs-button-disabled-surface: var(--ngs-button-bg);
+    --ngs-button-disabled-ink: var(--ngs-button-color);
+    --ngs-button-disabled-outline: var(--ngs-button-outlined-border);
+  }
   --ngs-calendar-compact-marker-size: 0.25rem;
   --ngs-list-large-line-gap: 0.1875rem;
   --ngs-timeline-description-gap: 0.375rem;
@@ -531,18 +737,35 @@
   --ngs-status-label-inset: 0.125rem;
   --ngs-status-end-inset: 0.8125rem;
   --ngs-button-sm-label-inset: 0px;
-  --ngs-mchart-area-top: light-dark(#a7c5ff, #37589a);
-  --ngs-mchart-area-middle: light-dark(#e4edff, #25395c);
+  --ngs-mchart-series: light-dark(#7455ef, #b39bff);
+  --ngs-chart-series-1: var(--ngs-mchart-series);
+  --ngs-chart-series-2: light-dark(#f19a52, #ffb878);
+  --ngs-chart-series-3: light-dark(#28aa8e, #65cfb5);
+  --ngs-chart-series-4: light-dark(#d56099, #ef8ebd);
+  --ngs-chart-series-5: light-dark(#5288de, #85aff0);
+  --ngs-chart-series-6: light-dark(#e6ba35, #f4d366);
+  --ngs-chart-series-7: light-dark(#a960d4, #ce8feb);
+  --ngs-chart-series-8: light-dark(#d15f53, #f48e81);
+  --ngs-chart-series-9: light-dark(#459fae, #73c2d1);
+  --ngs-chart-series-10: light-dark(#858585, #afafaf);
+  --ngs-mchart-area-top: color-mix(in srgb, var(--ngs-mchart-series) 32%, var(--ngs-color-surface));
+  --ngs-mchart-area-middle: color-mix(in srgb, var(--ngs-mchart-series) 12%, var(--ngs-color-surface));
   --ngs-whiteboard-border-width: 0px;
+  --ngs-whiteboard-min-height: 14rem;
+  --ngs-whiteboard-hover-surface: var(--ngs-color-surface-container-high);
+  --ngs-whiteboard-hover-filter: var(--ngs-nav-hover-filter);
+  --ngs-whiteboard-pressed-filter: brightness(0.82);
   --ngs-timeline-column-gap: 15px;
-  --ngs-field-icon-inset: 0.875rem;
+  --ngs-field-icon-inset: var(--ngs-field-padding-x);
   --ngs-field-icon-gap: 0.6875rem;
   --ngs-field-icon-button-inset: 0.125rem;
-  --ngs-field-suffix-color: var(--ngs-color-on-surface-variant);
+  --ngs-field-prefix-color: var(--ngs-color-on-surface);
+  --ngs-field-suffix-color: var(--ngs-color-on-surface);
+  --ngs-field-subscript-min-height: 1rem;
   --ngs-table-header-label-inset: 2px;
   --ngs-table-header-radius: 0.5rem;
   --ngs-table-header-divider: none;
-  --ngs-data-view-header-gap: 0.625rem;
+  --ngs-data-view-header-gap: 0.5rem;
   --ngs-data-view-header-height: 2.265625rem;
   --ngs-data-view-header-radius: 0.5rem;
   --ngs-data-view-text-size: 0.9375rem;
@@ -556,6 +779,8 @@
   --ngs-empty-state-icon-size: 2.75rem;
   --ngs-empty-state-icon-bg: var(--ngs-state-selected-bg);
   --ngs-empty-state-icon-color: var(--ngs-color-primary);
+  --ngs-comparison-radius: var(--ngs-radius-lg);
+  --ngs-comparison-grip-radius: var(--ngs-radius-sm);
   --ngs-comparison-line-width: 3px;
   --ngs-comparison-line-color: #fff;
   --ngs-comparison-line-edge: none;
@@ -575,7 +800,7 @@
   --ngs-event-title-font-size: 1.0625rem;
   --ngs-event-title-font-weight: 600;
   --ngs-event-time-font-weight: 400;
-  --ngs-timeline-title-font-size: 1rem;
+  --ngs-timeline-title-font-size: var(--ngs-control-text-size);
   --ngs-timeline-description-gap: 0.125rem;
   --ngs-timeline-title-font-weight: 600;
   --ngs-timeline-item-content-padding: 0.125rem 0 1.9375rem;
@@ -583,12 +808,16 @@
   --ngs-step-tracker-label-font-size: 1.0625rem;
   --ngs-alert-action-height: 2.25rem;
   --ngs-notification-gap: 0.9375rem;
+  --ngs-expansion-open-bg: var(--ngs-color-surface-container-low);
+  --ngs-expansion-open-shadow: none;
+  --ngs-expansion-title-font-size: var(--ngs-control-text-size);
+  --ngs-expansion-title-font-weight: 610;
   --ngs-expansion-panel-header-height: 3.5625rem;
   --ngs-upload-area-padding: 1.625rem 1.5rem 2rem;
   --ngs-upload-area-color: var(--ngs-color-on-surface);
   --ngs-tree-node-min-height: 2.265625rem;
   --ngs-tree-node-checkbox-gap: 0px;
-  --ngs-tree-row-inset: 0.5rem;
+  --ngs-tree-row-inset: 0.125rem 0.5rem;
   --ngs-tree-row-gap: 0px;
   --ngs-tree-inset: 0.75rem;
   --ngs-tree-tracking: var(--ngs-control-letter-spacing);
@@ -599,6 +828,53 @@
   --ngs-stepper-panel-surface: var(--ngs-color-surface);
   --ngs-stepper-hover-surface: var(--ngs-color-surface-container-high);
   --ngs-autocomplete-panel-padding: 0.75rem;
+  --ngs-select-panel-gap: 0.4375rem;
+  --ngs-select-panel-border: none;
+  --ngs-select-surface-border: var(--ngs-autocomplete-surface-border);
+  --ngs-select-panel-shadow: var(--ngs-autocomplete-panel-shadow);
+  --ngs-select-panel-radius: var(--ngs-autocomplete-panel-radius);
+  --ngs-select-content-padding: var(--ngs-autocomplete-panel-padding);
+  --ngs-select-search-margin: 0.75rem 0.75rem 0.375rem;
+
+  ngs-select-header:has(.ngs-select-search) + :is(.ngs-select-content, ngs-select-body) {
+    --ngs-select-content-padding: 0 0.75rem 0.75rem;
+  }
+
+  --ngs-select-search-radius: var(--ngs-field-radius);
+  --ngs-select-search-bg: var(--ngs-field-bg);
+  --ngs-select-search-font-size: var(--ngs-field-font-size);
+  --ngs-select-search-padding-inline: var(--ngs-autocomplete-icon-inset);
+  --ngs-select-search-outline: 2px solid var(--ngs-state-focus-ring);
+  --ngs-select-search-border: none;
+  --ngs-select-state-justify: center;
+  --ngs-select-state-padding: 0;
+  --ngs-select-state-min-height: 1.125rem;
+
+  .ngs-select-panel .ngs-select-empty {
+    min-height: var(--ngs-select-state-min-height);
+    font-size: var(--ngs-select-state-font-size, var(--ngs-field-font-size));
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  :is(.ngs-select-panel, ngs-tree-select-panel) {
+    --ngs-option-gap: 0.5625rem;
+    --ngs-option-padding: var(--ngs-autocomplete-option-padding);
+
+    .ngs-option-selected:has(> ngs-icon):not(:hover, :focus-visible, .ngs-option-active) {
+      --ngs-option-selected-background: transparent;
+    }
+  }
+
+  ngs-tree-select-panel {
+    .ngs-tree-select-indent {
+      width: 0.9375rem;
+    }
+
+    .ngs-tree-select-toggle-space {
+      display: none;
+    }
+  }
   --ngs-autocomplete-panel-border: none;
   --ngs-autocomplete-surface-border: 1px solid var(--ngs-embedded-panel-border);
   --ngs-autocomplete-panel-radius: var(--ngs-embedded-panel-radius);
@@ -618,6 +894,8 @@
   --ngs-navigation-item-color: var(--ngs-color-on-surface);
   --ngs-navigation-item-gap: var(--ngs-nav-item-gap);
   --ngs-list-item-title-font-size: var(--ngs-control-text-size);
+  --ngs-badge-dot-size: 0.625rem;
+  --ngs-badge-small-padding: 0.25rem;
   --ngs-badge-small-size: 1.0625rem;
   --ngs-badge-size: 1.375rem;
   --ngs-badge-large-size: 1.8125rem;
@@ -637,6 +915,13 @@
   --ngs-badge-block-inset: 0px;
   --ngs-badge-overlap-offset: 0px;
   --ngs-badge-separated-offset: 0.75rem;
+
+  .ngs-button.ngs-badge,
+  ngs-icon.ngs-badge {
+    --ngs-badge-overlap-offset: 55%;
+    --ngs-badge-separated-offset: 100%;
+  }
+
   --ngs-nav-badge-font-size: 0.875rem;
   --ngs-nav-badge-font-weight: 500;
   --ngs-step-tracker-check-size: 1.1875rem;
@@ -655,10 +940,149 @@
   --ngs-sort-arrow-size: 1.125rem;
 
   ngs-data-view {
+    --ngs-data-view-column-settings-display: flex;
+    --ngs-data-view-hl-header-row-bg: var(--ngs-data-view-highlight);
+    --ngs-state-selected-bg: var(--ngs-color-surface-container-high);
+    --ngs-selection-radius: var(--ngs-table-header-radius);
+
+    &.embedded:has(.grid-root:focus-visible) {
+      border-radius: 0.625rem;
+    }
+
+    &:has(.grid-root:focus-visible) {
+      outline: 2px solid var(--ngs-state-focus-ring);
+      outline-offset: 3px;
+      --ngs-data-view-grid-outline: none;
+    }
+
+    --ngs-data-view-selection-display: flex;
+    --ngs-data-view-default-min-height: 0px;
+    --ngs-data-view-default-height: auto;
+    --ngs-data-view-paginator-padding: 0;
+    --ngs-data-view-paginator-border: none;
+    --ngs-data-view-selector-width: 9rem;
+    --ngs-data-view-loading-rows: flex;
+
+    .selection-summary + ngs-paginator {
+      margin-top: var(--ngs-data-view-header-gap);
+    }
+
+    // Keep blocking pointer input across the grid while the rows show progress.
+    > div > ngs-block-loader.is-loading {
+      --ngs-block-loader-bg: transparent;
+      backdrop-filter: none;
+
+      > ngs-progress-spinner { display: none; }
+    }
+    > div > ngs-toolbar {
+      container-type: inline-size;
+      --ngs-toolbar-gap: 0.5rem;
+
+      @container (width < 16rem) {
+        .view-selector {
+          --ngs-data-view-selector-width: clamp(6rem, 100cqi - 5.75rem, 9rem);
+        }
+      }
+
+      --ngs-field-height: 1.8125rem;
+      --ngs-button-height: 1.8125rem;
+      --ngs-button-font-size: 0.875rem;
+      margin-block-end: 0.5rem;
+
+      .column-settings button[ngsIconButton] {
+        --ngs-button-height: 2rem;
+        --ngs-icon-size: 1rem;
+      }
+    }
+
+    > div > ngs-paginator {
+      container-type: inline-size;
+      --ngs-paginator-range-label-margin: 0 0.5rem 0 0;
+
+      @container (width < 26rem) {
+        .ngs-paginator-container {
+          padding: 0;
+          min-height: 0;
+          justify-content: space-between;
+          --ngs-button-sm-height: 1.8125rem;
+        }
+
+        .ngs-paginator-range-actions:only-child {
+          flex: 1;
+          justify-content: space-between;
+        }
+
+        .ngs-paginator-page-size-label {
+          display: none;
+        }
+      }
+    }
+    // Keep a bounded viewport for virtual rows, even with autoHeight.
+    --ngs-data-view-body-basis: clamp(9.5rem, var(--ngs-data-view-rows-height), var(--ngs-data-view-body-limit, 18.75rem));
+
+    &.is-auto-height {
+      --ngs-data-view-body-basis: min(var(--ngs-data-view-rows-height), var(--ngs-data-view-body-limit, 18.75rem));
+
+      &.is-loading {
+        --ngs-data-view-body-min-height: 4.875rem;
+        --ngs-data-view-body-basis: var(--ngs-data-view-body-min-height);
+      }
+
+      .grid-body:has(> .default-empty) {
+        --ngs-data-view-body-min-height: 1.25rem;
+        flex-basis: auto;
+      }
+    }
+
+    .default-empty {
+      --ngs-empty-state-content-font-weight: 400;
+      --ngs-empty-state-content-font-size: var(--ngs-control-text-size);
+      --ngs-content-line-height: 1.35;
+      letter-spacing: -0.01em;
+      padding: 0;
+
+      ngs-empty-state {
+        --ngs-empty-state-padding: 0;
+        height: auto;
+      }
+
+      ngs-empty-state-icon { display: none; }
+    }
     --ngs-sort-arrow-size: 1rem;
+    --ngs-sort-focus-offset: -2px;
+    --ngs-sort-disabled-opacity: 1;
+    --ngs-data-view-cell-padding: var(--ngs-table-cell-padding);
+
+    // Keep the end-aligned heading above its values when column actions are available.
+    .header-cell:has(> .justify-end) .ngs-data-view-column-settings-btn {
+      order: -1;
+      margin-inline: -0.625rem 0;
+    }
+
+    // Selection already provides the leading inset for the first data column.
+    .grid-root:has(.cell-selection) :is(.header-cell, .cell)[aria-colindex="2"] {
+      padding-inline-start: 0.0625rem;
+    }
+
+    --ngs-data-view-row-divider: none;
+    --ngs-data-view-row-radius: 0px;
+
+    &:not(.embedded) {
+      box-sizing: border-box;
+      padding: var(--ngs-data-view-panel-padding, 0.75rem);
+      border: 1px solid var(--ngs-embedded-panel-border);
+      border-radius: var(--ngs-embedded-panel-radius);
+      background-color: var(--ngs-color-surface);
+    }
+
+    .ngs-sort-header-disabled .ngs-sort-header-arrow {
+      display: none;
+    }
   }
 
   --ngs-sort-idle-opacity: 1;
+  --ngs-sort-focus-radius: var(--ngs-radius-md);
+  --ngs-sort-focus-offset: 3px;
   --ngs-sort-hover-opacity: 1;
   --ngs-sort-disabled-opacity: 0.46;
   --ngs-sort-header-type: 610 0.9375rem/1.35 var(--ngs-font-family-base);
@@ -695,7 +1119,7 @@
   --ngs-nav-item-padding: 0.5rem;
   --ngs-digit-roller-tile-gap: 0.25em;
   --ngs-digit-roller-tile-optical-offset: 0.03125em;
-  --ngs-tooltip-inset: 0.625rem 0.75rem;
+  --ngs-tooltip-inset: 0.5rem 0.75rem;
   --ngs-selection-radius: var(--ngs-radius-lg);
   --ngs-slide-toggle-track: var(--ngs-color-outline-variant);
   --ngs-radio-dot-size: 0.5625rem;
@@ -707,14 +1131,86 @@
   --ngs-button-loading-opacity: 0.46;
   --ngs-button-lg-text-size: 1.125rem;
   --ngs-button-text-icon-radius: var(--ngs-button-radius);
-  --ngs-radio-disabled-selected-bg: var(--ngs-state-disabled-color);
+  --ngs-radio-disabled-selected-bg: var(--ngs-choice-selected-bg);
+  --ngs-choice-disabled-opacity: 0.46;
+  --ngs-choice-required-marker: " *";
+  --ngs-progress-fill-radius: var(--ngs-radius-full);
+
+  ngs-progress-bar:is([mode='determinate'], [mode='buffer']) {
+    // Counter the horizontal scaling of the fill so its end stays round.
+    --ngs-progress-fill-radius: calc(var(--ngs-progress-bar-height) * 50 / max(1, var(--ngs-progress-bar-value))) / 50%;
+  }
+  --ngs-switch-thumb-top: calc((var(--ngs-slide-toggle-height) - var(--ngs-slide-toggle-thumb-size)) / 2);
+  --ngs-switch-thumb-transform: none;
+  --ngs-choice-focus-outline: 2px solid var(--ngs-state-focus-ring);
+
+  @media (hover: hover) {
+    ngs-checkbox:not(.ngs-checkbox-disabled, :has(input[aria-readonly=true])):hover .ngs-checkbox-frame,
+    ngs-radio-button:not(.ngs-radio-button-disabled, [inert] *, [aria-readonly=true] *):hover .ngs-radio-button-container,
+    ngs-slide-toggle:not(.ngs-slide-toggle-disabled, :has(input[aria-readonly=true])):hover .ngs-slide-toggle-bar {
+      box-shadow: 0 0 0 0.3125rem var(--ngs-state-hover-bg);
+    }
+  }
+
+  ngs-checkbox .ngs-checkbox-ripple {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--ngs-checkbox-radius, var(--ngs-radius-sm));
+  }
+
+  ngs-checkbox .ngs-checkbox-frame {
+    border-radius: var(--ngs-checkbox-radius, var(--ngs-radius-sm));
+  }
+
+  ngs-radio-button .ngs-radio-button-container {
+    border-radius: 50%;
+  }
+
+  ngs-checkbox:not(.ngs-checkbox-disabled, :has(input[aria-readonly=true])):active .ngs-checkbox-frame,
+  ngs-radio-button:not(.ngs-radio-button-disabled, [inert] *, [aria-readonly=true] *):active .ngs-radio-button-container,
+  ngs-slide-toggle:not(.ngs-slide-toggle-disabled, :has(input[aria-readonly=true])):active .ngs-slide-toggle-bar {
+    box-shadow: 0 0 0 0.3125rem var(--ngs-state-active-bg);
+    scale: 0.96;
+  }
+
+  ngs-radio-button .ngs-radio-button-outer-circle,
+  ngs-checkbox .ngs-checkbox-background {
+    --ngs-choice-hover-shadow: none;
+    --ngs-choice-hover-border: transparent;
+  }
+
+  ngs-radio-button:not(.ngs-radio-button-checked) .ngs-radio-button-outer-circle,
+  ngs-checkbox:not(.ngs-checkbox-checked, .ngs-checkbox-indeterminate) .ngs-checkbox-background {
+    --ngs-choice-hover-shadow: inset 0 0 0 var(--ngs-choice-stroke) var(--ngs-choice-outline);
+    background: var(--ngs-choice-surface);
+    border-width: 0;
+    box-shadow: var(--ngs-choice-hover-shadow);
+  }
+
+  ngs-radio-button.ngs-radio-button-checked .ngs-radio-button-outer-circle {
+    border: none;
+  }
+
+  ngs-radio-button.ngs-radio-button-disabled {
+    --ngs-radio-button-label-color: var(--ngs-color-on-surface);
+    opacity: var(--ngs-choice-disabled-opacity);
+  }
+
+  ngs-checkbox.ngs-checkbox-disabled {
+    color: var(--ngs-color-on-surface);
+    opacity: var(--ngs-choice-disabled-opacity);
+
+    &:is(.ngs-checkbox-checked, .ngs-checkbox-indeterminate) .ngs-checkbox-background {
+      background: var(--ngs-checkbox-checked-color);
+    }
+  }
   --ngs-button-outlined-icon-radius: var(--ngs-button-radius);
   --ngs-field-focus-halo: 0px;
   --ngs-field-focus-bg: var(--ngs-color-surface);
   --ngs-card-padding: 1.25rem;
   --ngs-card-raised-border-width: 0;
   --ngs-card-raised-shadow: none;
-  --ngs-card-elevation: 0 4px 20px #0002;
+  --ngs-card-elevation: none;
   --ngs-card-subtitle-color: var(--ngs-color-on-surface-variant);
   --ngs-card-content-font-size: 0.9375rem;
   --ngs-content-line-height: 1.45;
@@ -734,6 +1230,8 @@
   --ngs-video-controls-inset: 8px;
   --ngs-video-controls-radius: 8px;
   --ngs-video-controls-bg: #111b;
+  --ngs-video-seek-track: rgb(255 255 255 / 35%);
+  --ngs-video-seek-active: var(--ngs-color-white);
   --ngs-type-control: 600 0.9375rem/1.25rem var(--ngs-font-family-base);
   --ngs-type-section: 600 1.25rem/1.75rem var(--ngs-font-family-base);
   --ngs-type-page: 700 2.125rem/2.625rem var(--ngs-font-family-base);
@@ -743,12 +1241,57 @@
   --ngs-choice-label-size: 0.875rem;
   --ngs-choice-label-weight: 550;
   --ngs-choice-description-color: var(--ngs-color-on-surface-variant);
-  --ngs-choice-card-min-height: 6.125rem;
+  --ngs-choice-card-min-height: 4.75rem;
+  --ngs-chip-input-basis: 7rem;
+  --ngs-chip-grid-top: 0px;
+  --ngs-progress-spinner-track: var(--ngs-color-surface-container-highest);
+
+  ngs-form-field ngs-chip-grid {
+    --ngs-chip-height: var(--ngs-status-height);
+    --ngs-chip-padding-x: 0.625rem;
+    --ngs-chip-surface: var(--ngs-color-surface);
+    --ngs-chip-set-spacing: 0.375rem;
+  }
+
+  ngs-form-field.ngs-form-field-focused:not(.ngs-form-field-disabled, .ngs-form-field-invalid) ngs-chip-grid {
+    --ngs-chip-surface: var(--ngs-color-surface-container-high);
+  }
+
+  // The entry point also supports a projected input next to the grid.
+  ngs-form-field.ngs-form-field .ngs-form-field-infix:has(> ngs-chip-grid + .ngs-chip-input) {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--ngs-control-gap);
+
+    > ngs-chip-grid {
+      width: auto;
+      max-width: 100%;
+    }
+
+    &:not(:has(> ngs-chip-grid ngs-chip-row)) {
+      gap: 0;
+    }
+
+    > .ngs-chip-input {
+      flex: 1 1 var(--ngs-chip-input-basis);
+      min-width: 0;
+    }
+  }
   --ngs-choice-card-icon-size: 1.4375rem;
   --ngs-choice-card-icon-gap: 1.3125rem;
   --ngs-choice-stroke: 1.5px;
   --ngs-choice-surface: var(--ngs-color-surface);
-  --ngs-segmented-item-gap: 0px;
+  --ngs-segmented-item-gap: 0.3125rem;
+
+  @media (max-width: 30rem) {
+    .ngs-segmented {
+      --ngs-segmented-button-padding: 0 0.375rem;
+      --ngs-segmented-item-icon-gap: 0.25rem;
+      --ngs-segmented-item-gap: 0.25rem;
+    }
+  }
+
   --ngs-button-label-line-height: 1.2;
   --ngs-divider-color: var(--ngs-color-outline-variant);
   --ngs-divider-inset-start: 2.5rem;
@@ -777,19 +1320,163 @@
   --ngs-field-label-gap: 0.4375rem;
   --ngs-nav-item-font-size: 0.9375rem;
   --ngs-control-text-size: 0.9375rem;
+  --ngs-action-weight: 600;
+  --ngs-stepper-label-weight: 400;
+  --ngs-split-divider-size: 2px;
+  --ngs-resize-grip-width: 0.1875rem;
+  --ngs-resize-grip-height: 100%;
+  --ngs-resize-grip-color: var(--ngs-color-outline-variant);
+  --ngs-action-required-inset: 1.125rem;
+  --ngs-action-required-bg: var(--ngs-color-surface);
+  --ngs-action-text-color: var(--ngs-color-on-surface);
+  --ngs-action-required-border: 1px solid var(--ngs-color-surface-container-high);
+  --ngs-action-required-direction: column;
+  --ngs-action-required-align: center;
+  --ngs-action-required-label-padding: 0;
+  --ngs-action-required-title-size: 1.25rem;
+  --ngs-action-required-title-weight: 640;
+  --ngs-action-required-icon-padding: 0.625rem;
+  --ngs-action-required-icon-bg: var(--ngs-color-surface-container-low);
+  --ngs-action-required-description-color: var(--ngs-color-on-surface-variant);
+  --ngs-action-required-description-flex: 1 1 auto;
+  --ngs-action-required-button-width: 100%;
+  --ngs-action-required-gap: 0.875rem;
+  --ngs-action-required-radius: var(--ngs-radius-xl);
+  --ngs-action-required-label-radius: var(--ngs-radius-sm);
+
+  ngs-incidents {
+    --ngs-incidents-bar-hover-box-shadow: none;
+    --ngs-incidents-bar-padding: 0 var(--ngs-card-padding);
+    --ngs-incident-border-radius: var(--ngs-radius-lg);
+    --ngs-incident-title-font-size: var(--ngs-control-text-size);
+    --ngs-incident-gap: 1rem;
+    --ngs-incident-padding: 1rem 1.125rem;
+  }
+
+  ngs-filter-builder {
+    --ngs-filter-builder-condition-field-height: var(--ngs-status-height);
+    --ngs-filter-builder-condition-value-height: var(--ngs-status-height);
+    --ngs-filter-builder-condition-operation-height: var(--ngs-status-height);
+    --ngs-filter-builder-condition-field-font-weight: 500;
+    --ngs-filter-builder-condition-value-font-weight: 500;
+    --ngs-filter-builder-condition-operation-bg: transparent;
+    --ngs-filter-builder-condition-operation-color: var(--ngs-color-on-surface-variant);
+    --ngs-filter-builder-condition-operation-hover-bg: var(--ngs-state-selected-bg);
+    --ngs-filter-builder-condition-field-hover-bg: var(--ngs-state-selected-bg);
+    --ngs-filter-builder-condition-remove-color: var(--ngs-color-on-surface-variant);
+    --ngs-filter-builder-group-operation-height: var(--ngs-control-height-sm);
+    --ngs-filter-builder-group-operation-border: none;
+    --ngs-filter-builder-group-operation-font-weight: 500;
+    --ngs-filter-builder-group-operation-font-size: var(--ngs-control-text-size);
+  }
+
+  --ngs-stepper-number-size: var(--ngs-control-text-size);
+  --ngs-stepper-active-weight: var(--ngs-action-weight);
+  --ngs-viewer-heading-weight: var(--ngs-card-title-font-weight);
+  --ngs-kanban-item-hover-shadow: inset 0 0 0 1px var(--ngs-color-outline-variant);
+  --ngs-kanban-item-padding: 1rem;
+  --ngs-kanban-header-inset: 0.5rem;
+  --ngs-notification-message-size: var(--ngs-control-text-size);
+  --ngs-notification-time-size: var(--ngs-font-size-sm);
+
+  ngs-step-tracker {
+    --ngs-step-tracker-label-font-weight: var(--ngs-action-weight);
+  }
+
+  ngs-tab-panel-item {
+    --ngs-tab-panel-item-text-font-size: var(--ngs-control-text-size);
+  }
+
+  ngs-upload-area {
+    --ngs-upload-area-font-size: var(--ngs-control-text-size);
+    --ngs-upload-area-border-radius: var(--ngs-radius-lg);
+    --ngs-upload-area-drop-active-border: 1.5px dashed var(--ngs-color-primary);
+    --ngs-upload-area-drop-invalid-border: 1.5px dashed var(--ngs-color-danger);
+  }
+
+  ngs-kanban-board {
+    --ngs-kanban-board-padding-x: var(--ngs-card-padding);
+    --ngs-kanban-board-column-gap: 1rem;
+  }
+
+  ngs-command-bar {
+    --ngs-command-bar-shadow: var(--ngs-dropdown-shadow);
+    --ngs-command-bar-border-radius: var(--ngs-radius-lg);
+    --ngs-command-bar-font-size: var(--ngs-control-text-size);
+    --ngs-command-bar-command-gap: var(--ngs-nav-item-gap);
+    --ngs-command-bar-command-padding: 0 0.75rem;
+    --ngs-command-bar-command-hover-bg: var(--ngs-color-surface-container);
+    --ngs-command-bar-command-shortcut-border: none;
+    --ngs-command-bar-command-shortcut-size: 1.5rem;
+    --ngs-command-bar-command-shortcut-font-size: var(--ngs-kbd-font-size);
+  }
+  --ngs-control-line-height: 1.35;
+  --ngs-field-line-height: var(--ngs-control-line-height);
+  --ngs-option-leading: var(--ngs-control-line-height);
+  --ngs-toggle-hover-bg: var(--ngs-color-surface-container-highest);
+  --ngs-paginator-label-size: var(--ngs-control-text-size);
+  --ngs-paginator-select-height: 1.8125rem;
+  --ngs-paginator-select-radius: 0.5rem;
+  --ngs-paginator-select-size: 0.875rem;
+  --ngs-paginator-select-weight: 500;
   --ngs-dropdown-item-font-size: var(--ngs-control-text-size);
+  --ngs-option-height: var(--ngs-autocomplete-option-height);
+  --ngs-timepicker-panel-max-height: calc(6 * var(--ngs-option-height) + 2 * var(--ngs-dropdown-padding));
+  --ngs-option-padding: var(--ngs-nav-item-padding);
+  --ngs-option-gap: var(--ngs-nav-item-gap);
+  --ngs-option-tracking: var(--ngs-control-letter-spacing);
+  --ngs-menu-padding: 0.6875rem;
+  --ngs-menu-item-height: 2.875rem;
+  --ngs-menu-item-font-size: 1rem;
+  --ngs-menu-item-radius: var(--ngs-radius-md);
+  --ngs-menu-item-icon-size: 1.375rem;
+  --ngs-menu-item-selected-background: var(--ngs-color-surface-container-high);
+  --ngs-menu-item-focus-background: var(--ngs-dropdown-bg);
   --ngs-menu-item-font-weight: 400;
-  --ngs-menu-item-gap: var(--ngs-space-3);
-  --ngs-menu-item-padding: 0 var(--ngs-space-3);
+  --ngs-menu-item-gap: 0.625rem;
+  --ngs-menu-item-padding: 0.75rem;
+
+  .ngs-menu-content > .ngs-menu-item + .ngs-menu-item {
+    margin-block-start: var(--ngs-space-1);
+  }
+
   --ngs-option-font-weight: 400;
-  --ngs-option-selected-font-weight: 600;
-  --ngs-calendar-period-size: 1.125rem;
+  --ngs-option-selected-font-weight: 400;
+  --ngs-calendar-period-size: 1rem;
+  .ngs-calendar-header-actions {
+    --ngs-button-md-height: var(--ngs-calendar-cell-size);
+  }
+
+  ngs-optgroup {
+    --ngs-optgroup-label-height: var(--ngs-control-height-sm);
+    --ngs-optgroup-label-font-size: var(--ngs-nav-heading-font-size);
+    --ngs-optgroup-label-font-weight: var(--ngs-nav-heading-font-weight);
+    --ngs-optgroup-label-transform: none;
+  }
+
+  :is(ngs-file, ngs-grid-file) {
+    --ngs-file-bg: var(--ngs-color-surface);
+    --ngs-file-border-radius: var(--ngs-radius-lg);
+    --ngs-file-name-font-size: var(--ngs-control-text-size);
+    --ngs-file-info-font-size: 0.8125rem;
+    --ngs-file-error-font-size: 0.8125rem;
+    --ngs-file-progress-height: 0.375rem;
+    box-shadow: inset 0 0 0 1px var(--ngs-embedded-panel-border);
+  }
   --ngs-calendar-period-weight: 600;
   --ngs-calendar-weekday-size: 0.8125rem;
   --ngs-calendar-weekday-weight: 500;
   --ngs-calendar-selected-weight: 600;
   --ngs-calendar-day-size: 2.25rem;
-  --ngs-dialog-with-content-padding: 1rem 1.875rem;
+  --ngs-dialog-with-content-padding: 1.125rem;
+  --ngs-dialog-content-size: 0.9375rem;
+  --ngs-dialog-actions-divider: var(--ngs-color-border);
+  --ngs-dialog-action-height: var(--ngs-button-sm-height);
+  --ngs-dialog-action-size: var(--ngs-font-size-sm);
+  --ngs-bottom-sheet-handle-content: "";
+  --ngs-bottom-sheet-handle: var(--ngs-color-outline-variant);
+  --ngs-bottom-sheet-padding: 1.125rem;
+  --ngs-drawer-margin: clamp(0.5rem, 2vw, 1.125rem);
   --ngs-expand-button-default-bg: var(--ngs-state-selected-bg);
   --ngs-expand-button-default-color: var(--ngs-color-primary);
   --ngs-data-surface-border: none;
@@ -808,7 +1495,7 @@
   --ngs-field-value-weight: 400;
   --ngs-notice-padding: 0.75rem 1.125rem;
   --ngs-announcement-message-flex: 0 1 auto;
-  --ngs-notice-size: 1rem;
+  --ngs-notice-size: 0.875rem;
   --ngs-comment-composer-bg: var(--ngs-field-bg);
   --ngs-comment-composer-radius: var(--ngs-radius-lg);
   --ngs-comment-composer-padding: 0.875rem 0.625rem;
@@ -819,7 +1506,17 @@
   --ngs-upload-outline: 1.5px dashed var(--ngs-color-outline-variant);
   --ngs-step-tracker-description-weight: 400;
   --ngs-calendar-padding: 0.5rem;
-  --ngs-calendar-cell-size: 2.5rem;
+  --ngs-calendar-cell-size: 2.25rem;
+  --ngs-calendar-year-width: 3.75rem;
+  --ngs-calendar-date-weight: 400;
+  --ngs-calendar-date-size: var(--ngs-font-size-sm);
+  --ngs-calendar-number-inset: 0px;
+
+  @media (pointer: fine) {
+    --ngs-calendar-cell-size: 2rem;
+    --ngs-calendar-day-size: 2rem;
+    --ngs-datepicker-cell-size: 2rem;
+  }
   --ngs-calendar-cell-radius: var(--ngs-control-radius);
   --ngs-calendar-cell-hover-bg: var(--ngs-state-hover-bg);
   --ngs-calendar-cell-selected-bg: var(--ngs-color-primary);
@@ -833,45 +1530,104 @@
   --ngs-tracker-active-shadow: none;
   --ngs-track-inset: 0px;
   --ngs-track-break: 0px;
-  --ngs-notice-weight: 600;
+  --ngs-notice-weight: 500;
   --ngs-step-control-size: min(2.25rem, calc(var(--ngs-field-container-height) - 10px));
-  --ngs-step-control-border: 1px solid var(--ngs-color-outline-variant);
+  --ngs-step-icon-stroke: 1;
+  --ngs-step-control-border: none;
+  --ngs-step-control-focus-offset: -3px;
+  --ngs-step-control-bg: transparent;
+  --ngs-step-controls-display: contents;
+  --ngs-step-decrease-order: -1;
+  --ngs-step-control-margin: calc((1.125rem - var(--ngs-step-control-size)) / 2);
+  --ngs-step-gap: 0.6875rem;
+  --ngs-step-value-offset: calc(1.125rem + var(--ngs-step-gap));
   --ngs-step-control-color: var(--ngs-color-on-surface);
-  --ngs-step-control-inset: calc(5px - var(--ngs-field-padding-x));
   --ngs-button-danger-bg: #d83756;
   --ngs-button-danger-color: #fff;
-  --ngs-pin-width: 3.375rem;
-  --ngs-pin-height: 3.75rem;
-  --ngs-pin-size: 1.4375rem;
-  --ngs-pin-weight: 800;
-  --ngs-pin-spacing: 0.625rem;
-  --ngs-slider-rail: var(--ngs-color-outline-variant);
+  --ngs-pin-width: 2.4375rem;
+  --ngs-pin-height: var(--ngs-field-container-height);
+  --ngs-pin-size: var(--ngs-control-text-size);
+  --ngs-pin-weight: 400;
+  --ngs-pin-spacing: 0.5625rem;
+  --ngs-range-track: var(--ngs-color-tertiary-300);
+  --ngs-slider-rail: var(--ngs-range-track);
   --ngs-slider-handle-bg: var(--ngs-color-surface);
   --ngs-slider-height: 0.5rem;
-  --ngs-slider-handle-size: 1.375rem;
-  --ngs-slider-handle-border: 4px;
+  --ngs-slider-handle-size: 1.125rem;
+  --ngs-slider-handle-border: 2px;
   --ngs-slider-handle-shadow: none;
+  --ngs-slider-halo-opacity: 12%;
   --ngs-choice-card-radius: var(--ngs-radius-lg);
   --ngs-choice-card-gap: 1.0625rem;
-  --ngs-choice-card-padding-block: 1.125rem 1.375rem;
+  --ngs-choice-card-padding-block: 0.875rem;
   --ngs-choice-card-outline: var(--ngs-color-outline-variant);
-  --ngs-choice-card-title-size: 1.0625rem;
-  --ngs-choice-card-title-weight: 600;
+  --ngs-choice-card-title-size: var(--ngs-control-text-size);
+  --ngs-choice-card-content-size: var(--ngs-control-text-size);
+  --ngs-choice-card-title-weight: 610;
+  ngs-radio-card-group {
+    --ngs-radio-card-padding: 0.9375rem;
+  }
+
+  ngs-radio-card:not(:has(> .leading-icon:not(:empty))) {
+    padding-inline-start: calc(var(--ngs-radio-card-padding) + var(--ngs-checkbox-size) + 0.8125rem);
+    padding-inline-end: var(--ngs-radio-card-padding);
+
+    > .button {
+      inset-inline: var(--ngs-radio-card-padding) auto;
+    }
+  }
+
+  ngs-radio-card:has(ngs-radio-card-content):not(.is-selected) {
+    background: var(--ngs-color-surface-container-low);
+    --ngs-choice-card-outline: transparent;
+  }
+
+  ngs-radio-card:not(.is-disabled, .is-readonly) {
+    &:hover { box-shadow: 0 0 0 0.3125rem var(--ngs-state-hover-bg); }
+    &:active { box-shadow: 0 0 0 0.3125rem var(--ngs-state-active-bg); }
+  }
+
   --ngs-choice-card-selected-shadow: none;
-  --ngs-data-view-selection-inset: 3px;
+  --ngs-data-view-selection-inset: 0px;
   --ngs-card-title-letter-spacing: var(--ngs-control-letter-spacing);
-  --ngs-tab-group-header-height: 3rem;
-  --ngs-tab-label-padding: 0 0.625rem;
-  --ngs-tab-label-gap: 0.875rem;
+  ngs-tab-group {
+    --ngs-tabs-track-color: var(--ngs-color-surface-container-high);
+    --ngs-tabs-track-radius: var(--ngs-radius-lg);
+    --ngs-tabs-track-inset: 0.25rem;
+    --ngs-tabs-item-radius: var(--ngs-radius-sm);
+    --ngs-tabs-item-hover: var(--ngs-color-surface-container-low);
+    --ngs-tabs-item-selected: var(--ngs-color-surface);
+    --ngs-tabs-item-selected-weight: 600;
+    --ngs-tabs-item-gap: 0.125rem;
+    --ngs-tabs-item-disabled-opacity: 0.38;
+    --ngs-tabs-line-display: none;
+  }
+
+  --ngs-tab-group-header-height: 2.515625rem;
+  --ngs-tab-link-inset: 0.625rem 0.875rem;
+  --ngs-tab-label-size: var(--ngs-control-text-size);
+  --ngs-tab-label-weight: 400;
+  --ngs-tab-label-padding: 0 0.875rem;
+  --ngs-tab-content-gap: 0.5625rem;
+  --ngs-tab-label-gap: 0.75rem;
   --ngs-tab-label-active-border-bottom: 2px solid var(--ngs-color-primary);
-  --ngs-segmented-button-height: var(--ngs-control-height-sm);
+  --ngs-segmented-button-height: var(--ngs-button-sm-height);
+  --ngs-toggle-disabled-opacity: var(--ngs-choice-disabled-opacity);
+  --ngs-toggle-disabled-bg: var(--ngs-segmented-item-bg);
+  --ngs-toggle-disabled-color: var(--ngs-segmented-item-color);
+  --ngs-toggle-checked-disabled-bg: var(--ngs-segmented-button-selected-bg);
+  --ngs-toggle-checked-disabled-color: var(--ngs-segmented-active-color);
+  --ngs-toggle-group-stroke: 0px;
+  --ngs-toggle-group-min-height: 0px;
+  --ngs-toggle-label-size: 0.875rem;
+  --ngs-toggle-label-weight: var(--ngs-segmented-label-weight);
   --ngs-segmented-button-radius: var(--ngs-radius-sm);
   --ngs-progress-bar-height: 0.5rem;
-  --ngs-dialog-header-padding: 1.875rem 3.75rem 1rem 1.875rem;
+  --ngs-dialog-header-padding: 1.125rem 3.5rem 0.875rem 1.125rem;
   --ngs-dialog-title-font-size: 1.25rem;
-  --ngs-dialog-title-font-weight: 600;
-  --ngs-dialog-actions-gap: 0.875rem;
-  --ngs-dialog-actions-padding: 0.625rem 1.875rem 1.875rem;
+  --ngs-dialog-title-font-weight: 640;
+  --ngs-dialog-actions-gap: 0.625rem;
+  --ngs-dialog-actions-padding: 0.875rem 1.125rem 1.125rem;
 }
 
 @media (prefers-color-scheme: dark) {

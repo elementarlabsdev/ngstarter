@@ -1,5 +1,5 @@
 @reference 'tailwindcss';
 
 :host {
-  font-size: var(--ngs-font-size-sm);
+  font-size: var(--ngs-notification-message-size, var(--ngs-font-size-sm));
 }

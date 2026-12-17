@@ -1,3 +1,4 @@
+import '@angular/localize/init';
 import '@angular/compiler';
 import { Component, Type, signal, ViewEncapsulation } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -9,12 +10,6 @@ import { FormField, Label } from '@ngstarter-ui/components/form-field';
 import { CurrencySelect } from './currency-select';
 
 vi.mock('uuid', () => ({ v7: () => 'test-icon-id' }));
-
-(globalThis as any).$localize = (messageParts: TemplateStringsArray, ...expressions: unknown[]) => {
-  return messageParts.reduce((message, part, index) => {
-    return `${message}${expressions[index - 1] ?? ''}${part}`;
-  });
-};
 
 @Component({
   standalone: true,
@@ -141,7 +136,6 @@ describe('CurrencySelect', () => {
 
     const panel = getPanel();
     const opensAbove = edge === 'bottom';
-    expect(panel.classList.contains('ngs-select-panel-above')).toBe(opensAbove);
     expect(getComputedStyle(panel).outlineWidth).toBe(`${outlineWidth}px`);
 
     const fieldRect = container.getBoundingClientRect();
@@ -149,6 +143,7 @@ describe('CurrencySelect', () => {
       const panelRect = panel.getBoundingClientRect();
       return opensAbove ? fieldRect.top - panelRect.bottom : panelRect.top - fieldRect.bottom;
     }).toBeCloseTo(gap, 0);
+    expect(panel.classList.contains('ngs-select-panel-above')).toBe(opensAbove);
     expect(panel.getBoundingClientRect().width).toBeCloseTo(fieldRect.width, 0);
   });
 
@@ -173,6 +168,15 @@ describe('CurrencySelect', () => {
     expect(getSelect(fixture).textContent).toContain('PLN');
     expect(getSelect(fixture).textContent).toContain('zł');
     expect(getSelect(fixture).textContent).toContain('Polish Złoty');
+  });
+
+  it('uses a globe in the trigger and list for unsupported flag sequences', async () => {
+    const fixture = await createHost(CurrencySelectHost);
+    fixture.componentInstance.currency().setValue('ANG');
+    fixture.detectChanges();
+    expect(getSelect(fixture).textContent).toContain('🌐');
+    openSelect(fixture);
+    expect(getOptions().find(option => option.textContent?.includes('ANG'))?.textContent).toContain('🌐');
   });
 
   it('renders the selected currency before the select scrolls on open', async () => {

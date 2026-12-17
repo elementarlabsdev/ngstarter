@@ -13,7 +13,7 @@ import {
 import { FormGroupDirective, NG_VALIDATORS, NgControl, NgForm, FormsModule } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { ErrorStateMatcher, Ripple } from '@ngstarter-ui/components/core';
-import { FormFieldControl } from '@ngstarter-ui/components/form-field';
+import { FormField, FormFieldControl, IconButtonSuffix, IconPrefix } from '@ngstarter-ui/components/form-field';
 import { Menu, MenuDivider, MenuHeader, MenuItem, MenuTrigger } from '@ngstarter-ui/components/menu';
 import {
   AsYouType,
@@ -42,6 +42,9 @@ import { Button } from '@ngstarter-ui/components/button';
     Icon,
     Menu,
     FormsModule,
+    FormField,
+    IconPrefix,
+    IconButtonSuffix,
     MenuHeader,
     MenuItem,
     MenuDivider,
@@ -229,19 +232,17 @@ export class PhoneInput implements OnInit, AfterViewInit, DoCheck, OnDestroy, Fo
     this.stateChanges.next();
   }
 
+  readonly multiline = true;
+
   ngDoCheck(): void {
-    if (this.ngControl) {
-      const isInvalid = (this.invalid() && this.touched()) || this.errorStateMatcher().isErrorState(
-        this.ngControl.control,
-        this._parentForm
-      );
-      this._errorState.set(
-        (isInvalid && !this.ngControl.control?.value) || (!this._focused() ? isInvalid : false)
-      );
-    }
+    this.updateErrorState();
   }
 
   updateErrorState() {
+    const invalid = this.invalid() && this.touched();
+    const control = this.ngControl?.control;
+    const formError = control && this.errorStateMatcher().isErrorState(control, this._parentForm);
+    this._errorState.set(invalid || !!(formError && (!control.value || !this._focused())));
   }
 
   ngAfterViewInit() {

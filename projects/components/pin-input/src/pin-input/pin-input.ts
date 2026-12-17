@@ -30,6 +30,10 @@ import { Input } from '@ngstarter-ui/components/input';
 export class PinInput implements FormValueControl<number | string | null> {
   readonly inputs = viewChildren(PinInputDirective);
   readonly length = input(4, { transform: numberAttribute });
+  readonly masked = input(false, { transform: booleanAttribute });
+  readonly invalid = input(false);
+  readonly touched = input(false);
+  protected readonly validation = { isErrorState: () => this.invalid() && this.touched() };
   readonly placeholder = input('');
   readonly acceptOnly = input(/^[0-9]+$/);
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -74,7 +78,8 @@ export class PinInput implements FormValueControl<number | string | null> {
     const digits = [...this.digits()];
     digits[index] = character;
     const text = digits.join('');
-    this.value.set(text ? Number(text) : null);
+    const asText = typeof this.value() === 'string' || /[^0-9]/.test(text);
+    this.value.set(asText ? text : text ? Number(text) : null);
     this.digits.set(digits);
   }
 }

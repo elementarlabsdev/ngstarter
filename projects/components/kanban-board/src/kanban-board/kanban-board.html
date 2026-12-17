@@ -3,11 +3,12 @@
     <div class="flex flex-nowrap h-full items-center header-container" #headerContainer>
       @for (column of columns(); track column; let index = $index) {
         <div class="h-full header-column relative flex gap-2 items-center justify-between flex-none">
-          <div class="flex gap-2 items-center text-lg font-extrabold">
+          <div class="column-title flex min-w-0 gap-2 items-center">
             @if (column.color) {
               <div class="column-color size-2.5 rounded-full" [style.background-color]="column.color"></div>
             }
-            {{ column.name }}<span class="column-count text-sm font-medium text-on-surface-variant">{{ column.items.length }}</span>
+            <span class="truncate">{{ column.name }}</span>
+            <span class="column-count text-sm font-medium text-on-surface-variant">{{ column.items.length }}</span>
           </div>
           <div class="column-actions flex gap-0.5 items-center">
             <button ngsIconButton [attr.aria-label]="column.name + ' options'" [ngsMenuTriggerFor]="columnMenu">

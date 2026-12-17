@@ -14,26 +14,6 @@
   font-size: var(--ngs-select-font-size, var(--ngs-field-font-size));
 }
 
-.ngs-select-search {
-  position: relative;
-}
-
-.ngs-tree-select-search-icon {
-  position: absolute;
-  inset-inline-start: var(--ngs-select-search-padding-inline, var(--ngs-field-padding-x));
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--ngs-select-placeholder-color, var(--ngs-field-label-color));
-  pointer-events: none;
-}
-
-.ngs-select-search-input {
-  padding-inline-start: calc(
-    var(--ngs-select-search-padding-inline, var(--ngs-field-padding-x)) + var(--ngs-icon-size) +
-      var(--ngs-option-gap)
-  );
-}
-
 ngs-tree {
   --ngs-tree-padding: 0;
   --ngs-tree-gap: 0;

@@ -11,8 +11,108 @@ async function create(options: Record<string, unknown> = {}, configure = true) {
   fixture.autoDetectChanges(); await fixture.whenStable(); return fixture;
 }
 
+describe('DataView column headings', () => {
+  it('keeps cells aligned when browser focus scrolls a sortable header', async () => {
+    const fixture = await create({
+      data: [{ name: 'Hydrogen', weight: 1 }],
+      columnDefs: [
+        { field: 'name', name: 'Name', width: '180px', sortable: true },
+        { field: 'weight', name: 'Weight', width: '180px', sortable: true },
+      ],
+    });
+    const root: HTMLElement = fixture.nativeElement;
+    root.style.width = '240px';
+    const viewport = root.querySelector<HTMLElement>('.grid-header-center')!;
+    const header = viewport.querySelector<HTMLElement>('[data-column-field="weight"]')!;
+    const cell = root.querySelector<HTMLElement>('.cell[data-column-field="weight"]')!;
+    await expect.poll(() => viewport.clientWidth).toBeLessThan(300);
+    header.querySelector<HTMLElement>('[role="button"]')!.focus();
+    await expect.poll(() => {
+      fixture.detectChanges();
+      const rect = cell.getBoundingClientRect();
+      return Math.max(Math.abs(header.getBoundingClientRect().left - rect.left),
+        rect.right - viewport.getBoundingClientRect().right);
+    }).toBeLessThanOrEqual(1);
+    expect(viewport.scrollLeft).toBe(0);
+  });
+
+  it('keeps automatic columns readable while preserving narrow explicit widths', async () => {
+    const fixture = await create({ columnDefs: [
+      { field: 'id', name: 'ID', width: '64px' },
+      { field: 'name', name: 'Name' },
+      { field: 'status', name: 'Status' },
+      { field: 'amount', name: 'Amount' },
+    ] });
+    const root: HTMLElement = fixture.nativeElement;
+    root.style.width = '220px';
+    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    await fixture.whenStable();
+    const width = (field: string) => root.querySelector<HTMLElement>(
+      `[role="columnheader"][data-column-field="${field}"]`,
+    )!.getBoundingClientRect().width;
+    expect(width('id')).toBe(64);
+    expect(width('name')).toBeGreaterThanOrEqual(112);
+    root.style.width = '96px';
+    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    await fixture.whenStable();
+    expect(width('name')).toBeLessThanOrEqual(96);
+    expect(width('name')).toBeGreaterThanOrEqual(90);
+    fixture.componentRef.setInput('minColumnWidth', 160);
+    await fixture.whenStable();
+    expect(width('name')).toBeGreaterThanOrEqual(160);
+    expect(width('id')).toBe(64);
+  });
+
+  it('aligns the header independently in pinned and unpinned columns', async () => {
+    const fixture = await create({ columnDefs: [
+      { field: 'id', name: 'ID', pinned: true, pinAlign: 'start', headerAlign: 'center' },
+      { field: 'name', name: 'Name', headerAlign: 'end' },
+    ] });
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('[role="columnheader"][data-column-field="id"] .justify-center')).toBeTruthy();
+    expect(root.querySelector('[role="columnheader"][data-column-field="name"] .justify-end')).toBeTruthy();
+  });
+});
+
 describe('DataView row sizing', () => {
   afterEach(() => TestBed.resetTestingModule());
+
+  it('only highlights matching row fragments when hoverRows is enabled', async () => {
+    const fixture = await create({
+      autoHeight: true,
+      withSelection: true,
+      columnDefs: [
+        { field: 'id', name: 'ID', pinned: true, pinAlign: 'start' },
+        { field: 'name', name: 'Name' },
+      ],
+    });
+    const host: HTMLElement = fixture.nativeElement;
+    const row = host.querySelector<HTMLElement>('.grid-body-center .grid-row')!;
+    row.dispatchEvent(new MouseEvent('mouseenter'));
+    await fixture.whenStable();
+    expect(host.querySelector('.is-hovered')).toBeNull();
+
+    fixture.componentRef.setInput('hoverRows', true);
+    await fixture.whenStable();
+    expect(row.classList.contains('is-hovered')).toBe(true);
+    expect(host.querySelector('.grid-body-left .grid-row.is-hovered')).not.toBeNull();
+    fixture.componentRef.setInput('hoverRows', false);
+    await fixture.whenStable();
+    expect(host.querySelector('.is-hovered')).toBeNull();
+  });
+
+  it('uses the rendered page length for intrinsic sizing and updates it on row changes', async () => {
+    const fixture = await create({ autoHeight: true, withPagination: true, pageSize: 5, rowHeight: 48 });
+    const host: HTMLElement = fixture.nativeElement;
+    const rowsHeight = () => host.style.getPropertyValue('--ngs-data-view-rows-height');
+    expect(rowsHeight()).toBe('240px');
+    fixture.componentRef.setInput('data', [{ id: 0, name: 'Forma' }]);
+    await fixture.whenStable();
+    expect(rowsHeight()).toBe('48px');
+    fixture.componentRef.setInput('rowHeight', 54);
+    await fixture.whenStable();
+    expect(rowsHeight()).toBe('54px');
+  });
 
   it('uses the theme header height until an explicit height is supplied', async () => {
     const fixture = await create();
@@ -50,7 +150,12 @@ describe('DataView query correctness', () => {
     fixture.componentRef.setInput('loading', true);
     await fixture.whenStable();
     expect(host.querySelector('.waiting-for-data')).toBeNull();
-    expect(host.querySelector('[role="grid"]')).not.toBeNull();
+    expect(host.querySelector('[role="grid"]')?.getAttribute('aria-busy')).toBe('true');
+    expect(host.querySelector('.grid-header')).not.toBeNull();
+    expect(host.querySelectorAll('.grid-body .loading-rows ngs-skeleton')).toHaveLength(3);
+    fixture.componentRef.setInput('loading', false);
+    await fixture.whenStable();
+    expect(host.querySelector('.loading-rows')).toBeNull();
   });
 
   it('resets a later page on search and clamps it after records shrink', async () => {
@@ -74,6 +179,20 @@ describe('DataView query correctness', () => {
 
 describe('DataView selection scopes', () => {
   afterEach(() => TestBed.resetTestingModule());
+  it('summarizes the page selection and clears it without deleting records', async () => {
+    const fixture = await create({ withSelection: true, withPagination: true, pageSize: 3, selectionScope: 'page' });
+    const host: HTMLElement = fixture.nativeElement;
+    const grid = fixture.componentInstance;
+    expect(host.querySelector('.selection-summary')).toBeNull();
+    grid.selectAll();
+    await fixture.whenStable();
+    expect(host.querySelector('.selection-summary [role="status"]')?.textContent?.trim()).toBe('3 selected');
+    host.querySelector<HTMLButtonElement>('button[aria-label="Clear selection"]')!.click();
+    await fixture.whenStable();
+    expect(grid.hasSelected()).toBe(false);
+    expect(host.querySelector('.selection-summary')).toBeNull();
+    expect(grid.data()).toHaveLength(30);
+  });
   it('selects filtered results without hidden rows and preserves IDs on reload', async () => {
     const f = await create({ getRowId: (r: any) => r.id, withSelection: true });
     f.componentInstance.api.search('Row 29'); await f.whenStable(); f.componentInstance.selectAll();
@@ -121,6 +240,28 @@ describe('DataView server lifecycle', () => {
     f.componentInstance.refresh(); await f.whenStable();
     expect(f.componentInstance.refreshing()).toBe(true); expect(f.nativeElement.textContent).toContain('Visible row');
     const pending = requests.at(-1); f.destroy(); expect(pending.signal.aborted).toBe(true);
+  });
+  it('keeps the last confirmed count while refreshing and after an error until retry succeeds', async () => {
+    const requests: any[] = [];
+    const f = await create({
+      rowModelType: 'serverSide', withPagination: true,
+      datasource: { getItems: (p: any) => requests.push(p) },
+    });
+    const count = () => f.nativeElement.querySelector('ngs-paginator').textContent;
+    const rows = [{ id: 1, name: 'Visible row' }];
+    requests.at(-1).successCallback(rows, 123);
+    await f.whenStable();
+    f.componentInstance.refresh();
+    await f.whenStable();
+    expect(count()).toContain('123');
+    requests.at(-1).failCallback('Offline');
+    await f.whenStable();
+    expect(count()).toContain('123');
+    f.nativeElement.querySelector('ngs-alert button').click();
+    await f.whenStable();
+    requests.at(-1).successCallback(rows, 456);
+    await f.whenStable();
+    expect(count()).toContain('456');
   });
   it('captures synchronous datasource failures', async () => {
     const f = await create({ rowModelType: 'serverSide', datasource: { getItems: () => { throw new Error('Sync failure'); } } });
@@ -399,6 +540,10 @@ describe('DataView empty and saved-view interactions', () => {
     expect(f.nativeElement.querySelector('button[aria-label="Filter Name"]')).toBeTruthy();
     expect(f.nativeElement.querySelector('[role="grid"]').getAttribute('aria-rowcount')).toBe('1');
     expect(f.nativeElement.querySelector('[role="grid"]').getAttribute('aria-activedescendant')).toBeNull();
+    expect(f.nativeElement.textContent).toContain('No data matches the selected filters.');
+    f.componentRef.setInput('emptyFilterResultsText', 'Nothing found');
+    await f.whenStable();
+    expect(f.nativeElement.textContent).toContain('Nothing found');
   });
 });
 
@@ -416,7 +561,7 @@ describe('DataView external pagination and named-view UI', () => {
   it('saves a named view through the actual menu and dialog', async () => {
     const { By } = await import('@angular/platform-browser'); const { MenuTrigger } = await import('@ngstarter-ui/components/menu');
     const f = await create({ withSavedViews: true });
-    const trigger = f.debugElement.queryAll(By.directive(MenuTrigger)).find(el => el.nativeElement.textContent.trim() === 'View actions')!;
+    const trigger = f.debugElement.queryAll(By.directive(MenuTrigger)).find(el => el.nativeElement.getAttribute('aria-label') === 'View actions')!;
     trigger.injector.get(MenuTrigger).openMenu(); await f.whenStable();
     [...document.querySelectorAll<HTMLButtonElement>('.cdk-overlay-container button')].find(b => b.textContent?.trim() === 'Save current view')!.click(); await f.whenStable();
     const dialog = document.querySelector('ngs-data-view-saved-view-dialog')!; await userEvent.fill(dialog.querySelector('input')!, 'My queue');

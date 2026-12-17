@@ -7,7 +7,7 @@
   --ngs-datepicker-radius: var(--ngs-dropdown-radius);
   --ngs-datepicker-border: var(--ngs-dropdown-border);
   --ngs-calendar-padding: --spacing(2);
-  --ngs-calendar-cell-size: --spacing(9);
+  --ngs-calendar-cell-size: var(--ngs-datepicker-cell-size, --spacing(9));
   --ngs-calendar-cell-radius: var(--ngs-control-radius);
   --ngs-calendar-cell-hover-bg: var(--ngs-state-hover-bg);
   --ngs-calendar-cell-selected-bg: var(--ngs-color-primary);
@@ -20,6 +20,10 @@
   --ngs-datepicker-preset-padding: 8px 16px;
   --ngs-datepicker-presets-border: 1px solid var(--ngs-color-border);
 
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100dvh - 1rem);
+  overflow: auto;
+  overscroll-behavior: contain;
   background: var(--ngs-datepicker-bg);
   color: var(--ngs-datepicker-color);
   box-shadow: var(--ngs-datepicker-shadow);
@@ -58,7 +62,15 @@
     min-width: 120px;
   }
 
+  .ngs-calendar-cell[tabindex]:focus-visible { outline: none; }
+
+  .ngs-calendar-cell[tabindex]:focus-visible .ngs-calendar-cell-content {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: -2px;
+  }
+
   .ngs-datepicker-preset {
+    border-radius: var(--ngs-control-radius);
     background: transparent;
     border: none;
     cursor: pointer;
@@ -67,8 +79,39 @@
     font-size: var(--ngs-font-size-sm);
     white-space: nowrap;
 
-    &:hover {
+    &:hover, &:focus-visible {
       background: var(--ngs-datepicker-preset-hover-bg);
+    }
+  }
+}
+
+@media (max-width: 46rem) {
+  .ngs-datepicker-content .ngs-datepicker-inner-container:has(.ngs-calendar-multiple-months) {
+    flex-direction: column;
+
+    .ngs-datepicker-presets {
+      flex-direction: row;
+      flex-wrap: wrap;
+      border-inline-end: 0;
+      border-block-end: var(--ngs-datepicker-presets-border);
+    }
+  }
+}
+
+@media (max-width: 30rem) {
+  .ngs-datepicker-content {
+    .ngs-datepicker-inner-container { flex-direction: column; }
+    .ngs-datepicker-presets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-inline-end: 0;
+      border-block-end: var(--ngs-datepicker-presets-border);
+      padding: --spacing(1);
+    }
+    .ngs-datepicker-preset {
+      padding: --spacing(2);
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
   }
 }

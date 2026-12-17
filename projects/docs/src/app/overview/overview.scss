@@ -72,6 +72,14 @@ ngs-form-field {
 
 ngs-segmented {
   flex: none;
+  --ngs-segmented-bg: var(--ngs-color-surface-container-high);
+  --ngs-segmented-padding: 4px;
+  --ngs-segmented-item-bg: transparent;
+  --ngs-segmented-button-color: var(--ngs-color-on-surface-variant);
+  --ngs-segmented-button-selected-bg: var(--ngs-color-surface);
+  --ngs-segmented-button-selected-color: var(--ngs-color-primary);
+  --ngs-segmented-selected-weight: 600;
+  --ngs-segmented-label-end-padding: 2px;
   --ngs-segmented-button-height: 36px;
   --ngs-segmented-button-radius: 10px;
   --ngs-segmented-radius: 13px;

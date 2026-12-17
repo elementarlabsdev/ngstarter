@@ -158,7 +158,8 @@ export class ScrollbarArea {
     effect(onCleanup => {
       if (!this.isInitialized()) return;
       const sizeElement = this.scrollSizeElement();
-      untracked(() => this.setupObservers(sizeElement));
+      // Re-enter Angular only for the frame that commits the measured dimensions.
+      untracked(() => this.zone.runOutsideAngular(() => this.setupObservers(sizeElement)));
       onCleanup(() => this.observersSubscription?.unsubscribe());
     });
     this.setupStyleEffects();
@@ -281,7 +282,7 @@ export class ScrollbarArea {
     };
 
     const resize$ = new Observable<ResizeObserverEntry[]>(observer => {
-      const resizeObserver = new ResizeObserver(entries => this.zone.run(() => observer.next(entries)));
+      const resizeObserver = new ResizeObserver(entries => observer.next(entries));
       resizeObserver.observe(hostElement);
       if (sizeElement) {
         resizeObserver.observe(scrollableElement);
@@ -293,7 +294,7 @@ export class ScrollbarArea {
     }).pipe(debounceTime(50));
 
     const mutation$ = new Observable<MutationRecord[]>(observer => {
-      const mutationObserver = new MutationObserver(mutations => this.zone.run(() => observer.next(mutations)));
+      const mutationObserver = new MutationObserver(mutations => observer.next(mutations));
       // Watch for any DOM changes that can affect layout including attribute/class/style changes
       mutationObserver.observe(scrollableElement, { childList: true, subtree: true, characterData: true, attributes: true });
       return () => mutationObserver.disconnect();

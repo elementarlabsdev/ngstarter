@@ -13,7 +13,6 @@ import {
   interpolate,
   pie,
   scaleOrdinal,
-  schemeTableau10,
   select
 } from 'd3';
 import { OverlayPosition } from '@ngstarter-ui/components/overlay';
@@ -53,7 +52,7 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
   data = input<number[]>([]);
   /** Fraction of the outer radius to leave empty for a doughnut chart. */
   readonly innerRadiusRatio = input(0, { transform: numberAttribute });
-  readonly colors = input<readonly string[]>(schemeTableau10);
+  readonly colors = input<readonly string[]>([]);
   labels = input<string[] | number[]>([]);
   valueAccessor = input((d: any) => d);
   dataItemStrokeWidth = input(1, {
@@ -118,25 +117,25 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    if (!this._initialized) {
+    if (!this._initialized) return;
+    if (changes['showLegend'] || changes['legendContainerWidth'] || changes['dataItemStrokeWidth']) {
+      this._render();
       return;
     }
-
-    if (changes['colors'] || changes['innerRadiusRatio']) {
-      this._setGenerators();
-      this._setLegend();
-      this._draw();
-    } else if (changes['data'] && !changes['data'].firstChange) {
-      this._draw(true);
-    }
+    this._setGenerators();
+    this._setLegend();
+    this._draw();
+    this._initTooltip();
   }
 
   ngOnDestroy() {
     this._resizeObserver?.disconnect();
+    this._overlayRef?.dispose();
   }
 
   private _render(): void {
     this._initDimensions();
+    this._svg.selectAll('g.data-container, g.legend-container').remove();
     this._initContainers();
     this._setGenerators();
     this._setLegend();
@@ -155,7 +154,7 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
       .select('svg')
       .attr('viewBox', `0 0 ${this._hostWidth} ${this._hostHeight}`)
     ;
-    this._radius = Math.min(this._innerWidth, this._innerHeight) * .5;
+    this._radius = Math.max(0, Math.min(this._innerWidth, this._innerHeight)) * .5;
   }
 
   private _initContainers(): void {
@@ -182,7 +181,9 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
     this._pieGenerator = pie()
       .value(this.valueAccessor())
     ;
-    this._colorsGenerator = scaleOrdinal<number, string>(this.colors().length ? this.colors() : schemeTableau10)
+    const series = this.colors().length ? this.colors() :
+      Array.from({ length: 10 }, (_, index) => `var(--_pie-series-${index + 1})`);
+    this._colorsGenerator = scaleOrdinal<number, string>(series)
       .domain(this.data().map((_, i) => i))
     ;
     this._arcTweenGenerator = function(d: number) {
@@ -257,17 +258,14 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
     )
   }
 
-  private _draw(isUpdate = false): void {
-    if (isUpdate) {
-      this._colorsGenerator
-        .domain(this.data().map((_, i) => i))
-      ;
-    }
-
-    this._pieData = this._pieGenerator(this.data());
+  private _draw(): void {
+    // Each nested SVG group contains one path, so its local D3 index is always zero.
+    this._pieData = this._pieGenerator(this.data()).map((slice: object, sourceIndex: number) => ({
+      ...slice, sourceIndex
+    }));
     this._dataContainer
       .selectAll('g.data-item-group')
-      .data(this.data())
+      .data(this._pieData)
       .join('g')
       .attr('class', 'data-item-group')
       .attr('data-index', (d: number, i: number) => i)
@@ -275,23 +273,25 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
     this._dataContainer
       .selectAll('g.data-item-group')
       .selectAll('path')
-      .data((d: number, i: number) => [this._pieData[i]])
+      .data((slice: object) => [slice])
       .join('path')
       .attr('class', 'data-item')
       .attr('stroke-width', this.dataItemStrokeWidth())
       .attr('d', (d: any) => this._arcGenerator(d))
-      .style('fill', (d: any, i: number) => this._colorsGenerator(i))
-      .attr('data-index', (d: any, i: number) => i)
+      .style('fill', (d: {sourceIndex: number}) => this._colorsGenerator(d.sourceIndex))
+      .attr('data-index', (d: {sourceIndex: number}) => d.sourceIndex)
       .transition()
       .duration(this.showDataAnimation() ? 1000 : 0)
       .attrTween('d', this._arcTweenGenerator)
     ;
 
-    if (this.showValueOnSlices()) {
+    if (!this.showValueOnSlices()) {
+      this._dataContainer.selectAll('text.value').remove();
+    } else {
       this._dataContainer
         .selectAll('g.data-item-group')
         .selectAll('text')
-        .data((d: number, i: number) => [this._pieData[i]])
+        .data((slice: object) => [slice])
         .join('text')
         .attr('class', 'value')
         .attr('font-size', this.valueFontSize())
@@ -305,46 +305,44 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
   }
 
   private _setupResizeObserver(): void {
+    const host = this._elementRef.nativeElement as HTMLElement;
+    this._resizeObserver = new ResizeObserver(() => {
+      const bounds = host.getBoundingClientRect();
+      if (!bounds.width || !bounds.height ||
+          (bounds.width === this._hostWidth && bounds.height === this._hostHeight)) return;
+      this._dimensions = bounds;
+      this._render();
+    });
+    this._resizeObserver.observe(host);
   }
 
   private _initTooltip(): void {
     if (!this.tooltip()) {
+      this._dataContainer.selectAll('g.data-item-group').on('mousemove', null);
+      this._overlayRef?.detach();
       return;
     }
 
-    let oldValue: number;
+    let previousIndex: number;
     this._createTooltipOrigin();
     this._dataContainer
       .selectAll('g.data-item-group')
       .data(this._pieData)
       .on('mousemove', (event: MouseEvent, d: any) => {
-        const target = event.target as HTMLElement;
         this._setTooltipPositionByEvent(event);
         this._setTooltipVisible();
 
-        const index = +(target.getAttribute('data-index') as string);
-        const label = this.labels()[index] ? this.labels()[index] : null;
-        const color = this._colorsGenerator(index);
+        const index = d.sourceIndex;
+        const label = this.labels()[index] ?? null;
+        const path = (event.currentTarget as SVGGElement).querySelector('path');
+        const color = path ? getComputedStyle(path).fill : this._colorsGenerator(index);
         const value = d.data;
 
-        if (!this._overlayRef?.hasAttached()) {
-          this._showTooltip({
-            label,
-            color,
-            value
-          });
-          oldValue = value;
+        if (!this._overlayRef?.hasAttached() || previousIndex !== index) {
+          this._showTooltip({ label, color, value });
+          previousIndex = index;
         } else {
-          if (oldValue !== d.data) {
-            this._showTooltip({
-              label,
-              color,
-              value
-            });
-            oldValue = value;
-          } else {
-            this._overlayRef.updatePosition();
-          }
+          this._overlayRef.updatePosition();
         }
       })
     ;

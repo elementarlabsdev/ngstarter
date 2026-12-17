@@ -4,6 +4,8 @@
   font-size: var(--ngs-timeline-timestamp-font-size);
   color: var(--ngs-timeline-timestamp-color);
   padding: var(--ngs-timeline-timestamp-padding);
+  order: 1;
+  text-align: end;
   overflow: hidden;
   text-overflow: ellipsis;
   min-width: 0;

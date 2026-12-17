@@ -44,14 +44,16 @@
   </ngs-select-trigger>
 
   <ngs-select-header>
-    <div class="sticky top-0 z-1 bg-surface-container-lowest">
+    <div class="ngs-select-search">
+      <ngs-icon name="fluent:search-24-regular" class="ngs-select-search-icon" />
       <input #searchInput
              type="text"
-             placeholder="Search..."
+             placeholder="Search"
+             aria-label="Search countries"
              autocomplete="off"
              [ngModel]="searchTerm()"
              (ngModelChange)="onCountrySearch($event)"
-             class="h-10 w-full border-b border-surface-container-high px-3 text-sm focus:border-b-primary focus:outline-none">
+             class="ngs-select-search-input">
       @if (searchTerm().trim()) {
         <div class="absolute end-1 top-1/2 -translate-y-1/2">
           <button
@@ -81,9 +83,7 @@
     </ngs-option>
   } @empty {
     @if (searchTerm()) {
-      <div class="text-sm px-4 py-3">
-        <span i18n>Country not found</span>.
-      </div>
+      <div class="ngs-select-empty text-center text-on-surface-variant" role="status" i18n>Country not found</div>
     }
   }
 

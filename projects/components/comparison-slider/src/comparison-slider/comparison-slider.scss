@@ -6,6 +6,7 @@
   overflow: hidden;
   width: 100%;
   user-select: none;
+  border-radius: var(--ngs-comparison-radius, 0);
 }
 
 .comparison-slider-container {
@@ -13,7 +14,9 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  cursor: default;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  container-type: inline-size;
 }
 
 .image-wrapper {
@@ -73,22 +76,30 @@
   }
 
   .handle-grip {
+    position: relative;
+    left: clamp(calc(var(--ngs-control-height-md) / 2 + 4px - var(--grip-position)),
+      0px, calc(100cqi - var(--grip-position) - var(--ngs-control-height-md) / 2 - 4px));
     background: #fff;
     color: var(--ngs-comparison-grip-color, #132340);
     flex: none;
     width: var(--ngs-control-height-md);
     height: var(--ngs-control-height-md);
-    border-radius: 50%;
+    border-radius: var(--ngs-comparison-grip-radius, 50%);
     box-shadow: var(--ngs-comparison-grip-shadow, none);
     --ngs-icon-size: var(--ngs-comparison-grip-icon-size, 1rem);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 1;
-    pointer-events: none;
+    pointer-events: auto;
     svg {
       width: var(--ngs-icon-size);
       height: var(--ngs-icon-size);
     }
   }
+}
+
+.slider-handle:hover .handle-grip,
+:host.ngs-comparison-dragging .handle-grip {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ngs-color-black) 14%, transparent);
 }

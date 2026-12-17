@@ -13,6 +13,7 @@
           @for (day of week; track $index) {
             <td
               class="ngs-calendar-cell"
+              [attr.tabindex]="day.date ? -1 : null"
               [class.ngs-calendar-cell-selected]="day.selected"
               [class.ngs-calendar-cell-marked]="day.marked"
               [attr.aria-disabled]="day.date == null ? 'true' : null"
@@ -23,6 +24,7 @@
               [class.ngs-calendar-cell-range-end]="day.rangeEnd"
               (click)="selectDate(day.date)"
               (mouseenter)="handleHover(day.date)"
+              (focus)="handleHover(day.date)"
             >
               <div class="ngs-calendar-cell-content">
                 {{ day.label }}

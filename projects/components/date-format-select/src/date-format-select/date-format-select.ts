@@ -1,5 +1,6 @@
 import {
   Component,
+  computed,
   inject,
   input,
   model,
@@ -12,7 +13,8 @@ import {
 import { NgControl } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { FormFieldControl } from '@ngstarter-ui/components/form-field';
-import { Select, Option, SelectChange } from '@ngstarter-ui/components/select';
+import { Icon } from '@ngstarter-ui/components/icon';
+import { Select, Option, SelectChange, SelectHeader } from '@ngstarter-ui/components/select';
 import { Subject, takeUntil } from 'rxjs';
 import { outputToObservable } from '@angular/core/rxjs-interop';
 
@@ -26,6 +28,8 @@ export type DateFormat = {
   exportAs: 'ngsDateFormatSelect',
   imports: [
     Select,
+    SelectHeader,
+    Icon,
     Option
   ],
   templateUrl: './date-format-select.html',
@@ -51,6 +55,14 @@ export class DateFormatSelect implements FormFieldControl<string>, FormValueCont
     { value: 'dd.MM.yyyy', name: 'DD.MM.YYYY' },
     { value: 'yyyy-MM-dd', name: 'YYYY-MM-DD' },
   ]);
+
+  protected readonly search = signal('');
+  protected readonly visibleFormats = computed(() => {
+    const term = this.search().trim().toLowerCase();
+    return this.dateFormats().filter(format =>
+      format.name.toLowerCase().includes(term) || format.value.toLowerCase().includes(term)
+    );
+  });
 
   readonly value = model<string | null>(null);
   private readonly _focused = signal(false);
@@ -90,6 +102,7 @@ export class DateFormatSelect implements FormFieldControl<string>, FormValueCont
     outputToObservable(this.matSelect().closed)
       .pipe(takeUntil(this._destroy$))
       .subscribe(() => {
+        this.search.set('');
         this._focused.set(this.matSelect().focused);
         this.stateChanges.next();
       });

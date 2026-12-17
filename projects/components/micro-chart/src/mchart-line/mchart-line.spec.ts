@@ -31,4 +31,37 @@ describe('MchartLine', () => {
     expect(svg.querySelector('.area')?.getAttribute('d')).toContain('L105,75');
     expect(svg.querySelectorAll('.marker-dot')).toHaveLength(1);
   });
+
+  it('updates area, gradient and marker visibility without recreating the chart', () => {
+    const fixture = TestBed.createComponent(MchartLine);
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.width = '210px';
+    host.style.height = '110px';
+    const ref = fixture.componentRef;
+    ref.setInput('data', [10, 30, 20]);
+    fixture.detectChanges();
+    const svg = host.querySelector('svg')!;
+    expect(svg.querySelector('.area')).toBeNull();
+    ref.setInput('showArea', true);
+    ref.setInput('showMarkers', true);
+    ref.setInput('fillAreaGradient', true);
+    fixture.detectChanges();
+    expect(svg.querySelector('.area')?.getAttribute('fill')).toBe('url(#' + fixture.componentInstance.gradientId + ')');
+    const bounds = svg.getBoundingClientRect();
+    svg.dispatchEvent(new MouseEvent('mousemove', {
+      bubbles: true, clientX: bounds.left + 25, clientY: bounds.top + 30,
+    }));
+    expect(svg.querySelector('.marker-dot')?.getAttribute('opacity')).toBe('1');
+    ref.setInput('showMarkers', false);
+    ref.setInput('fillAreaGradient', false);
+    fixture.detectChanges();
+    expect(svg.querySelector('.marker-dot')?.getAttribute('opacity')).toBe('0');
+    expect(svg.querySelector('.area')?.hasAttribute('fill')).toBe(false);
+    ref.setInput('showArea', false);
+    fixture.detectChanges();
+    expect(svg.querySelector('.area')).toBeNull();
+    ref.setInput('showMarkers', true);
+    fixture.detectChanges();
+    expect(svg.querySelectorAll('.marker-dot')).toHaveLength(1);
+  });
 });

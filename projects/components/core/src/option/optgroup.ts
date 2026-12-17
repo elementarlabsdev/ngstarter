@@ -24,7 +24,7 @@ import { Component, input, booleanAttribute } from '@angular/core';
       font-size: var(--ngs-optgroup-label-font-size);
       font-weight: var(--ngs-optgroup-label-font-weight);
       color: var(--ngs-optgroup-label-color);
-      text-transform: uppercase;
+      text-transform: var(--ngs-optgroup-label-transform, uppercase);
     }
   `],
   host: {

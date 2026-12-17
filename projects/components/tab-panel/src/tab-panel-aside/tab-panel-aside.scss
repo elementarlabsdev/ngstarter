@@ -2,7 +2,9 @@
 
 :host {
   display: block;
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
   width: var(--ngs-tab-panel-aside-width);
   position: relative;
 }

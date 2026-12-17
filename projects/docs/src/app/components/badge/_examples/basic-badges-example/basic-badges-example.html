@@ -1,24 +1,29 @@
-<div ngsBadge="4" ngsBadgeOverlap="true">Text with a badge (Overlap: true)</div>
-<div ngsBadge="4" ngsBadgeOverlap="false">Text with a badge (Overlap: false)</div>
+<div ngsBadge="4" ngsBadgeOverlap="true">Overlapping badge</div>
+<div ngsBadge="4" ngsBadgeOverlap="false">Separate badge</div>
 
-<div ngsBadge="1" ngsBadgeSize="small">Text with small badge</div>
-<div ngsBadge="1" ngsBadgeSize="large">Text with large badge</div>
+<div ngsBadge="1" ngsBadgeSize="small">Small badge</div>
+<div ngsBadge="1" ngsBadgeSize="large">Large badge</div>
 
-<div class="flex items-center gap-2">
-  Button with a badge on the left
+<div class="flex flex-wrap items-center gap-4">
+  Leading badge
   <button ngsButton="tonal" ngsBadge="8" ngsBadgePosition="before">
     Action
   </button>
 </div>
 
-<div class="flex items-center gap-2">
-  Button toggles badge visibility
+<div class="flex flex-wrap items-center gap-4">
+  Toggle visibility
   <button ngsButton="tonal" ngsBadge="7" [ngsBadgeHidden]="hidden" (click)="toggleBadgeVisibility()">
     Hide
   </button>
 </div>
 
-<div class="flex items-center gap-2">
+<div class="flex flex-wrap items-center gap-4">
   Icon with a badge
   <ngs-icon name="fluent:home-24-regular" ngsBadge="15"/>
+</div>
+
+<div class="flex flex-wrap items-center gap-4">
+  Unread notifications
+  <ngs-icon name="fluent:alert-24-regular" ngsBadge ngsBadgeDot ngsBadgeDescription="Unread notifications"/>
 </div>

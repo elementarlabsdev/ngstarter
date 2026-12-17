@@ -29,6 +29,8 @@ export type ProgressBarMode = 'determinate' | 'indeterminate' | 'buffer' | 'quer
     '[attr.aria-valuenow]': 'isIndeterminate() ? null : value()',
     '[attr.mode]': 'mode()',
     'class': 'ngs-progress-bar',
+    '[class.ngs-accent]': 'color() === "accent"',
+    '[class.ngs-warn]': 'color() === "warn"',
     '[class.ngs-progress-bar-indeterminate]': 'isIndeterminate()',
     '[style.--ngs-progress-bar-value]': 'value()',
     '[style.--ngs-progress-bar-buffer-value]': 'bufferValue()',

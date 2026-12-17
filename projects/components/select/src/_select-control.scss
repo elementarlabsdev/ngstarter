@@ -56,7 +56,7 @@
   }
 
   :host.ngs-select-disabled .ngs-select-trigger {
-    opacity: 0.38;
+    opacity: var(--ngs-select-disabled-opacity, 0.38);
   }
 
   .ngs-select-value {

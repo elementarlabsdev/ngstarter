@@ -15,6 +15,7 @@ import {
   OverlayRef,
   OverlayConfig,
   ConnectedPosition,
+  FlexibleConnectedPositionStrategy,
 } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { TooltipContent } from './tooltip/tooltip-content';
@@ -165,18 +166,12 @@ export class Tooltip implements OnDestroy {
 
     const isVisible = this._tooltipInstance?.isVisible();
 
-    if (event instanceof Event && this.positionAtOrigin()) {
-      if (!isVisible) {
-        this._lastPositionAtOrigin = this._getOrigin(event as MouseEvent | TouchEvent);
-      }
+    if (event && this.positionAtOrigin() && !isVisible) {
+      this._lastPositionAtOrigin = this._getOrigin(event);
     }
 
     if (this._tooltipInstance) {
-      if (this.positionAtOrigin() && this._lastPositionAtOrigin && this._overlayRef && !isVisible) {
-        const strategy = this._overlayRef.getConfig().positionStrategy as any;
-        strategy.setOrigin(this._lastPositionAtOrigin);
-        this._overlayRef.updatePosition();
-      }
+      if (this._overlayRef && !isVisible) this._updateOrigin(this._overlayRef);
 
       this._tooltipInstance.show(delay);
       return;
@@ -230,6 +225,11 @@ export class Tooltip implements OnDestroy {
       } else {
         clearTimeout(this._hideTimeoutId);
       }
+    }
+
+    if (this._tooltipInstance && !this._tooltipInstance.isVisible()) {
+      this.hideImmediately();
+      return;
     }
 
     const handler = () => {
@@ -286,26 +286,21 @@ export class Tooltip implements OnDestroy {
     }
   }
 
-  private _getOrigin(event: MouseEvent | TouchEvent): { x: number, y: number } {
-    if (event instanceof MouseEvent) {
-      return { x: event.clientX, y: event.clientY };
-    }
+  private _getOrigin(event: MouseEvent | TouchEvent | FocusEvent): { x: number, y: number } | null {
+    // Keyboard focus has no pointer coordinates. Anchor it to the trigger instead.
+    const point = 'touches' in event ? event.touches[0] : event;
+    return point && 'clientX' in point ? { x: point.clientX, y: point.clientY } : null;
+  }
 
-    const touch = event.touches[0];
-    return { x: touch.clientX, y: touch.clientY };
+  private _updateOrigin(overlay: OverlayRef): void {
+    const strategy = overlay.getConfig().positionStrategy as FlexibleConnectedPositionStrategy;
+    strategy.setOrigin(this.positionAtOrigin() && this._lastPositionAtOrigin || this._elementRef);
+    overlay.updatePosition();
   }
 
   private _createOverlay(): OverlayRef {
     if (this._overlayRef) {
-      if (this.positionAtOrigin() && this._lastPositionAtOrigin) {
-        const strategy = this._overlayRef.getConfig().positionStrategy as any;
-        strategy.setOrigin(this._lastPositionAtOrigin);
-        this._overlayRef.updatePosition();
-      } else if (!this.positionAtOrigin()) {
-        const strategy = this._overlayRef.getConfig().positionStrategy as any;
-        strategy.setOrigin(this._elementRef);
-        this._overlayRef.updatePosition();
-      }
+      this._updateOrigin(this._overlayRef);
       return this._overlayRef;
     }
 
@@ -336,6 +331,7 @@ export class Tooltip implements OnDestroy {
   }
 
   private _detach() {
+    this._isContentHovered = false;
     if (this._overlayRef && this._overlayRef.hasAttached()) {
       this._overlayRef.detach();
     }

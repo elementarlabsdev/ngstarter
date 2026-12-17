@@ -1,7 +1,6 @@
 import {
   Component,
   ChangeDetectionStrategy,
-  inject,
   input,
   booleanAttribute,
   forwardRef,
@@ -10,7 +9,6 @@ import {
   signal
 } from '@angular/core';
 import { AutoFocusDirective } from '@ngstarter-ui/components/core';
-import { CHIP_LISTBOX_STATE } from '../chip-listbox-state';
 import { Chip } from '../chip/chip';
 
 @Component({
@@ -44,7 +42,6 @@ import { Chip } from '../chip/chip';
 })
 export class ChipOption extends Chip {
   selected = input(false, { transform: booleanAttribute });
-  private readonly listbox = inject(CHIP_LISTBOX_STATE, { optional: true });
   private readonly _internalSelected = signal(false);
 
   constructor() {
@@ -66,10 +63,6 @@ export class ChipOption extends Chip {
     selected: boolean;
   }>();
 
-  protected isDisabled(): boolean {
-    return this.disabled() || !!this.listbox?.disabled();
-  }
-
   protected onActivate(event: KeyboardEvent): void {
     if (event.target !== event.currentTarget || (event.key !== ' ' && event.key !== 'Enter')) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -78,7 +71,7 @@ export class ChipOption extends Chip {
   }
 
   toggleSelected(): void {
-    if (!this.isDisabled() && !this.listbox?.readonly()) {
+    if (!this.isDisabled() && !this.isReadonly()) {
       this._setSelected(!this.isSelected);
       this.selectionChange.emit({ source: this, selected: this.isSelected });
     }

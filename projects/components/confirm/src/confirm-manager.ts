@@ -17,6 +17,7 @@ export class ConfirmManager {
     const dialogRef = this._dialog.open(Confirm, {
       data: options,
       closeOnNavigation: true,
+      showCloseButton: true,
       disableClose: true
     });
     dialogRef

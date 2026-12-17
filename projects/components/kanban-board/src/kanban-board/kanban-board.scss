@@ -9,6 +9,12 @@
   height: 100%;
 }
 
+.column-title {
+  font-size: var(--ngs-control-text-size, var(--ngs-font-size-lg));
+  font-weight: var(--ngs-action-weight, 800);
+  letter-spacing: var(--ngs-control-letter-spacing, normal);
+}
+
 .header-column {
   background: var(--ngs-color-surface-container-low);
   border-radius: var(--ngs-radius-lg) var(--ngs-radius-lg) 0 0;
@@ -85,7 +91,7 @@
   transition: box-shadow var(--ngs-motion-fast);
 
   &:hover {
-    box-shadow: var(--ngs-shadow-md);
+    box-shadow: var(--ngs-kanban-item-hover-shadow, var(--ngs-shadow-md));
   }
 
   &:focus-visible {

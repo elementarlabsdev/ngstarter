@@ -2,7 +2,10 @@
 
 :host {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
   align-items: center;
-  gap: --spacing(6);
+  gap: --spacing(2) --spacing(6);
   margin-top: --spacing(4);
 }

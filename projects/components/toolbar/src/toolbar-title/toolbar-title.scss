@@ -2,6 +2,9 @@
 
 :host {
   display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--ngs-workspace-title-size, inherit);
   line-height: var(--ngs-workspace-title-leading, inherit);

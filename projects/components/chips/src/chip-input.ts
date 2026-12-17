@@ -20,6 +20,8 @@ export interface ChipInputEvent {
   selector: 'input[ngsChipInputFor]',
   host: {
     'class': 'ngs-chip-input',
+    '[disabled]': 'disabled() || !!chipGridInput()?.disabled()',
+    '[readOnly]': 'readonly() || !!chipGridInput()?.readonly()',
     '(input)': '_onInput()',
     '(keydown)': '_onKeydown($event)',
     '(blur)': '_onBlur()',
@@ -38,6 +40,9 @@ export class ChipInput implements DoCheck {
     return this._chipGrid;
   }
   private _chipGrid: ChipGrid;
+
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   chipGridInput = input<ChipGrid | undefined>(undefined, { alias: 'ngsChipInputFor' });
 
@@ -68,7 +73,7 @@ export class ChipInput implements DoCheck {
   }
 
   _onKeydown(event: any) {
-    if (event.defaultPrevented || this.chipGrid?.disabled() || this.chipGrid?.readonly()) {
+    if (event.defaultPrevented || this.disabled() || this.readonly() || this.chipGrid?.disabled() || this.chipGrid?.readonly()) {
       return;
     }
     const separatorKeyCodes = this.chipInputSeparatorKeyCodes();
@@ -88,7 +93,7 @@ export class ChipInput implements DoCheck {
 
   _onBlur() {
     this._focused.set(false);
-    if (this.chipInputAddOnBlur() && !this.chipGrid?.disabled() && !this.chipGrid?.readonly()) {
+    if (this.chipInputAddOnBlur() && !this.disabled() && !this.readonly() && !this.chipGrid?.disabled() && !this.chipGrid?.readonly()) {
       this.chipInputTokenEnd.emit({
         chipInput: this,
         value: this._elementRef.nativeElement.value,

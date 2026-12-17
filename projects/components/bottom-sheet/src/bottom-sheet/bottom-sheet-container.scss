@@ -2,7 +2,7 @@
 
 :host {
   box-shadow: var(--ngs-dialog-shadow);
-  padding: var(--ngs-card-padding);
+  padding: var(--ngs-bottom-sheet-padding, var(--ngs-card-padding));
   min-width: 512px;
   max-width: 100vw;
   box-sizing: border-box;
@@ -11,7 +11,7 @@
   max-height: 80vh;
   overflow: auto;
   position: relative;
-  background: var(--ngs-bottom-sheet-container-background-color, var(--ngs-color-surface, white));
+  background: var(--ngs-bottom-sheet-container-background-color, var(--ngs-dialog-bg, var(--ngs-color-surface, white)));
   color: var(--ngs-bottom-sheet-container-text-color, var(--ngs-color-on-surface, black));
   border-top-left-radius: var(--ngs-bottom-sheet-container-shape, var(--ngs-dialog-radius));
   border-top-right-radius: var(--ngs-bottom-sheet-container-shape, var(--ngs-dialog-radius));
@@ -37,8 +37,16 @@
   @media (max-width: 599px) {
     width: 100vw;
     min-width: 100vw;
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
+  }
+
+  &::before {
+    content: var(--ngs-bottom-sheet-handle-content, none);
+    display: block;
+    width: 42px;
+    height: 4px;
+    border-radius: 2px;
+    margin: 0 auto --spacing(3.5);
+    background: var(--ngs-bottom-sheet-handle);
   }
 }
 

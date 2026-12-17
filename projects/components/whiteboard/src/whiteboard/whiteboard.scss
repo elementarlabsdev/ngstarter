@@ -11,7 +11,7 @@
   position: relative;
   isolation: isolate;
   height: var(--ngs-whiteboard-height, 40rem);
-  min-height: --spacing(96);
+  min-height: var(--ngs-whiteboard-min-height, --spacing(96));
   overflow: hidden;
   background: var(--ngs-whiteboard-bg);
   color: var(--ngs-color-on-surface);
@@ -21,6 +21,8 @@
 }
 
 .canvas {
+  position: absolute;
+  inset: 0;
   outline: none;
   touch-action: none;
   user-select: none;
@@ -82,6 +84,7 @@ ngs-button-toggle-group {
 }
 
 ngs-card.properties-panel {
+  position: absolute;
   --ngs-card-radius: --spacing(3.5);
   --ngs-card-shadow: var(--ngs-whiteboard-panel-shadow);
   --ngs-card-bg: var(--ngs-whiteboard-panel-bg);
@@ -214,4 +217,61 @@ ngs-icon.heavy-stroke { filter: drop-shadow(0 1px currentColor) drop-shadow(0 -1
   .board-title { font-size: --spacing(4); }
 
   button[ngsButton].export-action { --ngs-button-padding: 0 --spacing(3); --ngs-button-font-size: var(--ngs-font-size-sm); }
+}
+
+.compact-header, .compact-properties {
+  inset-inline: 0;
+  font-size: var(--ngs-control-text-size, 0.9375rem);
+  line-height: 1.35;
+
+  button[ngsIconButton] {
+    --ngs-button-height: --spacing(8);
+    --ngs-icon-size: --spacing(4.5);
+  }
+}
+
+.compact-properties {
+  position: absolute;
+  bottom: --spacing(4);
+  color: var(--ngs-color-on-surface-variant);
+
+  button[ngsIconButton] {
+    --ngs-button-bg: var(--ngs-color-surface-container-high);
+  }
+}
+
+ngs-card.properties-panel.compact-panel {
+  inset: --spacing(2);
+  width: auto;
+  min-height: 0;
+  max-height: none;
+}
+
+:host:has(.compact-header) .canvas {
+  background-image: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: --spacing(14) 0;
+    pointer-events: none;
+    border-radius: var(--ngs-radius-lg);
+    background: var(--ngs-color-surface-container-high);
+  }
+}
+
+:host.ngs-whiteboard-grid:has(.compact-header) .canvas::before {
+  background: radial-gradient(circle, var(--ngs-color-outline-variant) 1px, transparent 1px) center / --spacing(3) --spacing(3);
+}
+
+// Keep pointer coordinates and drawn colors stable as the drawing surface changes state.
+:host:has(.compact-header) {
+  &:hover:not(:active) .canvas::before {
+    background-color: var(--ngs-whiteboard-hover-surface, var(--ngs-whiteboard-bg));
+    filter: var(--ngs-whiteboard-hover-filter, none);
+  }
+
+  &:active .canvas::before {
+    filter: var(--ngs-whiteboard-pressed-filter, none);
+  }
 }

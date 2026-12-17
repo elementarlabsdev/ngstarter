@@ -171,6 +171,21 @@ describe('SimpleSnackBar', () => {
     expect(dismiss).toHaveBeenCalledOnce();
   });
 
+  it('keeps a long action inside a narrow surface without squeezing the message', async () => {
+    const fixture = await createSimpleSnackBar({
+      message: 'A new version is available',
+      action: 'Install the application update and restart the current workspace',
+    });
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.width = '260px';
+    const message = host.querySelector<HTMLElement>('.simple-snack-bar-message')!;
+    const button = host.querySelector('button')!;
+    expect(message.clientWidth).toBeGreaterThan(130);
+    expect(button.getBoundingClientRect().top).toBeGreaterThanOrEqual(message.getBoundingClientRect().bottom);
+    expect(host.scrollWidth).toBeLessThanOrEqual(host.clientWidth);
+    expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth);
+  });
+
   it('does not render an action region without action text', async () => {
     const fixture = await createSimpleSnackBar({ message: 'Saved changes' });
 

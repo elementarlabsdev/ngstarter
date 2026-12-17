@@ -11,6 +11,8 @@
   --ngs-radio-button-disabled-label-color: var(--ngs-color-on-surface-variant);
   --ngs-radio-button-gap: var(--ngs-choice-label-gap, 8px);
 
+  min-width: 0;
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   cursor: pointer;
@@ -26,9 +28,23 @@
 }
 
 .ngs-radio-button-label {
+  gap: var(--ngs-radio-button-gap);
+  min-width: 0;
   display: flex;
   align-items: center;
   cursor: inherit;
+}
+
+:host.ngs-radio-button-label-before .ngs-radio-button-label {
+  flex-direction: row-reverse;
+}
+
+.ngs-radio-button-label:has(input:required) .ngs-radio-button-label-content:not(:empty)::after {
+  content: var(--ngs-choice-required-marker, none) / "";
+}
+
+.ngs-radio-button-label-content:empty {
+  display: none;
 }
 
 .ngs-radio-button-container {
@@ -104,6 +120,8 @@
 }
 
 .ngs-radio-button-label-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: var(--ngs-choice-label-size, inherit);
   font-weight: var(--ngs-choice-label-weight, inherit);
   letter-spacing: var(--ngs-control-letter-spacing, inherit);
@@ -111,16 +129,16 @@
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: var(--ngs-motion-fast);
-  &:not(:empty) { padding-inline-start: var(--ngs-radio-button-gap); }
+
   color: var(--ngs-radio-button-label-color);
 }
 
 .ngs-radio-button-input:focus-visible + .ngs-radio-button-outer-circle {
-  outline: 2px solid var(--ngs-state-focus-ring);
+  outline: var(--ngs-choice-focus-outline, 2px solid var(--ngs-state-focus-ring));
   outline-offset: 2px;
 }
 
 :host:not(.ngs-radio-button-disabled):hover .ngs-radio-button-outer-circle {
-  border-color: var(--ngs-radio-button-checked-color);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ngs-radio-button-checked-color) 12%, transparent);
+  border-color: var(--ngs-choice-hover-border, var(--ngs-radio-button-checked-color));
+  box-shadow: var(--ngs-choice-hover-shadow, 0 0 0 3px color-mix(in srgb, var(--ngs-radio-button-checked-color) 12%, transparent));
 }

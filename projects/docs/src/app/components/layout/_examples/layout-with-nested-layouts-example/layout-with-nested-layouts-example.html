@@ -1,4 +1,4 @@
-<div class="h-[300px] border border-border">
+<div class="@container h-[400px] border border-border">
   <ngs-layout>
     <ngs-layout-topbar>
       <ngs-announcement iconName="fluent:question-circle-24-regular" variant="informative" closable>
@@ -6,25 +6,25 @@
       </ngs-announcement>
     </ngs-layout-topbar>
     <ngs-layout-header autoHeight>
-      <div class="border-b border-b-muted px-6 h-14 flex items-center">
+      <div class="border-b border-b-muted px-2 @lg:px-6 h-14 flex items-center">
         Header
       </div>
     </ngs-layout-header>
     <ngs-layout-sidebar>
-      <div class="p-6 border-r border-e-muted h-full w-[240px]">Sidebar</div>
+      <div class="p-2 @lg:p-6 border-r border-e-muted h-full w-20 @xl:w-[240px]">Sidebar</div>
     </ngs-layout-sidebar>
     <ngs-layout-content>
     <ngs-layout>
       <ngs-layout-header autoHeight>
-        <div class="border-b border-b-muted px-6 h-12 flex items-center">
+        <div class="border-b border-b-muted px-2 @lg:px-6 h-12 flex items-center">
           Subheader
         </div>
       </ngs-layout-header>
       <ngs-layout-content>
-        <div class="h-[1000px] p-6">Body with scroll</div>
+        <div class="h-[1000px] p-2 @lg:p-6">Body with scroll</div>
       </ngs-layout-content>
       <ngs-layout-footer autoHeight>
-        <div class="border-t border-t-muted px-6 h-10 flex items-center text-xs">
+        <div class="border-t border-t-muted px-2 @lg:px-6 min-h-10 flex items-center text-xs">
           This is footer example &copy; 2024
         </div>
       </ngs-layout-footer>

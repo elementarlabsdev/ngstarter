@@ -6,7 +6,7 @@
   border-radius: var(--ngs-dialog-border-radius, var(--ngs-dialog-radius));
   box-shadow: var(--ngs-dialog-box-shadow, var(--ngs-dialog-shadow));
   max-width: var(--ngs-dialog-container-max-width, 560px);
-  min-width: var(--ngs-dialog-container-min-width, 280px);
+  min-width: min(100%, var(--ngs-dialog-container-min-width, 280px));
   width: 100%;
   height: 100%;
   max-height: inherit;
@@ -14,7 +14,7 @@
   box-sizing: border-box;
   outline: 1px solid var(--ngs-color-border);
   outline-offset: -1px;
-  overflow: hidden;
+  overflow: auto;
   margin: auto;
   opacity: 0;
   transform: translateY(8px) scale(0.98);
@@ -42,5 +42,6 @@
   height: max-content !important;
   position: absolute;
   inset-inline-end: --spacing(2);
-  top: --spacing(2);
+  top: --spacing(3);
+  z-index: 1;
 }

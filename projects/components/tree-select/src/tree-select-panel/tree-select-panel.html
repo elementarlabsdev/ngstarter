@@ -1,11 +1,11 @@
 @if (searchable()) {
   <ngs-select-header>
     <div class="ngs-select-search">
-      <ngs-icon name="fluent:search-24-regular" class="ngs-tree-select-search-icon" />
+      <ngs-icon name="fluent:search-24-regular" class="ngs-select-search-icon ngs-tree-select-search-icon" />
       <input
         ngsInput
         class="ngs-select-search-input"
-        placeholder="Search…"
+        placeholder="Search"
         aria-label="Search tree"
         [value]="query()"
         (input)="queryChange.emit($any($event.target).value)"

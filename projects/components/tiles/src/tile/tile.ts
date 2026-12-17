@@ -10,18 +10,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { BreakpointObserver } from '@angular/cdk/layout';
 import { injectElement } from '@ngstarter-ui/components/core';
 
 import { TileService } from '../tile.service';
 import { Tiles } from '../tiles/tiles';
-
-const BREAKPOINTS = {
-  sm: '(min-width: 640px)',
-  md: '(min-width: 768px)',
-  lg: '(min-width: 1024px)',
-  xl: '(min-width: 1280px)',
-};
 
 @Component({
   selector: 'ngs-tile',
@@ -58,9 +50,6 @@ export class Tile implements OnDestroy, AfterViewInit {
 
   private readonly wrapper = viewChild.required<ElementRef<HTMLElement>>('wrapper');
   private readonly service = inject(TileService);
-  private readonly breakpointObserver = inject(BreakpointObserver);
-  private readonly breakpointState = signal(this.breakpointObserver.isMatched(Object.values(BREAKPOINTS)));
-
   protected readonly tiles = inject(Tiles);
   protected readonly dragged = signal(false);
   protected readonly initialized = signal(false);
@@ -80,15 +69,9 @@ export class Tile implements OnDestroy, AfterViewInit {
 
   readonly gridColumn = computed(() => {
     const cols = this.tiles.columns();
-    return `span min(var(--ngs-tile-w, ${cols}), ${cols})`;
+    return `span min(var(--ngs-tile-current-w, var(--ngs-tile-w)), var(--ngs-tiles-columns, ${cols}))`;
   });
-  readonly gridRow = computed(() => `span var(--ngs-tile-h, ${this.height()})`);
-
-  constructor() {
-    this.breakpointObserver.observe(Object.values(BREAKPOINTS)).subscribe(() => {
-      this.breakpointState.set(!this.breakpointState());
-    });
-  }
+  readonly gridRow = computed(() => `span var(--ngs-tile-current-h, var(--ngs-tile-h, ${this.height()}))`);
 
   onPointerMove(event: PointerEvent): void {
     if (this.dragged()) {

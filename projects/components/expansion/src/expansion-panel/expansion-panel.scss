@@ -36,6 +36,7 @@
 
 :host {
   display: block;
+  container: expansion / inline-size;
   background: var(--ngs-expansion-panel-background);
   color: var(--ngs-expansion-panel-color);
   border: 1px solid var(--ngs-expansion-panel-divider-color);
@@ -43,7 +44,8 @@
 
   &.ngs-expanded {
     margin: var(--ngs-space-3) 0;
-    box-shadow: var(--ngs-card-raised-shadow, var(--ngs-shadow-sm));
+    background: var(--ngs-expansion-open-bg, var(--ngs-expansion-panel-background));
+    box-shadow: var(--ngs-expansion-open-shadow, var(--ngs-card-raised-shadow, var(--ngs-shadow-sm)));
 
     &:first-of-type {
       margin-top: 0;

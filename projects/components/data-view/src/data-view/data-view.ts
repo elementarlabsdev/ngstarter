@@ -57,6 +57,8 @@ import { DataViewActionBar } from '../data-view-action-bar/data-view-action-bar'
 import { Checkbox, CheckboxChange } from '@ngstarter-ui/components/checkbox';
 import { ScrollbarArea } from '@ngstarter-ui/components/scrollbar-area';
 import { BlockLoader, BlockLoaderContainerDirective } from '@ngstarter-ui/components/block-loader';
+import { ProgressSpinner } from '@ngstarter-ui/components/spinner';
+import { Skeleton } from '@ngstarter-ui/components/skeleton';
 import { Button } from '@ngstarter-ui/components/button';
 import { Menu, MenuItem, MenuTrigger, MenuDivider, MenuContent } from '@ngstarter-ui/components/menu';
 import { Dialog } from '@ngstarter-ui/components/dialog';
@@ -87,6 +89,8 @@ let nextDataViewId = 0;
     FormsModule, FormField, Select, Option, Toolbar, ToolbarItem, ToolbarSpacer,
     BlockLoader,
     BlockLoaderContainerDirective,
+    ProgressSpinner,
+    Skeleton,
     Button,
     Menu,
     MenuItem,
@@ -116,6 +120,7 @@ let nextDataViewId = 0;
     '[style.--ngs-data-view-header-height.px]': 'headerHeight()',
     '[style.--ngs-data-view-selection-column-width.px]': 'selectionWidth()',
     '[class.is-auto-height]': 'autoHeight()',
+    '[style.--ngs-data-view-rows-height.px]': 'effectiveDataLength() * rowHeight()',
   }
 })
 export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> {
@@ -398,11 +403,13 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
     const viewport = this._viewportWidth();
     const offsets = new Float64Array(columns.length + 1);
     const fieldIndexes = new Map<string, number>();
+    // Keep automatic columns legible in narrow grids. Explicit and resized widths take precedence.
+    const autoWidth = Math.max(this.minColumnWidth(), Math.min(112, viewport || 112));
     let baseWidth = 0;
     let flex = 0;
     columns.forEach((column, index) => {
       fieldIndexes.set(column.field, index);
-      const width = column.width ? this.fixedCenterWidth(column.width, viewport) : 40;
+      const width = column.width ? this.fixedCenterWidth(column.width, viewport) : autoWidth;
       offsets[index + 1] = width;
       baseWidth += width;
       if (!column.width) flex += column.flex ?? 1;
@@ -868,6 +875,8 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
           this._ngZone.run(() => {
             if (settled || controller.signal.aborted || this._isDestroyed || currentRequestId !== this._requestId) return;
             settled = true;
+            // Keep the previous total with its rows until a refreshed result replaces them.
+            if (previousQuery && previousQuery[5] !== refreshTriggerValue) this.resetServerCount();
             this.updateServerPagination(pIndex, pSize, rows.length, lastRow);
             this._dataSource.data = rows;
             if (rows.length || this._serverSideRowCount() > 0) {
@@ -945,10 +954,15 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   emptyIcon = input('fluent:document-search-24-regular');
   emptyText = input('There are no data to display');
   emptyFilterResultsIcon = input('fluent:search-info-24-regular');
-  emptyFilterResultsText = input('No data matching the filter "{{ search }}"');
+  private readonly defaultFilterMessage = 'No data matching the filter "{{ search }}"';
+  emptyFilterResultsText = input(this.defaultFilterMessage);
 
   protected interpolatedEmptyFilterResultsText = computed(() => {
-    return this.emptyFilterResultsText().replace('{{ search }}', this.search());
+    const text = this.emptyFilterResultsText();
+    if (!this.search().trim() && text === this.defaultFilterMessage) {
+      return 'No data matches the selected filters.';
+    }
+    return text.replace('{{ search }}', () => this.search());
   });
 
   protected _isLoading = computed(() => (this.loading() || this._internalLoading() || this._isFiltering()));
@@ -1013,7 +1027,7 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
   }
 
   refresh(): void {
-    this._lastRequestKey = null;
+    // The refresh counter already changes the request key. Keep the previous query for pagination.
     this._refreshTrigger.update(v => v + 1);
   }
 
@@ -1400,6 +1414,17 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
     this._cdr.detectChanges();
   }
 
+  protected syncHeaderScroll(header: HTMLElement): void {
+    // Browser focus navigation can scroll the clipped header independently.
+    const delta = header.scrollLeft;
+    if (!delta) return;
+    const body = this._scrollbarArea()?.scrollableContentRef().nativeElement;
+    if (!body) return;
+    header.scrollLeft = 0;
+    body.scrollLeft += delta;
+    this._scrollLeft.set(body.scrollLeft);
+  }
+
   private _syncScrolls(source: HTMLElement): void {
     const physical = source.scrollTop;
     const { physicalMax, logicalMax, scale } = this.scrollRange();
@@ -1746,7 +1771,9 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
 
   protected openColumnSettingsDialog(): void {
     const dialogRef = this._dialog.open<DataViewColumnSettingsDialog, any, ColumnSettingsDialogResult>(DataViewColumnSettingsDialog, {
-      minWidth: '400px',
+      width: '420px',
+      maxWidth: 'calc(100vw - 32px)',
+      showCloseButton: true,
       data: {
         columns: this.normalizedColumns(),
       },
@@ -2002,12 +2029,18 @@ export class DataView<T> implements OnInit, AfterViewInit, DataViewInterface<T> 
       this.setLogicalScrollTop(scroller, top + this.rowHeight() - height);
     }
 
+    this.revealColumn(this.logicalColumns()[column]);
+  }
+
+  protected revealColumn(field: string): void {
+    const scroller = this._scrollbarArea()?.scrollableContentRef().nativeElement;
+    if (!scroller) return;
     const { offsets, fieldIndexes } = this.centerLayout();
-    const index = fieldIndexes.get(this.logicalColumns()[column]);
+    const index = fieldIndexes.get(field);
     if (index === undefined) return;
     const rtl = this._doc.defaultView?.getComputedStyle(scroller).direction === 'rtl';
     const left = Math.abs(scroller.scrollLeft);
-    const width = this._viewportWidth();
+    const width = scroller.clientWidth;
     const start = offsets[index];
     const end = offsets[index + 1];
     if (start < left || end - start > width) scroller.scrollLeft = rtl ? -start : start;

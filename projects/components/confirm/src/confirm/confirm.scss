@@ -1,9 +1,10 @@
 @reference 'tailwindcss';
 
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   width: min(100%, 536px);
   color: var(--ngs-color-on-surface-variant);
 }
 [ngs-dialog-title] { color: var(--ngs-color-on-surface); }
-ngs-dialog-actions button { min-width: min(30%, 125px); }

@@ -277,6 +277,19 @@ describe('TabGroup', () => {
     expect(activeLabelText(fixture)).toBe('Third');
   });
 
+  it('keeps moving forward across a disabled first tab when wrapping', async () => {
+    const fixture = await createFixture(BasicTabsHost);
+    dispatchKey(fixture, 'End');
+    fixture.componentInstance.firstDisabled.set(true);
+    fixture.detectChanges();
+    await settle(fixture);
+    dispatchKey(fixture, 'ArrowRight');
+    expect(activeLabelText(fixture)).toBe('Second');
+    hostElement(fixture).dir = 'rtl';
+    dispatchKey(fixture, 'ArrowLeft');
+    expect(activeLabelText(fixture)).toBe('Third');
+  });
+
   it('ignores keyboard events that are not tab navigation shortcuts', async () => {
     const fixture = await createFixture(BasicTabsHost);
     const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });

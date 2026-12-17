@@ -55,7 +55,7 @@ export class TabGroup implements AfterViewInit, OnDestroy {
   _tabs = contentChildren(Tab);
   _tabLabels = viewChildren<ElementRef>('tabLabel');
 
-  _tabListContainer = viewChild<ElementRef>('tabListContainer');
+  _tabListContainer = viewChild<ElementRef<HTMLElement>>('tabListContainer');
   _tabList = viewChild<ElementRef>('tabList');
 
   _showPaginationControls = signal(false);
@@ -153,7 +153,8 @@ export class TabGroup implements AfterViewInit, OnDestroy {
       this._resizeObserver = new ResizeObserver(() => {
         this._updatePagination();
       });
-      this._resizeObserver.observe(this._tabListContainer()?.nativeElement);
+      const header = this._tabListContainer()?.nativeElement;
+      if (header) this._resizeObserver.observe(header);
       this._resizeObserver.observe(this._tabList()?.nativeElement);
     }
 
@@ -185,7 +186,10 @@ export class TabGroup implements AfterViewInit, OnDestroy {
     const listEl = this._tabList()?.nativeElement;
 
     if (containerEl && listEl) {
-      const showPaginationControls = listEl.scrollWidth > containerEl.clientWidth + 1;
+      // Measure the space the labels would have without the scroll controls.
+      const controls = containerEl.parentElement?.querySelectorAll<HTMLElement>('.ngs-tab-group-pagination-control');
+      const buttonsWidth = Array.from(controls ?? []).reduce((width, button) => width + button.offsetWidth, 0);
+      const showPaginationControls = listEl.scrollWidth > containerEl.clientWidth + buttonsWidth + 1;
 
       if (showPaginationControls !== this._showPaginationControls()) {
         this._showPaginationControls.set(showPaginationControls);
@@ -205,7 +209,7 @@ export class TabGroup implements AfterViewInit, OnDestroy {
 
     if (containerEl) {
       const maxScroll = containerEl.scrollWidth - containerEl.clientWidth;
-      const scrollLeft = containerEl.scrollLeft;
+      const scrollLeft = Math.abs(containerEl.scrollLeft);
       const disableScrollBefore = scrollLeft <= 0;
       const disableScrollAfter = scrollLeft >= maxScroll - 1;
 
@@ -246,7 +250,7 @@ export class TabGroup implements AfterViewInit, OnDestroy {
     const containerEl = this._tabListContainer()?.nativeElement;
 
     if (containerEl) {
-      containerEl.scrollBy({ left: -containerEl.clientWidth / 2, behavior: 'smooth' });
+      containerEl.scrollBy({ left: (getComputedStyle(containerEl).direction === 'rtl' ? 1 : -1) * containerEl.clientWidth / 2, behavior: 'smooth' });
     }
   }
 
@@ -258,7 +262,7 @@ export class TabGroup implements AfterViewInit, OnDestroy {
     const containerEl = this._tabListContainer()?.nativeElement;
 
     if (containerEl) {
-      containerEl.scrollBy({ left: containerEl.clientWidth / 2, behavior: 'smooth' });
+      containerEl.scrollBy({ left: (getComputedStyle(containerEl).direction === 'rtl' ? -1 : 1) * containerEl.clientWidth / 2, behavior: 'smooth' });
     }
   }
 
@@ -349,23 +353,24 @@ export class TabGroup implements AfterViewInit, OnDestroy {
     const tabs = this._tabs();
     const labels = this._tabLabels();
 
-    let newIndex = this._selectedIndex;
-    if (event.key === 'ArrowRight') {
-      newIndex = (this._selectedIndex + 1) % tabs.length;
-    } else if (event.key === 'ArrowLeft') {
-      newIndex = (this._selectedIndex - 1 + tabs.length) % tabs.length;
+    if (!tabs.length) return;
+    let direction: number;
+    let newIndex: number;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      const rtl = getComputedStyle(labels[this._selectedIndex].nativeElement).direction === 'rtl';
+      direction = (event.key === 'ArrowRight') !== rtl ? 1 : -1;
+      newIndex = (this._selectedIndex + direction + tabs.length) % tabs.length;
     } else if (event.key === 'Home') {
+      direction = 1;
       newIndex = 0;
     } else if (event.key === 'End') {
+      direction = -1;
       newIndex = tabs.length - 1;
     } else {
       return;
     }
 
     event.preventDefault();
-
-    // Skip disabled tabs
-    const direction = (newIndex >= this._selectedIndex) ? 1 : -1;
     const startIndex = newIndex;
     while (tabs[newIndex].disabled()) {
       newIndex = (newIndex + direction + tabs.length) % tabs.length;

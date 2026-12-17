@@ -12,7 +12,8 @@
 }
 
 .ngs-calendar-cell {
-  width: var(--ngs-calendar-cell-size);
+  width: var(--ngs-calendar-year-width, var(--ngs-calendar-cell-size));
+  font-size: var(--ngs-calendar-date-size, inherit);
   height: var(--ngs-calendar-cell-size);
   text-align: center;
   cursor: pointer;
@@ -21,6 +22,7 @@
   box-sizing: border-box;
 
   &.ngs-calendar-cell-selected {
+    font-weight: var(--ngs-calendar-selected-weight, inherit);
     background: var(--ngs-calendar-cell-selected-bg);
     color: var(--ngs-calendar-cell-selected-color);
     z-index: 1;

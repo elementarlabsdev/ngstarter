@@ -2,9 +2,19 @@
 
 :host {
   display: flex;
+  min-width: 0;
+  line-height: var(--ngs-control-line-height, inherit);
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
   font-size: var(--ngs-expansion-title-font-size, 1rem);
   font-weight: var(--ngs-expansion-title-font-weight, 700);
   margin-inline-end: var(--ngs-space-4);
   flex-basis: 0;
   flex-grow: 1;
+}
+
+@container expansion (max-width: 24rem) {
+  :host {
+    flex: none;
+    margin-inline-end: 0;
+  }
 }

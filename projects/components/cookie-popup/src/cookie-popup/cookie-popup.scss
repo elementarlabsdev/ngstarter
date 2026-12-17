@@ -7,7 +7,8 @@
 }
 
 .ngs-cookie-popup {
-  width: 400px;
+  width: min(25rem, calc(100vw - 2 * var(--ngs-space-4)));
+  overflow-wrap: anywhere;
   border-radius: var(--ngs-dialog-radius);
   box-shadow: var(--ngs-dialog-shadow);
   background: var(--ngs-color-surface-container-lowest);
@@ -15,11 +16,12 @@
 
   .title {
     margin-bottom: --spacing(3);
-    font-weight: bold;
+    font-weight: var(--ngs-action-weight, bold);
   }
 
   .message {
-    font-size: var(--ngs-font-size-sm);
+    font-size: var(--ngs-control-text-size, var(--ngs-font-size-sm));
+    line-height: var(--ngs-content-line-height, normal);
     margin-bottom: --spacing(4);
   }
 

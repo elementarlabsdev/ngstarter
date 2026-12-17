@@ -14,7 +14,17 @@
   border-radius: var(--ngs-control-radius);
   height: var(--ngs-command-bar-command-height);
 
-  &:hover {
+  &:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: -2px;
+  }
+
+  &:is(:disabled, [aria-disabled="true"]) {
+    opacity: var(--ngs-choice-disabled-opacity, 0.5);
+    cursor: default;
+  }
+
+  &:not(:disabled, [aria-disabled="true"]):hover {
     color: var(--ngs-command-bar-command-hover-color);
     background: var(--ngs-command-bar-command-hover-bg);
   }
@@ -32,6 +42,6 @@
   padding: var(--ngs-command-bar-command-shortcut-padding);
   border: var(--ngs-command-bar-command-shortcut-border);
   flex: none;
-  width: var(--ngs-command-bar-command-shortcut-size);
+  min-width: var(--ngs-command-bar-command-shortcut-size);
   height: var(--ngs-command-bar-command-shortcut-size);
 }

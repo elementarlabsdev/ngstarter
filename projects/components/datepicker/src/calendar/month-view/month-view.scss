@@ -22,7 +22,8 @@
 }
 
 .ngs-calendar-cell {
-  font-weight: 600;
+  font-size: var(--ngs-calendar-date-size, inherit);
+  font-weight: var(--ngs-calendar-date-weight, 600);
   width: var(--ngs-calendar-cell-size);
   height: var(--ngs-calendar-cell-size);
   border-radius: var(--ngs-calendar-cell-radius);

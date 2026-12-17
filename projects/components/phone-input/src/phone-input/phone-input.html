@@ -4,13 +4,14 @@
     ngsRipple
     [ngsMenuTriggerFor]="menu"
     class="country-selector pe-1.5"
+    [attr.aria-label]="selectedCountry()?.name || 'Select country'"
     [disabled]="disabled() || readonly()"
     (menuOpened)="openCountryMenu()"
     (menuClosed)="closeCountryMenu()">
     @if (selectedCountry()) {
       <span class="flag-icon" aria-hidden="true">{{ countryFlagEmoji($safeNavigationMigration(selectedCountry()?.shortCode)) }}</span>
 
-      @if (selectedCountry()?.phoneCode) {
+      @if (selectedCountry()?.phoneCode && !phoneNumber?.trimStart()?.startsWith('+')) {
         <span class="country-selector-code">{{ selectedCountry()?.phoneCode }}</span>
       }
     }
@@ -37,29 +38,27 @@
 
 <ngs-menu #menu="ngsMenu">
   <ngs-menu-header>
-    <div class="relative bg-surface-container-lowest">
+    <ngs-form-field subscriptHiddenIfEmpty class="country-search">
+      <ngs-icon ngsIconPrefix name="fluent:search-24-regular" />
       <input #searchInput
+             ngsInput
              type="text"
              placeholder="Search..."
              aria-label="Search country"
              autocomplete="off"
              [ngModel]="searchTerm()"
              [ngModelOptions]="{standalone: true}"
-             (ngModelChange)="onCountrySearch($event)"
-             class="h-10 w-full border-0 border-b border-border bg-transparent px-3 text-sm text-on-surface outline-none focus:border-b-primary">
+             (ngModelChange)="onCountrySearch($event)">
       @if (searchTerm().trim()) {
-        <div class="absolute end-1 top-1/2 -translate-y-1/2">
-          <button
-            ngsIconButton
-            (click)="clearSearch($event)"
-            class="clear-button"
-            type="button"
-            aria-label="Clear search">
-            <ngs-icon name="fluent:dismiss-24-regular"/>
-          </button>
-        </div>
+        <button ngsIconButton ngsIconButtonSuffix
+                (click)="clearSearch($event)"
+                class="clear-button"
+                type="button"
+                aria-label="Clear search">
+          <ngs-icon name="fluent:dismiss-24-regular"/>
+        </button>
       }
-    </div>
+    </ngs-form-field>
   </ngs-menu-header>
 
   @for (country of preferredCountriesInDropDown; track country.shortCode) {
@@ -94,9 +93,7 @@
     </button>
   } @empty {
     @if (searchTerm()) {
-      <div class="text-sm px-4 py-3">
-        <span i18n>No countries found</span>.
-      </div>
+      <div class="country-empty" role="status" i18n>No countries found.</div>
     }
   }
 

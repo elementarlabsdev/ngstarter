@@ -2,4 +2,7 @@
 
 :host {
   display: inline-block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

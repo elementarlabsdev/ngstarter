@@ -25,7 +25,7 @@ import { Component, input, booleanAttribute, ChangeDetectionStrategy } from '@an
       font-size: var(--ngs-optgroup-label-font-size);
       font-weight: var(--ngs-optgroup-label-font-weight);
       color: var(--ngs-optgroup-label-color);
-      text-transform: uppercase;
+      text-transform: var(--ngs-optgroup-label-transform, uppercase);
     }
   `],
   changeDetection: ChangeDetectionStrategy.Eager,

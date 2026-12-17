@@ -3,6 +3,7 @@
 :host {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   box-sizing: border-box;
   padding: var(--ngs-card-actions-padding, var(--ngs-card-padding));

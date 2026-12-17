@@ -23,6 +23,9 @@
     @for (thumb of _allThumbs(); track thumb) {
       <div class="ngs-slider-visual-thumb"
            [style.left.%]="(_isRtl ? 1 - thumb.percentage : thumb.percentage) * 100"
+           [class.ngs-slider-visual-thumb-disabled]="thumb.isDisabled()"
+           [class.ngs-slider-visual-thumb-hover]="thumb === _hoverThumb() && !thumb.isDisabled() && !thumb.readonly() && !_isDragging()"
+           [class.ngs-slider-visual-thumb-dragging]="thumb === _activeThumb() && _isDragging() && !thumb.isDisabled() && !thumb.readonly()"
            [class.ngs-slider-visual-thumb-active]="thumb === _activeThumb()">
         <div #thumbKnob class="ngs-slider-thumb-knob"></div>
         @if (discrete()) {

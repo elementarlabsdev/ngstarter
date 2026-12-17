@@ -1,5 +1,6 @@
 import {
   Component,
+  ElementRef,
   input,
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -31,6 +32,8 @@ import { ListItemMeta } from '../list-item-meta';
     'class': 'ngs-list-item',
     '[class.ngs-list-item-disabled]': 'disabled()',
     '[attr.aria-disabled]': 'disabled()',
+    '[attr.disabled]': '_tag === "BUTTON" && disabled() ? "" : null',
+    '[attr.inert]': '_tag === "A" && disabled() ? "" : null',
     '[class.ngs-list-item-with-avatar]': '_avatars().length > 0',
     '[class.ngs-list-item-with-icon]': '_icons().length > 0',
     '[class.ngs-list-item-with-meta]': '_meta().length > 0',
@@ -38,6 +41,7 @@ import { ListItemMeta } from '../list-item-meta';
   },
 })
 export class ListItem {
+  protected readonly _tag = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.tagName;
   private _list = inject(List, { optional: true });
 
   disabled = input(false, {

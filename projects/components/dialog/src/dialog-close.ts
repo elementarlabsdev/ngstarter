@@ -26,7 +26,7 @@ export class DialogClose {
 
   protected _onClick() {
     if (this._dialogRef) {
-      this._dialog.close(this._dialogRef, this.dialogResult() || this._dialogResult());
+      this._dialog.close(this._dialogRef, this.dialogResult() ?? this._dialogResult());
     }
   }
 }

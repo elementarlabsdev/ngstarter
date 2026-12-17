@@ -1,9 +1,9 @@
-<ngs-resizable-container minWidth="400" class="bg-surface rounded-3xl shadow-sm @container">
+<ngs-resizable-container minWidth="400" class="bg-surface-container-low rounded-2xl @container">
   <div class="p-6">
-    <div class="grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-4 gap-4 text-on-primary text-sm
-              text-center font-bold leading-6">
+    <div class="grid grid-cols-1 @xl:grid-cols-2 @4xl:grid-cols-4 gap-4 text-on-surface text-sm
+              text-center font-medium leading-6">
       @for (cell of ['01', '02', '03', '04', '05', '06', '07', '08', '09']; track cell) {
-        <div class="p-4 rounded-xl bg-primary">{{ cell }}</div>
+        <div class="p-4 rounded-xl bg-surface-container-lowest">{{ cell }}</div>
       }
     </div>
   </div>

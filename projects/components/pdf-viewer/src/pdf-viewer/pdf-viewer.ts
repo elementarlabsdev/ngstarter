@@ -82,7 +82,7 @@ interface PdfViewerPageSpread {
 
 type PdfViewerSpreadMode = 'single' | 'two-odd' | 'two-even';
 type PdfViewerScrollLayout = 'vertical' | 'horizontal';
-type PdfViewerZoomMode = 'custom' | 'fit-page' | 'fit-width';
+type PdfViewerZoomMode = 'auto' | 'custom' | 'fit-page' | 'fit-width';
 
 interface PdfViewerSelectionPoint {
   pageNumber: number;
@@ -164,6 +164,7 @@ export class PdfViewer {
   documentName = input<string | null>(null);
   wasmUrl = input('/assets/embedpdf/pdfium.wasm');
   page = input(1, { transform: numberAttribute });
+  readonly fitOnLoad = input(false, { transform: booleanAttribute });
   scale = input(1, { transform: numberAttribute });
   minScale = input(0.2, { transform: numberAttribute });
   maxScale = input(60, { transform: numberAttribute });
@@ -271,6 +272,25 @@ export class PdfViewer {
     afterNextRender(() => {
       if (this.isBrowser) {
         this.asidePanelInteractive.set(true);
+        const body = this.viewerBody()?.nativeElement;
+        if (!body) return;
+        let frame = 0;
+        const observer = new ResizeObserver(() => {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => {
+            const mode = this.zoomMode();
+            if (mode === 'custom' || !body.clientWidth || !body.clientHeight) return;
+            const fit = this.getFitScale(mode === 'auto' ? 'fit-width' : mode);
+            if (fit === null) return;
+            const next = mode === 'auto' ? Math.min(this.sanitizeScale(this.scale()), fit) : fit;
+            if (next !== this.zoom()) this.setZoom(next);
+          });
+        });
+        observer.observe(body);
+        this.destroyRef.onDestroy(() => {
+          observer.disconnect();
+          cancelAnimationFrame(frame);
+        });
       }
     });
 
@@ -331,6 +351,7 @@ export class PdfViewer {
       const scale = this.sanitizeScale(this.scale());
 
       if (untracked(() => this.zoom()) !== scale) {
+        this.zoomMode.set('custom');
         untracked(() => this.setZoom(scale));
       }
     });
@@ -435,8 +456,14 @@ export class PdfViewer {
     this.setZoom(this.roundZoom(this.zoom() - this.sanitizeZoomStep()));
   }
 
+  private get compactPanels(): boolean {
+    const panel = this.viewerBody()?.nativeElement.closest('.pdf-viewer-panel');
+    return !!panel && panel.clientWidth < 640;
+  }
+
   togglePageList(): void {
     this.pageListVisible.update((isVisible) => !isVisible);
+    if (this.compactPanels && this.pageListVisible()) this.closeAsidePanel();
   }
 
   protected toggleSearchPanel(): void {
@@ -444,6 +471,7 @@ export class PdfViewer {
     this.searchPanelVisible.set(nextVisible);
 
     if (nextVisible) {
+      if (this.compactPanels) this.pageListVisible.set(false);
       this.annotationsPanelVisible.set(false);
       const query = this.searchQuery();
       this.activeSearchQuery.set(query);
@@ -459,6 +487,7 @@ export class PdfViewer {
     this.annotationsPanelVisible.set(nextVisible);
 
     if (nextVisible) {
+      if (this.compactPanels) this.pageListVisible.set(false);
       this.searchPanelVisible.set(false);
     }
   }
@@ -478,8 +507,16 @@ export class PdfViewer {
     return this.searchPdf(event.query, event.options);
   }
 
+  protected selectPanelPage(pageNumber: number): void {
+    if (this.compactPanels) {
+      this.pageListVisible.set(false);
+      this.closeAsidePanel();
+    }
+    this.setPage(pageNumber);
+  }
+
   protected selectSearchResult(result: PdfViewerSearchResultView): void {
-    this.setPage(result.pageNumber);
+    this.selectPanelPage(result.pageNumber);
   }
 
   protected setZoomPreset(scale: number): void {
@@ -950,6 +987,11 @@ export class PdfViewer {
       this.pdfDocument = pdfDocument;
       this.pageCount.set(pdfDocument.pageCount);
       this.activePage.set(this.clamp(this.page(), 1, Math.max(pdfDocument.pageCount, 1)));
+      if (this.fitOnLoad()) {
+        this.zoomMode.set('auto');
+        const limit = this.sanitizeScale(this.scale());
+        this.zoom.set(Math.min(limit, this.getFitScale('fit-width') ?? limit));
+      }
       this.loaded.emit({ pageCount: pdfDocument.pageCount });
       this.initializePageShells(pdfDocument, this.zoom(), this.renderAll(), this.activePage());
       this.schedulePageObserverRefresh();

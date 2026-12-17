@@ -4,8 +4,8 @@
   --ngs-paginator-container-background: transparent;
   --ngs-paginator-container-text-color: var(--ngs-color-on-surface-variant);
   --ngs-paginator-container-text-font: var(--font-sans);
-  --ngs-paginator-container-text-line-height: inherit;
-  --ngs-paginator-container-text-size: var(--ngs-font-size-sm);
+  --ngs-paginator-container-text-line-height: var(--ngs-control-line-height, inherit);
+  --ngs-paginator-container-text-size: var(--ngs-paginator-label-size, var(--ngs-font-size-sm));
   --ngs-paginator-container-text-tracking: normal;
   --ngs-paginator-container-text-weight: 400;
   --ngs-paginator-page-size-margin-right: 8px;
@@ -17,7 +17,8 @@
 }
 
 // Inline size containment would collapse a content-sized paginator in a flex footer.
-:host(:has(> .numbered)) {
+:host(:has(> .numbered, .ngs-paginator-page-size)) {
+  container-name: ngs-paginator;
   container-type: inline-size;
   inline-size: 100%;
 }
@@ -27,7 +28,7 @@
   align-items: center;
   justify-content: flex-end;
   padding: var(--ngs-space-2);
-  flex-wrap: wrap-reverse;
+  flex-wrap: wrap;
   min-height: var(--ngs-control-height-md);
   background: var(--ngs-paginator-container-background-color, var(--ngs-paginator-container-background));
   color: var(--ngs-paginator-container-text-color);
@@ -54,6 +55,13 @@
   --ngs-form-field-infix-padding-top: 0;
   --ngs-form-field-infix-padding-bottom: 0;
   --ngs-form-field-padding-x: var(--ngs-space-2);
+}
+
+.ngs-paginator-container:not(.numbered) .ngs-paginator-page-size-select {
+  --ngs-field-height: var(--ngs-paginator-select-height, var(--ngs-control-height-sm));
+  --ngs-form-field-border-radius: var(--ngs-paginator-select-radius, var(--ngs-field-radius));
+  --ngs-field-font-size: var(--ngs-paginator-select-size, 0.875rem);
+  --ngs-field-value-weight: var(--ngs-paginator-select-weight, 400);
 }
 
 .ngs-paginator-range-actions {
@@ -85,7 +93,7 @@
   row-gap: var(--ngs-space-2);
   justify-content: flex-start;
   padding-inline-start: 0;
-  font-weight: 600;
+  font-weight: 400;
 
   .visually-hidden {
     position: absolute;
@@ -104,11 +112,11 @@
   }
   .ngs-paginator-page-size { margin-inline-end: auto; }
   .ngs-paginator-page-size-select {
-    width: 109px;
+    width: 7.75rem;
     color: var(--ngs-color-on-surface);
-    --ngs-form-field-padding-x: 1.125rem;
+    --ngs-form-field-padding-x: var(--ngs-space-2);
     --ngs-field-font-size: 0.875rem;
-    --ngs-field-value-weight: 700;
+    --ngs-field-value-weight: 500;
     --ngs-form-field-color: var(--ngs-color-on-surface);
     --ngs-form-field-bg: var(--ngs-color-surface);
     --ngs-form-field-border-radius: var(--ngs-radius-sm);
@@ -122,6 +130,7 @@
     flex-wrap: wrap;
     gap: var(--ngs-space-2-5, 0.625rem);
   }
+  .page-numbers { display: contents; }
   .page-gap { color: var(--ngs-color-primary); font-weight: 700; text-align: center; width: var(--ngs-control-height-sm); }
   .ngs-paginator-page {
     --ngs-button-text-color: var(--ngs-color-primary);
@@ -134,11 +143,70 @@
   }
 }
 
-@container (width < 410px) {
-  .numbered .ngs-paginator-navigation { gap: 2px; }
-  .numbered .ngs-paginator-page,
-  .numbered .page-gap {
-    min-width: 0;
-    width: 1.75rem;
+@container ngs-paginator (width < 410px) {
+  .numbered {
+    padding-inline: 0;
+    justify-content: space-between;
+
+    .ngs-paginator-range-label { min-width: 0; }
+    .ngs-paginator-page-size { margin-inline: 0; }
+    .ngs-paginator-navigation {
+      --ngs-button-sm-height: 1.875rem;
+      justify-content: center;
+      flex-basis: 100%;
+      gap: 2px;
+    }
+  }
+  .numbered .ngs-paginator-page {
+    min-width: 1.75rem;
+    width: auto;
+  }
+  .numbered .page-gap { width: 1rem; }
+}
+
+// Keep all number links together when the arrows and numbers need separate rows.
+@container ngs-paginator (width < 20rem) {
+  .numbered {
+    .page-numbers {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      order: -1;
+      flex-basis: 100%;
+      gap: 2px;
+    }
+
+    .page-numbers:empty { display: none; }
+    .ngs-paginator-page { min-width: 1.625rem; }
+    .page-gap { width: 0.875rem; }
+  }
+}
+
+@container ngs-paginator (width < 32rem) {
+  .ngs-paginator-container:not(.numbered) {
+    justify-content: space-between;
+    align-items: center;
+    row-gap: var(--ngs-space-2);
+    padding-inline: 0;
+    --ngs-paginator-range-label-margin: 0;
+    --ngs-paginator-page-size-margin-right: 0;
+
+    .ngs-paginator-page-size-label { display: none; }
+    .ngs-paginator-range-actions { gap: var(--ngs-space-2); }
+    .ngs-paginator-navigation { gap: 0; }
+  }
+}
+
+@container ngs-paginator (width < 19rem) {
+  .ngs-paginator-container:not(.numbered) {
+    .ngs-paginator-range-actions { display: contents; }
+    .ngs-paginator-range-label { order: 1; }
+    .ngs-paginator-navigation {
+      order: 2;
+      flex-basis: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
   }
 }

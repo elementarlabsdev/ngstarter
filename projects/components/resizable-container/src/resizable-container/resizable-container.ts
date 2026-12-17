@@ -1,21 +1,7 @@
 import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  DestroyRef,
-  ElementRef,
-  inject, input,
-  NgZone,
-  numberAttribute,
-  OnInit,
-  Renderer2,
-  viewChild,
-  DOCUMENT,
-  output
+  ChangeDetectionStrategy, Component, ElementRef, inject, input,
+  numberAttribute, output, Renderer2, viewChild,
 } from '@angular/core';
-import { fromEvent, throttleTime } from 'rxjs';
-
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'ngs-resizable-container',
@@ -23,76 +9,67 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   templateUrl: './resizable-container.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './resizable-container.scss',
-  host: {
-    'class': 'ngs-resizable-container'
-  }
+  host: { 'class': 'ngs-resizable-container' },
 })
-export class ResizableContainer implements OnInit {
-  private _renderer = inject(Renderer2);
-  private _elementRef = inject(ElementRef);
-  private _cdr = inject(ChangeDetectorRef);
-  private _ngZone = inject(NgZone);
-  private _destroyRef = inject(DestroyRef);
-  private _document = inject(DOCUMENT);
-  private _resizing = false;
-  private _maxWidth: number;
-  private _clientX: number;
-  private _initialWidth: number;
+export class ResizableContainer {
+  private readonly renderer = inject(Renderer2);
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private drag?: { id: number; x: number; width: number; direction: number };
 
-  readonly handlerRef = viewChild.required<ElementRef>('handler');
-
-  minWidth = input(0, {
-    transform: numberAttribute
-  });
-
+  readonly handlerRef = viewChild.required<ElementRef<HTMLButtonElement>>('handler');
+  readonly minWidth = input(0, { transform: numberAttribute });
   readonly resized = output<{ width: number }>();
 
-  ngOnInit() {
-    this._ngZone.runOutsideAngular(() => {
-      fromEvent<MouseEvent>(this.handlerRef().nativeElement, 'mousedown')
-        .pipe(takeUntilDestroyed(this._destroyRef))
-        .subscribe((event: MouseEvent) => {
-          this._resizing = true;
-          this._maxWidth = this._elementRef.nativeElement.parentElement.getBoundingClientRect().width;
-          this._clientX = event.clientX;
-          this._initialWidth = this._elementRef.nativeElement.getBoundingClientRect().width;
+  protected start(event: PointerEvent): void {
+    if (event.button !== 0 || this.drag) return;
+    this.handlerRef().nativeElement.setPointerCapture(event.pointerId);
+    this.drag = {
+      id: event.pointerId,
+      x: event.clientX,
+      width: this.element.getBoundingClientRect().width,
+      direction: this.direction(),
+    };
+  }
 
-          // Prevent text selection during resize
-          this._document.body.style.userSelect = 'none';
-          this._document.body.style.cursor = 'ew-resize';
+  protected move(event: PointerEvent): void {
+    if (this.drag?.id !== event.pointerId) return;
+    this.resize(this.drag.width + (event.clientX - this.drag.x) * this.drag.direction);
+  }
 
-          this._cdr.detectChanges();
-        })
-      ;
-      fromEvent<MouseEvent>(this._document, 'mousemove')
-        .pipe(
-          throttleTime(5),
-          takeUntilDestroyed(this._destroyRef)
-        )
-        .subscribe((event: MouseEvent) => {
-          if (this._resizing) {
-            let width = this._initialWidth - (this._clientX - event.clientX);
+  protected stop(event: PointerEvent): void {
+    if (this.drag?.id === event.pointerId) this.drag = undefined;
+  }
 
-            if (width <= this.minWidth()) {
-              width = this.minWidth();
-            } else if (width >= this._maxWidth) {
-              width = this._maxWidth;
-            }
+  protected handleKey(event: KeyboardEvent): void {
+    const step = event.shiftKey ? 32 : 8;
+    const width = this.element.getBoundingClientRect().width;
+    switch (event.key) {
+      case 'ArrowLeft': this.resize(width - step * this.direction()); break;
+      case 'ArrowRight': this.resize(width + step * this.direction()); break;
+      case 'Home': this.resize(this.minWidth()); break;
+      case 'End': this.resize(Infinity); break;
+      default: return;
+    }
+    event.preventDefault();
+  }
 
-            this._renderer.setStyle(this._elementRef.nativeElement, 'width', width + 'px');
-            this.resized.emit({ width });
-          }
-        })
-      ;
-      fromEvent(this._document, 'mouseup')
-        .pipe(takeUntilDestroyed(this._destroyRef))
-        .subscribe(event => {
-          this._resizing = false;
-          this._document.body.style.userSelect = '';
-          this._document.body.style.cursor = '';
-          this._cdr.detectChanges();
-        })
-      ;
-    });
+  private direction(): number {
+    return getComputedStyle(this.element).direction === 'rtl' ? -1 : 1;
+  }
+
+  private resize(requested: number): void {
+    // Angular custom element wrappers can be inline or display: contents.
+    let parent = this.element.parentElement;
+    while (parent && ['inline', 'contents'].includes(getComputedStyle(parent).display)) {
+      parent = parent.parentElement;
+    }
+    if (!parent) return;
+    const style = getComputedStyle(parent);
+    const available = parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    if (available <= 0) return;
+    const handle = this.handlerRef().nativeElement.offsetWidth;
+    const width = Math.min(available, Math.max(handle, this.minWidth(), requested));
+    this.renderer.setStyle(this.element, 'width', width + 'px');
+    this.resized.emit({ width });
   }
 }

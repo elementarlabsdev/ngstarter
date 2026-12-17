@@ -6,17 +6,18 @@
   (layoutChanged)="onLayoutChanged($event)">
   @for (item of items(); track item.id) {
     <ngs-tile [width.md]="item.wMd" [width.lg]="item.wLg" [width]="item.w" [height]="item.h">
-      <div class="rounded-3xl bg-surface shadow-sm overflow-hidden h-full">
-        <div class="flex flex-col h-full p-4 relative">
-          <button (click)="removeItem(item.id)" class="absolute top-2 left-2 p-1 bg-surface-container-low rounded-full hover:bg-red-100 text-red-500 leading-none">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      <ngs-card class="h-full min-w-0 p-3">
+        <div class="flex items-center justify-between gap-1">
+          <ngs-icon ngsTileHandle name="fluent:re-order-dots-vertical-24-regular"
+                    class="cursor-grab active:cursor-grabbing"/>
+          <button ngsIconButton type="button" [attr.aria-label]="'Remove ' + item.content"
+                  (click)="removeItem(item.id)">
+            <ngs-icon name="fluent:dismiss-24-regular"/>
           </button>
-          <div class="absolute top-2 right-2 p-1 bg-surface-container-low rounded cursor-grab active:cursor-grabbing font-mono leading-none"
-               ngsTileHandle>:::</div>
-          <div class="font-bold text-xl mb-2">{{ item.content }}</div>
-          <div class="text-on-surface-variant text-sm mt-auto">{{ item.w }}x{{ item.h }}</div>
         </div>
-      </div>
+        <div class="break-words font-medium">{{ item.content }}</div>
+        <div class="text-on-surface-variant text-sm mt-auto">{{ item.w }} × {{ item.h }}</div>
+      </ngs-card>
     </ngs-tile>
   }
 </ngs-tiles>

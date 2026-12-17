@@ -8,6 +8,6 @@
   </div>
   <ng-content select="[ngsIncidentButton]"/>
 </div>
-<button ngsIconButton class="close -ms-2" (click)="close()">
+<button ngsIconButton type="button" aria-label="Dismiss incident" class="close -ms-2" (click)="close()">
   <ng-content select="[ngsIncidentClose]"/>
 </button>

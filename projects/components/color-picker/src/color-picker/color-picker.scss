@@ -28,6 +28,9 @@
   --ngs-color-picker-alpha-pointer-border: 2px solid white;
 
   display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 100%;
+  box-sizing: border-box;
   user-select: none;
   position: relative;
   flex: none;
@@ -84,4 +87,12 @@
 
 :host-context(html.dark) {
 
+}
+
+ngs-saturation,
+ngs-hue,
+ngs-alpha,
+ngs-form-field {
+  min-width: 0;
+  max-width: 100%;
 }

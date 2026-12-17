@@ -6,7 +6,7 @@
   display: grid;
   height: 0;
   opacity: 0;
-  grid-gap: 25px;
+  column-gap: min(4%, 1.5625rem);
   grid-template-columns: auto minmax(1px, max-content) auto;
   grid-template-areas: ". content .";
   transform-origin: top;
@@ -22,6 +22,8 @@
   display: grid;
   height: min-content;
   grid-area: content;
+  min-width: 0;
+  overflow-wrap: anywhere;
   grid-row-gap: var(--ngs-incidents-list-gap);
   grid-auto-flow: row;
 }

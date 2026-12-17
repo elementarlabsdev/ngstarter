@@ -1,5 +1,6 @@
-import { booleanAttribute, Component, input, model, output, ChangeDetectionStrategy } from '@angular/core';
+import { booleanAttribute, Component, computed, contentChildren, forwardRef, input, model, output, ChangeDetectionStrategy } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
+import { RadioCard } from '../radio-card/radio-card';
 
 @Component({
   selector: 'ngs-radio-card-group',
@@ -8,6 +9,7 @@ import { FormValueControl } from '@angular/forms/signals';
   styleUrl: './radio-card-group.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    'role': 'radiogroup',
     '(focusout)': 'onFocusOut($event)',
     '[attr.aria-readonly]': 'readonly() || null',
     'class': 'ngs-radio-card-group',
@@ -26,6 +28,10 @@ export class RadioCardGroup implements FormValueControl<any> {
 
   readonly value = model<any>(null);
   readonly disabled = input(false, { transform: booleanAttribute });
+
+  readonly cards = contentChildren(forwardRef(() => RadioCard), { descendants: true });
+  readonly tabStop = computed(() => this.disabled() ? null :
+    this.cards().find(card => card.ready() && card.isSelected()) ?? this.cards()[0] ?? null);
 
   selectValue(value: any): void {
     if (this.disabled() || this.readonly()) {

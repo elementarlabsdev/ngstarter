@@ -16,6 +16,7 @@ import {
 import { toObservable } from '@angular/core/rxjs-interop';
 import { NgControl } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
+import { CHIP_LISTBOX_STATE } from '../chip-listbox-state';
 import { ChipRow } from '../chip-row/chip-row';
 import { FormFieldControl } from '@ngstarter-ui/components/form-field';
 
@@ -34,6 +35,7 @@ let nextId = 0;
     '[attr.aria-readonly]': 'readonly() || null',
   },
   providers: [
+    { provide: CHIP_LISTBOX_STATE, useExisting: forwardRef(() => ChipGrid) },
     {
       provide: FormFieldControl,
       useExisting: forwardRef(() => ChipGrid),

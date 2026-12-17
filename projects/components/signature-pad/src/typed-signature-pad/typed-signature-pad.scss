@@ -10,7 +10,10 @@
   max-width: 100%;
   min-height: --spacing(62.5);
   overflow: hidden;
-  background: var(--ngs-color-surface-container-lowest);
+  --ngs-signature-inks: var(--ngs-signature-pen-colors, #000 #0059ff #ff0000);
+  background: var(--ngs-signature-background, var(--ngs-color-surface-container-lowest));
+  border-radius: var(--ngs-signature-radius, var(--ngs-radius-xl));
+  container-type: inline-size;
 }
 
 .signature-canvas {
@@ -32,8 +35,8 @@
 }
 
 .font-button .typed-signature-font-trigger {
-  --ngs-button-text-color: var(--ngs-color-on-surface-variant);
-  --ngs-button-hover-bg: transparent;
+  --ngs-button-text-color: var(--ngs-signature-muted, var(--ngs-color-on-surface-variant));
+  --ngs-button-hover-bg: var(--ngs-signature-hover, transparent);
   --ngs-button-height: var(--ngs-control-height-sm);
   --ngs-button-padding: --spacing(2);
   --ngs-button-content-gap: --spacing(1.5);
@@ -46,7 +49,7 @@
 .font-button .typed-signature-font-trigger ngs-icon {
   --ngs-icon-size: --spacing(4);
 
-  color: color-mix(in srgb, var(--ngs-color-on-surface), transparent 54%);
+  color: currentColor;
 }
 
 .font-button .typed-signature-font-trigger .icon {
@@ -65,20 +68,20 @@
 
 .typed-signature-input {
   box-sizing: border-box;
-  padding: --spacing(18) --spacing(10) --spacing(14);
+  padding: --spacing(18) 7% --spacing(14);
   border: 0;
   background: transparent;
   color: var(--ngs-typed-signature-color);
   font-family: var(--ngs-typed-signature-font);
-  font-size: 80px;
+  font-size: clamp(1rem, calc(82cqi / var(--ngs-signature-width-em, 1)), 5rem);
   font-weight: 500;
   line-height: 1;
   outline: 0;
   text-align: center;
 
   &::placeholder {
-    color: color-mix(in srgb, var(--ngs-color-on-surface), transparent 68%);
-    font-family: var(--ngs-font-family, inherit);
+    color: var(--ngs-signature-muted, var(--ngs-color-on-surface-variant));
+    font-family: var(--ngs-font-family-base, system-ui);
     font-size: var(--ngs-font-size-lg);
     font-weight: 400;
   }
@@ -91,16 +94,28 @@
   bottom: --spacing(16.5);
   left: --spacing(10);
   height: 1px;
-  background: var(--ngs-color-surface-container-highest);
+  background: var(--ngs-signature-line, var(--ngs-color-surface-container-highest));
 }
 
 .font-button .typed-signature-clear {
   --ngs-icon-button-size: --spacing(8);
-  --ngs-button-hover-bg: var(--ngs-color-surface-container-low);
+  --ngs-button-hover-bg: var(--ngs-signature-hover, var(--ngs-color-surface-container-low));
 
-  color: var(--ngs-color-on-surface-variant);
+  color: var(--ngs-signature-muted, var(--ngs-color-on-surface-variant));
 }
 
 .typed-signature-font-sample {
   font-family: var(--ngs-typed-signature-font);
+}
+
+:host:has(.typed-signature-input:focus-visible) {
+  outline: 2px solid var(--ngs-color-primary);
+  outline-offset: -2px;
+}
+
+@container (width < 290px) {
+  .ngs-brand-colors {
+    top: auto;
+    bottom: --spacing(4);
+  }
 }

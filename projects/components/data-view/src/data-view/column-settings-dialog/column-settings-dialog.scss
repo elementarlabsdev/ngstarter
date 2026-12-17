@@ -1,0 +1,25 @@
+:host {
+  display: contents;
+}
+
+.column-row {
+  --ngs-button-sm-height: 1.875rem;
+
+  &:hover,
+  &:focus-within {
+    background: var(--ngs-state-hover-bg);
+  }
+
+  [cdkDragHandle] {
+    color: var(--ngs-color-on-surface-variant);
+  }
+
+  ngs-checkbox {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  button {
+    flex-shrink: 0;
+  }
+}

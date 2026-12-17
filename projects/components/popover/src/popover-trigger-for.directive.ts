@@ -1,9 +1,9 @@
 import {
   booleanAttribute,
   DestroyRef,
-  Directive, ElementRef, EventEmitter,
+  Directive, ElementRef,
   inject, Injector, input,
-  numberAttribute, OnDestroy, OnInit, output, TemplateRef,
+  numberAttribute, OnDestroy, output, signal, TemplateRef,
   ViewContainerRef
 } from '@angular/core';
 import {
@@ -13,7 +13,7 @@ import {
   OverlayConfig,
   OverlayRef
 } from '@angular/cdk/overlay';
-import { fromEvent, takeUntil } from 'rxjs';
+import { fromEvent, Subject, takeUntil } from 'rxjs';
 import { Directionality } from '@angular/cdk/bidi';
 import { TemplatePortal } from '@angular/cdk/portal';
 import { _getEventTarget } from '@angular/cdk/platform';
@@ -27,13 +27,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   exportAs: 'ngsPopoverTriggerFor',
   host: {
     'class': 'ngs-popover-trigger-for',
-    '[class.ngs-popover-trigger-for--is-open]': 'api.isOpen()',
+    '[class.ngs-popover-trigger-for--is-open]': 'expanded()',
+    '[attr.aria-expanded]': 'expanded()',
     '(click)': '_handleClick()',
     '(mouseenter)': '_handleMouseover()',
     '(mouseleave)': '_handleMouseout()'
   }
 })
-export class PopoverTriggerForDirective implements OnInit, OnDestroy, PopoverTriggerFor {
+export class PopoverTriggerForDirective implements OnDestroy, PopoverTriggerFor {
   private _overlay = inject(Overlay);
   private _elementRef: ElementRef<HTMLElement> = inject(ElementRef);
   private _directionality = inject(Directionality, { optional: true });
@@ -71,7 +72,8 @@ export class PopoverTriggerForDirective implements OnInit, OnDestroy, PopoverTri
   readonly opened = output<void>();
   readonly closed = output<void>();
 
-  private _closed = new EventEmitter<void>();
+  private readonly _closed = new Subject<void>();
+  protected readonly expanded = signal(false);
 
   constructor() {
     this._setType();
@@ -90,6 +92,7 @@ export class PopoverTriggerForDirective implements OnInit, OnDestroy, PopoverTri
   }
 
   protected _handleMouseover() {
+    clearTimeout(this._closeTimeout);
     if (!this.isOpen() && this.trigger() === 'hover') {
       this._openTimeout = setTimeout(() => {
         this.open();
@@ -98,26 +101,23 @@ export class PopoverTriggerForDirective implements OnInit, OnDestroy, PopoverTri
   }
 
   protected _handleMouseout() {
-    if (!this.isOpen()) {
-      clearTimeout(this._openTimeout);
-    } else {
-      if (this.closeOnOriginMouseLeave()) {
-        this.close();
-        return;
-      }
+    clearTimeout(this._openTimeout);
+    if (!this.isOpen()) return;
+    if (this.closeOnOriginMouseLeave()) {
+      this.close();
+    } else if (this.trigger() === 'hover') {
+      this._scheduleClose();
     }
   }
 
-  ngOnInit() {
-    this.closed
-      .subscribe(() => {
-        this._closed.emit();
-      });
+  private _scheduleClose() {
+    clearTimeout(this._closeTimeout);
+    this._closeTimeout = setTimeout(() => this.close(), this._closeDelay);
   }
 
   ngOnDestroy() {
     this.close();
-    this._destroyOverlay();
+    this._closed.complete();
   }
 
   get api(): PopoverTriggerFor {
@@ -130,8 +130,6 @@ export class PopoverTriggerForDirective implements OnInit, OnDestroy, PopoverTri
 
   open() {
     if (!this.isOpen() && this.popover() != null) {
-      this.opened.emit();
-
       const popover = this.popover();
 
       if (popover instanceof Popover) {
@@ -154,30 +152,40 @@ export class PopoverTriggerForDirective implements OnInit, OnDestroy, PopoverTri
         });
 
       this._overlayRef.attach(this._getPopoverContentPortal());
-      this._subscribeToHostMouseleave();
+      this.expanded.set(true);
+      this._subscribeToPanelHover();
       this._subscribeToOutsideClicks();
+      this._overlayRef.keydownEvents()
+        .pipe(takeUntil(this._closed), takeUntilDestroyed(this._destroyRef))
+        .subscribe(event => {
+          if (event.key !== 'Escape' || event.defaultPrevented) return;
+          event.preventDefault();
+          const panel = this._overlayRef?.overlayElement;
+          const restoreFocus = panel?.contains(panel.ownerDocument.activeElement);
+          this.close();
+          if (restoreFocus) this._elementRef.nativeElement.focus({ preventScroll: true });
+        });
+      this.opened.emit();
     }
   }
 
   close() {
     clearTimeout(this._closeTimeout);
     clearTimeout(this._openTimeout);
-    this.closed.emit();
-    this._overlayRef!?.detach();
-  }
-
-  private _destroyOverlay() {
-    clearTimeout(this._openTimeout);
-    clearTimeout(this._closeTimeout);
-    this._overlayRef?.dispose();
+    const overlay = this._overlayRef;
+    if (!overlay) return;
     this._overlayRef = null;
+    this._closed.next();
+    this.expanded.set(false);
+    overlay.dispose();
+    this.closed.emit();
   }
 
   private _subscribeToOutsideClicks() {
     if (this._overlayRef) {
       this._overlayRef
         .outsidePointerEvents()
-        .pipe(takeUntilDestroyed(this._destroyRef))
+        .pipe(takeUntil(this._closed), takeUntilDestroyed(this._destroyRef))
         .subscribe(event => {
           const target = _getEventTarget(event) as Element;
           const element = this._elementRef.nativeElement;
@@ -255,46 +263,14 @@ export class PopoverTriggerForDirective implements OnInit, OnDestroy, PopoverTri
     }
   }
 
-  private _subscribeToHostMouseleave() {
-    if (this.trigger() === 'hover' && this._overlayRef) {
-      fromEvent(this._elementRef.nativeElement, 'mouseleave')
-        .pipe(
-          takeUntil(this._closed),
-          takeUntilDestroyed(this._destroyRef)
-        )
-        .subscribe(event => {
-          if (this.closeOnOriginMouseLeave()) {
-            this.close();
-            return;
-          }
-
-          this._closeTimeout = setTimeout(() => {
-            this.close();
-          }, this._closeDelay);
-        })
-      ;
-      const popoverElement = this._overlayRef.overlayElement;
-      fromEvent(popoverElement, 'mouseenter')
-        .pipe(
-          takeUntil(this._closed),
-          takeUntilDestroyed(this._destroyRef)
-        )
-        .subscribe(event => {
-          clearTimeout(this._closeTimeout);
-          this._closeTimeout = null;
-        })
-      ;
-      fromEvent(popoverElement, 'mouseleave')
-        .pipe(
-          takeUntil(this._closed),
-          takeUntilDestroyed(this._destroyRef)
-        )
-        .subscribe(event => {
-          this._closeTimeout = setTimeout(() => {
-            this.close();
-          }, this._closeDelay);
-        })
-      ;
-    }
+  private _subscribeToPanelHover() {
+    if (this.trigger() !== 'hover' || !this._overlayRef) return;
+    const panel = this._overlayRef.overlayElement;
+    fromEvent(panel, 'mouseenter')
+      .pipe(takeUntil(this._closed), takeUntilDestroyed(this._destroyRef))
+      .subscribe(() => clearTimeout(this._closeTimeout));
+    fromEvent(panel, 'mouseleave')
+      .pipe(takeUntil(this._closed), takeUntilDestroyed(this._destroyRef))
+      .subscribe(() => this._scheduleClose());
   }
 }

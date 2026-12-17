@@ -54,15 +54,17 @@
       </button>
 
       @if (showPageNumbers() && lengthKnown) {
-        @for (index of pageNumbers(); track index) {
-          @if (index < 0) {
-            <span class="page-gap" aria-hidden="true">…</span>
-          } @else {
-          <button [ngsButton]="index === pageIndex ? 'filled' : 'text'" size="sm" type="button"
-                  class="ngs-paginator-page" [attr.aria-current]="index === pageIndex ? 'page' : null"
-                  [disabled]="disabled()" (click)="goToPage(index)">{{ index + 1 }}</button>
+        <div class="page-numbers">
+          @for (index of pageNumbers(); track index) {
+            @if (index < 0) {
+              <span class="page-gap" aria-hidden="true">…</span>
+            } @else {
+              <button [ngsButton]="index === pageIndex ? 'filled' : 'text'" size="sm" type="button"
+                      class="ngs-paginator-page" [attr.aria-current]="index === pageIndex ? 'page' : null"
+                      [disabled]="disabled()" (click)="goToPage(index)">{{ index + 1 }}</button>
+            }
           }
-        }
+        </div>
       }
 
       <button ngsIconButton size="sm"

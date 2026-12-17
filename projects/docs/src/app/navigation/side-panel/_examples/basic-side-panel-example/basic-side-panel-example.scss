@@ -1,5 +1,11 @@
 @reference 'tailwindcss';
 
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
 .overridable-side-panel {
+  --ngs-side-panel-content-width: clamp(0px, 100cqi - var(--ngs-side-panel-button-strip-width) - 2px, 20rem);
   --ngs-side-panel-offset-y: --spacing(5);
 }

@@ -27,6 +27,8 @@ export class BasicDialogExample {
 
   openDialog(): void {
     const dialogRef = this.dialog.open(BasicDialog, {
+      showCloseButton: true,
+      autoFocus: 'input',
       width: '500px',
       data: { name: this.name, animal: this.animal },
     });

@@ -27,6 +27,10 @@
   --_ngs-badge-y: var(--ngs-badge-block-inset, 6px);
   --_ngs-badge-offset: var(--ngs-badge-overlap-offset, 50%);
   transform: translate(var(--_ngs-badge-dx), var(--_ngs-badge-dy));
+
+  &:dir(rtl) {
+    transform: translate(calc(-1 * var(--_ngs-badge-dx)), var(--_ngs-badge-dy));
+  }
 }
 
 :host-context(.ngs-badge.ngs-accent) {
@@ -42,7 +46,7 @@
 :host-context(.ngs-badge-small) {
   --_ngs-badge-current-size: var(--ngs-badge-small-size, 6px);
   font-size: var(--ngs-badge-small-font-size, 0);
-  padding: 0;
+  padding: 0 var(--ngs-badge-small-padding, 0);
 }
 
 :host-context(.ngs-badge-large) {
@@ -74,11 +78,16 @@
 }
 
 :host-context(.ngs-badge-before) {
-  left: var(--_ngs-badge-x);
+  inset-inline-start: var(--_ngs-badge-x);
   --_ngs-badge-dx: calc(-1 * var(--_ngs-badge-offset));
 }
 
 :host-context(.ngs-badge-after) {
-  right: var(--_ngs-badge-x);
+  inset-inline-end: var(--_ngs-badge-x);
   --_ngs-badge-dx: var(--_ngs-badge-offset);
+}
+
+:host-context(.ngs-badge-dot) {
+  --_ngs-badge-current-size: var(--ngs-badge-dot-size, 0.625rem);
+  padding: 0;
 }

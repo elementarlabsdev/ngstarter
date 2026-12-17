@@ -5,6 +5,7 @@
         @for (year of row; track year.label) {
           <td
             class="ngs-calendar-cell"
+            tabindex="-1"
             [class.ngs-calendar-cell-selected]="year.selected"
             [class.ngs-calendar-cell-today]="year.current"
             (click)="selectYear(year.value)"

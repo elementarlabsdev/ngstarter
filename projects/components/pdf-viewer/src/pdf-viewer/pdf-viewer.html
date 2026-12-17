@@ -18,7 +18,7 @@
           }
           <ngs-divider vertical fixedHeight />
         </ngs-toolbar-item>
-        <ngs-toolbar-title class="min-w-0 flex-1 truncate text-sm! max-w-[20%] font-semibold! text-on-surface-variant" [title]="displayDocumentName()">
+        <ngs-toolbar-title class="min-w-0 max-w-[20%] flex-1 truncate text-sm! font-medium! text-on-surface-variant" [title]="displayDocumentName()">
           {{ displayDocumentName() }}
         </ngs-toolbar-title>
 
@@ -51,8 +51,8 @@
             </button>
           </div>
 
-          <ngs-divider vertical fixedHeight />
-
+        </ngs-toolbar-item>
+        <ngs-toolbar-item class="flex flex-none items-center gap-3">
           <div class="pdf-viewer-toolbar__cluster flex min-w-0 items-center gap-2" aria-label="Page navigation">
             <button
               class="pdf-viewer-toolbar__button size-10 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
@@ -63,7 +63,7 @@
               (click)="previousPage()">
               <ngs-icon class="text-2xl" name="fluent:chevron-left-24-regular" />
             </button>
-            <span class="pdf-viewer-toolbar__page inline-flex h-9 min-w-16 items-center justify-center gap-2 rounded bg-surface-container-low text-sm font-bold text-on-surface">
+            <span class="pdf-viewer-toolbar__page inline-flex h-9 min-w-16 items-center justify-center gap-2 rounded bg-surface-container-low text-sm font-medium text-on-surface">
               <span>{{ activePage() }}</span>
               <span>/</span>
               <span>{{ pageCount() || 1 }}</span>
@@ -82,7 +82,7 @@
 
         <ngs-toolbar-spacer />
 
-        <ngs-toolbar-item class="pdf-viewer-toolbar__end flex min-w-0 flex-1 items-center justify-end gap-2" aria-label="PDF tools">
+        <ngs-toolbar-item class="pdf-viewer-toolbar__end flex min-w-0 flex-none items-center justify-end gap-2" aria-label="PDF tools">
           @if (showSearchPanel()) {
             <button
               class="pdf-viewer-toolbar__button size-10 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
@@ -227,7 +227,7 @@
               [attr.aria-current]="pageItem.pageNumber === activePage() ? 'page' : null"
               [attr.aria-label]="'Open page ' + pageItem.pageNumber"
               [attr.data-ngs-pdf-page-button]="pageItem.pageNumber"
-              (click)="setPage(pageItem.pageNumber)">
+              (click)="selectPanelPage(pageItem.pageNumber)">
               <span class="pdf-viewer-sidebar__thumb flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded border border-border shadow-xs group-hover:border-border" aria-hidden="true">
                 @if (pageItem.thumbnail; as thumbnail) {
                   <img
@@ -349,7 +349,7 @@
           [annotationDefs]="annotationDefs()"
           [annotationTypeProperty]="annotationTypeProperty()"
           (closed)="closeAsidePanel()"
-          (pageSelected)="setPage($event)" />
+          (pageSelected)="selectPanelPage($event)" />
       }
     </ngs-layout-aside>
   }

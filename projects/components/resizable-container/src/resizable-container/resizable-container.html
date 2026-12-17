@@ -1,6 +1,9 @@
 <div class="content">
   <ng-content/>
 </div>
-<button #handler class="handler">
+<button #handler class="handler" type="button" aria-label="Resize container"
+        (pointerdown)="start($event)" (pointermove)="move($event)"
+        (lostpointercapture)="stop($event)" (pointercancel)="stop($event)"
+        (pointerup)="stop($event)" (keydown)="handleKey($event)">
   <span class="handler-indicator"></span>
 </button>

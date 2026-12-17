@@ -24,6 +24,7 @@ let nextId = 0;
     '[class.ngs-radio-button-checked]': 'checked()',
     '[class.ngs-radio-button-disabled]': 'disabled()',
     '[attr.id]': 'id()',
+    '[class.ngs-radio-button-label-before]': "labelPosition() === 'before'",
     'class': 'ngs-radio-button',
   },
   standalone: true,
@@ -33,6 +34,8 @@ export class RadioButton implements OnInit {
   id = input(`ngs-radio-button-${nextId++}`);
   value = input<any>();
   name = input<string>();
+  readonly labelPosition = input<'before' | 'after'>('after');
+  readonly required = input(false, { transform: booleanAttribute });
   checked = model(false);
   disabledInput = input(false, {
     alias: 'disabled',

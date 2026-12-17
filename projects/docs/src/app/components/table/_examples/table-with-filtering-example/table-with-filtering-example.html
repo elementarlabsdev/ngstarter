@@ -2,7 +2,7 @@
   <ngs-label>Filter</ngs-label>
   <input ngsInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
 </ngs-form-field>
-<div class="rounded-3xl bg-surface shadow-sm overflow-hidden">
+<div class="rounded-xl bg-surface overflow-x-auto">
   <table ngs-table [dataSource]="dataSource" class="">
     <!-- Position Column -->
     <ng-container ngsColumnDef="position">

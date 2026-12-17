@@ -1,5 +1,5 @@
-import { booleanAttribute, Component, computed, contentChildren, input, ChangeDetectionStrategy } from '@angular/core';
-import { CdkStepper, StepperOrientation } from '@angular/cdk/stepper';
+import { booleanAttribute, Component, computed, contentChildren, input, ChangeDetectionStrategy, QueryList, ViewChildren } from '@angular/core';
+import { CdkStepHeader, CdkStepper } from '@angular/cdk/stepper';
 import { Step } from '../step/step';
 import { StepLabel } from '../step-label';
 import { CommonModule } from '@angular/common';
@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
   selector: 'ngs-stepper',
   exportAs: 'ngsStepper',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, CdkStepHeader],
   templateUrl: './stepper.html',
   styleUrl: './stepper.scss',
   providers: [
@@ -23,19 +23,13 @@ import { CommonModule } from '@angular/common';
   },
 })
 export class Stepper extends CdkStepper {
+  // CDK expects a QueryList. Our headers live in the stepper view, outside projected step content.
+  @ViewChildren(CdkStepHeader) declare _stepHeader: QueryList<CdkStepHeader>;
+
   headerPosition = input<'top' | 'bottom'>('top');
   labelPosition = input<'top' | 'bottom'>('top');
   stickyHeader = input(false, { transform: booleanAttribute });
   hideHeaderBorder = input(false, { transform: booleanAttribute });
-
-  private _stepperOrientation: StepperOrientation = 'horizontal';
-
-  override get orientation(): StepperOrientation {
-    return this._stepperOrientation;
-  }
-  override set orientation(value: StepperOrientation) {
-    this._stepperOrientation = value;
-  }
 
   // Use a separate signal for template iteration to avoid overriding CdkStepper's QueryList `_steps`.
   readonly stepItems = contentChildren(Step, { descendants: true });

@@ -16,6 +16,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { Segmented, SegmentedButton } from '@ngstarter-ui/components/segmented';
 import { FormsModule } from '@angular/forms';
 import { Avatar } from '@ngstarter-ui/components/avatar';
 import { Button } from '@ngstarter-ui/components/button';
@@ -60,6 +61,7 @@ import {
   LayoutContent,
   LayoutHeader,
   LayoutSidebar,
+  LayoutSubheader,
 } from '@ngstarter-ui/components/layout';
 import { Popover, PopoverContent, PopoverTriggerForDirective } from '@ngstarter-ui/components/popover';
 import { NumberInput } from '@ngstarter-ui/components/number-input';
@@ -445,6 +447,9 @@ interface PdfBuilderFieldResize {
     LayoutContent,
     LayoutHeader,
     LayoutSidebar,
+    LayoutSubheader,
+    Segmented,
+    SegmentedButton,
     Popover,
     PopoverContent,
     PopoverTriggerForDirective,
@@ -555,6 +560,7 @@ export class PdfBuilder {
   protected readonly fieldDrag = signal<PdfBuilderFieldDrag | null>(null);
   protected readonly fieldResize = signal<PdfBuilderFieldResize | null>(null);
   protected readonly pageStripVisible = signal(true);
+  protected readonly compactPanel = signal<'document' | 'pages' | 'fields' | 'details'>('document');
   protected readonly libraryCollapsed = signal(false);
   protected readonly fieldSettingsPanelVisible = signal(false);
   protected readonly recipientSearchQuery = signal('');
@@ -1401,6 +1407,7 @@ export class PdfBuilder {
   }
 
   protected addField(type: PdfBuilderFieldType): void {
+    this.compactPanel.set('document');
     this.ensureDocumentPages();
 
     const field = this.createField(type, { slot: this.getDefaultSlotForType(type) });
@@ -1455,10 +1462,14 @@ export class PdfBuilder {
 
   protected togglePageStrip(): void {
     this.pageStripVisible.update(visible => !visible);
+    if (!this.pageStripVisible() && this.compactPanel() === 'pages') {
+      this.compactPanel.set('document');
+    }
   }
 
   protected toggleLibraryCollapsed(): void {
     this.libraryCollapsed.update(collapsed => !collapsed);
+    this.compactPanel.set(this.libraryCollapsed() ? 'document' : 'fields');
   }
 
   protected setSpreadMode(mode: PdfBuilderSpreadMode): void {
@@ -1501,6 +1512,7 @@ export class PdfBuilder {
     const nextVisible = !this.searchPanelVisible();
 
     this.searchPanelVisible.set(nextVisible);
+    this.compactPanel.set(nextVisible ? 'details' : 'document');
 
     if (nextVisible) {
       this.annotationsPanelVisible.set(false);
@@ -1518,6 +1530,7 @@ export class PdfBuilder {
     const nextVisible = !this.annotationsPanelVisible();
 
     this.annotationsPanelVisible.set(nextVisible);
+    this.compactPanel.set(nextVisible ? 'details' : 'document');
 
     if (nextVisible) {
       this.searchPanelVisible.set(false);
@@ -1525,6 +1538,7 @@ export class PdfBuilder {
   }
 
   protected closeAsidePanel(): void {
+    this.compactPanel.set('document');
     this.searchPanelVisible.set(false);
     this.annotationsPanelVisible.set(false);
   }
@@ -1537,9 +1551,11 @@ export class PdfBuilder {
     this.searchPanelVisible.set(false);
     this.annotationsPanelVisible.set(false);
     this.fieldSettingsPanelVisible.set(true);
+    this.compactPanel.set('details');
   }
 
   protected closeFieldSettingsPanel(): void {
+    this.compactPanel.set('document');
     this.fieldSettingsPanelVisible.set(false);
   }
 
@@ -2457,6 +2473,7 @@ export class PdfBuilder {
       return;
     }
 
+    this.compactPanel.set('document');
     const field = this.createField(ghost.type, {
       page: ghost.page,
       slot: this.getDefaultSlotForType(ghost.type),

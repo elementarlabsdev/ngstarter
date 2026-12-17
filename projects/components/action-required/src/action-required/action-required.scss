@@ -1,36 +1,56 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-action-required-bg: var(--ngs-color-danger-container);
-  --ngs-action-action-text-bg: var(--ngs-color-surface);
-  --ngs-action-text-color: var(--ngs-color-on-danger-container);
-
+  flex-direction: var(--ngs-action-required-direction, row);
+  text-align: var(--ngs-action-required-align, start);
+  border: var(--ngs-action-required-border, none);
   display: flex;
   width: 100%;
-  border-radius: var(--ngs-radius-xl);
-  padding: --spacing(6);
-  gap: --spacing(8);
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  border-radius: var(--ngs-action-required-radius, var(--ngs-radius-xl));
+  padding: var(--ngs-action-required-inset, --spacing(6));
+  gap: var(--ngs-action-required-gap, --spacing(8));
+  font-size: var(--ngs-control-text-size, inherit);
   align-items: center;
-  background: var(--ngs-action-required-bg);
-  color: var(--ngs-action-text-color);
+  background: var(--ngs-action-required-bg, var(--ngs-color-danger-container));
+  color: var(--ngs-action-text-color, var(--ngs-color-on-danger-container));
 }
 
 .action-text {
   display: flex;
-  border-radius: var(--ngs-radius-xl);
-  background: var(--ngs-action-action-text-bg);
-  padding: --spacing(2.5) --spacing(3) --spacing(2.5) --spacing(2.5);
+  border-radius: var(--ngs-action-required-label-radius, var(--ngs-radius-xl));
+  background: var(--ngs-action-action-text-bg, var(--ngs-color-surface));
+  padding: var(--ngs-action-required-label-padding, --spacing(2.5) --spacing(3) --spacing(2.5) --spacing(2.5));
+  flex-direction: var(--ngs-action-required-direction, row);
   align-items: center;
+  max-width: 100%;
   flex: none;
-  font-size: var(--ngs-font-size-md);
+  font-size: var(--ngs-action-required-title-size, var(--ngs-font-size-md));
+  font-weight: var(--ngs-action-required-title-weight, inherit);
+  line-height: 1.2;
   gap: --spacing(1.5);
 }
 
+.action-text ngs-icon {
+  box-sizing: content-box;
+  padding: var(--ngs-action-required-icon-padding, 0);
+  background: var(--ngs-action-required-icon-bg, transparent);
+  border-radius: var(--ngs-action-required-label-radius, var(--ngs-radius-sm));
+}
+
 .description {
-  flex-grow: 1;
+  flex: var(--ngs-action-required-description-flex, 1 1 14rem);
+  color: var(--ngs-action-required-description-color, inherit);
+  min-width: 0;
 }
 
 .button {
+  --ngs-button-label-white-space: normal;
+  width: var(--ngs-action-required-button-width, max-content);
+  min-height: var(--ngs-button-height);
+  height: auto;
+  max-width: 100%;
   flex: none;
 }
 

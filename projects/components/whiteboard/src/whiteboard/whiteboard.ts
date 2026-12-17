@@ -136,6 +136,8 @@ export class Whiteboard {
     { label: 'L', value: 32 }, { label: 'XL', value: 48 },
   ] as const;
   protected readonly textAlignments = ['left', 'center', 'right'] as const;
+  protected readonly compact = signal(false);
+  protected readonly compactPanelOpen = signal(false);
   protected readonly errorMessage = signal('');
   protected readonly toolLabel = computed(() => {
     const selected = this.selectedElements();
@@ -250,7 +252,13 @@ export class Whiteboard {
         this.engine.setReadonly(this.readOnly());
         this.resizeObserver = new ResizeObserver(entries => {
           const size = entries[0]?.contentRect;
-          if (size) this.engine?.resize(size.width, size.height);
+          if (!size) return;
+          const compact = size.width > 0 && size.height > 0 && (
+            size.width < 320 || size.height < 360 || (size.width < 480 && size.height < 480)
+          );
+          if (!compact) this.compactPanelOpen.set(false);
+          this.compact.set(compact);
+          this.engine?.resize(size.width, size.height);
         });
         this.resizeObserver.observe(container);
         this.destroyRef.onDestroy(() => { this.resizeObserver?.disconnect(); this.engine?.destroy(); });

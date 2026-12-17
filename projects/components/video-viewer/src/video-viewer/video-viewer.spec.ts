@@ -4,13 +4,14 @@ import { VideoViewer } from './video-viewer';
 
 describe('VideoViewer sizing', () => {
   for (const orientation of [undefined, 'landscape', 'portrait', 'square'] as const) {
-    it('keeps the player inside the viewer with ' + (orientation ?? 'automatic') + ' orientation', () => {
-      TestBed.configureTestingModule({
+    it('keeps the player inside the viewer with ' + (orientation ?? 'automatic') + ' orientation', async () => {
+      await TestBed.configureTestingModule({
+        imports: [VideoViewer],
         providers: [
           { provide: VIDEO_VIEWER_DATA, useValue: { sourceUrl: '', orientation, autoPlay: false } },
           { provide: VIDEO_VIEWER_REF, useValue: { close() {} } },
         ],
-      });
+      }).compileComponents();
       const fixture = TestBed.createComponent(VideoViewer);
       fixture.detectChanges();
       const host: HTMLElement = fixture.nativeElement;

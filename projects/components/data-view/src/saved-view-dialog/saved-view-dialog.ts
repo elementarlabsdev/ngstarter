@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { DIALOG_DATA, DialogRef, DialogTitle, DialogContent, DialogActions } from '@ngstarter-ui/components/dialog';
+import { DIALOG_DATA, DialogRef, DialogClose, DialogTitle, DialogContent, DialogActions } from '@ngstarter-ui/components/dialog';
 import { FormField, Label } from '@ngstarter-ui/components/form-field';
 import { Input } from '@ngstarter-ui/components/input';
 import { Button } from '@ngstarter-ui/components/button';
@@ -8,8 +8,13 @@ import { Alert } from '@ngstarter-ui/components/alert';
 export interface DataViewSavedViewDialogData { name?: string; existingNames: string[]; }
 @Component({
   selector: 'ngs-data-view-saved-view-dialog',
+  styles: `
+    :host { display: contents; }
+    form.ngs-dialog-content { display: flex; flex-direction: column; gap: var(--ngs-space-3); }
+    form.ngs-dialog-content > * { flex-shrink: 0; }
+  `,
   templateUrl: './saved-view-dialog.html',
-  imports: [FormsModule, DialogTitle, DialogContent, DialogActions, FormField, Label, Input, Button, Alert],
+  imports: [FormsModule, DialogClose, DialogTitle, DialogContent, DialogActions, FormField, Label, Input, Button, Alert],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DataViewSavedViewDialog {
@@ -26,5 +31,4 @@ export class DataViewSavedViewDialog {
     }
     this.dialog.close(name);
   }
-  cancel(): void { this.dialog.close(); }
 }

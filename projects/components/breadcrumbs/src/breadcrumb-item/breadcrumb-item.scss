@@ -1,10 +1,21 @@
 @reference 'tailwindcss';
 
 :host {
+  line-height: var(--ngs-control-line-height, inherit);
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
   font-size: var(--ngs-breadcrumbs-item-font-size);
   font-weight: var(--ngs-breadcrumbs-item-font-weight);
   color: var(--ngs-breadcrumbs-item-color);
   display: flex;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-radius: var(--ngs-radius-sm);
+
+  &:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: 2px;
+  }
   gap: --spacing(1.5);
   cursor: pointer;
   text-decoration: none;
@@ -12,6 +23,7 @@
 }
 
 :host .icon {
+  flex: none;
   line-height: 11px;
 
   ::ng-deep {

@@ -40,6 +40,26 @@ describe('PdfBuilder', () => {
     expect(component).toBeTruthy();
   });
 
+  it('keeps the document reachable when the field library fills the available width', async () => {
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.width = '358px';
+    await fixture.whenStable();
+    const workspace = host.querySelector<HTMLElement>('.builder-workspace')!;
+    const fields = host.querySelector<HTMLElement>('.builder-library')!;
+    expect(workspace.offsetWidth).toBeGreaterThan(300);
+    expect(fields.offsetWidth).toBe(0);
+    host.querySelector<HTMLButtonElement>('.builder-panels [value="fields"]')!.click();
+    fixture.detectChanges();
+    expect(fields.offsetWidth).toBeGreaterThan(300);
+    fields.querySelector('button.pdf-builder-palette-item')!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
+    );
+    fixture.detectChanges();
+    expect(fields.offsetWidth).toBe(0);
+    expect(getComputedStyle(workspace).visibility).toBe('visible');
+    expect(host.querySelector('.builder-field-count')?.textContent).toBe('1 field');
+  });
+
   it('starts with a clean PDF canvas without fields', () => {
     const element: HTMLElement = fixture.nativeElement;
     const state = component as unknown as {

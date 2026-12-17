@@ -5,10 +5,14 @@
   position: relative;
   width: 100%;
   max-width: 100%;
-  background: var(--ngs-color-surface-container-lowest);
+  --ngs-signature-inks: var(--ngs-signature-pen-colors, #000 #0059ff #ff0000);
+  background: var(--ngs-signature-background, var(--ngs-color-surface-container-lowest));
+  border-radius: var(--ngs-signature-radius, var(--ngs-radius-xl));
+  container-type: inline-size;
 }
 
 canvas {
+  touch-action: none;
   display: block;
   width: 100%;
   height: 250px;
@@ -25,6 +29,11 @@ canvas {
   z-index: 2;
 }
 
+.clear-button button {
+  color: var(--ngs-signature-muted, var(--ngs-color-on-surface-variant));
+  --ngs-button-hover-bg: var(--ngs-signature-hover, var(--ngs-color-surface-container-low));
+}
+
 .clear-button {
   position: absolute;
   top: --spacing(1);
@@ -36,7 +45,7 @@ canvas {
   position: absolute;
   height: 1px;
   z-index: 0;
-  background: var(--ngs-color-surface-container-highest);
+  background: var(--ngs-signature-line, var(--ngs-color-surface-container-highest));
   left: 40px;
   right: 40px;
   bottom: 50px;

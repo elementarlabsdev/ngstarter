@@ -2,6 +2,8 @@
 
 :host {
   display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--ngs-control-gap, 0.5rem);
   justify-content: space-between;
   align-items: center;
   min-height: var(--ngs-snack-bar-min-height, 54px);
@@ -10,7 +12,7 @@
   color: var(--ngs-snack-bar-color, var(--ngs-color-neutral-100));
   border-radius: var(--ngs-snack-bar-radius, var(--ngs-radius-lg));
   padding: 0 var(--ngs-snack-bar-inset, var(--ngs-control-padding-x));
-  box-shadow: var(--ngs-shadow-md);
+  box-shadow: var(--ngs-snack-bar-shadow, var(--ngs-shadow-md));
   background: var(--ngs-snack-bar-bg, var(--ngs-color-neutral-950));
 }
 
@@ -18,15 +20,30 @@
   padding: 14px 0;
   overflow-wrap: anywhere;
   min-width: 0;
-  flex: 1 1 auto;
+  flex: 1 1 9rem;
 }
 
 .simple-snack-bar-action {
   --ngs-button-text-color: var(--ngs-snack-bar-color, var(--ngs-color-neutral-100));
   --ngs-button-font-size: var(--ngs-snack-bar-text-size, var(--ngs-font-size-sm));
-  --ngs-button-font-weight: 800;
-  flex: 0 0 auto;
-  margin-inline-start: var(--ngs-control-gap);
+  --ngs-button-font-weight: var(--ngs-snack-bar-action-weight, 800);
+  --ngs-state-focus-ring: currentColor;
+  --ngs-button-variant-hover-bg: color-mix(in srgb, currentColor 12%, transparent);
+  --ngs-button-pressed-surface: color-mix(in srgb, currentColor 20%, transparent);
+  --ngs-button-hover-filter: none;
+  --ngs-button-active-filter: none;
+  margin-inline-start: auto;
+  max-width: 100%;
+  padding-block: var(--ngs-space-2, 0.5rem);
+
+  button[ngsButton] {
+    --ngs-button-label-white-space: normal;
+    max-width: 100%;
+    min-height: var(--ngs-button-height);
+    height: auto;
+    padding-block: var(--ngs-space-2, 0.5rem);
+    overflow-wrap: anywhere;
+  }
 }
 
 :host {

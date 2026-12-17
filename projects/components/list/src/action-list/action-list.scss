@@ -1,4 +1,5 @@
 @reference 'tailwindcss';
 
-
-
+:host ::ng-deep > button[ngs-list-item] {
+  text-align: start;
+}

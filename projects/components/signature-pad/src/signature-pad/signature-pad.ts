@@ -1,3 +1,4 @@
+import { defaultInks, signatureColors } from '../signature-colors';
 import {
   Component,
   ElementRef,
@@ -48,7 +49,8 @@ export class SignaturePad implements OnDestroy {
   lazyRadius = input<number>(3);
   lazyFriction = input<number>(0.1);
   lazyEnabled = input<boolean>(true);
-  colors = input<string[]>(['#000', '#0059ff', '#ff0000']);
+  colors = input<string[]>(defaultInks);
+  protected readonly availableColors = signatureColors(this.colors);
 
   signatureSaved = output<string>();
   signatureCleared = output<void>();

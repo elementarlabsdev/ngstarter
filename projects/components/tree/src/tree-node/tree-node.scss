@@ -10,10 +10,11 @@
   &.ngs-tree-node {
     display: flex;
     align-items: center;
-    flex: 1;
+    flex: none;
     gap: var(--ngs-tree-node-gap);
     padding: var(--ngs-tree-node-padding);
-    word-wrap: break-word;
+    min-width: 0;
+    overflow-wrap: anywhere;
     min-height: var(--ngs-tree-node-min-height);
     box-sizing: border-box;
   }
@@ -25,6 +26,12 @@
   &.ngs-tree-node-selectable {
     border-radius: var(--ngs-tree-node-radius);
     cursor: pointer;
+  }
+
+  &:focus-visible:not(.ngs-tree-node-disabled) {
+    border-radius: var(--ngs-tree-node-radius);
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: -2px;
   }
 
   &.ngs-tree-node-disabled {

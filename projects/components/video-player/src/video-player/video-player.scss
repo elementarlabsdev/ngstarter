@@ -127,9 +127,10 @@
     padding: 6px 12px;
     background: var(--ngs-video-controls-bg, rgb(9 18 39 / 84%));
     ngs-slider {
-      --ngs-slider-track-color: #7a89a0;
-      --ngs-slider-track-active-color: #709aff;
-      --ngs-slider-thumb-color: #fff;
+      --ngs-slider-track-color: var(--ngs-video-seek-track, #7a89a0);
+      --ngs-slider-track-active-color: var(--ngs-video-seek-active, #709aff);
+      --ngs-slider-thumb-color: var(--ngs-video-seek-active, #fff);
+      --ngs-slider-handle-bg: var(--ngs-slider-thumb-color);
     }
     --ngs-slider-handle-size: 12px;
     --ngs-slider-height: 6px;
@@ -137,7 +138,7 @@
     .time {
       color: white;
       white-space: nowrap;
-      font: 700 13px/20px var(--ngs-font-family-base);
+      font: var(--ngs-action-weight, 700) 0.8125rem/1.25rem var(--ngs-font-family-base);
       word-spacing: 4px;
     }
     .seek-bar-container {min-width:0;}
@@ -154,6 +155,11 @@
   background-color: var(--ngs-video-play-bg, white);
   border-radius: var(--ngs-video-play-radius, 50%);
   box-shadow: var(--ngs-video-play-shadow, var(--shadow-lg));
+
+  ngs-progress-spinner {
+    --ngs-progress-spinner-color: currentColor;
+    --ngs-progress-spinner-track: color-mix(in srgb, currentColor 18%, transparent);
+  }
 
   ngs-icon {
     width: var(--ngs-video-play-icon-size, 32px);

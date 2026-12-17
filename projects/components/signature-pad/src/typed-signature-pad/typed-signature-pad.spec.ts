@@ -16,6 +16,8 @@ describe('TypedSignaturePad', () => {
     fixture = TestBed.createComponent(TypedSignaturePad);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('renders a font chooser, color switcher, and typing surface', () => {

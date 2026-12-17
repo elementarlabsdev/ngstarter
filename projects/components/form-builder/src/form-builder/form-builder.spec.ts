@@ -6,6 +6,25 @@ import { FormBuilderSchema } from '../types';
 import { FormBuilder } from './form-builder';
 
 describe('FormBuilder', () => {
+  it('returns to the canvas after adding a field in a compact panel', async () => {
+    TestBed.configureTestingModule({ providers: [provideNativeDateAdapter()] });
+    const fixture = TestBed.createComponent(FormBuilder);
+    fixture.componentRef.setInput('schema', { sections: [], fields: [] });
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.width = '358px';
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const palette = host.querySelector<HTMLElement>('.ngs-form-builder-palette')!;
+    expect(palette.offsetWidth).toBe(0);
+    host.querySelector<HTMLButtonElement>('.panel-switcher [value="fields"]')!.click();
+    fixture.detectChanges();
+    expect(palette.offsetWidth).toBeGreaterThan(300);
+    palette.querySelectorAll<HTMLButtonElement>('.ngs-form-builder-palette-item')[1].click();
+    fixture.detectChanges();
+    expect(palette.offsetWidth).toBe(0);
+    expect(host.querySelector<HTMLElement>('.ngs-form-builder-canvas')!.offsetWidth).toBeGreaterThan(300);
+  });
+
   it('renders built-in fields on the canvas without null text input warnings', async () => {
     const schema: FormBuilderSchema = {
       sections: [],

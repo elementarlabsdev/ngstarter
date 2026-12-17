@@ -23,6 +23,8 @@
 }
 
 .content {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   z-index: 1;
   opacity: 0;
   border-radius: inherit;
@@ -47,4 +49,11 @@
   .content {
     opacity: 1;
   }
+}
+
+:host ::ng-deep .content > button[ngsButton] {
+  --ngs-button-label-white-space: normal;
+  max-width: 100%;
+  min-height: var(--ngs-button-height);
+  height: auto;
 }

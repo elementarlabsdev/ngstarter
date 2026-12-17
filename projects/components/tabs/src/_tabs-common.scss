@@ -69,7 +69,11 @@
   }
 
   :host .ngs-tab-label, :host .ngs-tab-link {
-    font-weight: 600;
+    column-gap: var(--ngs-tab-content-gap, 0);
+    font-size: var(--ngs-tab-label-size, inherit);
+    line-height: var(--ngs-control-line-height, inherit);
+    letter-spacing: var(--ngs-control-letter-spacing, inherit);
+    font-weight: var(--ngs-tab-label-weight, 600);
     padding: var(--ngs-tab-label-padding, 0 1rem);
     cursor: var(--ngs-tab-label-cursor);
     color: var(--ngs-tab-label-color);
@@ -99,7 +103,7 @@
     }
 
     &.ngs-tab-label-active, &.ngs-tab-link-active {
-      font-weight: 700;
+      font-weight: var(--ngs-tab-label-weight, 700);
       color: var(--ngs-tab-label-active-color);
 
       &::after {

@@ -7,6 +7,7 @@ import { CAROUSEL, CarouselInterface } from './types';
   host: {
     'class': 'ngs-carousel-next',
     '[attr.disabled]': '_carousel?.api?.isNextDisabled() ? true : null',
+    '[attr.aria-disabled]': '_carousel?.api?.isNextDisabled() ? true : null',
     '(click)': '_handleClick()'
   }
 })

@@ -20,20 +20,20 @@ export class BasicExample {
     {
       title: 'Vertical Video (9:16)',
       src: '/video.mp4',
-      payload: { orientation: 'landscape' },
-      class: 'w-[320px]'
+      payload: { orientation: 'portrait' },
+      class: 'w-full max-w-[320px]'
     },
     {
       title: 'Square Format (1:1)',
       src: '/video.mp4',
-      payload: { orientation: 'landscape' },
-      class: 'w-[450px]'
+      payload: { orientation: 'square' },
+      class: 'w-full max-w-[450px]'
     },
     {
       title: 'Compact Player',
       src: '/video.mp4',
       payload: { orientation: 'landscape' },
-      class: 'w-[280px]'
+      class: 'w-full max-w-[280px]'
     }
   ]);
 }

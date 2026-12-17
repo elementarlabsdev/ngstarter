@@ -28,6 +28,7 @@
 }
 
 .ngs-form-renderer-grid {
+  container: form-grid / inline-size;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: --spacing(4);
@@ -118,4 +119,10 @@
 .ngs-form-renderer-repeater-actions {
   display: flex;
   justify-content: flex-start;
+}
+
+@container form-grid (width < 32rem) {
+  .ngs-form-renderer-grid > ngs-form-builder-field-host {
+    grid-column: 1 / -1;
+  }
 }

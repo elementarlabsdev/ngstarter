@@ -38,6 +38,9 @@
 
 :host(.ngs-step-tracker-horizontal) {
   flex-direction: row;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
   align-items: flex-start;
   gap: var(--ngs-step-tracker-gap);
   padding-top: calc(var(--ngs-step-tracker-indicator-size) / 2);

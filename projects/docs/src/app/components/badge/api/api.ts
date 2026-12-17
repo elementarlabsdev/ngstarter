@@ -37,6 +37,12 @@ export class Api {
       default: 'null'
     },
     {
+      name: 'ngsBadgeDot',
+      description: 'Display a notification dot instead of a count',
+      type: 'boolean',
+      default: 'false'
+    },
+    {
       name: 'ngsBadgeColor',
       description: 'The color of the badge',
       type: 'string',

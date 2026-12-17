@@ -37,7 +37,8 @@ export type BadgeSize = 'small' | 'medium' | 'large';
     '[class.ngs-badge-small]': 'size() === "small"',
     '[class.ngs-badge-medium]': 'size() === "medium"',
     '[class.ngs-badge-large]': 'size() === "large"',
-    '[class.ngs-badge-hidden]': 'hidden() || !content()',
+    '[class.ngs-badge-hidden]': 'hidden() || !hasContent()',
+    '[class.ngs-badge-dot]': 'dot()',
     '[class.ngs-badge-disabled]': 'disabled()',
     '[class.ngs-primary]': 'color() === "primary"',
     '[class.ngs-accent]': 'color() === "accent"',
@@ -57,6 +58,8 @@ export class Badge implements OnInit, OnChanges, OnDestroy {
   private readonly renderer = inject(Renderer2);
 
   readonly content = input<any>(null, { alias: 'ngsBadge' });
+  readonly dot = input(false, { transform: booleanAttribute, alias: 'ngsBadgeDot' });
+  protected readonly hasContent = computed(() => this.dot() || this.content() === 0 || !!this.content());
   readonly color = input<string>('primary', { alias: 'ngsBadgeColor' });
   readonly overlap = input(true, { transform: booleanAttribute, alias: 'ngsBadgeOverlap' });
   readonly disabled = input(false, { transform: booleanAttribute, alias: 'ngsBadgeDisabled' });
@@ -80,7 +83,15 @@ export class Badge implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnDestroy() {
+    this._removeBadge();
+  }
+
+  private _removeBadge() {
     if (this._componentRef) {
+      const element = this._componentRef.location.nativeElement;
+      if (this.renderer.parentNode(element)) {
+        this.renderer.removeChild(this.renderer.parentNode(element), element);
+      }
       this._applicationRef.detachView(this._componentRef.hostView);
       this._componentRef.destroy();
       this._componentRef = null;
@@ -88,14 +99,12 @@ export class Badge implements OnInit, OnChanges, OnDestroy {
   }
 
   private _updateBadge() {
-    if (!this.content() && this._componentRef) {
-      this._applicationRef.detachView(this._componentRef.hostView);
-      this._componentRef.destroy();
-      this._componentRef = null;
+    if (!this.hasContent()) {
+      this._removeBadge();
       return;
     }
 
-    if (this.content() && !this._componentRef) {
+    if (!this._componentRef) {
       this._componentRef = createComponent(BadgeContent, {
         environmentInjector: this._environmentInjector,
         elementInjector: this._injector
@@ -104,10 +113,8 @@ export class Badge implements OnInit, OnChanges, OnDestroy {
       this._elementRef.nativeElement.appendChild(this._componentRef.location.nativeElement);
     }
 
-    if (this._componentRef) {
-      this._componentRef.instance.content = this.content();
-      this._componentRef.changeDetectorRef.markForCheck();
-    }
+    this._componentRef.instance.content = this.dot() ? '' : this.content();
+    this._componentRef.instance.description = this.description();
+    this._componentRef.changeDetectorRef.markForCheck();
   }
 }
-

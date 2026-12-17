@@ -1,7 +1,7 @@
 <div>
   <p>Slider configuration</p>
 
-  <section class="flex gap-3">
+  <section class="flex flex-wrap gap-3">
     <ngs-form-field class="w-44">
       <ngs-label>Value</ngs-label>
       <input ngsInput type="number" [(ngModel)]="value">
@@ -42,7 +42,7 @@
     <label>{{ value }}</label>
   </div>
   <ngs-slider
-    class="!w-1/3"
+    class="max-w-64"
     [disabled]="disabled"
     [max]="max"
     [min]="min"

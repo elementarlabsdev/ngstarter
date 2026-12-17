@@ -50,3 +50,15 @@
     flex: 0 0 calc(var(--ngs-calendar-cell-size) * 7);
   }
 }
+
+@media (max-width: 36rem) {
+  :host.ngs-calendar-multiple-months {
+    width: calc(var(--ngs-calendar-cell-size) * 7 + var(--ngs-calendar-padding) * 2 + --spacing(2));
+  }
+
+  .ngs-calendar-content-multiple {
+    flex-direction: column;
+
+    ngs-month-view { flex-basis: auto; }
+  }
+}

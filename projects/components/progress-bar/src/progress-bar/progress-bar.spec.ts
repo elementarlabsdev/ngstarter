@@ -24,6 +24,17 @@ class ProgressBarHost {
 }
 
 describe('ProgressBar', () => {
+  it('updates the indicator color when the tone changes', () => {
+    const fixture = TestBed.createComponent(ProgressBar);
+    const host: HTMLElement = fixture.nativeElement;
+    for (const tone of ['accent', 'warn', 'primary']) {
+      fixture.componentRef.setInput('color', tone);
+      fixture.detectChanges();
+      expect(host.classList.contains('ngs-accent')).toBe(tone === 'accent');
+      expect(host.classList.contains('ngs-warn')).toBe(tone === 'warn');
+    }
+  });
+
   it('renders determinate progressbar semantics and primary transform', async () => {
     const fixture = await createFixture();
     const host = progressBarHost(fixture);

@@ -41,7 +41,10 @@
   font-size: var(--ngs-command-bar-font-size);
   color: var(--ngs-command-bar-color);
   padding: var(--ngs-command-bar-padding);
-  overflow: hidden;
+  max-width: calc(100% - 2 * var(--ngs-space-4));
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  visibility: hidden;
   opacity: 0;
   display: flex;
   align-items: center;
@@ -63,6 +66,7 @@
 
 :host {
   &.is-open {
+    visibility: visible;
     opacity: 1;
     z-index: var(--ngs-command-bar-zindex);
   }
@@ -81,6 +85,12 @@
 
   &[ngs-command-bar-position="bottom"].is-open {
     animation: 0.3s ngs-command-bar-animation-from-bottom;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[ngs-command-bar-position].is-open {
+      animation: none;
+    }
   }
 }
 

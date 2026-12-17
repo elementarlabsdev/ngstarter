@@ -1,5 +1,5 @@
-<div class="button">
-  <ngs-radio-button [value]="value()" [checked]="isSelected()" [disabled]="parentGroup.disabled() || parentGroup.readonly()"/>
+<div class="button" inert aria-hidden="true">
+  <ngs-radio-button [value]="value()" [checked]="isSelected()"/>
 </div>
 <div class="leading-icon"><ng-content select="ngs-icon"/></div>
 <div class="header">

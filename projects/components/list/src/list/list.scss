@@ -4,7 +4,7 @@
   --ngs-list-padding: --spacing(3) 0;
   --ngs-list-item-padding: var(--ngs-nav-item-padding);
   --ngs-list-item-min-height: var(--ngs-nav-item-height);
-  --ngs-list-item-hover-bg: var(--ngs-nav-item-hover-bg);
+  --ngs-list-item-hover-bg: var(--ngs-state-hover-bg, var(--ngs-nav-item-hover-bg));
   --ngs-list-item-active-bg: var(--ngs-nav-item-active-bg);
   --ngs-list-item-active-color: var(--ngs-nav-item-active-color);
   --ngs-list-item-disabled-opacity: 0.38;
@@ -45,7 +45,17 @@
   padding: var(--ngs-list-padding);
 
   &.ngs-list-disabled {
+    --ngs-list-child-disabled-opacity: 1;
     pointer-events: none;
     opacity: var(--ngs-list-item-disabled-opacity);
   }
+}
+
+:host ::ng-deep > [ngsSubheader] {
+  display: block;
+  padding: var(--ngs-list-item-padding);
+  font-size: var(--ngs-font-size-sm);
+  font-weight: 500;
+  color: var(--ngs-list-item-line-color);
+  overflow-wrap: anywhere;
 }

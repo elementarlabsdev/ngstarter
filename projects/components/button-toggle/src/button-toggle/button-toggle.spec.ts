@@ -1,5 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { Ripple } from '@ngstarter-ui/components/core';
 import { describe, expect, it } from 'vitest';
 
 import { ButtonToggleGroup } from '../button-toggle-group/button-toggle-group';
@@ -8,7 +10,7 @@ import { ButtonToggle } from './button-toggle';
 @Component({
   imports: [ButtonToggle, ButtonToggleGroup],
   template: `
-    <ngs-button-toggle-group [value]="value()">
+    <ngs-button-toggle-group [value]="value()" [readonly]="readonly()" [disabled]="disabled()">
       <ngs-button-toggle value="red">Red</ngs-button-toggle>
       <ngs-button-toggle value="green">Green</ngs-button-toggle>
       <ngs-button-toggle value="blue">Blue</ngs-button-toggle>
@@ -16,10 +18,30 @@ import { ButtonToggle } from './button-toggle';
   `,
 })
 class ButtonToggleHost {
+  readonly readonly = signal(false);
+  readonly disabled = signal(false);
   readonly value = signal('green');
 }
 
 describe('ButtonToggle', () => {
+  it('restores press feedback only after both group restrictions are lifted', () => {
+    const fixture = TestBed.createComponent(ButtonToggleHost);
+    fixture.detectChanges();
+    const ripple = fixture.debugElement.query(By.directive(Ripple)).injector.get(Ripple);
+    const group = fixture.componentInstance;
+    expect(ripple.disabled()).toBe(false);
+    group.readonly.set(true);
+    fixture.detectChanges();
+    expect(ripple.disabled()).toBe(true);
+    group.disabled.set(true);
+    group.readonly.set(false);
+    fixture.detectChanges();
+    expect(ripple.disabled()).toBe(true);
+    group.disabled.set(false);
+    fixture.detectChanges();
+    expect(ripple.disabled()).toBe(false);
+  });
+
   it('renders the selection indicator only in the selected toggle', async () => {
     await TestBed.configureTestingModule({
       imports: [ButtonToggleHost],

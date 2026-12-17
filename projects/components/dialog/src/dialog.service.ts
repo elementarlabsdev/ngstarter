@@ -34,6 +34,11 @@ export class Dialog {
     let container: DialogContainer | undefined;
     const cdkConfig: CdkDialogConfig<D, any, DialogContainer> = {
       ...mergedConfig,
+      // CDK sets panel dimensions inline. Bound minimums too, since CSS min wins over max.
+      minWidth: this._viewportSize(mergedConfig.minWidth, '100vw'),
+      minHeight: this._viewportSize(mergedConfig.minHeight, '100dvh'),
+      maxWidth: this._viewportSize(mergedConfig.maxWidth, '100vw') ?? '100vw',
+      maxHeight: this._viewportSize(mergedConfig.maxHeight, '100dvh') ?? '100dvh',
       container: DialogContainer,
       panelClass: this._buildPanelClass(mergedConfig?.panelClass),
       backdropClass: this._buildBackdropClass(mergedConfig?.backdropClass),
@@ -110,6 +115,13 @@ export class Dialog {
 
   closeAll(): void {
     this._cdkDialog.closeAll();
+  }
+
+  private _viewportSize(value: string | number | undefined, limit: string): string | undefined {
+    if (value == null) return undefined;
+    const size = typeof value === 'number' ? `${value}px` : value;
+    const bounded = `min(${size}, ${limit})`;
+    return typeof CSS !== 'undefined' && CSS.supports?.('width', bounded) ? bounded : size;
   }
 
   private _buildPanelClass(panelClass: string | string[] | undefined): string[] {

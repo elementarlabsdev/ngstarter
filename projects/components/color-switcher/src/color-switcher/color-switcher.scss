@@ -28,20 +28,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: var(--ngs-action-weight, 700);
   box-shadow: var(--ngs-brand-colors-color-shadow, inset 0 0 0 1px color-mix(in srgb, var(--ngs-color-on-surface) 12%, transparent));
 
-  &:hover {
+  :host(:not([aria-readonly])) &:not(:disabled):hover {
     scale: 1.05;
   }
 
-  &:active {
+  :host(:not([aria-readonly])) &:not(:disabled):active {
     scale: 0.95;
   }
 
-  &.is-selected {
+  &:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: 3px;
+  }
+
+  &.is-selected:not(:focus-visible) {
     outline: var(--ngs-brand-colors-selected-outline, 2px solid var(--ngs-color-on-surface));
     outline-offset: var(--ngs-brand-colors-selected-outline-offset, 0);
+  }
+
+  &.is-selected {
     &:before {
       content: '';
       position: absolute;
@@ -62,6 +70,6 @@
   --ngs-brand-colors: var(--ngs-swatch-colors, #35d1b3 #08b0fe #8268f2 #ae52d3 #eb4ea3 #fb811e #fac624 #c2c2c2 #4ed7ff);
   &.is-disabled {
     pointer-events: none;
-    opacity: 60%;
+    opacity: var(--ngs-choice-disabled-opacity, 60%);
   }
 }

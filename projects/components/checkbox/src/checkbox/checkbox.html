@@ -40,13 +40,13 @@
     </div>
     <div class="ngs-checkbox-ripple" ngsRipple
          [ngsRippleTrigger]="checkbox"
-         [ngsRippleDisabled]="disableRipple() || isDisabled()"
+         [ngsRippleDisabled]="disableRipple() || isDisabled() || readonly()"
          [ngsRippleCentered]="true"></div>
   </div>
   <label class="ngs-checkbox-label" #label [for]="inputId">
     <span class="content"><ng-content /></span>
     <span class="description">
-      <ng-content select="[ngsCheckboxDecription]" />
+      <ng-content select="[ngsCheckboxDescription], [ngsCheckboxDecription]" />
     </span>
   </label>
 </div>

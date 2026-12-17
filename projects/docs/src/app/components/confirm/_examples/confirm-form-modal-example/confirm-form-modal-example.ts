@@ -16,6 +16,9 @@ export class ConfirmFormModalExample {
   private _dialog = inject(Dialog);
 
   open(): void {
-    this._dialog.open(DialogWithConfirmation);
+    this._dialog.open(DialogWithConfirmation, {
+      width: '500px',
+      showCloseButton: true,
+    });
   }
 }

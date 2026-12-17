@@ -1,3 +1,9 @@
+@if (_selectionList.multiple()) {
+  <ngs-checkbox inert [checked]="selected()" />
+} @else {
+  <ngs-radio-button inert [checked]="selected()" />
+}
+
 <ng-content select="[ngsListItemAvatar],[ngsListItemIcon]" />
 
 <span class="ngs-list-item-content">
@@ -13,9 +19,3 @@
 </span>
 
 <ng-content select="[ngsListItemMeta]" />
-
-@if (_selectionList.multiple()) {
-  <ngs-checkbox [checked]="selected()" [disabled]="disabled()" />
-} @else {
-  <ngs-radio-button [checked]="selected()" [disabled]="disabled()" />
-}

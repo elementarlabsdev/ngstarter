@@ -26,7 +26,7 @@ import { Slider } from './slider/slider';
     '[attr.max]': 'maximum',
     '[attr.step]': 'step',
     '[value]': 'renderedValue',
-    '[disabled]': 'disabled() || legacyDisabled() || _slider.disabled()',
+    '[disabled]': 'isDisabled()',
     '[attr.aria-readonly]': 'readonly() || null',
     '(input)': '_onInput($event)',
     '(blur)': '_onBlur()',
@@ -42,6 +42,7 @@ export class SliderThumb implements FormValueControl<number>, OnInit {
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
   protected readonly legacyDisabled = signal(false);
+  readonly isDisabled = computed(() => this.disabled() || this.legacyDisabled() || this._slider.disabled());
   private readonly _value = signal(0);
 
   getId() {
@@ -94,7 +95,7 @@ export class SliderThumb implements FormValueControl<number>, OnInit {
   }
 
   _updateValueFromUser(value: number): void {
-    if (this.disabled() || this.legacyDisabled() || this.readonly() || this._slider.disabled()) return;
+    if (this.isDisabled() || this.readonly()) return;
     const clampedValue = this._clampValue(value);
     if (this._value() !== clampedValue) {
       this._value.set(clampedValue);

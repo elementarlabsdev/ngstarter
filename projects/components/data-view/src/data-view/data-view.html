@@ -1,20 +1,35 @@
 <div class="flex flex-col h-full overflow-hidden relative"
      ngsBlockLoaderContainer>
-  @if (withSavedViews()) {
-    <ngs-toolbar class="shrink-0" aria-label="Table views">
-      <ngs-toolbar-item>
-        <ngs-form-field class="view-selector" aria-label="Saved view">
-          <ngs-select placeholder="Default view" aria-label="Saved view" [ngModel]="activeViewId()" (ngModelChange)="applyView($event)">
-            <ngs-option [value]="null">Default view</ngs-option>
-            @for (view of savedViews(); track view.id) { <ngs-option [value]="view.id">{{ view.name }}</ngs-option> }
-          </ngs-select>
-        </ngs-form-field>
-      </ngs-toolbar-item>
-      @if (dirtyView()) { <ngs-toolbar-item><span class="text-sm text-on-surface-variant" role="status">Unsaved changes</span></ngs-toolbar-item> }
+  @if (withSavedViews() || withColumnSettings()) {
+    <ngs-toolbar class="shrink-0" [class.settings-only]="!withSavedViews()" aria-label="Table views">
+      @if (withSavedViews()) {
+        <ngs-toolbar-item>
+          <ngs-form-field class="view-selector" subscriptHiddenIfEmpty aria-label="Saved view">
+            <ngs-select placeholder="Default view" aria-label="Saved view" [ngModel]="activeViewId()" (ngModelChange)="applyView($event)">
+              <ngs-option [value]="null">Default view</ngs-option>
+              @for (view of savedViews(); track view.id) { <ngs-option [value]="view.id">{{ view.name }}</ngs-option> }
+            </ngs-select>
+          </ngs-form-field>
+        </ngs-toolbar-item>
+        @if (dirtyView()) { <ngs-toolbar-item><span class="text-sm text-on-surface-variant" role="status">Unsaved changes</span></ngs-toolbar-item> }
+      }
       <ngs-toolbar-spacer/>
-      <ngs-toolbar-item><button ngsButton type="button" [ngsMenuTriggerFor]="viewsMenu">View actions</button></ngs-toolbar-item>
+      @if (withSavedViews()) {
+        <ngs-toolbar-item>
+          <button ngsIconButton type="button" [ngsMenuTriggerFor]="viewsMenu" aria-label="View actions" i18n-aria-label>
+            <ngs-icon name="fluent:more-horizontal-24-regular"/>
+          </button>
+        </ngs-toolbar-item>
+      }
+      @if (withColumnSettings()) {
+        <ngs-toolbar-item class="column-settings">
+          <button ngsIconButton ngsButton="tonal" type="button" aria-label="Column settings" i18n-aria-label (click)="openColumnSettingsDialog()">
+            <ngs-icon name="fluent:settings-24-regular"/>
+          </button>
+        </ngs-toolbar-item>
+      }
     </ngs-toolbar>
-    @if (viewStorageError()) { <ngs-alert variant="negative" role="alert">{{ viewStorageError() }}</ngs-alert> }
+    @if (withSavedViews() && viewStorageError()) { <ngs-alert variant="negative" role="alert">{{ viewStorageError() }}</ngs-alert> }
   }
   <ngs-block-loader [loading]="blockingLoading()"/>
   @if (error()) {
@@ -78,6 +93,8 @@
                        [style.min-width]="col.width"
                        [style.max-width]="col.width">
                     <div class="flex items-center grow truncate"
+                         [class.justify-end]="col.headerAlign === 'end'"
+                         [class.justify-center]="col.headerAlign === 'center'"
                          [ngs-sort-header]="col.field" [sortActionDescription]="'Sort by ' + col.name"
                          [disabled]="!col.sortable">
                       <span class="column-label truncate" [attr.id]="headerId(col.field) + '-label'">{{ col.name }}</span>
@@ -110,15 +127,18 @@
             </div>
           }
 
-          <div class="grid-header-center">
+          <div #headerViewport class="grid-header-center" (scroll)="syncHeaderScroll(headerViewport)">
             <div class="header-inner" [style.width.px]="centerWidth()"
                  [style.padding-inline-start.px]="centerWindowOffset()" [style.transform]="headerTranslation()">
               @for (col of visibleCenterColumns(); track col.field) {
                 <div class="header-cell flex items-center truncate relative shrink-0"
                        [attr.data-column-field]="col.field" [attr.id]="headerId(col.field)" role="columnheader" [attr.aria-labelledby]="headerId(col.field) + '-label'" [attr.aria-colindex]="columnIndex(col.field)"
                        [attr.aria-sort]="sortState().active === col.field && sortState().direction ? (sortState().direction === 'asc' ? 'ascending' : 'descending') : 'none'"
+                     (focusin)="syncHeaderScroll(headerViewport); revealColumn(col.field)"
                      [style.width.px]="centerColumnWidth(col.field)">
                     <div class="flex items-center grow truncate"
+                         [class.justify-end]="col.headerAlign === 'end'"
+                         [class.justify-center]="col.headerAlign === 'center'"
                          [ngs-sort-header]="col.field" [sortActionDescription]="'Sort by ' + col.name"
                          [disabled]="!col.sortable">
                       <span class="column-label truncate" [attr.id]="headerId(col.field) + '-label'">{{ col.name }}</span>
@@ -164,6 +184,8 @@
                        [style.min-width]="col.width"
                        [style.max-width]="col.width">
                     <div class="flex items-center grow truncate"
+                         [class.justify-end]="col.headerAlign === 'end'"
+                         [class.justify-center]="col.headerAlign === 'center'"
                          [ngs-sort-header]="col.field" [sortActionDescription]="'Sort by ' + col.name"
                          [disabled]="!col.sortable">
                       <span class="column-label truncate" [attr.id]="headerId(col.field) + '-label'">{{ col.name }}</span>
@@ -206,8 +228,16 @@
         </div>
 
         <div class="grid-body grow">
+          @if (blockingLoading()) {
+            <div class="loading-rows" aria-hidden="true">
+              <ngs-progress-spinner [diameter]="18" [strokeWidth]="2"/>
+              <ngs-skeleton/>
+              <ngs-skeleton/>
+              <ngs-skeleton/>
+            </div>
+          }
           @if (noFilteredResults) {
-            <div class="grow flex items-center justify-center p-6" role="status" [attr.id]="gridId + '-empty'">
+            <div class="grow flex items-center justify-center p-6" [class.default-empty]="isNoResults ? !emptyFilterResultsTemplateRef : !emptyTemplateRef" role="status" [attr.id]="gridId + '-empty'">
               <ng-container [ngTemplateOutlet]="emptyContent"/>
             </div>
           } @else {
@@ -217,12 +247,12 @@
               <div #bodyLeftCanvas class="pinned-canvas">
                 <div class="pinned-content" [style.transform]="pinnedTranslation()">
                   @for (row of visibleRows(); track row.key) {
-                    <div class="grid-row hover:bg-[var(--ngs-data-view-row-hover-bg)]"
+                    <div class="grid-row"
                          [style.top.px]="row.top"
                          [style.height.px]="rowHeight()"
                          role="presentation" [attr.data-row-index]="row.index"
                          [class.is-selected]="isSelected(row.item)"
-                         [class.is-hovered]="hoveredRowIndex() === row.index"
+                         [class.is-hovered]="hoverRows() && hoveredRowIndex() === row.index"
                          [class.is-last]="row.isLast"
                          (mouseenter)="hoveredRowIndex.set(row.index)"
                          (mouseleave)="hoveredRowIndex.set(null)"
@@ -261,7 +291,7 @@
               <div class="rows-viewport" [style.--data-view-viewport-height.px]="viewportHeight()">
                 <div class="rows-container" [style.transform]="centerTranslation()">
                   @for (row of visibleRows(); track row.key) {
-                    <div class="grid-row hover:bg-[var(--ngs-data-view-row-hover-bg)]"
+                    <div class="grid-row"
                          [style.top.px]="row.top"
                          [style.height.px]="rowHeight()"
                          [style.width.px]="centerWidth()"
@@ -269,7 +299,7 @@
                          role="row" [attr.aria-rowindex]="globalRowIndex(row.index) + 2" [attr.aria-selected]="withSelection() ? isSelected(row.item) : null"
                          [attr.aria-owns]="rowOwnedCells(row.index)" [attr.data-row-index]="row.index"
                          [class.is-selected]="isSelected(row.item)"
-                         [class.is-hovered]="hoveredRowIndex() === row.index"
+                         [class.is-hovered]="hoverRows() && hoveredRowIndex() === row.index"
                          [class.is-last]="row.isLast"
                          (mouseenter)="hoveredRowIndex.set(row.index)"
                          (mouseleave)="hoveredRowIndex.set(null)"
@@ -297,12 +327,12 @@
               <div #bodyRightCanvas class="pinned-canvas">
                 <div class="pinned-content" [style.transform]="pinnedTranslation()">
                   @for (row of visibleRows(); track row.key) {
-                    <div class="grid-row hover:bg-[var(--ngs-data-view-row-hover-bg)]"
+                    <div class="grid-row"
                          [style.top.px]="row.top"
                          [style.height.px]="rowHeight()"
                          role="presentation" [attr.data-row-index]="row.index"
                          [class.is-selected]="isSelected(row.item)"
-                         [class.is-hovered]="hoveredRowIndex() === row.index"
+                         [class.is-hovered]="hoverRows() && hoveredRowIndex() === row.index"
                          [class.is-last]="row.isLast"
                          (mouseenter)="hoveredRowIndex.set(row.index)"
                          (mouseleave)="hoveredRowIndex.set(null)"
@@ -340,8 +370,26 @@
         </div>
 
       </div>
+        @if (withSelection() && hasSelected() && !blockingLoading()) {
+          <div class="selection-summary">
+            <span role="status">
+              @if (selection.allMatching) {
+                <ng-container i18n>All matching rows selected</ng-container>
+                @if (selection.excluded.size) {
+                  <ng-container i18n> except {{ selection.excluded.size }}</ng-container>
+                }
+              } @else {
+                <ng-container i18n>{{ selection.size }} selected</ng-container>
+              }
+            </span>
+            <button type="button" ngsIconButton aria-label="Clear selection" i18n-aria-label (click)="unselectAll()">
+              <ngs-icon name="fluent:dismiss-24-regular"/>
+            </button>
+          </div>
+        }
         @if (withPagination() && !paginator()) {
           <ngs-paginator [pageSizeOptions]="pageSizeOptions()"
+                         [hidePageSize]="!pageSizeOptions().length"
                          [showFirstLastButtons]="showFirstLastButtons()"
                          [pageSize]="pageSize()"
                          [pageIndex]="pageIndex()"
@@ -363,7 +411,8 @@
                     [ngComponentOutletInputs]="{ element: row, columnDef: col, fieldData: getNestedValue(row, col.field) }"
                     [ngComponentOutletInjector]="injector"/>
     } @else {
-      {{ getNestedValue(row, col.field) }}
+      @let value = getNestedValue(row, col.field);
+      <span class="block truncate" [attr.title]="value">{{ value }}</span>
     }
   </div>
 </ng-template>

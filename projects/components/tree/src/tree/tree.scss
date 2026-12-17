@@ -3,7 +3,7 @@
 :host {
   --ngs-tree-padding: var(--ngs-tree-inset, --spacing(3) 0);
   --ngs-tree-node-padding: var(--ngs-tree-row-inset, 0);
-  --ngs-tree-node-hover-bg: var(--ngs-nav-item-hover-bg);
+  --ngs-tree-node-hover-bg: var(--ngs-state-hover-bg, var(--ngs-nav-item-hover-bg));
   --ngs-tree-node-active-bg: var(--ngs-nav-item-active-bg);
   --ngs-tree-node-active-color: var(--ngs-nav-item-active-color);
   --ngs-tree-node-disabled-opacity: 0.38;

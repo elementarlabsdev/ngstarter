@@ -29,6 +29,8 @@ export interface DataViewAPI<T = any> {
 export type DataViewColumnWidth = string | number;
 
 export interface DataViewColumnDef {
+  /** Logical alignment of the heading and its sort indicator within the column. */
+  headerAlign?: 'start' | 'center' | 'end';
   name: string;
   field: string;
   cellRenderer?: string;

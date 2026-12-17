@@ -31,7 +31,8 @@ import { filter, fromEvent, merge, switchMap, takeUntil, tap } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'ngs-slider',
-    '[class.ngs-slider-disabled]': 'disabled()',
+    '[class.ngs-slider-disabled]': 'allDisabled()',
+    '(mouseleave)': '_hoverThumb.set(null)',
     '[class.ngs-slider-discrete]': 'discrete()',
     '[class.ngs-slider-show-tick-marks]': 'showTickMarks()',
   },
@@ -81,6 +82,10 @@ export class Slider {
 
   _activeThumb = signal<SliderThumb | null>(null);
   _isDragging = signal(false);
+  readonly _hoverThumb = signal<SliderThumb | null>(null);
+  protected readonly allDisabled = computed(() =>
+    this.disabled() || (this._allThumbs().length > 0 && this._allThumbs().every(thumb => thumb.isDisabled()))
+  );
   _tickMarks = computed(() => {
     if (!this.showTickMarks() || this.step() <= 0) {
       return [];
@@ -148,10 +153,10 @@ export class Slider {
         tap((event) => {
           // The slider handles dragging itself. Suppress the native range drag to avoid competing updates.
           event.preventDefault();
-          this._setDragging(true);
           this._onPointerDown(event);
           this._cdr.markForCheck();
         }),
+        filter(() => this._isDragging()),
         switchMap(() =>
           pointerMove$.pipe(
             tap((event) => {
@@ -244,8 +249,9 @@ export class Slider {
     const percentage = this._calculatePercentage(point.clientX);
     const closestThumb = this._findClosestThumb(percentage);
 
-    if (closestThumb) {
+    if (closestThumb && !closestThumb.isDisabled() && !closestThumb.readonly()) {
       this._activeThumb.set(closestThumb);
+      this._setDragging(true);
 
       const index = this._allThumbs().indexOf(closestThumb);
       const knob = this._thumbKnobs()[index]?.nativeElement.getBoundingClientRect();
@@ -282,10 +288,7 @@ export class Slider {
     } else if (!isDragging) {
       const closestThumb = this._findClosestThumb(percentage);
 
-      if (closestThumb && activeThumb !== closestThumb) {
-        this._activeThumb.set(closestThumb);
-        this._cdr.markForCheck();
-      }
+      this._hoverThumb.set(closestThumb);
     }
   }
 

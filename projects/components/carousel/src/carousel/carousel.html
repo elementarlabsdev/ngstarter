@@ -1,4 +1,5 @@
 <div #content class="content"
+     (scroll)="updateEdges()"
      ngsDraggableCarousel
      [stopPropagation]="stopPropagation()"
      [initialIndex]="initialIndex()"

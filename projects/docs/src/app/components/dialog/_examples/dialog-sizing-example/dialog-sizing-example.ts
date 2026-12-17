@@ -15,6 +15,8 @@ export class DialogSizingExample {
 
   openDialogWithHeight(): void {
     this.dialog.open(BasicDialog, {
+      showCloseButton: true,
+      autoFocus: 'input',
       height: '400px',
       width: '400px',
       minWidth: '400px',
@@ -24,6 +26,8 @@ export class DialogSizingExample {
 
   openDialogWithMinHeight(): void {
     this.dialog.open(BasicDialog, {
+      showCloseButton: true,
+      autoFocus: 'input',
       minHeight: '600px',
       width: '700px',
       maxWidth: '700px',

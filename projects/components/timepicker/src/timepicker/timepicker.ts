@@ -16,6 +16,7 @@ import {
 import { formatDate } from '@angular/common';
 import { OverlayModule, Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
+import { Icon } from '@ngstarter-ui/components/icon';
 import { Option } from '@ngstarter-ui/components/option';
 import { TIMEPICKER_CONFIG } from '../timepicker-config';
 
@@ -24,6 +25,7 @@ import { TIMEPICKER_CONFIG } from '../timepicker-config';
   exportAs: 'ngsTimepicker',
   imports: [
     OverlayModule,
+    Icon,
     Option
   ],
   templateUrl: './timepicker.html',
@@ -106,7 +108,7 @@ export class Timepicker {
     return value || '';
   }
 
-  constructor() {}
+  ngOnDestroy(): void { this.close(); }
 
   _registerInput(input: any) {
     this._input = input;
@@ -142,6 +144,31 @@ export class Timepicker {
     this._overlayRef.backdropClick().subscribe(() => this.close());
     const portal = new TemplatePortal(this._template(), this._viewContainerRef);
     this._overlayRef.attach(portal);
+    const overlay = this._overlayRef;
+    const origin = overlay.overlayElement.ownerDocument.activeElement;
+    overlay.keydownEvents().subscribe(event => {
+      const panel = overlay.overlayElement;
+      const active = panel.ownerDocument.activeElement;
+      if (event.key === 'Escape' || event.key === 'Tab') {
+        if (event.key === 'Escape') event.preventDefault();
+        if (panel.contains(active) && origin instanceof HTMLElement) origin.focus({ preventScroll: true });
+        this.close();
+        return;
+      }
+      if (event.ctrlKey || event.altKey || event.metaKey) return;
+      const options = Array.from(panel.querySelectorAll<HTMLElement>('ngs-option'));
+      const index = options.findIndex(o => o === active);
+      if (index >= 0 && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        options[index].click();
+        return;
+      }
+      if (!options.length || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      const current = index < 0 ? options.findIndex(o => o.getAttribute('aria-selected') === 'true') : index;
+      const next = event.key === 'ArrowDown' ? current + 1 : current < 0 ? options.length - 1 : current - 1;
+      options[Math.max(0, Math.min(next, options.length - 1))].focus();
+    });
     this.opened.emit();
     this._scrollToSelected();
   }

@@ -2,7 +2,9 @@
   @for (digit of digits(); track $index) {
     <ngs-form-field subscriptHiddenIfEmpty>
       <input #digitInput
-             type="text"
+             [type]="masked() ? 'password' : 'text'"
+             [errorStateMatcher]="validation"
+             [attr.aria-label]="'Digit ' + ($index + 1) + ' of ' + length()"
              ngsInput
              ngsPinInput
              [value]="digit"

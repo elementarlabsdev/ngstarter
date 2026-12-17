@@ -1,7 +1,7 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-mchart-bar-bar-bg: var(--ngs-color-primary);
+  --ngs-mchart-bar-bar-bg: var(--ngs-mchart-series, var(--ngs-color-primary));
   --ngs-mchart-bar-bar-gradient-start-color: var(--ngs-color-primary-500);
   --ngs-mchart-bar-bar-gradient-end-color: var(--ngs-color-primary);
   --ngs-mchart-bar-highlight-bg: var(--ngs-state-selected-bg);

@@ -284,3 +284,23 @@ describe('Datepicker', () => {
     expect(overlayContent()).toBeNull();
   });
 });
+
+describe('Datepicker keyboard navigation', () => {
+  it('moves by weeks and days, cancels with Escape and commits with Enter', async () => {
+    const fixture = await createHost(DatepickerHost);
+    const key = (key: string) => document.body.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+    openPicker(fixture);
+    dayCell(5).focus();
+    key('ArrowDown');
+    key('ArrowRight');
+    expect(document.activeElement).toBe(dayCell(13));
+    key('Escape');
+    expect(overlayContent()).toBeNull();
+    expect(fixture.componentInstance.date.value).toBeNull();
+    openPicker(fixture);
+    dayCell(13).focus();
+    key('Enter');
+    expectDate(fixture.componentInstance.date.value, 2026, 4, 13);
+    expect(overlayContent()).toBeNull();
+  });
+});

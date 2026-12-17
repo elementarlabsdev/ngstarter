@@ -11,6 +11,7 @@
 }
 
 .notification {
+  container: notification-row / inline-size;
   position: relative;
 
   & + .notification {
@@ -65,5 +66,12 @@
   .controls {
     opacity: 1;
     pointer-events: auto;
+  }
+}
+
+@container notification-row (max-width: 26rem) {
+  .controls {
+    top: --spacing(2);
+    transform: none;
   }
 }

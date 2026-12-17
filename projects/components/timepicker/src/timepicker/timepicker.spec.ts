@@ -75,3 +75,26 @@ describe('Timepicker placement', () => {
     }
   });
 });
+
+describe('Timepicker keyboard navigation', () => {
+  it('focuses the last time, dismisses without committing and reopens for selection', async () => {
+    const fixture = TestBed.createComponent(TimepickerHost);
+    fixture.detectChanges();
+    const field: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    const root = TestBed.inject(OverlayContainer).getContainerElement();
+    const key = (key: string) => document.body.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+    field.focus();
+    await fixture.whenStable();
+    key('ArrowUp');
+    expect(document.activeElement).toBe(root.querySelector('ngs-option:last-child'));
+    key('Escape');
+    expect(root.querySelector('.ngs-timepicker-panel')).toBeNull();
+    expect(field.value).toBe('');
+    field.click();
+    await fixture.whenStable();
+    key('ArrowDown');
+    key('Enter');
+    expect(field.value).not.toBe('');
+    expect(root.querySelector('.ngs-timepicker-panel')).toBeNull();
+  });
+});

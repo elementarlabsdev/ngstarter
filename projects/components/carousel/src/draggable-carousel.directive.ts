@@ -76,7 +76,9 @@ export class DraggableCarouselDirective implements OnInit, OnDestroy {
         const firstLayout = !previousWidth;
         previousWidth = width;
         const current = this.findCurrentCenterIndex();
-        const index = firstLayout ? this.initialIndex() : this.lastEmittedIndex();
+        // A wide layout can show every card. Its center is not a user selection.
+        const index = firstLayout ? this.initialIndex() :
+          (Math.abs(this.hostElement.scrollLeft) <= 1 ? 0 : this.lastEmittedIndex());
         if (index !== null && Number.isInteger(index) && index >= 0 && index < this.cards.length &&
             (firstLayout ? index > 0 : this.snapToCenter())) {
           this.scrollToCard(index, true);
@@ -395,6 +397,10 @@ export class DraggableCarouselDirective implements OnInit, OnDestroy {
     this.cards = Array.from(this.hostElement.querySelectorAll<HTMLElement>(this.cardSelector()));
     if (!this.cards.length) return -1;
     const currentScroll = this.hostElement.scrollLeft;
+    if (Math.abs(currentScroll) <= 1) return 0;
+    if (Math.abs(currentScroll) + this.hostElement.clientWidth >= this.hostElement.scrollWidth - 1) {
+      return this.cards.length - 1;
+    }
     const containerCenter = currentScroll + this.hostElement.clientWidth / 2;
     return this.findNearestCardIndex(this.cards, containerCenter);
   }

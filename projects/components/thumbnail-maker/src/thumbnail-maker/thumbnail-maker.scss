@@ -5,16 +5,19 @@
   --ngs-thumbnail-height: 460px;
 
   display: block;
-  width: max-content;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: var(--ngs-thumbnail-width);
+  max-width: 100%;
   overflow: hidden;
   position: relative;
 }
 
 .content {
   display: flex;
-  width: var(--ngs-thumbnail-width);
-  height: var(--ngs-thumbnail-height);
-  mask-image: radial-gradient(circle, black 150px, rgba(0, 0, 0, 0.5) 150px);
+  width: 100%;
+  height: min(var(--ngs-thumbnail-height), 100cqi);
+  mask-image: radial-gradient(circle, black var(--crop-radius), rgba(0, 0, 0, 0.5) var(--crop-radius));
   align-items: center;
   justify-content: center;
   overflow: hidden;
@@ -25,6 +28,7 @@
 
 .image {
   object-fit: fill;
+  flex: none;
   max-width: none;
   max-height: none;
   line-height: 1;
@@ -36,7 +40,9 @@
   position: absolute;
   z-index: 1;
   top: --spacing(5);
-  inset-inline-start: 50%;
+  left: 50%;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   background: var(--ngs-color-inverse-surface);
   color: var(--ngs-color-inverse-on-surface);
   border-radius: var(--ngs-radius-lg);
@@ -51,6 +57,7 @@
 }
 
 .controls {
+  max-width: 100%;
   margin-top: --spacing(3);
   margin-bottom: --spacing(3);
 }

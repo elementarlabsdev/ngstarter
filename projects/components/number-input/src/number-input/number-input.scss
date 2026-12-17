@@ -1,8 +1,8 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-number-input-gap: --spacing(2);
-  --ngs-number-input-control-bg: var(--ngs-color-surface);
+  --ngs-number-input-gap: var(--ngs-step-gap, --spacing(2));
+  --ngs-number-input-control-bg: var(--ngs-step-control-bg, var(--ngs-color-surface));
   --ngs-number-input-control-color: var(--ngs-step-control-color, var(--ngs-color-primary));
   --ngs-number-input-control-hover-color: var(--ngs-color-primary);
   --ngs-number-input-control-active-color: var(--ngs-color-primary);
@@ -19,6 +19,7 @@
   display: flex !important;
   box-sizing: border-box;
   gap: var(--ngs-number-input-gap);
+  line-height: var(--ngs-control-line-height, inherit);
   position: relative;
   min-width: 0;
   flex: 1;
@@ -36,6 +37,11 @@
   border: none;
 }
 
+.number-input::placeholder {
+  color: var(--ngs-field-label-color);
+  letter-spacing: var(--ngs-number-input-placeholder-tracking, inherit);
+}
+
 .number-input::-webkit-outer-spin-button,
 .number-input::-webkit-inner-spin-button {
   appearance: none;
@@ -50,12 +56,18 @@
   align-self: center;
   min-width: var(--ngs-number-input-controls-wdith);
   margin-inline-start: var(--ngs-number-input-controls-offset);
-  display: flex;
+  display: var(--ngs-step-controls-display, flex);
   align-items: center;
   justify-content: center;
 }
 
+.control-decrease {
+  order: var(--ngs-step-decrease-order, 0);
+}
+
 :host .control {
+  align-self: center;
+  margin-inline: var(--ngs-step-control-margin, 0);
   cursor: pointer;
   flex: none;
   display: flex;
@@ -76,7 +88,7 @@
     height: 18px;
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.5;
+    stroke-width: var(--ngs-step-icon-stroke, 1.5);
     stroke-linecap: round;
     stroke-linejoin: round;
   }
@@ -89,7 +101,7 @@
 
   &:focus-visible {
     outline: 2px solid var(--ngs-state-focus-ring);
-    outline-offset: 1px;
+    outline-offset: var(--ngs-step-control-focus-offset, 1px);
   }
 
   &:hover:not(:disabled) {
@@ -120,5 +132,6 @@
 }
 .formatted-number + .number-input { color: transparent; }
 :host:has(.controls) .formatted-number {
-  max-width: calc(100% - 2 * var(--ngs-number-input-control-size) - 2 * var(--ngs-number-input-gap));
+  inset-inline-start: var(--ngs-step-value-offset, 0);
+  max-width: calc(100% - 2 * var(--ngs-step-value-offset, calc(var(--ngs-number-input-control-size) + var(--ngs-number-input-gap))));
 }

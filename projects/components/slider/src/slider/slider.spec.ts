@@ -3,6 +3,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Slider } from './slider';
+import { SliderStartThumb } from '../slider-start-thumb';
+import { SliderEndThumb } from '../slider-end-thumb';
 import { SliderThumb } from '../slider-thumb';
 
 @Component({
@@ -151,5 +153,49 @@ describe('SliderThumb Integration Tests', () => {
 
     const clampedNegative = (thumb as any)._clampValue(-50);
     expect(clampedNegative).toBe(0);
+  });
+});
+
+@Component({
+  imports: [Slider, SliderStartThumb, SliderEndThumb],
+  template: `
+    <ngs-slider discrete>
+      <input ngsSliderStartThumb [value]="20" [readonly]="locked()">
+      <input ngsSliderEndThumb [value]="80">
+    </ngs-slider>
+  `
+})
+class RangeHost {
+  readonly locked = signal(false);
+}
+
+describe('Range thumb interaction', () => {
+  it('retains keyboard control of the focused thumb while hovering the other end', async () => {
+    const fixture = TestBed.createComponent(RangeHost);
+    fixture.autoDetectChanges();
+    await fixture.whenStable();
+    const host: HTMLElement = fixture.nativeElement;
+    const start = host.querySelector('input')!;
+    const track = host.querySelector('.ngs-slider-track')!.getBoundingClientRect();
+    start.focus();
+    start.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: track.right }));
+    start.valueAsNumber = 30;
+    start.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    expect(start.valueAsNumber).toBe(30);
+    expect(start.classList.contains('ngs-slider-input-active')).toBe(true);
+  });
+
+  it('does not start a drag from a read-only thumb', async () => {
+    const fixture = TestBed.createComponent(RangeHost);
+    fixture.componentInstance.locked.set(true);
+    fixture.autoDetectChanges();
+    await fixture.whenStable();
+    const host: HTMLElement = fixture.nativeElement;
+    const start = host.querySelector('input')!;
+    start.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+    expect(host.querySelector('.ngs-slider-visual-thumb-dragging')).toBeNull();
+    expect(start.valueAsNumber).toBe(20);
   });
 });

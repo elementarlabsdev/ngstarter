@@ -48,6 +48,21 @@ describe('CommentEditor', () => {
     expect(actualTop).toBeCloseTo(expectedTop, 0);
   });
 
+  it('keeps compact editor actions outside the typing area at narrow and wide widths', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    fixture.componentRef.setInput('cancelButtonAlwaysVisible', true);
+    fixture.detectChanges();
+
+    for (const width of [250, 720]) {
+      host.style.width = width + 'px';
+      const surface = host.querySelector('.content')!.getBoundingClientRect();
+      const actions = host.querySelector('.footer-actions')!.getBoundingClientRect();
+      expect(surface.width).toBeGreaterThan(0);
+      expect(surface.bottom <= actions.top || surface.right <= actions.left).toBe(true);
+      expect(actions.right).toBeLessThanOrEqual(host.getBoundingClientRect().right);
+    }
+  });
+
   it('keeps expanded content padding equal on every side', () => {
     component.api.showFullView();
     fixture.detectChanges();

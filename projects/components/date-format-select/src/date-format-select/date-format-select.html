@@ -7,7 +7,17 @@
   (focus)="onFocus()"
   (blur)="onBlur()"
   [placeholder]="placeholder">
-  @for (format of dateFormats(); track format.value) {
+  <ngs-select-header>
+    <div class="ngs-select-search">
+      <ngs-icon name="fluent:search-24-regular" class="ngs-select-search-icon" />
+      <input #filter type="text" class="ngs-select-search-input" placeholder="Search"
+             aria-label="Search date formats" autocomplete="off" [value]="search()"
+             (input)="search.set(filter.value)" />
+    </div>
+  </ngs-select-header>
+  @for (format of visibleFormats(); track format.value) {
     <ngs-option [value]="format.value">{{ format.name }}</ngs-option>
+  } @empty {
+    <div class="ngs-select-empty text-center text-on-surface-variant" role="status" i18n>No results</div>
   }
 </ngs-select>

@@ -12,6 +12,7 @@ import { booleanAttribute, Component, input, ChangeDetectionStrategy } from '@an
     '[class.with-translate]': 'withTranslate()',
     '[class.with-blur]': 'withBlur()',
     '[class.is-disabled]': 'disabled()',
+    '[attr.inert]': 'disabled() ? "" : null',
   }
 })
 export class CardOverlay {

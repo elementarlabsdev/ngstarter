@@ -24,21 +24,17 @@
   border: none;
   border-radius: inherit;
   color: var(--ngs-button-toggle-text-color);
-  background: transparent;
+  background: var(--ngs-segmented-item-bg, transparent);
   outline: none;
   font: inherit;
   font-size: var(--ngs-button-toggle-button-font-size);
   font-weight: var(--ngs-button-toggle-button-font-weight);
-  line-height: 1.25rem;
+  line-height: var(--ngs-button-label-line-height, 1.25rem);
   cursor: pointer;
   transition:
     color 140ms ease,
     background-color 140ms ease,
     box-shadow 140ms ease;
-
-  &:hover:not(:disabled) {
-    background: var(--ngs-button-toggle-hover-bg-color);
-  }
 
   &:focus-visible {
     z-index: 1;
@@ -48,11 +44,12 @@
 
   &:disabled {
     cursor: not-allowed;
-    color: var(--ngs-button-toggle-disabled-text-color);
-    background: transparent;
+    color: var(--ngs-toggle-disabled-color, var(--ngs-button-toggle-disabled-text-color));
+    background: var(--ngs-toggle-disabled-bg, transparent);
+    opacity: var(--ngs-toggle-disabled-opacity, 1);
 
     .ngs-button-toggle-selection-indicator {
-      color: var(--ngs-button-toggle-disabled-text-color);
+      color: currentColor;
     }
   }
 
@@ -68,6 +65,14 @@
   }
 }
 
+:host.is-readonly .ngs-button-toggle-button:not(:disabled) {
+  cursor: default;
+}
+
+:host:not(.is-readonly, .ngs-button-toggle-checked) .ngs-button-toggle-button:hover:not(:disabled) {
+  background: var(--ngs-button-toggle-hover-bg-color);
+}
+
 :host.only-icon .ngs-button-toggle-button {
   padding: var(--ngs-button-toggle-button-only-icon-padding);
 }
@@ -81,21 +86,18 @@
   color: var(--ngs-button-toggle-checked-text-color);
   box-shadow: var(--ngs-button-toggle-checked-shadow);
 
-  &:hover:not(:disabled) {
-    background: var(--ngs-button-toggle-checked-bg-color);
-  }
-
   &:disabled {
-    color: var(--ngs-button-toggle-disabled-text-color);
-    background: var(--ngs-button-toggle-disabled-bg-color);
+    color: var(--ngs-toggle-checked-disabled-color, var(--ngs-button-toggle-disabled-text-color));
+    background: var(--ngs-toggle-checked-disabled-bg, var(--ngs-button-toggle-disabled-bg-color));
     box-shadow: none;
   }
 }
 
 .ngs-button-toggle-label-content {
+  gap: var(--ngs-segmented-item-icon-gap, 0);
   display: inline-flex;
   align-items: center;
-  line-height: 1.25rem;
+  line-height: var(--ngs-button-label-line-height, 1.25rem);
 }
 
 :host-context(ngs-button-toggle-group.only-icon) .ngs-button-toggle-button {

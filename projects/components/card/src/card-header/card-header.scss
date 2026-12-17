@@ -17,7 +17,10 @@
 :host > div:first-child {
   flex: 1;
 }
-.ngs-card-header-text { flex: 1; }
+.ngs-card-header-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
 .aside {
   &:empty {
     display: none;

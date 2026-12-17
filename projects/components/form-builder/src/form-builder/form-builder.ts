@@ -3,6 +3,7 @@ import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { ChangeDetectionStrategy, Component, ElementRef, Injector, OnDestroy, TemplateRef, computed, inject, input, model, numberAttribute, output, signal, untracked, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Autocomplete, AutocompleteSelectedEvent, AutocompleteTrigger, Option } from '@ngstarter-ui/components/autocomplete';
+import { Segmented, SegmentedButton } from '@ngstarter-ui/components/segmented';
 import { Button } from '@ngstarter-ui/components/button';
 import { Card, CardAside, CardContent, CardHeader } from '@ngstarter-ui/components/card';
 import { Checkbox } from '@ngstarter-ui/components/checkbox';
@@ -288,6 +289,8 @@ const MIME_TYPE_OPTIONS = [
     Autocomplete,
     AutocompleteTrigger,
     Button,
+    Segmented,
+    SegmentedButton,
     Card,
     CardAside,
     CardContent,
@@ -377,6 +380,7 @@ export class FormBuilder implements OnDestroy {
   readonly fieldRemoved = output<FormBuilderFieldChange>();
 
   protected readonly search = signal('');
+  protected readonly compactPanel = signal<'fields' | 'canvas' | 'settings'>('canvas');
   protected readonly fieldsTabIndex = signal(0);
   protected readonly selectedFieldId = signal<string | null>(null);
   protected readonly validatorDialogStep = signal(0);
@@ -559,6 +563,7 @@ export class FormBuilder implements OnDestroy {
     }
 
     this.addField(definition);
+    this.compactPanel.set('canvas');
   }
 
   protected nativeCanvasDragOver(event: DragEvent): void {

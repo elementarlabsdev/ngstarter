@@ -7,6 +7,7 @@
   --ngs-pdf-viewer-spread-gap: 16px;
   --ngs-pdf-viewer-page-padding: var(--ngs-space-6);
 
+  container: pdf-viewer / inline-size;
   display: block;
   height: var(--ngs-pdf-viewer-height);
   min-height: var(--ngs-pdf-viewer-min-height);
@@ -52,24 +53,6 @@
   visibility: hidden;
 }
 
-.pdf-viewer-toolbar {
-  position: relative;
-
-  &__center {
-    left: 50%;
-    position: absolute;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 1;
-  }
-
-  &__start,
-  &__end {
-    position: relative;
-    z-index: 2;
-  }
-}
-
 .pdf-viewer-sidebar__page {
   &.is-active {
     .pdf-viewer-sidebar__thumb {
@@ -85,5 +68,38 @@
 .pdf-viewer-page {
   &__selection-layer {
     forced-color-adjust: none;
+  }
+}
+
+.pdf-viewer-panel > ngs-layout-aside {
+  width: var(--ngs-pdf-viewer-aside-width);
+  min-width: 0;
+}
+
+@container pdf-viewer (width < 640px) {
+  .pdf-viewer-panel {
+    --ngs-pdf-viewer-page-padding: var(--ngs-space-3);
+    grid-template-columns: 0 minmax(0, 1fr) 0;
+
+    > ngs-layout-sidebar,
+    > ngs-layout-aside {
+      grid-area: content;
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    > ngs-layout-aside {
+      justify-self: end;
+    }
+  }
+
+  .pdf-viewer-toolbar {
+    --ngs-toolbar-gap: var(--ngs-space-1);
+  }
+
+  .pdf-viewer-toolbar > ngs-toolbar-title {
+    max-width: 38%;
   }
 }

@@ -107,6 +107,10 @@ describe('ChipRow', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance.edited().length).toBe(0);
+    expect(label().querySelector('.projected-label')?.textContent).toBe('Lemon');
+    fixture.componentInstance.label.set('Pear');
+    fixture.detectChanges();
+    expect(label().textContent?.trim()).toBe('Pear');
     expect(row().classList.contains('ngs-chip-editing')).toBe(false);
   });
 

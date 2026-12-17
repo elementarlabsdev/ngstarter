@@ -13,8 +13,8 @@
 
 :host .content {
   box-sizing: border-box;
-  position: absolute;
-  inset: 0;
+  flex: 1 1 11rem;
+  min-width: 0;
   height: --spacing(14);
   min-height: --spacing(10);
   padding: --spacing(4);
@@ -157,7 +157,20 @@
   }
 }
 
+:host:not(.full-view) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  .footer {
+    flex: 0 1 auto;
+    margin-inline-start: auto;
+    max-width: 100%;
+  }
+}
+
 .editor-content {
+  flex-basis: 100%;
   padding: 0 --spacing(4);
 
   &:empty {
@@ -166,8 +179,10 @@
 }
 
 .footer {
-  height: --spacing(14);
-  padding: 0 --spacing(2.5);
+  min-height: --spacing(14);
+  padding: --spacing(1) --spacing(2.5);
+  flex-wrap: wrap;
+  gap: var(--ngs-comment-composer-gap, --spacing(2));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -178,18 +193,25 @@
   align-items: center;
   flex: 1 1 auto;
   min-width: 0;
-  padding-inline-end: --spacing(3);
+  max-width: 100%;
+
+  &:empty {
+    display: none;
+  }
 }
 
 .footer-actions {
   display: flex;
   align-items: center;
-  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-inline-start: auto;
+  max-width: 100%;
   gap: --spacing(2);
 }
 
 .toolbar {
-  height: --spacing(14);
+  min-height: --spacing(14);
   padding: 0 --spacing(3);
   display: flex;
   align-items: center;
@@ -232,7 +254,6 @@
   font-size: var(--ngs-comment-composer-font-size, var(--ngs-font-size-sm));
   font-weight: var(--ngs-comment-composer-weight, inherit);
   padding: var(--ngs-comment-editor-content-padding, --spacing(4));
-  position: static;
   height: auto;
   min-height: var(--ngs-comment-composer-height, --spacing(12));
   max-height: var(--ngs-comment-editor-content-max-height);

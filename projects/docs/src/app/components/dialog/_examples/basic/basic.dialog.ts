@@ -5,7 +5,6 @@ import {
   DialogActions,
   DialogClose,
   DialogContent,
-  DialogRef,
   DialogTitle
 } from '@ngstarter-ui/components/dialog';
 import { Button } from '@ngstarter-ui/components/button';
@@ -36,11 +35,6 @@ export interface DialogData {
 })
 export class BasicDialog {
   constructor(
-    public dialogRef: DialogRef<BasicDialog>,
     @Inject(DIALOG_DATA) public data: DialogData,
   ) { }
-
-  onNoClick(): void {
-    this.dialogRef.close();
-  }
 }

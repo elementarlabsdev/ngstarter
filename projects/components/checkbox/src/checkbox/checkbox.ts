@@ -285,7 +285,7 @@ export class Checkbox implements FormCheckboxControl, Validator, AfterViewInit {
   }
 
   _onInputClick(event: MouseEvent) {
-    if (this.readonly()) {
+    if (this.isDisabled() || this.readonly()) {
       event.preventDefault();
       return;
     }

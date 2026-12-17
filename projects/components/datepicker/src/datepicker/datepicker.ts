@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { Overlay, OverlayRef, OverlayModule } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
+import { connectPickerKeyboard } from '../calendar/picker-keyboard';
 import { Calendar } from '../calendar/calendar/calendar';
 import { DatepickerActions } from './datepicker-actions';
 import { DatepickerPreset } from '../core/datetime/datepicker-preset';
@@ -80,6 +81,7 @@ export class Datepicker<D> implements OnDestroy {
     const strategy = this._overlay
       .position()
       .flexibleConnectedTo(this._datepickerInput.getConnectedOverlayOrigin())
+      .withViewportMargin(8)
       .withPositions([
         { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
         { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom' },
@@ -99,6 +101,7 @@ export class Datepicker<D> implements OnDestroy {
 
     const portal = new TemplatePortal(this._portalTemplate()!, this._viewContainerRef);
     this._overlayRef.attach(portal);
+    connectPickerKeyboard(this._overlayRef, () => this.close());
   }
 
   close() {

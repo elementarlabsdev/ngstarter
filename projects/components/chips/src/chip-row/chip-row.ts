@@ -8,11 +8,11 @@ import {
   ElementRef,
   ChangeDetectorRef,
   inject,
-  PLATFORM_ID, signal,
+  effect,
+  signal,
   output
 } from '@angular/core';
 import { Chip } from '../chip/chip';
-import { isPlatformBrowser } from '@angular/common';
 import { AutoFocusDirective } from '@ngstarter-ui/components/core';
 
 export interface ChipEditedEvent {
@@ -40,12 +40,12 @@ export interface ChipEditedEvent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'ngs-chip ngs-chip-row',
-    '[class.ngs-chip-disabled]': 'disabled()',
+    '[class.ngs-chip-disabled]': 'isDisabled()',
     '[class.ngs-chip-editing]': '_editing',
     '[class.ngs-chip-editable]': 'editable()',
     '[class.ngs-chip-filled]': 'appearance() === "filled"',
     '[class.ngs-chip-outlined]': 'appearance() === "outlined"',
-    '[attr.aria-disabled]': 'disabled()',
+    '[attr.aria-disabled]': 'isDisabled()',
     'role': 'row',
     '(keydown)': '_handleKeydown($event)',
     '(click)': '_handleClick($event)',
@@ -55,6 +55,16 @@ export class ChipRow extends Chip {
   private _changeDetectorRef = inject(ChangeDetectorRef);
 
   private readonly _editInput = viewChild<ElementRef<HTMLSpanElement>>('editInput');
+
+  constructor() {
+    super();
+    effect(() => {
+      if (this.isDisabled() || this.isReadonly() || !this.editable()) {
+        this._editing = false;
+        this._changeDetectorRef.markForCheck();
+      }
+    });
+  }
 
   alreadyEdited = signal(false);
 
@@ -66,7 +76,7 @@ export class ChipRow extends Chip {
    * Allows for use of the template-bound $event object
    */
   override _handleKeydown(event: KeyboardEvent): void {
-    if (this.editable() && !this.disabled()) {
+    if (!event.isComposing && this.editable() && !this.isDisabled() && !this.isReadonly()) {
       if (this._editing) {
         if (event.key === 'Enter') {
           this._stopEditing();
@@ -87,7 +97,7 @@ export class ChipRow extends Chip {
   }
 
   _handleClick(event: MouseEvent): void {
-    if (!this.disabled()) {
+    if (!this.isDisabled() && !this.isReadonly()) {
       if (this.editable() && !this._editing && this.alreadyEdited()) {
         this._startEditing();
       }
@@ -97,7 +107,7 @@ export class ChipRow extends Chip {
   }
 
   _startEditing(): void {
-    if (this.editable() && !this.disabled() && !this._editing) {
+    if (this.editable() && !this.isDisabled() && !this.isReadonly() && !this._editing) {
       this.alreadyEdited.set(true);
       this._editing = true;
       this._changeDetectorRef.markForCheck();
@@ -107,6 +117,7 @@ export class ChipRow extends Chip {
   private _stopEditing(): void {
     if (this._editing) {
       this._editing = false;
+      if (this.isDisabled() || this.isReadonly() || !this.editable()) return;
       const newValue = this._editInput()!.nativeElement.innerText.trim();
       this.edited.emit({ chip: this, value: newValue });
       this._changeDetectorRef.markForCheck();

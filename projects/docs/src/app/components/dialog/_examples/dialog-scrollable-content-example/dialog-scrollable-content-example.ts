@@ -16,6 +16,6 @@ export class DialogScrollableContentExample {
   constructor(public dialog: Dialog) {}
 
   openDialog(): void {
-    this.dialog.open(DialogScrollableContentDialog);
+    this.dialog.open(DialogScrollableContentDialog, { showCloseButton: true });
   }
 }

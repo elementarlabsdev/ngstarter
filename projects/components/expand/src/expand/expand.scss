@@ -12,30 +12,50 @@
   --ngs-expand-button-hover-opacity: 90%;
   --ngs-expand-expanded-height: 300px;
 
-  display: block;
+  display: var(--ngs-expand-layout, block);
+  flex-direction: column;
   position: relative;
   max-height: var(--ngs-expand-expanded-height);
   overflow: hidden;
 }
 
+.content {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+// Keep the last visible line above the action when the preview height is fractional.
+:host(:not(.inline-action, .is-expanded)) .content {
+  max-height: round(down, var(--ngs-expand-expanded-height) - var(--ngs-expand-action-space, 0px), 1lh);
+}
+
 .button {
-  position: absolute;
+  position: var(--ngs-expand-action-position, absolute);
+  flex: none;
+  align-self: flex-start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  gap: var(--ngs-space-2);
+  font-weight: var(--ngs-expand-action-weight, inherit);
   inset-inline-start: 50%;
   bottom: --spacing(12);
-  padding: var(--ngs-expand-button-padding);
+  padding: var(--ngs-expand-action-padding, var(--ngs-expand-button-padding));
   border-radius: var(--ngs-expand-button-border-radius);
-  background: var(--ngs-expand-button-bg);
+  background: var(--ngs-expand-action-bg, var(--ngs-expand-button-bg));
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2;
-  transform: translate(-50%, 50%);
+  transform: var(--ngs-expand-action-transform, translate(-50%, 50%));
   color: var(--ngs-expand-button-color);
   font-size: var(--ngs-expand-button-font-size);
   box-shadow: var(--ngs-expand-button-box-shadow);
-}
 
-.button {
+  &:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: -2px;
+  }
+
   &:hover {
     cursor: pointer;
     opacity: var(--ngs-expand-button-hover-opacity);
@@ -49,6 +69,8 @@
 
 :host {
   &:after {
+    display: var(--ngs-expand-fade-display, block);
+    pointer-events: none;
     content: '';
     position: absolute;
     bottom: 0;
@@ -69,14 +91,24 @@
   }
 }
 
-:host.is-expanded .button {
-  visibility: hidden;
+:host(:not(.inline-action)) .button::after {
+  content: var(--ngs-expand-chevron, none);
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
 }
 
-:host.is-expanded:hover .button {
-  visibility: visible;
+:host(.is-expanded:not(.inline-action)) .button::after {
+  transform: translateY(2px) rotate(225deg);
 }
+
 :host(.inline-action) {
+  --ngs-expand-action-bg: var(--ngs-expand-button-bg);
+  --ngs-expand-action-position: absolute;
+  --ngs-expand-action-padding: var(--ngs-expand-button-padding);
   --ngs-expand-button-bg: var(--ngs-state-selected-bg);
   --ngs-expand-button-color: var(--ngs-color-primary);
   --ngs-expand-button-box-shadow: none;
@@ -85,7 +117,7 @@
   padding-bottom: calc(var(--ngs-control-height-md) + var(--ngs-space-4));
   &:not(.is-expanded) .content {
     max-height: min(
-      calc(var(--ngs-expand-expanded-height) - var(--ngs-control-height-md) - var(--ngs-space-4)),
+      round(down, var(--ngs-expand-expanded-height) - var(--ngs-control-height-md) - var(--ngs-space-4), 1lh),
       calc(var(--ngs-expand-preview-lines, 999) * 1lh)
     );
     overflow: hidden;
@@ -109,7 +141,7 @@
     height: var(--ngs-control-height-md);
     min-width: min(100%, var(--ngs-expand-button-min-width, 0px));
     gap: var(--ngs-space-2);
-    font-weight: 700;
+    font-weight: var(--ngs-action-weight, 700);
     &::before {
       content: '';
       margin-inline: 4px;

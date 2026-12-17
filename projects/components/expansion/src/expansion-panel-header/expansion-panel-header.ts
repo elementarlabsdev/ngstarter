@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
-  Host,
   input,
   booleanAttribute,
   inject
@@ -24,8 +23,7 @@ import { ExpansionPanel } from '../expansion-panel/expansion-panel';
     '[attr.aria-disabled]': 'panel.disabled()',
     '[class.ngs-expanded]': 'panel.expanded()',
     '(click)': '_toggle()',
-    '(keydown.enter)': '_toggle()',
-    '(keydown.space)': '_toggle()',
+    '(keydown)': 'onKeydown($event)',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -36,6 +34,12 @@ export class ExpansionPanelHeader {
   hideToggle = input(false, {
     transform: booleanAttribute
   });
+
+  protected onKeydown(event: KeyboardEvent): void {
+    if (event.target !== event.currentTarget || (event.key !== ' ' && event.key !== 'Enter')) return;
+    event.preventDefault();
+    if (!event.repeat) this._toggle();
+  }
 
   _toggle(): void {
     if (!this.panel.disabled()) {

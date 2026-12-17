@@ -5,21 +5,21 @@
   </div>
 }
 
-<div #content class="content" (dragstart)="onDragStart($event)">
+<div #content class="content" [style.--crop-radius.px]="previewRatio() * _thumbnailSize / 2" (dragstart)="onDragStart($event)">
   <img [src]="src()" alt="" class="image"
-       (load)="onLoad($event)" [style.scale]="scale"
+       (load)="onLoad($event)" [style.scale]="scale * previewRatio()"
        ngsDragImage [scale]="scale" [content]="content">
 </div>
 <div class="controls mx-auto w-max flex items-center gap-3">
-  <button ngsIconButton (click)="decrease()" [disabled]="isEqualsToMinScale">
+  <button ngsIconButton type="button" aria-label="Zoom out" (click)="decrease()" [disabled]="isEqualsToMinScale">
     <ngs-icon name="fluent:subtract-24-regular"/>
   </button>
-  <div class="w-[300px] range-slider -ms-3">
+  <div class="w-[300px] min-w-0 range-slider -ms-3">
     <ngs-slider class="!w-full" [min]="min" [max]="max">
-      <input ngsSliderThumb [ngModel]="scale * 100" (ngModelChange)="onScaleChange($event)">
+      <input ngsSliderThumb aria-label="Zoom" [ngModel]="scale * 100" (ngModelChange)="onScaleChange($event)">
     </ngs-slider>
   </div>
-  <button ngsIconButton (click)="increase()" [disabled]="isEqualsToMaxScale">
+  <button ngsIconButton type="button" aria-label="Zoom in" (click)="increase()" [disabled]="isEqualsToMaxScale">
     <ngs-icon name="fluent:add-24-regular"/>
   </button>
 </div>

@@ -245,7 +245,7 @@
   }
 </ng-template>
 
-<ngs-layout class="ngs-form-builder-shell">
+<ngs-layout class="ngs-form-builder-shell" [attr.data-panel]="compactPanel()">
   <ngs-layout-header autoHeight class="border-b border-border px-5 py-3">
     <ngs-toolbar>
       <div class="min-w-0">
@@ -256,19 +256,25 @@
       <ngs-toolbar-spacer/>
 
       <ngs-toolbar-item>
-        <button ngsButton="outlined" type="button" (click)="addStep()">
+        <button ngsButton="outlined" type="button" aria-label="Add step" (click)="addStep(); compactPanel.set('canvas')">
           <ngs-icon name="fluent:step-24-regular"/>
-          Add step
+          <span class="action-label">Add step</span>
         </button>
       </ngs-toolbar-item>
 
       <ngs-toolbar-item>
-        <button ngsButton="outlined" type="button" (click)="openPreview(previewDialog)">
+        <button ngsButton="outlined" type="button" aria-label="Preview" (click)="openPreview(previewDialog)">
           <ngs-icon name="fluent:eye-24-regular"/>
-          Preview
+          <span class="action-label">Preview</span>
         </button>
       </ngs-toolbar-item>
     </ngs-toolbar>
+    <ngs-segmented class="panel-switcher" aria-label="Form builder panel"
+                   [(ngModel)]="compactPanel" [ngModelOptions]="{standalone: true}">
+      <button ngs-segmented-button type="button" value="fields">Fields</button>
+      <button ngs-segmented-button type="button" value="canvas">Form</button>
+      <button ngs-segmented-button type="button" value="settings">Settings</button>
+    </ngs-segmented>
   </ngs-layout-header>
 
   <ngs-layout-sidebar class="ngs-form-builder-palette w-80 border-e border-border">

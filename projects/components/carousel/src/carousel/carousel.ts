@@ -1,4 +1,5 @@
 import {
+  afterRenderEffect,
   booleanAttribute,
   Component,
   contentChildren,
@@ -32,7 +33,7 @@ import { DraggableCarouselDirective } from '../draggable-carousel.directive';
   }
 })
 export class Carousel {
-  private _content = viewChild.required<ElementRef>('content');
+  private _content = viewChild.required<ElementRef<HTMLElement>>('content');
   private _cards = contentChildren<CarouselCardInterface>(CAROUSEL_CARD);
 
   fade = input(false, {
@@ -53,10 +54,33 @@ export class Carousel {
 
   protected _index = signal(0);
 
+  private readonly atStart = signal(true);
+  private readonly atEnd = signal(true);
+
+  constructor() {
+    afterRenderEffect({
+      read: onCleanup => {
+        const viewport = this._content().nativeElement;
+        const observer = new ResizeObserver(() => this.updateEdges());
+        observer.observe(viewport);
+        for (const card of this._cards()) observer.observe(card.element);
+        this.updateEdges();
+        onCleanup(() => observer.disconnect());
+      },
+    });
+  }
+
+  protected updateEdges(): void {
+    const viewport = this._content().nativeElement;
+    const offset = Math.abs(viewport.scrollLeft);
+    this.atStart.set(offset <= 1);
+    this.atEnd.set(offset + viewport.clientWidth >= viewport.scrollWidth - 1);
+  }
+
   get api(): CarouselApiInterface {
     return {
-      isNextDisabled: () => this._isNextDisabled,
-      isPreviousDisabled: () => this._isPreviousDisabled,
+      isNextDisabled: this.atEnd,
+      isPreviousDisabled: this.atStart,
       previous: () => this._previous(),
       next: () => this._next(),
       selectedIndex: () => this._index()
@@ -116,16 +140,8 @@ export class Carousel {
     const elementRect = el.getBoundingClientRect();
 
     return (
-      elementRect.right <= parentRect.right &&
-      elementRect.left >= parentRect.left
+      elementRect.right <= parentRect.right + 1 &&
+      elementRect.left >= parentRect.left - 1
     );
-  }
-
-  private get _isPreviousDisabled(): boolean {
-    return this._index() === 0;
-  }
-
-  private get _isNextDisabled(): boolean {
-    return this._index() === this._cards().length - 1;
   }
 }

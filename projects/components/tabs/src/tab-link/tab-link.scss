@@ -1,7 +1,11 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-tab-label-padding: 12px 16px;
+  --ngs-tab-label-padding: var(--ngs-tab-link-inset, 12px 16px);
+  font-size: var(--ngs-tab-label-size, inherit);
+  line-height: var(--ngs-control-line-height, inherit);
+  font-weight: var(--ngs-tab-label-weight, inherit);
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
   --ngs-tab-label-cursor: pointer;
   --ngs-tab-label-color: var(--ngs-color-on-surface-variant);
   --ngs-tab-label-active-color: var(--ngs-color-primary);
@@ -15,6 +19,7 @@
   color: var(--ngs-tab-label-color);
   position: relative;
   display: flex;
+  column-gap: var(--ngs-tab-content-gap, 0);
   align-items: center;
   justify-content: center;
   box-sizing: border-box;

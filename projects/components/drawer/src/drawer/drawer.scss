@@ -32,7 +32,12 @@
     background: var(--ngs-color-surface-container-lowest);
     box-shadow: var(--ngs-dialog-shadow);
     outline: var(--ngs-dropdown-border);
-    margin: 1.75rem;
+    margin: var(--ngs-drawer-margin, 1.75rem);
+    min-width: 0;
+
+    > ngs-layout {
+      max-width: 100%;
+    }
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;

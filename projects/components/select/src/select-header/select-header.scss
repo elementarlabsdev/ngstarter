@@ -4,3 +4,60 @@
   display: block;
   background: var(--ngs-select-panel-bg, var(--ngs-dropdown-bg));
 }
+
+:host ::ng-deep {
+  .ngs-select-search {
+    margin: var(--ngs-select-search-margin, 0);
+    border-radius: var(--ngs-select-search-radius, 0);
+    --ngs-icon-size: var(--ngs-select-search-icon-size, 1.125rem);
+
+    &:focus-within {
+      outline: var(--ngs-select-search-outline, none);
+    }
+
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(
+      --ngs-select-search-bg,
+      var(--ngs-color-surface-container-lowest, var(--ngs-select-panel-bg, var(--ngs-dropdown-bg)))
+    );
+  }
+
+  .ngs-select-search-icon {
+    position: absolute;
+    inset-inline-start: var(--ngs-select-search-padding-inline, --spacing(3));
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .ngs-select-search-icon + .ngs-select-search-input {
+    padding-inline-start: calc(var(--ngs-select-search-padding-inline, --spacing(3)) + var(--ngs-icon-size) + var(--ngs-option-gap, 0.5rem));
+  }
+
+  .ngs-select-search-input {
+    width: 100%;
+    min-width: 0;
+    height: var(--ngs-select-search-height, var(--ngs-field-container-height, --spacing(10)));
+    padding: 0 var(--ngs-select-search-padding-inline, --spacing(3));
+    border: 0;
+    border-bottom: var(
+      --ngs-select-search-border,
+      1px solid var(--ngs-color-surface-container-high, var(--ngs-color-outline-variant))
+    );
+    outline: none;
+    background: transparent;
+    color: var(--ngs-select-search-color, var(--ngs-color-on-surface));
+    font: inherit;
+    font-size: var(--ngs-select-search-font-size, var(--ngs-font-size-sm, 0.875rem));
+
+    &:focus {
+      border-bottom-color: var(--ngs-select-search-focus-border-color, var(--ngs-color-primary));
+    }
+  }
+
+  .ngs-select-search-input:has(+ div .clear-button) {
+    padding-inline-end: --spacing(10);
+  }
+}

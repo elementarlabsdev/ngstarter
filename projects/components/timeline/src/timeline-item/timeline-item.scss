@@ -1,11 +1,10 @@
 @reference 'tailwindcss';
 
 :host {
-  display: contents;
-
-  &:has(.ngs-timeline-timestamp) {
-    margin-left: 0;
-  }
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  overflow-wrap: anywhere;
 }
 
 .indicator {

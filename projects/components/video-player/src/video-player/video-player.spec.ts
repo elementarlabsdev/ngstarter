@@ -21,6 +21,27 @@ describe('VideoPlayer', () => {
     expect(component).toBeTruthy();
   });
 
+  it('shows one loading indicator and removes playback controls on error', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    component.error.set(null);
+    component.loaded.set(false);
+    fixture.detectChanges();
+    expect(host.querySelectorAll('ngs-progress-spinner')).toHaveLength(1);
+    expect(host.querySelector('.play-button ngs-progress-spinner')).not.toBeNull();
+    fixture.componentRef.setInput('showPlayButton', false);
+    fixture.detectChanges();
+    expect(host.querySelectorAll('ngs-progress-spinner')).toHaveLength(1);
+    fixture.componentRef.setInput('showPlayButton', true);
+    component.loaded.set(true);
+    fixture.detectChanges();
+    expect(host.querySelector('ngs-progress-spinner')).toBeNull();
+    expect(host.querySelector('.play-button ngs-icon')).not.toBeNull();
+    component.error.set(new Error('Unavailable'));
+    fixture.detectChanges();
+    expect(host.querySelector('.play-button')).toBeNull();
+    expect(host.querySelector('.error-container')).not.toBeNull();
+  });
+
   it('keeps a drag in control of playback until release outside the slider', () => {
     fixture.componentRef.setInput('showControlsOnStart', true);
     component.duration.set(20);

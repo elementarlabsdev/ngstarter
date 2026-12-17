@@ -40,3 +40,38 @@ describe('PinInput forms initialization', () => {
     expect(inputs.map(input => input.value).join('')).toBe('1234');
   });
 });
+
+describe('PinInput display states', () => {
+  it('keeps leading zeros and letters when editing a masked string code', () => {
+    const fixture = TestBed.createComponent(PinInput);
+    fixture.componentRef.setInput('value', '');
+    fixture.componentRef.setInput('masked', true);
+    fixture.componentRef.setInput('acceptOnly', /^[A-Z0-9]$/);
+    fixture.detectChanges();
+    const inputs: NodeListOf<HTMLInputElement> = fixture.nativeElement.querySelectorAll('input');
+    inputs.forEach((input, index) => {
+      input.value = '01AB'[index];
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    });
+    expect(fixture.componentInstance.value()).toBe('01AB');
+  });
+
+  it('masks a code without changing it and marks errors only after interaction', async () => {
+    const fixture = TestBed.createComponent(PinInput);
+    fixture.componentRef.setInput('value', '0123');
+    fixture.componentRef.setInput('masked', true);
+    fixture.componentRef.setInput('invalid', true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const host: HTMLElement = fixture.nativeElement;
+    expect(host.querySelectorAll('input[type=password]')).toHaveLength(4);
+    expect(host.querySelector('.ngs-form-field-invalid')).toBeNull();
+    fixture.componentRef.setInput('touched', true);
+    fixture.componentRef.setInput('masked', false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(host.querySelectorAll('.ngs-form-field-invalid')).toHaveLength(4);
+    expect(Array.from(host.querySelectorAll('input'), el => el.value).join('')).toBe('0123');
+  });
+});

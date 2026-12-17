@@ -1,11 +1,13 @@
 <div class="flex flex-col gap-4">
-  <ngs-progress-bar mode="buffer" [value]="value" [bufferValue]="bufferValue"/>
-  <div class="flex gap-2">
-    <span>Value: {{value}}</span>
-    <input type="range" [(ngModel)]="value" min="0" max="100">
-  </div>
-  <div class="flex gap-2">
-    <span>Buffer: {{bufferValue}}</span>
-    <input type="range" [(ngModel)]="ngModelBufferValue" min="0" max="100">
+  <ngs-progress-bar mode="buffer" [value]="value()" [bufferValue]="bufferValue()"/>
+  <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2">
+    <span>Value {{ value() }}%</span>
+    <ngs-slider class="min-w-0">
+      <input ngsSliderThumb aria-label="Progress" [(ngModel)]="value">
+    </ngs-slider>
+    <span>Buffer {{ bufferValue() }}%</span>
+    <ngs-slider class="min-w-0">
+      <input ngsSliderThumb aria-label="Buffer" [(ngModel)]="bufferValue">
+    </ngs-slider>
   </div>
 </div>

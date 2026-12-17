@@ -14,11 +14,16 @@
   gap: var(--ngs-list-item-gap);
   border-radius: var(--ngs-list-item-radius);
   color: var(--ngs-list-item-color);
+  line-height: var(--ngs-control-line-height, inherit);
   font-size: var(--ngs-list-item-font-size);
 
-  &:not(.is-active):hover {
+  &:not(.is-active, .ngs-list-option-selected):hover {
     color: var(--ngs-list-item-hover-color);
     background: var(--ngs-list-item-hover-bg);
+  }
+
+  &:active:not(.ngs-list-item-disabled) {
+    background: var(--ngs-state-active-bg, var(--ngs-list-item-active-bg));
   }
 
   &.is-active {
@@ -28,7 +33,7 @@
 
   &.ngs-list-item-disabled {
     pointer-events: none;
-    opacity: var(--ngs-list-item-disabled-opacity);
+    opacity: var(--ngs-list-child-disabled-opacity, var(--ngs-list-item-disabled-opacity));
   }
 }
 
@@ -42,7 +47,7 @@
 
 .ngs-list-item-title,
 .ngs-list-item-line {
-  line-height: var(--ngs-line-height-tight);
+  line-height: var(--ngs-control-line-height, var(--ngs-line-height-tight));
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -69,21 +74,35 @@
   --ngs-icon-size: var(--ngs-nav-item-icon-size);
 }
 
-.ngs-list-item-avatar {
-  flex-shrink: 0;
+.ngs-list-item-unscoped-content {
+  overflow-wrap: anywhere;
+
+  &:empty {
+    display: none;
+  }
 }
 
-.ngs-list-item-meta {
-  flex-shrink: 0;
-  margin-inline-start: auto;
-}
-
-.ngs-subheader {
-  display: block;
-  padding: 16px;
-  font-size: 14px;
-  font-weight: 500;
+.ngs-list-item-title:not(:empty) ~ .ngs-list-item-unscoped-content {
   color: var(--ngs-list-item-line-color);
+  font-size: var(--ngs-list-item-line-font-size, var(--ngs-font-size-sm));
+}
+
+:host ::ng-deep .ngs-list-item-line > :is([ngsListItemLine], [ngsLine]) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:host ::ng-deep > [ngsListItemAvatar] {
+  flex-shrink: 0;
+}
+
+:host ::ng-deep > [ngsListItemMeta] {
+  max-width: 40%;
+  overflow-wrap: anywhere;
+  font-size: var(--ngs-font-size-sm);
+  color: var(--ngs-list-item-line-color);
+  margin-inline-start: auto;
 }
 
 :host {

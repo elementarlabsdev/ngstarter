@@ -28,6 +28,7 @@ let nextId = 0;
   host: {
     '[class.ngs-button-toggle-checked]': 'isChecked',
     '[class.ngs-button-toggle-disabled]': 'isDisabled',
+    '[class.is-readonly]': 'buttonToggleGroup?.readonly()',
     '[class.only-icon]': 'onlyIcon()',
     '[attr.id]': 'id()',
     'class': 'ngs-button-toggle',

@@ -122,6 +122,11 @@ export class CurrencySelect
   readonly ngsSelect = viewChild<Select>('ngsSelect');
   readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
+  protected displayFlag(currency: Currency): string {
+    // AN has no supported flag emoji. Keep the original currency data for consumers.
+    return currency.countryCode === 'AN' ? '🌐' : currency.flag || '🌐';
+  }
+
   private readonly fm = inject(FocusMonitor);
   private readonly elRef = inject<ElementRef<HTMLElement>>(ElementRef);
   public readonly ngControl = inject(NgControl, { self: true, optional: true });

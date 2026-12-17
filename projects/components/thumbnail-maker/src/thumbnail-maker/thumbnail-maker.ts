@@ -1,4 +1,4 @@
-import { Component, ElementRef, input, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { afterNextRender, DestroyRef, inject, signal, Component, ElementRef, input, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Slider, SliderThumb } from '@ngstarter-ui/components/slider';
 import { FormsModule } from '@angular/forms';
 import { DragImageDirective } from '../drag-image.directive';
@@ -29,7 +29,29 @@ import { Button } from '@ngstarter-ui/components/button';
 export class ThumbnailMaker {
   private _content = viewChild.required<ElementRef>('content');
   private _dragImage = viewChild.required<DragImageDirective>(DragImageDirective);
-  private _thumbnailSize = 300;
+  protected readonly _thumbnailSize = 300;
+  protected readonly previewRatio = signal(1);
+  private readonly destroyRef = inject(DestroyRef);
+
+  constructor() {
+    afterNextRender({
+      read: () => {
+        const content = this._content().nativeElement;
+        const fitPreview = (width: number, height: number) => {
+          if (width && height) {
+            this.previewRatio.set(Math.min(1, Math.min(width, height) / this._thumbnailSize));
+          }
+        };
+        // Size the first frame too, before the initial ResizeObserver notification.
+        fitPreview(content.clientWidth, content.clientHeight);
+        const observer = new ResizeObserver(([{ contentRect }]) => {
+          fitPreview(contentRect.width, contentRect.height);
+        });
+        observer.observe(content);
+        this.destroyRef.onDestroy(() => observer.disconnect());
+      },
+    });
+  }
 
   src = input.required<string>();
   helperText = input('');
@@ -59,7 +81,6 @@ export class ThumbnailMaker {
   }
 
   protected onLoad(event: Event): void {
-    const contentEl = this._content().nativeElement as HTMLElement;
     const target = event.target as HTMLImageElement;
     const heightScale =  this._thumbnailSize / target.height;
     const widthScale = this._thumbnailSize / target.width;

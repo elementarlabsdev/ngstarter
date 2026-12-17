@@ -20,48 +20,48 @@ import {
 })
 export class BasicPdfViewerExample {
   readonly src = signal<string | Blob>('/assets/pdf-viewer/sample.pdf');
-  readonly documentName = signal('Q3_Financial_Report.pdf');
+  readonly documentName = signal('Sample.pdf');
   readonly wasmUrl = '/assets/embedpdf/pdfium.wasm';
   private readonly clientAnnotations: PdfViewerAnnotationView[] = [
     {
-      id: 'apac-growth-note',
+      id: 'rendering-note',
       type: 'risk',
       label: 'Comment',
       author: 'Alex M.',
       time: '10:42 AM',
       avatarLabel: 'AM',
-      text: 'We need to verify these APAC growth figures against the final audited statements before publishing.',
-      pageNumber: 4,
+      text: 'Check that the first page fits the available width on mobile.',
+      pageNumber: 1,
     },
     {
-      id: 'margin-review',
+      id: 'toolbar-review',
       type: 'highlight',
       label: 'Highlight',
       author: 'Jane Doe',
       time: '11:15 AM',
       avatarLabel: 'JD',
-      text: 'Total revenue increased by 14% year-over-year...',
-      pageNumber: 4,
+      text: 'Use the toolbar to zoom, navigate, or switch the page layout.',
+      pageNumber: 1,
     },
     {
-      id: 'legal-approval',
+      id: 'page-approval',
       type: 'approval',
       label: 'Approval',
       author: 'Jon K.',
       time: '12:16 PM',
       avatarLabel: 'JK',
-      text: 'Legal approved the customer quote language after the latest edits.',
-      pageNumber: 6,
+      text: 'The second page renders correctly in single-page mode.',
+      pageNumber: 2,
     },
     {
-      id: 'chart-source',
+      id: 'document-source',
       type: 'comment',
       label: 'Comment',
       author: 'Priya S.',
       time: '1:32 PM',
       avatarLabel: 'PS',
-      text: 'Confirm that this chart still points to the latest revenue workbook.',
-      pageNumber: 8,
+      text: 'Include a URL example alongside Blob and ArrayBuffer.',
+      pageNumber: 2,
     },
   ];
   readonly annotationsDataSource: PdfViewerAnnotationDataSource = {

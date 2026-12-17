@@ -1,3 +1,4 @@
+import '@angular/localize/init';
 import '@angular/compiler';
 import { Component, Type, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -10,12 +11,6 @@ import { CountrySelect, CountrySelectValue } from './country-select';
 import { FormField, Label } from '@ngstarter-ui/components/form-field';
 
 vi.mock('uuid', () => ({ v7: () => 'test-icon-id' }));
-
-(globalThis as any).$localize = (messageParts: TemplateStringsArray, ...expressions: unknown[]) => {
-  return messageParts.reduce((message, part, index) => {
-    return `${message}${expressions[index - 1] ?? ''}${part}`;
-  });
-};
 
 @Component({
   standalone: true,

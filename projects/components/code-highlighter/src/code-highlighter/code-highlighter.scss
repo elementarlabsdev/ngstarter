@@ -13,6 +13,8 @@
 }
 
 figure {
+  display: flex;
+  flex-direction: column;
   border-radius: var(--ngs-radius-lg, 0.75rem);
 }
 
@@ -48,8 +50,7 @@ figcaption {
   font-weight: 600;
   padding: 0 --spacing(6);
   width: max-content;
-  margin-bottom: --spacing(4);
-  margin-top: calc(--spacing(1) * -1);
+  padding-block-start: var(--ngs-code-highlighter-padding);
   position: relative;
 }
 
@@ -63,6 +64,10 @@ figcaption {
 
     code {
       display: grid;
+
+      &:not(:has(.line)) {
+        padding-inline: var(--ngs-code-highlighter-padding);
+      }
     }
 
     .line {
@@ -111,10 +116,22 @@ figcaption {
 
 .content {
   overflow: auto;
+  min-height: 0;
+  flex: 1 1 auto;
   border-radius: inherit;
   background: var(--ngs-code-highlighter-bg);
 
+  &:has(> .copy-action) {
+    padding-inline-end: --spacing(12);
+
+    .languageName {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+  }
+
   .code-output {
+    overflow-x: auto;
     border-radius: inherit;
   }
 
@@ -132,7 +149,8 @@ figcaption + .content {
   border-start-end-radius: 0;
 }
 
-:host.overflow-disabled .content {
+:host.overflow-disabled .content,
+:host.overflow-disabled .code-output {
   overflow: visible;
 }
 

@@ -1,6 +1,6 @@
 import '@angular/compiler';
 import { Component, signal } from '@angular/core';
-import { disabled, FormField as SignalFormField, form, required } from '@angular/forms/signals';
+import { disabled, readonly, FormField as SignalFormField, form, required } from '@angular/forms/signals';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ENTER } from '@angular/cdk/keycodes';
@@ -50,10 +50,12 @@ class ChipGridFormFieldHost {
   readonly gridId = signal('fruits-grid');
   readonly required = signal(false);
   readonly disabled = signal(false);
+  readonly readOnly = signal(false);
   readonly chipsModel = signal<string[] | null>([]);
   readonly chipsField = form(this.chipsModel, path => {
     required(path, { when: () => this.required() });
     disabled(path, () => this.disabled());
+    readonly(path, () => this.readOnly());
   });
   readonly addOnBlur = signal(false);
   readonly separatorKeysCodes = signal<readonly number[] | ReadonlySet<number>>(new Set([ENTER]));
@@ -112,6 +114,28 @@ describe('ChipGrid', () => {
     expect(grid().required()).toBe(true);
     expect(grid().placeholder).toBe('Add fruit');
     expect(grid().disabled()).toBe(true);
+    expect(input().disabled).toBe(true);
+    expect(gridElement().querySelector('ngs-chip-row')?.getAttribute('aria-disabled')).toBe('true');
+    expect(gridElement().querySelectorAll('button:disabled').length).toBe(2);
+    fixture.componentInstance.disabled.set(false);
+    fixture.detectChanges();
+    expect(input().disabled).toBe(false);
+    expect(gridElement().querySelectorAll('button:disabled').length).toBe(0);
+  });
+
+  it('cancels an edit and locks the row and input when the grid becomes read-only', () => {
+    const edit = gridElement().querySelector<HTMLButtonElement>('[ngsChipEdit]')!;
+    edit.click();
+    fixture.detectChanges();
+    const editor = gridElement().querySelector<HTMLElement>('[contenteditable]')!;
+    editor.textContent = 'Draft';
+    fixture.componentInstance.readOnly.set(true);
+    fixture.detectChanges();
+    expect(input().readOnly).toBe(true);
+    expect(input().disabled).toBe(false);
+    expect(gridElement().querySelectorAll('button:disabled').length).toBe(2);
+    expect(gridElement().querySelector('[contenteditable]')).toBeNull();
+    expect(gridElement().querySelector('.ngs-chip-label')?.textContent?.trim()).toBe('Lemon');
   });
 
   it('marks the parent form field as multiline when it has chips', () => {

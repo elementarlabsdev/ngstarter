@@ -2,6 +2,12 @@
   display: block;
 
   &.ngs-hint-end {
-    margin-left: auto;
+    margin-inline-start: auto;
+    text-align: end;
+
+    &:not(:only-child) {
+      flex-shrink: 0;
+      max-width: 50%;
+    }
   }
 }

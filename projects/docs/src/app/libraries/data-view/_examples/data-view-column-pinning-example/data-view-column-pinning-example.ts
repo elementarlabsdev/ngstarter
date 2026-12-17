@@ -49,7 +49,7 @@ const generateData = (count: number): ExtendedPeriodicElement[] => {
 })
 export class DataViewColumnPinningExample {
   columnDefs: DataViewColumnDef[] = [
-    {name: 'Position', field: 'position', visible: true, resizable: true, sortable: true, width: '100px'},
+    {name: 'Position', field: 'position', visible: true, resizable: true, sortable: true, width: '144px'},
     {name: 'Name', field: 'name', visible: true, resizable: true, sortable: true, width: '150px'},
     {name: 'Symbol', field: 'symbol', visible: true, resizable: true, sortable: true, width: '100px'},
     {name: 'Weight', field: 'weight', visible: true, resizable: true, sortable: true, width: '120px'},

@@ -7,6 +7,7 @@ import {
   booleanAttribute,
   output,
 } from '@angular/core';
+import { CHIP_LISTBOX_STATE } from '../chip-listbox-state';
 import { AutoFocusDirective } from '@ngstarter-ui/components/core';
 
 export type ChipTone = 'review' | 'info' | 'success' | 'warning' | 'danger' | 'neutral';
@@ -22,16 +23,26 @@ export type ChipTone = 'review' | 'info' | 'success' | 'warning' | 'danger' | 'n
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'ngs-chip',
-    '[class.ngs-chip-disabled]': 'disabled()',
+    '[class.ngs-chip-disabled]': 'isDisabled()',
+    '[class.ngs-chip-readonly]': 'isReadonly()',
     '[class.ngs-chip-with-dot]': 'tone() && showDot()',
     '[attr.data-ngs-tone]': 'tone()',
     '[attr.appearance]': 'appearance()',
-    '[attr.aria-disabled]': 'disabled()',
+    '[attr.aria-disabled]': 'isDisabled()',
   },
 })
 export class Chip {
   readonly _elementRef = inject(ElementRef);
   protected _editing = false;
+  private readonly group = inject(CHIP_LISTBOX_STATE, { optional: true });
+
+  isDisabled(): boolean {
+    return this.disabled() || !!this.group?.disabled();
+  }
+
+  isReadonly(): boolean {
+    return !!this.group?.readonly();
+  }
 
   /** A compact, labeled status with a leading indicator. */
   readonly tone = input<ChipTone>();
@@ -44,7 +55,7 @@ export class Chip {
   readonly removed = output<{ chip: Chip; }>();
 
   remove(): void {
-    if (!this.disabled()) {
+    if (!this.isDisabled() && !this.isReadonly()) {
       this.removed.emit({ chip: this });
     }
   }

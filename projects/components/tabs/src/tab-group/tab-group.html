@@ -2,6 +2,8 @@
   @if (_showPaginationControls()) {
     <button class="ngs-tab-group-pagination-control ngs-tab-group-pagination-control-before"
             [class.ngs-tab-group-pagination-control-disabled]="_disableScrollBefore()"
+            [disabled]="_disableScrollBefore()"
+            tabindex="-1"
             (click)="_scrollBefore()"
             type="button"
             aria-hidden="true">
@@ -50,6 +52,8 @@
   @if (_showPaginationControls()) {
     <button class="ngs-tab-group-pagination-control ngs-tab-group-pagination-control-after"
             [class.ngs-tab-group-pagination-control-disabled]="_disableScrollAfter()"
+            [disabled]="_disableScrollAfter()"
+            tabindex="-1"
             (click)="_scrollAfter()"
             type="button"
             aria-hidden="true">

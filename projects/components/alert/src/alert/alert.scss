@@ -33,6 +33,7 @@
   background: var(--ngs-alert-bg-color);
   padding: var(--ngs-alert-padding);
   color: var(--ngs-alert-color);
+  line-height: var(--ngs-control-line-height, inherit);
   font-size: var(--ngs-alert-font-size);
   font-weight: var(--ngs-notice-weight, inherit);
   border: var(--ngs-alert-border-width) solid transparent;

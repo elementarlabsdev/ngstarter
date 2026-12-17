@@ -1,43 +1,43 @@
-<div class="w-[500px] bg-surface-container-low rounded-xl p-5 relative">
+<div class="w-full max-w-[500px] bg-surface-container-low rounded-xl p-5 relative">
   <ngs-carousel #carousel>
     <ngs-carousel-card>
-      <div class="border border-border p-6 rounded-xl size-72 bg-surface-container-lowest">
+      <div class="border border-border p-6 rounded-xl size-72 max-w-full bg-surface-container-lowest">
         Card 1
       </div>
     </ngs-carousel-card>
     <ngs-carousel-card>
-      <div class="border border-border p-6 rounded-xl size-72 bg-surface-container-lowest">
+      <div class="border border-border p-6 rounded-xl size-72 max-w-full bg-surface-container-lowest">
         Card 2
       </div>
     </ngs-carousel-card>
     <ngs-carousel-card>
-      <div class="border border-border p-6 rounded-xl size-72 bg-surface-container-lowest">
+      <div class="border border-border p-6 rounded-xl size-72 max-w-full bg-surface-container-lowest">
         Card 3
       </div>
     </ngs-carousel-card>
     <ngs-carousel-card>
-      <div class="border border-border p-6 rounded-xl size-72 bg-surface-container-lowest">
+      <div class="border border-border p-6 rounded-xl size-72 max-w-full bg-surface-container-lowest">
         Card 4
       </div>
     </ngs-carousel-card>
     <ngs-carousel-card>
-      <div class="border border-border p-6 rounded-xl size-72 bg-surface-container-lowest">
+      <div class="border border-border p-6 rounded-xl size-72 max-w-full bg-surface-container-lowest">
         Card 5
       </div>
     </ngs-carousel-card>
     <ngs-carousel-card>
-      <div class="border border-border p-6 rounded-xl size-72 bg-surface-container-lowest">
+      <div class="border border-border p-6 rounded-xl size-72 max-w-full bg-surface-container-lowest">
         Card 6
       </div>
     </ngs-carousel-card>
   </ngs-carousel>
   <div class="absolute start-2 top-1/2 w-max -translate-y-1/2">
-    <button ngsIconButton ngsCarouselPrevious [carousel]="carousel">
+    <button ngsIconButton aria-label="Previous slide" ngsCarouselPrevious [carousel]="carousel">
       <ngs-icon name="fluent:arrow-left-24-regular"/>
     </button>
   </div>
   <div class="absolute end-2 top-1/2 w-max -translate-y-1/2">
-    <button ngsIconButton ngsCarouselNext [carousel]="carousel">
+    <button ngsIconButton aria-label="Next slide" ngsCarouselNext [carousel]="carousel">
       <ngs-icon name="fluent:arrow-right-24-regular"/>
     </button>
   </div>

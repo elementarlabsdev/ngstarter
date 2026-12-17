@@ -9,6 +9,47 @@ describe('Whiteboard Angular integration', () => {
   });
   afterEach(() => TestBed.resetTestingModule());
 
+  it('keeps the drawing surface clear on compact boards and restores tools on resize', async () => {
+    const fixture = TestBed.createComponent(Whiteboard);
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.width = '358px';
+    host.style.height = '246px';
+    host.style.minHeight = '0';
+    fixture.componentInstance.tool.set('pencil');
+    fixture.detectChanges();
+    const resize = async () => {
+      await fixture.whenStable();
+      await new Promise<void>(resolve => {
+        const observer = new ResizeObserver(() => {
+          observer.disconnect();
+          requestAnimationFrame(() => resolve());
+        });
+        observer.observe(host.querySelector('.canvas')!);
+      });
+      fixture.detectChanges();
+    };
+    await resize();
+    expect(host.querySelector('.compact-header')).toBeTruthy();
+    expect(host.querySelector('.drawing-tools, .properties-panel')).toBeNull();
+    host.querySelector<HTMLButtonElement>('.compact-properties button')!.click();
+    fixture.detectChanges();
+    const panel = host.querySelector<HTMLElement>('.properties-panel')!.getBoundingClientRect();
+    const board = host.getBoundingClientRect();
+    expect(panel.width).toBeGreaterThan(0);
+    expect(panel.height).toBeGreaterThan(0);
+    expect(panel.right).toBeLessThanOrEqual(board.right);
+    expect(panel.bottom).toBeLessThanOrEqual(board.bottom);
+    host.style.width = '252px';
+    host.style.height = '620px';
+    await resize();
+    expect(host.querySelector('.compact-header')).toBeTruthy();
+    host.style.width = '820px';
+    await resize();
+    expect(host.querySelector('.compact-header')).toBeNull();
+    expect(host.querySelector('.drawing-tools')).toBeTruthy();
+    expect(fixture.componentInstance.tool()).toBe('pencil');
+  });
+
   it('reads swatches from the host and respects an explicit empty list', async () => {
     const fixture = TestBed.createComponent(Whiteboard);
     const host: HTMLElement = fixture.nativeElement;

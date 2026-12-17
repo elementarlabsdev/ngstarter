@@ -9,23 +9,23 @@
   min-width: 0;
 
   @media (min-width: 640px) {
-    --ngs-tile-w: var(--ngs-tile-w-sm, var(--ngs-tile-w));
-    --ngs-tile-h: var(--ngs-tile-h-sm, var(--ngs-tile-h));
+    --ngs-tile-current-w: var(--ngs-tile-w-sm, var(--ngs-tile-w));
+    --ngs-tile-current-h: var(--ngs-tile-h-sm, var(--ngs-tile-h));
   }
 
   @media (min-width: 768px) {
-    --ngs-tile-w: var(--ngs-tile-w-md, var(--ngs-tile-w-sm, var(--ngs-tile-w)));
-    --ngs-tile-h: var(--ngs-tile-h-md, var(--ngs-tile-h-sm, var(--ngs-tile-h)));
+    --ngs-tile-current-w: var(--ngs-tile-w-md, var(--ngs-tile-w-sm, var(--ngs-tile-w)));
+    --ngs-tile-current-h: var(--ngs-tile-h-md, var(--ngs-tile-h-sm, var(--ngs-tile-h)));
   }
 
   @media (min-width: 1024px) {
-    --ngs-tile-w: var(--ngs-tile-w-lg, var(--ngs-tile-w-md, var(--ngs-tile-w-sm, var(--ngs-tile-w))));
-    --ngs-tile-h: var(--ngs-tile-h-lg, var(--ngs-tile-h-md, var(--ngs-tile-h-sm, var(--ngs-tile-h))));
+    --ngs-tile-current-w: var(--ngs-tile-w-lg, var(--ngs-tile-w-md, var(--ngs-tile-w-sm, var(--ngs-tile-w))));
+    --ngs-tile-current-h: var(--ngs-tile-h-lg, var(--ngs-tile-h-md, var(--ngs-tile-h-sm, var(--ngs-tile-h))));
   }
 
   @media (min-width: 1280px) {
-    --ngs-tile-w: var(--ngs-tile-w-xl, var(--ngs-tile-w-lg, var(--ngs-tile-w-md, var(--ngs-tile-w-sm, var(--ngs-tile-w)))));
-    --ngs-tile-h: var(--ngs-tile-h-xl, var(--ngs-tile-h-lg, var(--ngs-tile-h-md, var(--ngs-tile-h-sm, var(--ngs-tile-h)))));
+    --ngs-tile-current-w: var(--ngs-tile-w-xl, var(--ngs-tile-w-lg, var(--ngs-tile-w-md, var(--ngs-tile-w-sm, var(--ngs-tile-w)))));
+    --ngs-tile-current-h: var(--ngs-tile-h-xl, var(--ngs-tile-h-lg, var(--ngs-tile-h-md, var(--ngs-tile-h-sm, var(--ngs-tile-h)))));
   }
 }
 
@@ -64,7 +64,7 @@
   z-index: 100;
 }
 
-[ngsTileHandle] {
+:host ::ng-deep [ngsTileHandle] {
   touch-action: none;
   user-select: none;
 }

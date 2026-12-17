@@ -6,6 +6,7 @@
   cursor: pointer;
   justify-content: center;
   color: var(--ngs-segmented-button-color);
+  line-height: var(--ngs-button-label-line-height, inherit);
   font-size: var(--ngs-segmented-button-font-size);
   font-weight: var(--ngs-segmented-label-weight, 600);
   min-width: var(--ngs-segmented-button-min-width);
@@ -40,6 +41,7 @@
 }
 
 .content {
+  gap: var(--ngs-segmented-item-icon-gap, 0);
   padding-block-end: var(--ngs-segmented-label-end-padding, 0);
   display: flex;
   align-items: center;
@@ -54,10 +56,18 @@
 :host {
   &:focus-visible {
     outline: 2px solid var(--ngs-state-focus-ring);
-    outline-offset: 1px;
+    outline-offset: -2px;
   }
 
-  &:hover:not(.is-selected, .is-disabled, :disabled) {
+  &:not(.is-selected) {
+    background: var(--ngs-segmented-item-bg, transparent);
+  }
+
+  &.is-readonly {
+    cursor: default;
+  }
+
+  &:hover:not(.is-selected, .is-disabled, .is-readonly, :disabled) {
     background: var(--ngs-segmented-button-hover-bg);
     color: var(--ngs-segmented-button-hover-color);
     text-decoration-line: none;
@@ -71,6 +81,15 @@
   &:disabled,
   &.is-disabled {
     pointer-events: none;
-    opacity: 65%;
+    opacity: var(--ngs-choice-disabled-opacity, 65%);
   }
+}
+
+:host.is-selected:focus-visible {
+  outline-color: var(--ngs-segmented-button-selected-color);
+  outline-offset: -4px;
+}
+
+:host-context(.ngs-segmented:not([aria-readonly])):not(.is-selected, .is-disabled):active {
+  filter: var(--ngs-button-active-filter, none);
 }

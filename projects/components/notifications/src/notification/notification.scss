@@ -10,6 +10,7 @@
   --ngs-notification-unread-indicator-outline-color: var(--ngs-color-surface);
   --ngs-notification-radius: var(--ngs-nav-item-radius);
 
+  container: notification / inline-size;
   display: grid;
   position: relative;
   align-items: flex-start;
@@ -34,6 +35,7 @@
 
 .body {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .message {
@@ -151,5 +153,38 @@
     height: var(--ngs-status-dot-size, 8px);
     border-radius: 50%;
     background-color: var(--ngs-notification-unread-indicator-color);
+  }
+}
+
+@container notification (max-width: 24rem) {
+  .avatar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .time:not(:empty) {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    align-self: center;
+    min-width: 0;
+    margin-inline-start: 0;
+    overflow-wrap: anywhere;
+  }
+
+  :host.is-unread .time:not(:empty) {
+    display: flex;
+    align-items: center;
+
+    &::after {
+      flex: none;
+    }
+  }
+
+  .body {
+    grid-column: 1 / -1;
+  }
+
+  :host:has(.avatar:empty, .time:empty) .body {
+    padding-inline-end: var(--ngs-notification-action-space, 0);
   }
 }

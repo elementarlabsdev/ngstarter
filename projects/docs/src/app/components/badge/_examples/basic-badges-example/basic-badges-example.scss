@@ -4,3 +4,10 @@
   align-items: flex-start;
   gap: 20px;
 }
+
+:host > .ngs-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ngs-badge-large-size);
+  padding-inline-end: calc(var(--ngs-badge-large-size) + 0.5rem);
+}

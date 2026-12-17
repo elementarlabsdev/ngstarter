@@ -3,6 +3,8 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Input } from '@ngstarter-ui/components/input';
 import { describe, expect, it } from 'vitest';
+import { Error as FieldError } from '../error/error';
+import { TextPrefix, TextSuffix } from '../prefix-suffix/prefix-suffix';
 import { Label } from '../label/label';
 import { FormField } from './form-field';
 
@@ -50,4 +52,39 @@ describe('FormField labels', () => {
       expect(gap()).toBeCloseTo(8, 0);
     });
   }
+});
+
+@Component({
+  imports: [FormField, Input, TextPrefix, TextSuffix, FieldError],
+  template: `
+    <ngs-form-field>
+      <span ngsTextPrefix>https://</span>
+      <input ngsInput value="1234" [errorStateMatcher]="invalid">
+      <span ngsTextSuffix>.long-example.company</span>
+      <ngs-error>InvalidBusinessRegistrationNumberProvided</ngs-error>
+    </ngs-form-field>
+  `,
+  styles: [`ngs-form-field {
+    width: 182px;
+    --ngs-field-container-height: 44px;
+    --ngs-field-input-height: 24px;
+    --ngs-field-font-size: 14px;
+  }`],
+})
+class NarrowFieldHost {
+  readonly invalid = { isErrorState: () => true };
+}
+
+describe('FormField in narrow columns', () => {
+  it('preserves space for the value between long text affixes and wraps validation messages', async () => {
+    const fixture = TestBed.createComponent(NarrowFieldHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const field: HTMLElement = fixture.nativeElement.querySelector('ngs-form-field');
+    const input = field.querySelector('input')!;
+    const error = field.querySelector<HTMLElement>('ngs-error')!;
+    expect(input.clientWidth).toBeGreaterThanOrEqual(32);
+    expect(error.scrollWidth).toBeLessThanOrEqual(error.clientWidth);
+    expect(field.scrollWidth).toBeLessThanOrEqual(field.clientWidth);
+  });
 });

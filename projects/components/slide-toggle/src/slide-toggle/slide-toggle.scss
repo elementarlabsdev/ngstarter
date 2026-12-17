@@ -8,6 +8,8 @@
   --ngs-slide-toggle-transition-duration: var(--ngs-motion-standard);
   --ngs-slide-toggle-inset: calc((var(--ngs-slide-toggle-height, 24px) - var(--ngs-slide-toggle-thumb-size, 20px)) / 2);
 
+  min-width: 0;
+  max-width: 100%;
   display: inline-block;
   cursor: pointer;
   outline: none;
@@ -16,7 +18,7 @@
 
   &.ngs-slide-toggle-disabled {
     cursor: default;
-    opacity: 0.5;
+    opacity: var(--ngs-choice-disabled-opacity, 0.5);
     pointer-events: none;
   }
 }
@@ -64,9 +66,9 @@
 
 .ngs-slide-toggle-thumb-container {
   position: absolute;
-  top: 50%;
+  top: var(--ngs-switch-thumb-top, 50%);
   inset-inline-start: var(--ngs-slide-toggle-inset);
-  transform: translateY(-50%);
+  transform: var(--ngs-switch-thumb-transform, translateY(-50%));
   width: var(--ngs-slide-toggle-thumb-size, 20px);
   height: var(--ngs-slide-toggle-thumb-size, 20px);
   transition: inset-inline-start var(--ngs-slide-toggle-transition-duration) ease;
@@ -89,6 +91,8 @@
 }
 
 .ngs-slide-toggle-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: var(--ngs-choice-label-size, inherit);
   font-weight: var(--ngs-choice-label-weight, inherit);
   letter-spacing: var(--ngs-control-letter-spacing, inherit);
@@ -102,6 +106,10 @@
 }
 
 .ngs-slide-toggle-bar:has(:focus-visible) {
-  outline: 2px solid var(--ngs-state-focus-ring);
+  outline: var(--ngs-choice-focus-outline, 2px solid var(--ngs-state-focus-ring));
   outline-offset: 2px;
+}
+
+:host:has(input:required) .ngs-slide-toggle-content:not(:empty)::after {
+  content: var(--ngs-choice-required-marker, none) / "";
 }

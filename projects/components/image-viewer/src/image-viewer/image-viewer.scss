@@ -116,7 +116,7 @@
   padding-inline-end: --spacing(10);
 
   &-header {
-    font-weight: 700;
+    font-weight: var(--ngs-viewer-heading-weight, 700);
     padding-left: --spacing(8);
     padding-right: --spacing(8);
     padding-top: --spacing(8);

@@ -1,6 +1,7 @@
 button.demo-button {
-  width: 500px;
-  height: 500px;
+  width: min(100%, 500px);
+  height: auto;
+  aspect-ratio: 1;
   border-radius: 500px;
 }
 .example-enabled-checkbox {

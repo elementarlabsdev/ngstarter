@@ -2,7 +2,7 @@
 
 :host {
   display: block;
-  font-size: var(--ngs-font-size-xs);
+  font-size: var(--ngs-notification-time-size, var(--ngs-font-size-xs));
   line-height: 1.125rem;
   color: var(--ngs-color-on-surface-variant);
 }

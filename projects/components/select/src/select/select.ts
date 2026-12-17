@@ -44,6 +44,8 @@ import {
   AUTOFOCUSABLE, bindNgsOverlayTheme, createDropdownActiveDescendantKeyManager, isDropdownItemHidden,
   isDropdownTextInput, scrollDropdownItemIntoView
 } from '@ngstarter-ui/components/core';
+import { Icon } from '@ngstarter-ui/components/icon';
+import { ProgressSpinner } from '@ngstarter-ui/components/spinner';
 import { SelectDataSource, SelectDataSourceOption, SelectDataSourceResult } from './select-data-source';
 import { SelectOptionContentContext, SelectOptionContentDef } from './select-option-content-def.directive';
 import { SelectValueContext, SelectValueDef } from './select-value-def.directive';
@@ -58,6 +60,8 @@ export class SelectChange {
   imports: [
     OverlayModule,
     CdkOverlayOrigin,
+    Icon,
+    ProgressSpinner,
     Option,
     SelectHeader,
     NgTemplateOutlet

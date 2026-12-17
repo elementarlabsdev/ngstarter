@@ -101,6 +101,23 @@ class VerticalStepperHost {}
 class HiddenHeaderBorderStepperHost {}
 
 describe('Stepper', () => {
+  for (const component of [InteractiveStepperHost, VerticalStepperHost]) {
+    it(`navigates the headers of ${component.name} and activates the focused step`, async () => {
+      const fixture = await createFixture(component);
+      const tabs = hostElement(fixture).querySelectorAll<HTMLElement>('[role="tab"]');
+      expect(tabs[0].tabIndex).toBe(0);
+      tabs[0].focus();
+      tabs[0].dispatchEvent(new KeyboardEvent('keydown', {
+        keyCode: component === VerticalStepperHost ? 40 : 39, bubbles: true,
+      }));
+      expect(document.activeElement).toBe(tabs[1]);
+      tabs[1].dispatchEvent(new KeyboardEvent('keydown', { keyCode: 13, bubbles: true }));
+      fixture.detectChanges();
+      expect(tabs[1].getAttribute('aria-selected')).toBe('true');
+      expect(document.getElementById(tabs[1].getAttribute('aria-controls')!)?.getAttribute('aria-labelledby')).toBe(tabs[1].id);
+    });
+  }
+
   it('fits the label above or below the compact indicator and retains wide sizing', async () => {
     for (const component of [InteractiveStepperHost, BottomLabelStepperHost]) {
       const fixture = await createFixture(component);

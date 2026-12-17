@@ -204,9 +204,7 @@ export class NumberInput implements FormFieldControl<number | undefined>, FormVa
   }
 
   ngDoCheck() {
-    if (this.ngControl) {
-      this.updateErrorState();
-    }
+    this.updateErrorState();
   }
 
   focus(): void {
@@ -221,16 +219,7 @@ export class NumberInput implements FormFieldControl<number | undefined>, FormVa
 
   private updateErrorState() {
     const parent = this._parentFormGroup || this._parentForm;
-    let oldState = this._errorState();
-    let newState = !!(this.invalid() || this.ngControl?.invalid) && this.touched();
-
-    if (parent) {
-      newState = !!(this.invalid() || this.ngControl?.invalid) && (this.touched() || parent.submitted);
-    }
-
-    if (oldState !== newState) {
-      this._errorState.set(newState);
-      this.stateChanges.next();
-    }
+    const invalid = this.invalid() || this.ngControl?.invalid;
+    this._errorState.set(!!invalid && (this.touched() || !!parent?.submitted));
   }
 }

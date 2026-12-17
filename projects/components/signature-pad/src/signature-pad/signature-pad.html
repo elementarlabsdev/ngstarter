@@ -7,10 +7,10 @@
 <div class="line"></div>
 <ngs-color-switcher
   [selectedColor]="penColor()"
-  [colors]="colors()"
+  [colors]="availableColors()"
   (colorChange)="onColorChange($event)"/>
 <div class="clear-button">
-  <button type="button" ngsIconButton (click)="clear()">
+  <button type="button" ngsIconButton aria-label="Clear signature" (click)="clear()">
     <ngs-icon name="fluent:dismiss-24-regular"/>
   </button>
 </div>

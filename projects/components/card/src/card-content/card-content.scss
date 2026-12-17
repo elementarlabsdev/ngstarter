@@ -7,6 +7,7 @@
   line-height: var(--ngs-card-content-line-height, 20px);
   letter-spacing: var(--ngs-card-content-letter-spacing, 0.0178571429em);
   flex-grow: 1;
+  overflow-wrap: anywhere;
 
   &:first-child {
     padding-top: var(--ngs-card-padding, 16px);

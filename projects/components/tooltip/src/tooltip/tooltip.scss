@@ -1,7 +1,8 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-tooltip-container-color: var(--ngs-color-on-surface);
+  --ngs-tooltip-container-color: var(--ngs-tooltip-surface, var(--ngs-color-on-surface));
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
   --ngs-tooltip-supporting-text-color: var(--ngs-color-surface);
   --ngs-tooltip-padding: var(--ngs-tooltip-inset, --spacing(2) --spacing(3));
   --ngs-tooltip-border-radius: var(--ngs-tooltip-radius, var(--ngs-radius-sm));

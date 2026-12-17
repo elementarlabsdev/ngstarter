@@ -1,10 +1,10 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-mchart-line-line-bg: var(--ngs-color-primary);
+  --ngs-mchart-line-line-bg: var(--ngs-mchart-series, var(--ngs-color-primary));
   --ngs-mchart-line-area-bg: var(--ngs-color-primary-container);
   --ngs-mchart-line-marker-line-bg: var(--ngs-color-neutral);
-  --ngs-mchart-line-marker-dot-bg: var(--ngs-color-primary);
+  --ngs-mchart-line-marker-dot-bg: var(--ngs-mchart-line-line-bg);
   --ngs-mchart-line-area-gradient-start-color: var(--ngs-mchart-area-top, var(--ngs-color-primary));
   --ngs-mchart-line-area-gradient-end-color: var(--ngs-color-surface);
 

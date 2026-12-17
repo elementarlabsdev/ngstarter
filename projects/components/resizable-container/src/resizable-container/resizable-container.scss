@@ -2,6 +2,8 @@
 
 :host {
   position: relative;
+  max-width: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: stretch;
   overflow: hidden;
@@ -9,6 +11,7 @@
 
 .content {
   flex-grow: 1;
+  min-width: 0;
   width: 100%;
   height: 100%;
   margin-inline-end: --spacing(4);
@@ -21,6 +24,7 @@
   bottom: 0;
   inset-inline-end: 0;
   cursor: ew-resize;
+  touch-action: none;
   align-items: center;
   display: flex;
   justify-content: center;
@@ -28,12 +32,19 @@
 
   .handler-indicator {
     display: flex;
-    height: --spacing(8);
-    width: --spacing(1.5);
+    height: var(--ngs-resize-grip-height, --spacing(8));
+    width: var(--ngs-resize-grip-width, --spacing(1.5));
     border-radius: calc(infinity * 1px);
-    background: var(--ngs-color-surface-container-highest);
+    background: var(--ngs-resize-grip-color, var(--ngs-color-surface-container-highest));
   }
 
+  &:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: -2px;
+    border-radius: var(--ngs-radius-sm);
+  }
+
+  &:focus-visible,
   &:hover,
   &:active {
     .handler-indicator {

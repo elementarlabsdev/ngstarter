@@ -1,42 +1,26 @@
 <div class="w-full bg-surface-container-low rounded-xl p-5">
-  <ngs-carousel>
-    <ngs-carousel-card>
-      <div class="border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest">
-        Card 1
-      </div>
-    </ngs-carousel-card>
-    <ngs-carousel-card>
-      <div class="border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest">
-        Card 2
-      </div>
-    </ngs-carousel-card>
-    <ngs-carousel-card>
-      <div class="border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest">
-        Card 3
-      </div>
-    </ngs-carousel-card>
-    <ngs-carousel-card>
-      <div class="border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest">
-        Card 4
-      </div>
-    </ngs-carousel-card>
-    <ngs-carousel-card>
-      <div class="border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest">
-        Card 5
-      </div>
-    </ngs-carousel-card>
-    <ngs-carousel-card>
-      <div class="border border-border p-6 rounded-xl h-72 w-120 bg-surface-container-lowest">
-        Card 6
-      </div>
-    </ngs-carousel-card>
-    <ng-container ngsCarouselControls>
-      <button ngsIconButton ngsCarouselPrevious>
+  <ngs-carousel #carousel>
+    @let slides = [0, 1, 2, 3, 4, 5];
+    @for (slide of slides; track slide) {
+      <ngs-carousel-card>
+        <div class="border border-border p-6 rounded-xl h-72 w-120 max-w-full bg-surface-container-lowest">
+          Card {{ slide + 1 }}
+        </div>
+      </ngs-carousel-card>
+    }
+    <div ngsCarouselControls class="flex items-center justify-between gap-2">
+      <button ngsIconButton aria-label="Previous slide" ngsCarouselPrevious>
         <ngs-icon name="fluent:arrow-left-24-regular"/>
       </button>
-      <button ngsIconButton ngsCarouselNext>
+      <div class="flex items-center gap-1" aria-hidden="true">
+        @for (slide of slides; track slide) {
+          <span class="h-1 rounded-full" [class]="carousel.api.selectedIndex() === slide
+            ? 'w-4 bg-primary' : 'w-1 bg-surface-container-highest'"></span>
+        }
+      </div>
+      <button ngsIconButton aria-label="Next slide" ngsCarouselNext>
         <ngs-icon name="fluent:arrow-right-24-regular"/>
       </button>
-    </ng-container>
+    </div>
   </ngs-carousel>
 </div>

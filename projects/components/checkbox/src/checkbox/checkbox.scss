@@ -9,6 +9,8 @@
   --ngs-checkbox-gap: var(--ngs-choice-label-gap, var(--ngs-control-gap));
   --ngs-checkbox-label-font-size: var(--ngs-choice-label-size, var(--ngs-control-text-size, var(--ngs-font-size-sm)));
 
+  min-width: 0;
+  max-width: 100%;
   display: inline-block;
   position: relative;
 }
@@ -67,7 +69,7 @@
 }
 
 .ngs-checkbox-native-control:focus-visible ~ .ngs-checkbox-background {
-  outline: 2px solid var(--ngs-state-focus-ring);
+  outline: var(--ngs-choice-focus-outline, 2px solid var(--ngs-state-focus-ring));
   outline-offset: 2px;
 }
 
@@ -142,6 +144,8 @@
 }
 
 .ngs-checkbox-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: var(--ngs-checkbox-label-font-size);
   font-weight: var(--ngs-choice-label-weight, inherit);
   letter-spacing: var(--ngs-control-letter-spacing, inherit);
@@ -166,6 +170,10 @@
 }
 
 :host:not(.ngs-checkbox-disabled):hover .ngs-checkbox-background {
-  border-color: var(--ngs-checkbox-checked-color);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ngs-checkbox-checked-color) 12%, transparent);
+  border-color: var(--ngs-choice-hover-border, var(--ngs-checkbox-checked-color));
+  box-shadow: var(--ngs-choice-hover-shadow, 0 0 0 3px color-mix(in srgb, var(--ngs-checkbox-checked-color) 12%, transparent));
+}
+
+:host:has(input:required) .ngs-checkbox-label .content:not(:empty)::after {
+  content: var(--ngs-choice-required-marker, none) / "";
 }

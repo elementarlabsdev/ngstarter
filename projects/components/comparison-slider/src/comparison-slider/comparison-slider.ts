@@ -26,6 +26,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     'class': 'ngs-comparison-slider not-prose',
+    '[class.ngs-comparison-dragging]': 'isDragging()',
     '(contextmenu)': 'onContextMenu($event)',
     '(dragstart)': 'onDragStart($event)'
   }
@@ -91,7 +92,7 @@ export class ComparisonSlider implements AfterViewInit, OnDestroy {
 
       const start$ = merge(mouseDown$, touchStart$);
       const move$ = merge(mouseMove$, touchMove$);
-      const end$ = merge(mouseUp$, touchEnd$);
+      const end$ = merge(mouseUp$, touchEnd$, fromEvent(window, 'touchcancel'), fromEvent(window, 'blur'));
 
       merge(start$, containerMouseDown$, containerTouchStart$)
         .pipe(takeUntilDestroyed(this.destroyRef))
@@ -104,17 +105,22 @@ export class ComparisonSlider implements AfterViewInit, OnDestroy {
             return;
           }
 
+          if (this.isDragging()) return;
+          this.updateContainerRect();
+          const startX = event instanceof MouseEvent ? event.clientX : event.touches[0].clientX;
+          const grabbed = event.currentTarget === handle;
+          const offset = grabbed && this.containerRect
+            ? startX - this.containerRect.left - this.containerRect.width * this.sliderPosition() / 100
+            : 0;
           this.ngZone.run(() => {
             this.isDragging.set(true);
-            this.updateContainerRect();
-
-            const clientX = event instanceof MouseEvent ? event.clientX : (event.touches.length > 0 ? event.touches[0].clientX : 0);
-            this.updateSliderPosition(clientX);
+            if (!grabbed) this.updateSliderPosition(startX);
           });
 
           const moveSubscription = move$
             .pipe(
-              takeUntil(end$)
+              takeUntil(end$),
+              takeUntilDestroyed(this.destroyRef)
             )
             .subscribe((moveEvent: MouseEvent | TouchEvent) => {
               if (moveEvent.cancelable) {
@@ -123,13 +129,13 @@ export class ComparisonSlider implements AfterViewInit, OnDestroy {
 
               const clientX = moveEvent instanceof MouseEvent ? moveEvent.clientX : (moveEvent.touches.length > 0 ? moveEvent.touches[0].clientX : 0);
               this.ngZone.run(() => {
-                this.updateSliderPosition(clientX);
+                this.updateSliderPosition(clientX - offset);
               });
             });
 
           const endSubscription = end$
             .pipe(
-              takeUntil(start$)
+              takeUntilDestroyed(this.destroyRef)
             )
             .subscribe(() => {
               moveSubscription.unsubscribe();
@@ -159,7 +165,7 @@ export class ComparisonSlider implements AfterViewInit, OnDestroy {
   private updateSliderPosition(clientX: number): void {
     const rect = this.containerRect;
 
-    if (!rect) {
+    if (!rect || !rect.width) {
       return;
     }
 

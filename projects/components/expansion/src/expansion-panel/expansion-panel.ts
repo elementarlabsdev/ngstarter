@@ -23,7 +23,6 @@ let nextId = 0;
     'class': 'ngs-expansion-panel',
     '[class.ngs-expanded]': 'expanded()',
     '[class.ngs-expansion-panel-disabled]': 'disabled()',
-    '[attr.id]': 'id',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

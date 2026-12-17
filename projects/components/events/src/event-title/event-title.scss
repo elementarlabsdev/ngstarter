@@ -13,3 +13,10 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+@container event-content (max-width: 14rem) {
+  :host {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

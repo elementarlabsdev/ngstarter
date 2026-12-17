@@ -6,6 +6,7 @@
 >
   @if (orientation === 'horizontal') {
     <div
+      role="tablist"
       class="ngs-stepper-header-container"
       [class.ngs-stepper-label-bottom-container]="labelPosition() === 'bottom'"
       [class.ngs-stepper-header-sticky]="stickyHeader()"
@@ -13,7 +14,12 @@
     >
       @for (step of stepItems(); track step; let i = $index) {
         <div
+          cdkStepHeader
           class="ngs-stepper-header"
+          [id]="_getStepLabelId(i)"
+          [attr.tabindex]="(_getFocusIndex() ?? selectedIndex) === i ? 0 : -1"
+          (keydown)="_onKeydown($event)"
+          [class.ngs-stepper-header-error]="step.hasError && selectedIndex !== i"
           [class.ngs-stepper-header-active]="selectedIndex === i"
           [class.ngs-stepper-header-completed]="step.completed"
           [class.ngs-stepper-label-bottom]="labelPosition() === 'bottom'"
@@ -23,7 +29,9 @@
           [attr.aria-controls]="_getStepContentId(i)"
         >
           <div class="ngs-stepper-icon">
-            @if (step.completed) {
+            @if (step.hasError && selectedIndex !== i) {
+              !
+            } @else if (step.completed) {
               <svg class="step-check" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4.53 12.97a.75.75 0 0 0-1.06 1.06l4.5 4.5a.75.75 0 0 0 1.06 0l11-11a.75.75 0 0 0-1.06-1.06L8.5 16.94z"/></svg>
             } @else {
               {{ i + 1 }}
@@ -34,6 +42,11 @@
               <ng-container [ngTemplateOutlet]="stepLabel.template" />
             } @else {
               {{ step.label }}
+            }
+            @if (step.hasError && step.errorMessage && selectedIndex !== i) {
+              <small class="ngs-stepper-error">{{ step.errorMessage }}</small>
+            } @else if (step.optional) {
+              <small i18n>Optional</small>
             }
           </div>
         </div>
@@ -62,7 +75,12 @@
   } @else {
     @for (step of stepItems(); track step; let i = $index) {
       <div
+        cdkStepHeader
         class="ngs-stepper-header"
+        [id]="_getStepLabelId(i)"
+        [attr.tabindex]="(_getFocusIndex() ?? selectedIndex) === i ? 0 : -1"
+        (keydown)="_onKeydown($event)"
+        [class.ngs-stepper-header-error]="step.hasError && selectedIndex !== i"
         [class.ngs-stepper-header-active]="selectedIndex === i"
         [class.ngs-stepper-header-completed]="step.completed"
         (click)="step.select()"
@@ -71,7 +89,9 @@
         [attr.aria-controls]="_getStepContentId(i)"
       >
         <div class="ngs-stepper-icon">
-          @if (step.completed) {
+          @if (step.hasError && selectedIndex !== i) {
+            !
+          } @else if (step.completed) {
             <svg viewBox="0 0 24 24" width="16" height="16">
               <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
             </svg>
@@ -84,6 +104,11 @@
             <ng-container [ngTemplateOutlet]="stepLabel.template" />
           } @else {
             {{ step.label }}
+          }
+          @if (step.hasError && step.errorMessage && selectedIndex !== i) {
+            <small class="ngs-stepper-error">{{ step.errorMessage }}</small>
+          } @else if (step.optional) {
+            <small i18n>Optional</small>
           }
         </div>
       </div>

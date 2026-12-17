@@ -2,9 +2,9 @@
 @reference '../../../styles/_common.scss';
 
 :host {
-  --ngs-chip-background: var(--ngs-color-surface-container-high);
+  --ngs-chip-background: var(--ngs-chip-surface, var(--ngs-color-surface-container-high));
   --ngs-chip-color: var(--ngs-color-on-surface);
-  --ngs-chip-padding: 0 --spacing(3);
+  --ngs-chip-padding: 0 var(--ngs-chip-padding-x, --spacing(3));
   --ngs-chip-font-size: var(--ngs-filter-chip-font-size, var(--ngs-font-size-xs));
   --ngs-chip-font-weight: var(--ngs-filter-chip-font-weight, 500);
   --ngs-chip-border-color: var(--ngs-chip-outline-color, var(--ngs-color-outline-variant));
@@ -13,10 +13,12 @@
   align-items: center;
   border-radius: var(--ngs-chip-radius);
   padding: var(--ngs-chip-padding);
+  line-height: var(--ngs-control-line-height, inherit);
   font-size: var(--ngs-chip-font-size);
   font-weight: var(--ngs-chip-font-weight);
   height: var(--ngs-chip-height, 2rem);
   box-sizing: border-box;
+  max-width: 100%;
   vertical-align: middle;
   white-space: nowrap;
   position: relative;
@@ -51,8 +53,18 @@
     outline-offset: 2px;
   }
 
-  &:not([data-ngs-tone], .ngs-chip-selected, .ngs-chip-editing, .ngs-chip-disabled):hover {
-    filter: brightness(97%);
+  &:not([data-ngs-tone], .ngs-chip-selected, .ngs-chip-editing, .ngs-chip-disabled, .ngs-chip-readonly) {
+    &:hover {
+      background: var(--ngs-chip-hover-bg, var(--ngs-color-surface-container-highest));
+    }
+
+    &:active {
+      box-shadow: inset 0 0 0 1px var(--ngs-chip-border-color);
+    }
+  }
+
+  &.ngs-chip-readonly {
+    cursor: default;
   }
 
   &:has(.avatar:not(:empty)) {
@@ -70,7 +82,7 @@
 
 :host .avatar {
   position: relative;
-  margin-right: --spacing(1);
+  margin-inline-end: --spacing(1);
   display: flex;
   height: 100%;
   justify-content: center;
@@ -117,6 +129,7 @@
   display: flex;
   align-items: center;
   width: 100%;
+  min-width: 0;
   height: 100%;
   gap: --spacing(1);
 }
@@ -155,13 +168,22 @@
       cursor: pointer;
       opacity: 0.65;
 
-      &:hover {
+      &[disabled] {
+        cursor: default;
+      }
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -1px;
+      }
+
+      &:hover:not([disabled]) {
         opacity: 1;
       }
     }
 
     .ngs-chip-remove {
-      &:hover {
+      &:hover:not([disabled]) {
         color: var(--ngs-color-danger);
       }
     }
@@ -182,7 +204,7 @@
 }
 
 .ngs-chip-avatar {
-  margin-right: --spacing(2);
+  margin-inline-end: --spacing(2);
   display: flex;
   align-items: center;
   justify-content: center;

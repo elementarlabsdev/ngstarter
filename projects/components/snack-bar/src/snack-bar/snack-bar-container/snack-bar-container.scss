@@ -39,8 +39,9 @@
   }
 
   @media (max-width: 599px) {
-    min-width: 100%;
-    margin: 0;
-    border-radius: 0;
+    width: calc(100vw - 2 * var(--ngs-space-3, 0.75rem));
+    min-width: 0;
+    max-width: none;
+    margin: var(--ngs-space-3, 0.75rem);
   }
 }

@@ -5,10 +5,11 @@ import { List } from '../list/list';
   selector: 'ngs-nav-list',
   exportAs: 'ngsNavList',
   templateUrl: './nav-list.html',
-  styleUrl: './nav-list.scss',
+  styleUrls: ['../list/list.scss', './nav-list.scss'],
   host: {
     'class': 'ngs-nav-list',
     'role': 'navigation',
+    '[attr.inert]': 'disabled() ? "" : null',
     '[attr.aria-disabled]': 'disabled()',
   },
   providers: [

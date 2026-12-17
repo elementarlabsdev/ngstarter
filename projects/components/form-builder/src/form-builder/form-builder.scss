@@ -2,6 +2,7 @@
 
 :host {
   display: block;
+  container: builder / inline-size;
   min-height: 640px;
 }
 
@@ -274,6 +275,7 @@ ngs-tree {
 }
 
 .ngs-form-builder-canvas {
+  container: canvas / inline-size;
   box-sizing: border-box;
   min-height: 100%;
 }
@@ -581,4 +583,62 @@ ngs-layout-aside.ngs-form-builder-inspector {
   min-height: --spacing(16);
   opacity: 1;
   pointer-events: none;
+}
+
+.panel-switcher {
+  display: none;
+}
+
+@container builder (width < 70rem) {
+  .ngs-form-builder-shell {
+    grid-template-columns: 0 minmax(0, 1fr) 0;
+
+    > .ngs-form-builder-palette,
+    > .ngs-form-builder-inspector {
+      grid-area: content;
+      width: 100%;
+      border-inline: none;
+    }
+
+    &:not([data-panel='fields']) > .ngs-form-builder-palette,
+    &:not([data-panel='settings']) > .ngs-form-builder-inspector,
+    &:not([data-panel='canvas']) > ngs-layout-content {
+      display: none;
+    }
+  }
+
+  .ngs-form-builder-empty-inspector {
+    min-height: 0;
+    padding-top: --spacing(10);
+  }
+
+  ngs-segmented.panel-switcher {
+    display: flex;
+    margin-top: --spacing(2);
+  }
+}
+
+@container builder (width < 30rem) {
+  .ngs-form-builder-shell > ngs-layout-header,
+  .ngs-form-builder-canvas {
+    padding: --spacing(2);
+  }
+
+  .action-label {
+    display: none;
+  }
+
+  ngs-segmented.panel-switcher {
+    --ngs-segmented-button-padding: 0 --spacing(2);
+  }
+}
+
+@container canvas (width < 36rem) {
+  .ngs-form-builder-drop-list > .ngs-form-builder-field {
+    grid-column: 1 / -1;
+  }
+
+  .ngs-form-builder-section {
+    --ngs-card-padding: --spacing(2);
+  }
 }

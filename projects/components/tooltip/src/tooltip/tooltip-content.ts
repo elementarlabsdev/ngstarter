@@ -26,6 +26,7 @@ export type TooltipVisibility = 'initial' | 'visible' | 'hidden';
   host: {
     'aria-hidden': 'true',
     '(body:click)': 'this._handleBodyClick()',
+    '(document:keydown.escape)': 'hideImmediately()',
     '[class.ngs-tooltip-visible]': "_visibility === 'visible'",
     '[class.ngs-tooltip-hidden]': "_visibility === 'hidden'",
     '(transitionend)': '_onTransitionEnd($event)',

@@ -29,16 +29,16 @@
 }
 
 .digit-roller-size-example__value--large {
-  font-size: 2.5rem;
+  font-size: min(2.5rem, 15cqi);
 }
 
 .digit-roller-size-example__value--display {
   color: var(--ngs-color-primary);
-  font-size: clamp(2.75rem, 6vw, 3.5rem);
+  font-size: min(19cqi, clamp(2.75rem, 6vw, 3.5rem));
 }
 
 .digit-roller-size-example__value--hero {
   color: var(--ngs-color-primary);
-  font-size: clamp(3.25rem, 8vw, 5rem);
+  font-size: min(12cqi, clamp(3.25rem, 8vw, 5rem));
   font-weight: 750;
 }

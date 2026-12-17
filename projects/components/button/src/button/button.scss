@@ -5,7 +5,7 @@
   --ngs-button-border-radius: var(--ngs-button-radius, var(--ngs-radius-lg));
   --ngs-button-bg: transparent;
   --ngs-button-color: var(--ngs-color-on-surface);
-  --ngs-button-hover-bg: color-mix(in srgb, var(--ngs-button-bg), var(--ngs-button-color) 8%);
+  --ngs-button-hover-bg: var(--ngs-button-variant-hover-bg, color-mix(in srgb, var(--ngs-button-bg), var(--ngs-button-color) 8%));
   --ngs-button-content-gap: var(--ngs-button-gap, var(--ngs-control-gap, --spacing(2)));
 
   position: relative;
@@ -43,13 +43,21 @@
 }
 
 @media (width < 640px) {
-  :host.hide-text-on-mobile .content {
-    display: none;
-  }
-
   :host.hide-text-on-mobile {
+    --ngs-button-loading-min-width: var(--ngs-button-height);
     min-width: var(--ngs-button-height);
     padding: 0;
+  }
+
+  // Keep the accessible name when the compact button only displays its icon.
+  :host.hide-text-on-mobile:not(.ngs-icon-button) :is(.content, .loading-label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
@@ -69,7 +77,7 @@
 
 .content {
   line-height: var(--ngs-button-label-line-height, 1.25);
-  white-space: nowrap;
+  white-space: var(--ngs-button-label-white-space, nowrap);
   text-box: var(--ngs-button-text-box, trim-both cap alphabetic);
 
   &:empty {
@@ -82,8 +90,12 @@
   width: var(--ngs-button-spinner-size, var(--ngs-icon-size));
   height: var(--ngs-button-spinner-size, var(--ngs-icon-size));
   animation: rotate 2s linear infinite;
+  background: var(--ngs-button-spinner-fill, none);
+  mask: var(--ngs-button-spinner-mask, none);
+  border-radius: 50%;
 
   & .path {
+    display: var(--ngs-button-spinner-path, inline);
     stroke: currentColor;
     stroke-linecap: round;
     // Keep a visible gap when animation is reduced or paused.
@@ -94,6 +106,10 @@
 
 :host.ngs-button-loading {
   opacity: var(--ngs-button-loading-opacity, 1);
+
+  &:not(.ngs-icon-button) {
+    min-width: var(--ngs-button-loading-min-width, auto);
+  }
 
   .icon, .content {
     opacity: 0;
@@ -156,35 +172,39 @@
 }
 
 :host {
-  &:not(.ngs-button-disabled):hover {
+  &:not(.ngs-button-disabled, :disabled):hover {
     background: var(--ngs-button-hover-bg);
+    filter: var(--ngs-button-hover-filter, none);
   }
 
-  &:not(.ngs-button-disabled):active {
-    background: color-mix(in srgb, var(--ngs-button-bg), var(--ngs-button-color) 16%);
+  &:not(.ngs-button-disabled, :disabled):active {
+    background: var(--ngs-button-pressed-surface, color-mix(in srgb, var(--ngs-button-bg), var(--ngs-button-color) 16%));
+    filter: var(--ngs-button-active-filter, none);
+    scale: var(--ngs-button-active-scale, none);
     box-shadow: none;
   }
 
   &:focus-visible {
     outline: 2px solid var(--ngs-state-focus-ring);
     outline-offset: var(--ngs-button-focus-offset, 2px);
+    border-radius: var(--ngs-button-focus-radius, var(--ngs-button-border-radius));
   }
 
   &.ngs-button-text:not(.ngs-icon-button) {
     --ngs-button-color: var(--ngs-button-text-color);
   }
 
-  &.ngs-button-primary:not(.ngs-button-disabled, :hover, :active) {
+  &.ngs-button-primary:not(.ngs-button-disabled, :disabled, :hover, :active) {
     box-shadow: var(--ngs-button-filled-shadow, none);
   }
 
-  &.ngs-button-outlined:not(.ngs-button-disabled):hover {
-    --_outline-color: var(--ngs-color-outline);
+  &.ngs-button-outlined:not(.ngs-button-disabled, :disabled):hover {
+    --_outline-color: var(--ngs-button-outlined-hover-border, var(--ngs-color-outline));
   }
 }
 
 :host {
-  &.ngs-button-primary:not(.ngs-color-warn, .ngs-color-accent, .ngs-button-disabled) {
+  &.ngs-button-primary:not(.ngs-color-warn, .ngs-color-accent, .ngs-button-disabled, :disabled) {
     &:hover {
       background: var(--ngs-button-filled-hover-bg, var(--ngs-button-hover-bg));
     }
@@ -206,7 +226,8 @@
 
   &.ngs-button-outlined {
     --_outline-color: var(--ngs-button-outlined-border, var(--ngs-color-muted));
-    border: 1px solid var(--ngs-button-outlined-frame, var(--_outline-color));
+    --ngs-button-bg: var(--ngs-button-outlined-surface, transparent);
+    border: var(--ngs-button-outline-width, 1px) solid var(--ngs-button-outlined-frame, var(--_outline-color));
     --ngs-button-color: var(--ngs-button-outlined-color, var(--ngs-color-on-surface));
 
     // Center the hairline on the outer edge. Keep the button's intrinsic size
@@ -215,16 +236,16 @@
       content: '';
       position: absolute;
       pointer-events: none;
-      inset: -1px;
+      inset: var(--ngs-button-outline-inset, -1px);
       border-radius: inherit;
       box-shadow:
         0 0 0 var(--ngs-button-outlined-half-stroke, 0px) var(--_outline-color),
-        inset 0 0 0 var(--ngs-button-outlined-half-stroke, 0px) var(--_outline-color);
+        inset 0 0 0 var(--ngs-button-outline-stroke, var(--ngs-button-outlined-half-stroke, 0px)) var(--_outline-color);
       transition: box-shadow var(--ngs-motion-fast);
     }
 
     @media (forced-colors: active) {
-      border-color: ButtonText;
+      border: 1px solid ButtonText;
     }
   }
 }
@@ -298,30 +319,26 @@
     }
   }
 
-  &.ngs-button-disabled:not(.ngs-button-loading) {
+  &:is(.ngs-button-disabled, :disabled):not(.ngs-button-loading) {
     cursor: default;
-    --ngs-button-bg: var(--ngs-state-disabled-bg) !important;
-    --ngs-button-color: var(--ngs-state-disabled-color) !important;
-    --ngs-button-hover-bg: var(--ngs-state-disabled-bg) !important;
+    opacity: var(--ngs-button-disabled-opacity, 1);
+    background: var(--ngs-button-disabled-surface, var(--ngs-state-disabled-bg));
+    color: var(--ngs-button-disabled-ink, var(--ngs-state-disabled-color));
 
     &.ngs-button-text, &.ngs-button-outlined {
-      --ngs-button-bg: transparent !important;
-      --ngs-button-hover-bg: transparent !important;
-      --ngs-button-color: var(--ngs-state-disabled-color) !important;
+      background: var(--ngs-button-disabled-surface, transparent);
     }
 
     &.ngs-button-outlined {
-      --_outline-color: var(--ngs-state-disabled-border);
+      --_outline-color: var(--ngs-button-disabled-outline, var(--ngs-state-disabled-border));
       @media (forced-colors: active) {
         border-color: GrayText;
       }
     }
 
-    &:hover {
-      background: var(--ngs-button-hover-bg);
-    }
   }
 
+  &:disabled,
   &.ngs-button-disabled[disabled] {
     pointer-events: none;
   }

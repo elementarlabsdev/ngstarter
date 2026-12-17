@@ -2,7 +2,7 @@
 
 :host {
   border-radius: var(--ngs-radius-full);
-  --ngs-progress-bar-track-color: var(--ngs-color-surface-container-low);
+  --ngs-progress-bar-track-color: var(--ngs-range-track, var(--ngs-color-surface-container-low));
   --ngs-progress-bar-indicator-color: var(--ngs-color-primary);
   --ngs-progress-bar-animation-multiplier: 1;
 
@@ -13,6 +13,18 @@
   width: 100%;
   transform: translateZ(0);
   transition: opacity 250ms linear;
+
+  &.ngs-accent {
+    --ngs-progress-bar-indicator-color: var(--ngs-color-secondary);
+  }
+
+  &.ngs-warn {
+    --ngs-progress-bar-indicator-color: var(--ngs-color-danger);
+  }
+
+  &:dir(rtl) {
+    scale: -1 1;
+  }
 
   &[mode='query'] {
     transform: rotateZ(180deg);
@@ -59,11 +71,12 @@
 }
 
 .ngs-progress-bar-inner {
-  display: inline-block;
+  display: block;
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: var(--ngs-radius-full);
+  border-radius: var(--ngs-progress-fill-radius, var(--ngs-radius-full));
   background: var(--ngs-progress-bar-indicator-color);
 }
 

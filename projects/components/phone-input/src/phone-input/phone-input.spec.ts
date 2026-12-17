@@ -1,3 +1,4 @@
+import '@angular/localize/init';
 import '@angular/compiler';
 import { Component, Type, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -10,12 +11,6 @@ import { PhoneInput } from './phone-input';
 
 vi.mock('uuid', () => ({ v7: () => 'test-icon-id' }));
 
-(globalThis as any).$localize = (messageParts: TemplateStringsArray, ...expressions: unknown[]) => {
-  return messageParts.reduce((message, part, index) => {
-    return `${message}${expressions[index - 1] ?? ''}${part}`;
-  });
-};
-
 @Component({
   standalone: true,
   imports: [
@@ -26,6 +21,7 @@ vi.mock('uuid', () => ({ v7: () => 'test-icon-id' }));
     <ngs-phone-input
       [formControl]="phone()"
       placeholder="Phone number"
+      [format]="format()"
       [preferredCountries]="preferredCountries()"
       [onlyCountries]="onlyCountries()"
       [defaultSelectedCountryCode]="defaultCountry()"
@@ -33,6 +29,7 @@ vi.mock('uuid', () => ({ v7: () => 'test-icon-id' }));
   `
 })
 class PhoneInputHost {
+  readonly format = signal<'default' | 'international'>('default');
   readonly phone = signal(new FormControl<string | null>(null));
   readonly preferredCountries = signal<string[]>([]);
   readonly onlyCountries = signal<string[]>([]);
@@ -140,6 +137,22 @@ describe('PhoneInput', () => {
     expect(getCountryTrigger(fixture).textContent).toContain('🇺🇸');
   });
 
+  it('displays the calling code once when switching to international format', async () => {
+    const fixture = await createHost(PhoneInputHost);
+    const component = fixture.componentInstance;
+    component.format.set('international');
+    fixture.detectChanges();
+    component.phone().setValue('+14155552671');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(getNativeInput(fixture).value).toMatch(/^\+1/);
+    expect(getCountryTrigger(fixture).textContent).not.toContain('+1');
+    expect(getCountryTrigger(fixture).getAttribute('aria-label')).toBeTruthy();
+    expect(component.phone().value).toBe('+14155552671');
+  });
+
   it('propagates typed phone numbers to the form control', async () => {
     const fixture = await createHost(PhoneInputHost);
     const component = fixture.componentInstance;
@@ -211,5 +224,20 @@ describe('PhoneInput', () => {
     expect(component.countries()[component.countries().length - 1].shortCode).toBe('pl');
     expect(getCountryTrigger(fixture).textContent).toContain('🇵🇱');
     expect(getCountryTrigger(fixture).textContent).toContain('+48');
+  });
+});
+
+describe('PhoneInput direct validation', () => {
+  it('shows and clears touched errors without an NgControl', async () => {
+    const fixture = await createHost(PhoneInput);
+    fixture.componentRef.setInput('invalid', true);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.errorState).toBe(false);
+    fixture.componentRef.setInput('touched', true);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.errorState).toBe(true);
+    fixture.componentRef.setInput('invalid', false);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.errorState).toBe(false);
   });
 });
