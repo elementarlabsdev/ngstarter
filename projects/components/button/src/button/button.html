@@ -1,4 +1,7 @@
-<span class="ripple" ngsRipple></span>
+<span class="ripple" ngsRipple
+      [ngsRippleTrigger]="elementRef.nativeElement"
+      [ngsRippleCentered]="isIconButton"
+      [ngsRippleDisabled]="disabled() || loading() || disableRipple()"></span>
 <span class="icon">
   <ng-content select="ngs-icon"/>
 </span>

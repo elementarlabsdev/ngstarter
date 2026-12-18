@@ -46,7 +46,7 @@
   background: var(--ngs-segmented-button-selected-bg);
   border-radius: var(--ngs-segmented-button-radius, var(--ngs-radius-sm));
   box-shadow: var(--ngs-segmented-button-selected-shadow);
-  transition: inset-inline-start var(--ngs-motion-standard) cubic-bezier(0.4, 0, 0.2, 1), width var(--ngs-motion-standard) cubic-bezier(0.4, 0, 0.2, 1), opacity var(--ngs-motion-standard);
+  transition: inset-inline-start var(--ngs-motion-standard) cubic-bezier(0.4, 0, 0.2, 1), width var(--ngs-motion-standard) cubic-bezier(0.4, 0, 0.2, 1), opacity var(--ngs-motion-standard), filter var(--ngs-motion-fast);
   pointer-events: none;
   z-index: 0;
 }

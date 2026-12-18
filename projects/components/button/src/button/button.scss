@@ -30,7 +30,8 @@
   height: var(--ngs-button-height);
   border-radius: var(--ngs-button-border-radius);
   transition: background-color var(--ngs-motion-fast), box-shadow var(--ngs-motion-fast),
-              border-color var(--ngs-motion-fast), color var(--ngs-motion-fast);
+              border-color var(--ngs-motion-fast), color var(--ngs-motion-fast),
+              filter var(--ngs-motion-fast), scale var(--ngs-motion-fast);
   gap: var(--ngs-button-content-gap);
 
   &.is-reverse {
@@ -62,6 +63,7 @@
 }
 
 .ripple {
+  pointer-events: none;
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -182,8 +184,11 @@
   &:not(.ngs-button-disabled, :disabled):active {
     background: var(--ngs-button-pressed-surface, color-mix(in srgb, var(--ngs-button-bg), var(--ngs-button-color) 16%));
     filter: var(--ngs-button-active-filter, none);
-    scale: var(--ngs-button-active-scale, none);
     box-shadow: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scale: var(--ngs-button-active-scale, none);
+    }
   }
 
   &:focus-visible {

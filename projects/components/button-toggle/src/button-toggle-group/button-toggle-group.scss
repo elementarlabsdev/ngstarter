@@ -31,3 +31,48 @@
     flex-wrap: nowrap;
   }
 }
+
+:host(:not(.ngs-button-toggle-group-vertical)) {
+  --ngs-toggle-height: var(--ngs-button-md-height);
+  --ngs-toggle-label-size: var(--ngs-button-md-text-size);
+  --ngs-button-toggle-button-padding: 0 var(--ngs-button-padding-x);
+  --ngs-button-toggle-button-border-radius: var(--ngs-button-radius);
+  --ngs-button-toggle-button-gap: var(--ngs-toggle-group-gap);
+}
+
+:host(.ngs-button-toggle-group-vertical) {
+  --ngs-toggle-group-gap: var(--ngs-toggle-vertical-gap);
+}
+
+:host(.ngs-button-toggle-group-legacy) {
+  --ngs-toggle-bg: var(--ngs-color-surface);
+  --ngs-toggle-disabled-bg: var(--ngs-toggle-bg);
+  --ngs-button-toggle-shadow: var(--ngs-toggle-legacy-shadow);
+}
+
+:host(.ngs-button-toggle-group-legacy:not(.ngs-button-toggle-group-vertical)) {
+  --ngs-button-toggle-group-gap: var(--ngs-toggle-legacy-gap);
+}
+
+:host(.ngs-button-toggle-group-standard) {
+  --ngs-toggle-group-bg: var(--ngs-segmented-bg);
+  --ngs-toggle-group-inset: var(--ngs-toggle-standard-inset);
+  --ngs-toggle-height: var(--ngs-toggle-standard-height);
+  --ngs-toggle-bg: var(--ngs-segmented-item-bg);
+  --ngs-toggle-checked-bg: var(--ngs-segmented-button-selected-bg);
+  --ngs-toggle-checked-color: var(--ngs-segmented-active-color);
+  --ngs-toggle-checked-hover-bg: var(--ngs-segmented-button-selected-hover-bg);
+  --ngs-toggle-checked-pressed-bg: var(--ngs-toggle-hover-bg);
+  --ngs-toggle-checked-shadow: var(--ngs-toggle-standard-shadow);
+  --ngs-toggle-disabled-bg: var(--ngs-toggle-bg);
+  --ngs-toggle-checked-disabled-bg: var(--ngs-toggle-checked-bg);
+  --ngs-toggle-checked-disabled-color: var(--ngs-toggle-checked-color);
+  --ngs-toggle-label-size: var(--ngs-toggle-standard-label-size);
+  --ngs-toggle-label-weight: var(--ngs-segmented-label-weight);
+  --ngs-button-toggle-checked-weight: var(--ngs-segmented-selected-weight);
+  --ngs-button-toggle-group-gap: var(--ngs-segmented-item-gap);
+  --ngs-button-toggle-group-border-radius: var(--ngs-segmented-radius);
+  --ngs-button-toggle-button-border-radius: var(--ngs-toggle-standard-radius);
+  --ngs-button-toggle-button-padding: var(--ngs-toggle-standard-padding);
+  --ngs-button-toggle-button-only-icon-padding: var(--ngs-toggle-standard-padding);
+}

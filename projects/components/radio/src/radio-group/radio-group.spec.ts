@@ -2,8 +2,7 @@ import '@angular/compiler';
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { RadioButton } from '../radio-button/radio-button';
-import { RadioGroup } from './radio-group';
+import { RadioButton, RadioGroup } from '@ngstarter-ui/components/radio';
 
 @Component({
   selector: 'test-independent-radio-groups',
@@ -23,6 +22,23 @@ import { RadioGroup } from './radio-group';
 class RadioGroupHost {}
 
 describe('RadioGroup native controls', () => {
+  it('paints the dot on the ring itself when selection changes at fractional zoom', () => {
+    const fixture = TestBed.createComponent(RadioGroupHost);
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.zoom = '1.25';
+    host.style.setProperty('--ngs-radio-dot-color', 'currentColor');
+    fixture.detectChanges();
+    const [first, second] = host.querySelectorAll('ngs-radio-button');
+    const dot = (radio: Element) =>
+      getComputedStyle(radio.querySelector('.ngs-radio-button-outer-circle')!).backgroundImage;
+    expect(dot(first)).toContain('radial-gradient');
+    expect(dot(second)).toBe('none');
+    second.querySelector('input')!.click();
+    fixture.detectChanges();
+    expect(dot(first)).toBe('none');
+    expect(dot(second)).toContain('radial-gradient');
+  });
+
   it('isolates unnamed groups and preserves explicit names', async () => {
     const fixture = TestBed.createComponent(RadioGroupHost);
     fixture.detectChanges();

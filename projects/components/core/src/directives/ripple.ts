@@ -12,7 +12,7 @@ import {
   booleanAttribute,
   numberAttribute
 } from '@angular/core';
-import { normalizePassiveListenerOptions, _getEventTarget, Platform } from '@angular/cdk/platform';
+import { normalizePassiveListenerOptions, Platform } from '@angular/cdk/platform';
 import { isFakeMousedownFromScreenReader, isFakeTouchstartFromScreenReader } from '@angular/cdk/a11y';
 import { coerceElement } from '@angular/cdk/coercion';
 
@@ -30,6 +30,7 @@ export interface RippleConfig {
   radius?: number;
   persistent?: boolean;
   animation?: RippleAnimationConfig;
+  /** Fade immediately on release. Set false to finish expansion first. */
   terminateOnPointerUp?: boolean;
 }
 
@@ -115,13 +116,15 @@ class RippleEventManager {
 
   /** Event handler that is bound and which dispatches the events to the different targets. */
   private _delegateEventHandler = (event: Event) => {
-    const target = _getEventTarget(event) as HTMLElement;
-    if (target) {
-      this._events.get(event.type)?.forEach((handlers, element) => {
-        if (element === target || element.contains(target)) {
-          handlers.forEach(handler => handler.handleEvent(event));
-        }
-      });
+    // A nested action owns its press. Don't also animate the containing row.
+    const triggers = this._events.get(event.type);
+    if (!triggers) return;
+    for (const element of event.composedPath()) {
+      const handlers = triggers.get(element as HTMLElement);
+      if (handlers) {
+        handlers.forEach(handler => handler.handleEvent(event));
+        return;
+      }
     }
   };
 }
@@ -157,16 +160,14 @@ export class RippleRenderer implements EventListenerObject {
   private _triggerElement: HTMLElement | null = null;
   /** Whether the pointer is currently down or not. */
   private _isPointerDown = false;
-  /** Map of currently active ripple references. */
-  private _activeRipples = new Map<RippleRef, any>();
+  /** Each active ripple owns at most one transition listener and timeout. */
+  private _activeRipples = new Map<RippleRef, (() => void) | null>();
   /** Latest non-persistent ripple that was triggered. */
   private _mostRecentTransientRipple: RippleRef | null = null;
   /** Time in milliseconds when the last touchstart event happened. */
   private _lastTouchStartEvent: number | null = null;
   /** Whether pointer-up event listeners have been registered. */
   private _pointerUpEventsRegistered = false;
-  /** Cached dimensions of the ripple container. */
-  private _containerRect: DOMRect | null = null;
 
   private static _eventManager = new RippleEventManager();
 
@@ -184,8 +185,7 @@ export class RippleRenderer implements EventListenerObject {
 
   /** Fades in a ripple at the given coordinates. */
   fadeInRipple(x: number, y: number, config: RippleConfig = {}): RippleRef {
-    const containerRect = (this._containerRect =
-      this._containerRect || this._containerElement.getBoundingClientRect());
+    const containerRect = this._containerElement.getBoundingClientRect();
     const animationConfig = { ...defaultRippleAnimationConfig, ...config.animation };
 
     if (config.centered) {
@@ -233,34 +233,39 @@ export class RippleRenderer implements EventListenerObject {
       this._mostRecentTransientRipple = rippleRef;
     }
 
-    let eventListeners: any = null;
-
-    if (!animationForciblyDisabledThroughCss && (enterDuration || animationConfig.exitDuration)) {
-      this._ngZone.runOutsideAngular(() => {
-        const onTransitionEnd = () => {
-          if (eventListeners) {
-            eventListeners.fallbackTimer = null;
-          }
-          clearTimeout(fallbackTimer);
-          this._finishRippleTransition(rippleRef);
-        };
-        const onTransitionCancel = () => this._destroyRipple(rippleRef);
-        const fallbackTimer = setTimeout(onTransitionCancel, (enterDuration || 0) + 100);
-
-        ripple.addEventListener('transitionend', onTransitionEnd);
-        ripple.addEventListener('transitioncancel', onTransitionCancel);
-
-        eventListeners = { onTransitionEnd, onTransitionCancel, fallbackTimer };
-      });
-    }
-
-    this._activeRipples.set(rippleRef, eventListeners);
-
-    if (animationForciblyDisabledThroughCss || !enterDuration) {
-      this._finishRippleTransition(rippleRef);
-    }
-
+    this._watchTransition(rippleRef, 'transform', enterDuration);
     return rippleRef;
+  }
+
+  // A quick release starts the opacity transition while the wave is still expanding.
+  // The later transform event must not cut that fade short.
+  private _watchTransition(ref: RippleRef, property: 'transform' | 'opacity', duration: number) {
+    this._activeRipples.get(ref)?.();
+    this._activeRipples.set(ref, null);
+
+    if (ref._animationForciblyDisabledThroughCss || !duration) {
+      this._finishRippleTransition(ref);
+      return;
+    }
+
+    this._ngZone.runOutsideAngular(() => {
+      const onTransition = (event: TransitionEvent) => {
+        if (event.target !== ref.element || event.propertyName !== property) return;
+        if (event.type === 'transitioncancel') {
+          this._destroyRipple(ref);
+        } else {
+          this._finishRippleTransition(ref);
+        }
+      };
+      const timer = setTimeout(() => this._destroyRipple(ref), duration + 100);
+      ref.element.addEventListener('transitionend', onTransition);
+      ref.element.addEventListener('transitioncancel', onTransition);
+      this._activeRipples.set(ref, () => {
+        clearTimeout(timer);
+        ref.element.removeEventListener('transitionend', onTransition);
+        ref.element.removeEventListener('transitioncancel', onTransition);
+      });
+    });
   }
 
   /** Fades out a ripple reference. */
@@ -276,9 +281,7 @@ export class RippleRenderer implements EventListenerObject {
     rippleEl.style.opacity = '0';
     rippleRef.state = RippleState.FADING_OUT;
 
-    if (rippleRef._animationForciblyDisabledThroughCss || !animationConfig.exitDuration) {
-      this._finishRippleTransition(rippleRef);
-    }
+    this._watchTransition(rippleRef, 'opacity', animationConfig.exitDuration);
   }
 
   /** Fades out all currently active ripples. */
@@ -317,7 +320,7 @@ export class RippleRenderer implements EventListenerObject {
       this._onMousedown(event as MouseEvent);
     } else if (event.type === 'touchstart') {
       this._onTouchStart(event as TouchEvent);
-    } else {
+    } else if (event.type !== 'mouseleave' || event.target === this._triggerElement) {
       this._onPointerUp();
     }
 
@@ -331,9 +334,11 @@ export class RippleRenderer implements EventListenerObject {
     }
   }
 
-  /** Method that will be called if the fade-in or fade-in transition completed. */
+  /** Advances only the current phase of the ripple. */
   private _finishRippleTransition(rippleRef: RippleRef) {
     if (rippleRef.state === RippleState.FADING_IN) {
+      this._activeRipples.get(rippleRef)?.();
+      this._activeRipples.set(rippleRef, null);
       this._startFadeOutTransition(rippleRef);
     } else if (rippleRef.state === RippleState.FADING_OUT) {
       this._destroyRipple(rippleRef);
@@ -354,26 +359,14 @@ export class RippleRenderer implements EventListenerObject {
 
   /** Destroys the given ripple. */
   private _destroyRipple(rippleRef: RippleRef) {
-    const eventListeners = this._activeRipples.get(rippleRef) ?? null;
+    this._activeRipples.get(rippleRef)?.();
     this._activeRipples.delete(rippleRef);
-
-    if (!this._activeRipples.size) {
-      this._containerRect = null;
-    }
 
     if (rippleRef === this._mostRecentTransientRipple) {
       this._mostRecentTransientRipple = null;
     }
 
     rippleRef.state = RippleState.HIDDEN;
-
-    if (eventListeners !== null) {
-      rippleRef.element.removeEventListener('transitionend', eventListeners.onTransitionEnd);
-      rippleRef.element.removeEventListener('transitioncancel', eventListeners.onTransitionCancel);
-      if (eventListeners.fallbackTimer !== null) {
-        clearTimeout(eventListeners.fallbackTimer);
-      }
-    }
 
     rippleRef.element.remove();
   }
@@ -414,11 +407,11 @@ export class RippleRenderer implements EventListenerObject {
     this._isPointerDown = false;
 
     this._getActiveRipples().forEach(ripple => {
-      const isVisible =
+      const shouldFade =
         ripple.state === RippleState.VISIBLE ||
-        (ripple.config.terminateOnPointerUp && ripple.state === RippleState.FADING_IN);
+        (ripple.config.terminateOnPointerUp !== false && ripple.state === RippleState.FADING_IN);
 
-      if (!ripple.config.persistent && isVisible) {
+      if (!ripple.config.persistent && shouldFade) {
         ripple.fadeOut();
       }
     });
@@ -453,6 +446,7 @@ function distanceToFurthestCorner(x: number, y: number, rect: DOMRect) {
 export interface RippleGlobalOptions {
   disabled?: boolean;
   animation?: RippleAnimationConfig;
+  /** Fade immediately on release. Set false to finish expansion first. */
   terminateOnPointerUp?: boolean;
 }
 

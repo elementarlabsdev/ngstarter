@@ -1,8 +1,9 @@
 <button #button type="button"
         ngsRipple
-        [ngsRippleDisabled]="isDisabled || !!buttonToggleGroup?.readonly()"
+        [ngsRippleDisabled]="isDisabled || isReadonly"
         class="ngs-button-toggle-button"
         [attr.id]="id() + '-button'"
+        [attr.aria-disabled]="!buttonToggleGroup && isReadonly ? true : null"
         [disabled]="isDisabled"
         [attr.name]="name()"
         [attr.role]="isRadio ? 'radio' : null"

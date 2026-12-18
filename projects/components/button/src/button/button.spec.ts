@@ -2,6 +2,7 @@ import '@angular/compiler';
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Ripple, RIPPLE_GLOBAL_OPTIONS } from '@ngstarter-ui/components/core';
 import { Icon } from '@ngstarter-ui/components/icon';
 import { describe, expect, it } from 'vitest';
 import { Button, ButtonSize } from './button';
@@ -30,6 +31,79 @@ class TemplateIconHost {
   readonly busy = signal(false);
   readonly size = signal<ButtonSize | undefined>(undefined);
 }
+
+@Component({
+  imports: [Button, Ripple],
+  template: `
+    <div ngsRipple>
+      <button ngsIconButton [disableRipple]="off()" [loading]="busy()" aria-label="Menu">
+        <span>Menu</span>
+      </button>
+    </div>
+  `,
+})
+class NestedButtonHost {
+  readonly off = signal(false);
+  readonly busy = signal(false);
+}
+
+describe('Button press feedback', () => {
+  function setup() {
+    const fixture = TestBed.createComponent(NestedButtonHost);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    const button = host.querySelector('button')!;
+    const press = () => button.dispatchEvent(new MouseEvent('mousedown', { buttons: 1, detail: 1, bubbles: true }));
+    const release = () => button.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+    const waves = () => host.querySelectorAll<HTMLElement>('.ngs-ripple-element');
+    return { fixture, button, press, release, waves };
+  }
+
+  it('runs one wave for a nested button and starts fading as soon as it is released', () => {
+    const { button, press, release, waves } = setup();
+    press();
+    expect(waves()).toHaveLength(1);
+    const wave = waves()[0];
+    expect(button.contains(wave)).toBe(true);
+    button.querySelector('.content')!.dispatchEvent(new MouseEvent('mouseleave'));
+    expect(wave.style.opacity).toBe('');
+    release();
+    expect(wave.style.opacity).toBe('0');
+    wave.dispatchEvent(new TransitionEvent('transitionend', { propertyName: 'transform' }));
+    expect(wave.isConnected).toBe(true);
+    wave.dispatchEvent(new TransitionEvent('transitionend', { propertyName: 'opacity' }));
+    expect(waves()).toHaveLength(0);
+  });
+
+  it('waits for expansion when explicitly configured to finish it', () => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: RIPPLE_GLOBAL_OPTIONS, useValue: { terminateOnPointerUp: false } }],
+    });
+    const { press, release, waves } = setup();
+    press();
+    release();
+    const wave = waves()[0];
+    expect(wave.style.opacity).toBe('');
+    wave.dispatchEvent(new TransitionEvent('transitionend', { propertyName: 'transform' }));
+    expect(wave.style.opacity).toBe('0');
+    wave.dispatchEvent(new TransitionEvent('transitioncancel', { propertyName: 'opacity' }));
+    expect(waves()).toHaveLength(0);
+  });
+
+  it('respects disabled feedback and loading on the button itself', () => {
+    const { fixture, press, release, waves } = setup();
+    fixture.componentInstance.off.set(true);
+    fixture.detectChanges();
+    press();
+    release();
+    expect(waves()).toHaveLength(0);
+    fixture.componentInstance.off.set(false);
+    fixture.componentInstance.busy.set(true);
+    fixture.detectChanges();
+    press();
+    expect(waves()).toHaveLength(0);
+  });
+});
 
 describe('Button', () => {
   it('centers an icon projected through a template independently of label metrics', async () => {

@@ -18,4 +18,8 @@
   background: currentColor;
   opacity: 0.12;
   z-index: 0;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-property: none;
+  }
 }

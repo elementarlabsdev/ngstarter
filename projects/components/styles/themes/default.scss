@@ -28,6 +28,10 @@
   --ngs-status-success-dot: #14b47a;
   --ngs-status-warning-dot: #ef990e;
   --ngs-status-danger-dot: #e44766;
+  --ngs-toggle-hover-bg: #e1e1e1;
+  --ngs-toggle-pressed-bg: #d5d5d5;
+  --ngs-toggle-checked-hover-bg: #404040;
+  --ngs-toggle-checked-pressed-bg: #090909;
   --ngs-button-filled-hover-bg: #444;
   --ngs-button-filled-pressed-bg: #444;
   --ngs-color-primary-seed: #222222;
@@ -393,6 +397,10 @@
   --ngs-field-error-color: var(--ngs-color-danger);
   --ngs-field-error-stroke: var(--ngs-color-danger);
   --ngs-data-view-highlight: var(--ngs-color-surface-container-high);
+  --ngs-toggle-hover-bg: var(--ngs-color-surface-container-highest);
+  --ngs-toggle-pressed-bg: var(--ngs-color-outline-variant);
+  --ngs-toggle-checked-hover-bg: var(--ngs-button-filled-hover-bg);
+  --ngs-toggle-checked-pressed-bg: var(--ngs-button-filled-pressed-bg);
   --ngs-button-filled-hover-bg: #dedede;
   --ngs-button-filled-pressed-bg: #c7c7c7;
   --ngs-color-primary-seed: #f4f4f4;
@@ -538,6 +546,7 @@
   --ngs-list-item-padding: var(--ngs-nav-item-padding);
   --ngs-list-item-min-height: var(--ngs-nav-item-height);
   --ngs-list-item-gap: var(--ngs-nav-item-gap);
+  --ngs-selection-list-gap: 0.625rem;
   --ngs-list-item-radius: var(--ngs-nav-item-radius);
   --ngs-list-item-font-size: var(--ngs-nav-item-font-size);
   --ngs-list-item-hover-bg: var(--ngs-nav-item-hover-bg);
@@ -793,7 +802,7 @@
   --ngs-button-spinner-path: none;
 
   .ngs-button {
-    --ngs-button-pressed-surface: var(--ngs-button-bg);
+    --ngs-button-pressed-surface: var(--ngs-button-hover-bg);
     --ngs-button-disabled-surface: var(--ngs-button-bg);
     --ngs-button-disabled-ink: var(--ngs-button-color);
     --ngs-button-disabled-outline: var(--ngs-button-outlined-border);
@@ -1417,6 +1426,7 @@
 
   --ngs-readonly-lock-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Crect x='4' y='8' width='12' height='10' rx='2.5'/%3E%3Cpath d='M6.5 8V5.5a3.5 3.5 0 0 1 7 0V8M10 12v2'/%3E%3C/svg%3E") center / contain no-repeat;
 
+  ngs-button-toggle.standalone.is-readonly:not(.ngs-button-toggle-disabled),
   :is(ngs-segmented:not(.is-disabled), ngs-button-toggle-group:not([aria-disabled=true]))[aria-readonly=true],
   ngs-radio-card-group[aria-readonly=true]:not(.is-disabled) {
     position: relative;
@@ -1432,6 +1442,18 @@
       height: 1rem;
       background: currentColor;
       mask: var(--ngs-readonly-lock-mask);
+    }
+  }
+
+  ngs-button-toggle.standalone.is-readonly:not(.ngs-button-toggle-disabled) {
+    padding-inline-end: calc(var(--ngs-space-4) + var(--ngs-toggle-standard-padding-x));
+  }
+
+  ngs-button-toggle-group.ngs-button-toggle-group-standard[aria-readonly=true]:not([aria-disabled=true]) {
+    padding-inline-end: calc(var(--ngs-space-6) + var(--ngs-toggle-standard-inset));
+
+    &::after {
+      inset-inline-end: var(--ngs-toggle-standard-inset);
     }
   }
 
@@ -1591,6 +1613,19 @@
 
   .ngs-button-toggle-group:not(.ngs-button-toggle-group-vertical, .only-icon) > .ngs-button-toggle {
     flex: 1 0 auto;
+  }
+
+  .ngs-button-toggle-group-standard.ngs-button-toggle-group-no-indicator:not(.only-icon) > .ngs-button-toggle {
+    --ngs-button-toggle-button-padding: var(--ngs-toggle-standard-padding);
+    flex: 1;
+    align-self: stretch;
+    min-width: min(100%, calc(var(--ngs-button-toggle-button-height) + var(--ngs-toggle-standard-padding-x)));
+    text-align: center;
+
+    .ngs-button-toggle-label-content {
+      flex-shrink: 0;
+      max-width: calc(100% + var(--ngs-toggle-standard-padding-x));
+    }
   }
 
   @media (max-width: 30rem) {
@@ -1851,7 +1886,6 @@
   --ngs-control-line-height: 1.35;
   --ngs-field-line-height: var(--ngs-control-line-height);
   --ngs-option-leading: var(--ngs-control-line-height);
-  --ngs-toggle-hover-bg: var(--ngs-color-surface-container-highest);
   --ngs-paginator-label-size: var(--ngs-control-text-size);
   --ngs-paginator-select-height: 1.8125rem;
   --ngs-paginator-select-radius: 0.5rem;
@@ -2190,13 +2224,25 @@
   --ngs-tab-label-active-border-bottom: 2px solid var(--ngs-color-primary);
   --ngs-toggle-group-bg: transparent;
   --ngs-toggle-group-inset: 0px;
-  --ngs-toggle-group-gap: 0.3125rem;
+  --ngs-toggle-group-gap: 0.625rem;
+  --ngs-toggle-vertical-gap: var(--ngs-space-1);
+  --ngs-toggle-legacy-gap: 1px;
+  --ngs-toggle-legacy-shadow: inset 0 0 0 1px var(--ngs-color-neutral-400);
+  --ngs-toggle-standard-inset: 0.3125rem;
+  --ngs-toggle-standard-height: calc(var(--ngs-control-height-md) - 1px);
+  --ngs-toggle-standard-radius: 0.5625rem;
+  --ngs-toggle-standard-padding-x: 0.875rem;
+  --ngs-toggle-standard-padding: var(--ngs-space-1) var(--ngs-toggle-standard-padding-x);
+  --ngs-toggle-standard-label-size: 1.0625rem;
+  --ngs-toggle-standard-shadow: 0 1px 3px rgb(0 0 0 / 3%);
+  --ngs-toggle-icon-size: 1.375rem;
+  --ngs-toggle-pressed-scale: 0.96;
   --ngs-toggle-height: var(--ngs-button-sm-height);
   --ngs-toggle-bg: var(--ngs-color-surface-container-high);
   --ngs-toggle-checked-bg: var(--ngs-button-filled-bg);
   --ngs-toggle-checked-color: var(--ngs-button-filled-color);
   --ngs-toggle-checked-shadow: none;
-  --ngs-toggle-disabled-opacity: var(--ngs-choice-disabled-opacity);
+  --ngs-toggle-disabled-opacity: 0.38;
   --ngs-toggle-disabled-bg: var(--ngs-toggle-bg);
   --ngs-toggle-disabled-color: var(--ngs-segmented-item-color);
   --ngs-toggle-checked-disabled-bg: var(--ngs-toggle-checked-bg);

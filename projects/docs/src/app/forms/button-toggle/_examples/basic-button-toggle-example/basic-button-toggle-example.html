@@ -1,5 +1,30 @@
-<ngs-button-toggle-group name="fontStyle" aria-label="Font Style">
-  <ngs-button-toggle value="bold">Bold</ngs-button-toggle>
-  <ngs-button-toggle value="italic">Italic</ngs-button-toggle>
-  <ngs-button-toggle value="underline">Underline</ngs-button-toggle>
-</ngs-button-toggle-group>
+<div class="flex flex-wrap items-start gap-8">
+  <div class="flex flex-col items-start gap-3">
+    <span>Standard</span>
+    <ngs-button-toggle-group value="day" hideSelectionIndicator aria-label="Calendar view">
+      <ngs-button-toggle value="day">Day</ngs-button-toggle>
+      <ngs-button-toggle value="week">Week</ngs-button-toggle>
+    </ngs-button-toggle-group>
+  </div>
+  <div class="flex flex-col items-start gap-3">
+    <span>Legacy</span>
+    <ngs-button-toggle-group appearance="legacy" value="day" hideSelectionIndicator aria-label="Report period">
+      <ngs-button-toggle value="day">Day</ngs-button-toggle>
+      <ngs-button-toggle value="week">Week</ngs-button-toggle>
+    </ngs-button-toggle-group>
+  </div>
+  <div class="flex flex-col items-start gap-3">
+    <span>Vertical</span>
+    <ngs-button-toggle-group vertical value="day" hideSelectionIndicator aria-label="Schedule view">
+      <ngs-button-toggle value="day">Day</ngs-button-toggle>
+      <ngs-button-toggle value="week">Week</ngs-button-toggle>
+    </ngs-button-toggle-group>
+  </div>
+</div>
+
+<div class="mt-6 flex flex-wrap items-center gap-3">
+  <ngs-button-toggle>Design</ngs-button-toggle>
+  <ngs-button-toggle checked>Product</ngs-button-toggle>
+  <ngs-button-toggle disabled>Marketing</ngs-button-toggle>
+  <ngs-button-toggle checked readonly>Engineering</ngs-button-toggle>
+</div>

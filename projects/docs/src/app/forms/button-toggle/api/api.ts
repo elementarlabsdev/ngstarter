@@ -32,7 +32,7 @@ export class Api {
   groupProperties = [
     {
       name: 'appearance',
-      description: 'The appearance of the button toggle group.',
+      description: 'Standard groups share a background for single selection. Legacy groups use outlined buttons.',
       type: 'ButtonToggleAppearance',
       default: 'standard'
     },
@@ -112,6 +112,12 @@ export class Api {
     {
       name: 'disabled',
       description: 'Whether the button toggle is disabled.',
+      type: 'boolean',
+      default: 'false'
+    },
+    {
+      name: 'readonly',
+      description: 'Locks a standalone toggle while keeping it focusable. Grouped toggles follow the group’s readonly setting.',
       type: 'boolean',
       default: 'false'
     },

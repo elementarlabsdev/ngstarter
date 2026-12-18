@@ -1,0 +1,9 @@
+// Paint the dot in the same box as the ring so fractional zoom cannot round their centers separately.
+@mixin dot($diameter, $color) {
+  background-origin: border-box;
+  background-image: radial-gradient(
+    circle at center,
+    $color calc($diameter / 2 - 0.5px),
+    transparent calc($diameter / 2 + 0.5px)
+  );
+}

@@ -1,3 +1,4 @@
+@use '../../../styles/radio-indicator';
 @reference 'tailwindcss';
 
 :host {
@@ -121,12 +122,8 @@
   border-radius: 50%;
 }
 
-:host([role="menuitemradio"][aria-checked="true"]) .indicator::after {
-  content: '';
-  width: var(--ngs-radio-dot-size, 0.5625rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: currentColor;
+:host([role="menuitemradio"][aria-checked="true"]) .indicator {
+  @include radio-indicator.dot(var(--ngs-radio-dot-size, 0.5625rem), var(--ngs-radio-dot-color, currentColor));
 }
 
 :host([disabled]) .indicator {

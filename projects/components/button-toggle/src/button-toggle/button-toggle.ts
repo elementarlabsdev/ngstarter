@@ -30,8 +30,8 @@ let nextId = 0;
     '[class.ngs-button-toggle-checked]': 'isChecked',
     '[class.ngs-button-toggle-disabled]': 'isDisabled',
     '[class.standalone]': '!buttonToggleGroup',
-    '[class.is-readonly]': 'buttonToggleGroup?.readonly()',
-    '[class.only-icon]': 'onlyIcon()',
+    '[class.is-readonly]': 'isReadonly',
+    '[class.only-icon]': 'onlyIcon() || buttonToggleGroup?.onlyIcon()',
     '[attr.id]': 'id()',
     'class': 'ngs-button-toggle',
   },
@@ -42,6 +42,7 @@ export class ButtonToggle {
   name = input<string | undefined>(undefined);
   checked = input(false, { transform: booleanAttribute });
   disabled = input(false, { transform: booleanAttribute });
+  readonly readonly = input(false, { transform: booleanAttribute });
   onlyIcon = input(false, { transform: booleanAttribute });
 
   private readonly standaloneChecked = linkedSignal(() => this.checked());
@@ -69,12 +70,16 @@ export class ButtonToggle {
     return this.disabled() || !!this.buttonToggleGroup?.disabled();
   }
 
+  get isReadonly(): boolean {
+    return this.buttonToggleGroup?.readonly() ?? this.readonly();
+  }
+
   get _hasSelectionIndicator(): boolean {
     return !!this.buttonToggleGroup && !this.buttonToggleGroup.hideSelectionIndicator();
   }
 
   _onButtonClick() {
-    if (this.isDisabled) return;
+    if (this.isDisabled || this.isReadonly) return;
     if (this.buttonToggleGroup) {
       this.buttonToggleGroup._onButtonClick(this);
     } else {

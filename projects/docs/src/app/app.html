@@ -25,7 +25,8 @@
                 <span *ngsSidenavExpanded>NgStarter <b>UI</b></span>
               </span>
             </a>
-            <button ngsIconButton size="sm" id="collapse-sidebar" (click)="toggleSidebar()"
+            <button ngsIconButton [ngsButton]="sidenav.isMobile() ? 'text' : 'outlined'"
+                    size="sm" id="collapse-sidebar" (click)="toggleSidebar()"
                     [attr.aria-label]="sidenav.isMobile() ? 'Close menu' : sidebarExpanded() ? 'Collapse sidebar' : 'Expand sidebar'">
               <ngs-icon [name]="sidenav.isMobile() ? 'lucide:x' : sidebarExpanded() ? 'fluent:arrow-left-24-regular' : 'fluent:arrow-right-24-regular'" />
             </button>

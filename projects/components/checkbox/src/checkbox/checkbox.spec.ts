@@ -2,8 +2,7 @@ import '@angular/compiler';
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { Checkbox } from './checkbox';
-import { CheckboxDescription } from '../checkbox-description';
+import { Checkbox, CheckboxDescription } from '@ngstarter-ui/components/checkbox';
 
 @Component({
   selector: 'test-checkbox-description',

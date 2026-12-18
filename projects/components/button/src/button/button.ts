@@ -2,7 +2,6 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  effect,
   ElementRef,
   inject,
   input,
@@ -47,7 +46,6 @@ export type ButtonVariant = 'filled' | 'outlined' | 'text' | 'tonal' | '';
 })
 export class Button {
   readonly elementRef = inject(ElementRef);
-  readonly _ripple = inject(Ripple, { optional: true });
 
   /** Omit to inherit the surrounding button height, including compact toolbars. */
   readonly size = input<ButtonSize>();
@@ -64,16 +62,6 @@ export class Button {
   readonly reverse = input(false, { transform: booleanAttribute });
   readonly fullWidth = input(false, { transform: booleanAttribute });
   readonly hideTextOnMobile = input(false, { transform: booleanAttribute });
-
-  constructor() {
-    effect(() => {
-      if (this._ripple) {
-        this._ripple.disabled.set(this.disabled() || this.loading() || this.disableRipple());
-        this._ripple.trigger.set(this.elementRef.nativeElement);
-        this._ripple.centered.set(this.isIconButton);
-      }
-    });
-  }
 
   /** Whether the button is an icon button. */
   get isIconButton(): boolean {

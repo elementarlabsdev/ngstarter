@@ -18,12 +18,60 @@ import { ButtonToggle } from './button-toggle';
   `,
 })
 class ButtonToggleHost {
+  readonly legacy = signal(false);
   readonly readonly = signal(false);
   readonly disabled = signal(false);
   readonly value = signal('green');
 }
 
 describe('ButtonToggle', () => {
+  it('updates the group appearance without losing the selection', () => {
+    TestBed.overrideTemplate(ButtonToggleHost, `
+      <ngs-button-toggle-group [appearance]="legacy() ? 'legacy' : 'standard'"
+                               [hideSelectionIndicator]="legacy()" value="day">
+        <ngs-button-toggle value="day">Day</ngs-button-toggle>
+        <ngs-button-toggle value="week">Week</ngs-button-toggle>
+      </ngs-button-toggle-group>
+    `);
+    const fixture = TestBed.createComponent(ButtonToggleHost);
+    fixture.detectChanges();
+    const group = fixture.nativeElement.querySelector('ngs-button-toggle-group') as HTMLElement;
+    expect(group.classList.contains('ngs-button-toggle-group-standard')).toBe(true);
+    toggleButton(fixture, 'Week').click();
+    fixture.detectChanges();
+    expect(selectionIndicatorLabels(fixture)).toEqual(['Week']);
+    fixture.componentInstance.legacy.set(true);
+    fixture.detectChanges();
+    expect(group.classList.contains('ngs-button-toggle-group-legacy')).toBe(true);
+    expect(group.classList.contains('ngs-button-toggle-group-standard')).toBe(false);
+    expect(selectionIndicatorLabels(fixture)).toEqual([]);
+    expect(toggleButton(fixture, 'Week').getAttribute('aria-checked')).toBe('true');
+  });
+
+  it('keeps a readonly standalone toggle focusable and prevents changes until unlocked', () => {
+    const fixture = TestBed.createComponent(ButtonToggle);
+    fixture.componentRef.setInput('readonly', true);
+    fixture.componentRef.setInput('checked', true);
+    fixture.detectChanges();
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+    const ripple = fixture.debugElement.query(By.directive(Ripple)).injector.get(Ripple);
+    expect(ripple.disabled()).toBe(true);
+    expect(button.disabled).toBe(false);
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    button.focus();
+    button.click();
+    fixture.detectChanges();
+    expect(document.activeElement).toBe(button);
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    fixture.componentRef.setInput('readonly', false);
+    fixture.detectChanges();
+    expect(ripple.disabled()).toBe(false);
+    expect(button.hasAttribute('aria-disabled')).toBe(false);
+    button.click();
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-pressed')).toBe('false');
+  });
+
   it('preserves initially checked siblings on the first multiple selection', () => {
     TestBed.overrideTemplate(ButtonToggleHost, `
       <ngs-button-toggle-group multiple>

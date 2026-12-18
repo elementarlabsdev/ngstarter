@@ -1,4 +1,7 @@
 @reference 'tailwindcss';
 
-
-
+:host([aria-multiselectable="false"]:not([data-ngs-size])) {
+  --ngs-list-item-min-height: var(--ngs-control-height-md);
+  --ngs-list-item-padding: var(--ngs-space-2) var(--ngs-space-3);
+  --ngs-list-item-gap: var(--ngs-selection-list-gap, var(--ngs-choice-label-gap));
+}

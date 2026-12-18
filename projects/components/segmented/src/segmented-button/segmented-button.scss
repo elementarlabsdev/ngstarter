@@ -18,6 +18,7 @@
   height: var(--ngs-segmented-button-height, 2rem);
   position: relative;
   z-index: 1;
+  transition: filter var(--ngs-motion-fast);
 }
 
 :host.icon-only {

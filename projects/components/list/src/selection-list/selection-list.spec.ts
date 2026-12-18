@@ -52,6 +52,29 @@ describe('SelectionList', () => {
     });
   }
 
+  it('keeps the radio indicator centered and the row stable when selection moves', () => {
+    const fixture = TestBed.createComponent(SelectionHost);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    const rows = host.querySelectorAll('ngs-list-option');
+    const heights = Array.from(rows, row => row.getBoundingClientRect().height);
+    for (const index of [0, 2]) {
+      if (index === 2) {
+        rows[index].dispatchEvent(new MouseEvent('click'));
+        fixture.detectChanges();
+      }
+      const row = rows[index];
+      const indicator = row.querySelector('.ngs-radio-button-outer-circle')!;
+      const ring = indicator.getBoundingClientRect();
+      const bounds = row.getBoundingClientRect();
+      expect(ring.width).toBeGreaterThan(0);
+      expect(ring.width).toBe(ring.height);
+      expect(row.getAttribute('aria-selected')).toBe('true');
+      expect(ring.top + ring.height / 2).toBeCloseTo(bounds.top + bounds.height / 2, 1);
+      expect(Array.from(rows, item => item.getBoundingClientRect().height)).toEqual(heights);
+    }
+  });
+
   it('prevents keyboard and pointer selection on a disabled list', () => {
     const fixture = TestBed.createComponent(SelectionHost);
     fixture.componentInstance.disabled = true;

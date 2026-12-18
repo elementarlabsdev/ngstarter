@@ -19,6 +19,10 @@ describe('Menu item selection', () => {
           expect(element.classList.contains('ngs-menu-item-selected')).toBe(selected);
           expect(!!element.querySelector('.indicator')).toBe(selected || role !== 'menuitem');
           expect(!!element.querySelector('.indicator svg')).toBe(selected && role !== 'menuitem-radio');
+          if (role === 'menuitem-radio') {
+            const indicator = element.querySelector('.indicator')!;
+            expect(getComputedStyle(indicator).backgroundImage.includes('radial-gradient')).toBe(selected);
+          }
           expect(element.querySelector('input, button')).toBeNull();
         }
       }
