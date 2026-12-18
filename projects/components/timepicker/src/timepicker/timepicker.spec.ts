@@ -45,6 +45,12 @@ describe('Timepicker placement', () => {
     await fixture.whenStable();
     expect(fixture.componentInstance.time()).toBe('00:00');
     expect(host.querySelector('input')!.value).toBe(label);
+
+    toggle.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(panel.querySelector('ngs-option[aria-selected="true"]')?.textContent.trim()).toBe(label);
+    expect(panel.querySelector('ngs-option ngs-icon')).toBeNull();
   });
 
   it.each([

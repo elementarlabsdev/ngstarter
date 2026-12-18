@@ -38,27 +38,21 @@
     );
   }
 
-  &.ngs-option-selected:not(.ngs-option-multiple) {
-    font-weight: var(--ngs-option-selected-font-weight, inherit);
+  // In a multi-select, the keyboard cursor keeps its own active background.
+  &.ngs-option-selected:not(.ngs-option-multiple),
+  &.ngs-option-selected:not(.ngs-option-active) {
     background: var(
       --ngs-option-selected-background,
       var(--ngs-dropdown-item-selected-bg, var(--ngs-color-primary-container))
     );
+  }
+
+  &.ngs-option-selected:not(.ngs-option-multiple) {
+    font-weight: var(--ngs-option-selected-font-weight, inherit);
     color: var(
       --ngs-option-selected-color,
       var(--ngs-dropdown-item-selected-color, var(--ngs-color-on-primary-container))
     );
-  }
-
-  &.ngs-option-multiple.ngs-option-selected:not(.ngs-option-active) {
-    background: transparent;
-
-    &:hover:not(.ngs-option-disabled) {
-      background: var(
-        --ngs-option-hover-background,
-        var(--ngs-dropdown-item-hover-bg, var(--ngs-color-surface-container-high))
-      );
-    }
   }
 
   &.ngs-option-disabled,

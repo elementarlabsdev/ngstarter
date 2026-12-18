@@ -2,128 +2,139 @@
 
 :host {
   --_stroke: var(--ngs-choice-card-outline, var(--ngs-color-border));
-  --_half-stroke: var(--ngs-choice-card-half-stroke, 0px);
-  border: 1px solid var(--ngs-choice-card-frame, var(--_stroke));
+  --_stroke-width: calc(2 * var(--ngs-choice-card-half-stroke, 0px));
+  --_padding: var(--ngs-radio-card-padding, var(--ngs-space-4));
 
-  // Keep the label and radio in place as the stroke grows on selection.
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  column-gap: var(--ngs-choice-card-radio-gap, --spacing(2));
+  row-gap: --spacing(2);
+  position: relative;
+  container: ngs-radio-card / inline-size;
+  min-width: 0;
+  min-height: var(--ngs-choice-card-min-height, auto);
+  padding: var(--_padding);
+  padding-block: var(--ngs-choice-card-padding-block, var(--_padding));
+  border: 1px solid var(--ngs-choice-card-frame, var(--_stroke));
+  border-radius: var(--ngs-radio-card-border-radius, var(--ngs-choice-card-radius, var(--ngs-radius-lg)));
+  background: var(--ngs-choice-card-bg, var(--ngs-color-surface));
+  color: var(--ngs-color-on-surface);
+  font-size: var(--ngs-radio-card-title-font-size);
+  line-height: var(--ngs-control-line-height, var(--ngs-content-line-height, inherit));
+  letter-spacing: var(--ngs-control-letter-spacing, inherit);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: var(--ngs-radio-card-transition);
+
+  // Paint the stroke inward so selecting a card never moves its content.
   &::before {
     content: '';
     position: absolute;
     inset: -1px;
     border-radius: inherit;
     pointer-events: none;
-    box-shadow: 0 0 0 var(--_half-stroke) var(--_stroke),
-      inset 0 0 0 var(--_half-stroke) var(--_stroke);
+    box-shadow: inset 0 0 0 var(--_stroke-width) var(--_stroke);
     transition: var(--ngs-radio-card-transition);
   }
 
-  @media (forced-colors: active) {
-    border-color: ButtonText;
-    &.is-selected { border-color: Highlight; }
-  }
-  border-radius: var(--ngs-radio-card-border-radius, var(--ngs-choice-card-radius, var(--ngs-radius-lg)));
-  padding: var(--ngs-radio-card-padding, var(--ngs-space-4));
-  padding-block: var(--ngs-choice-card-padding-block, var(--ngs-radio-card-padding, var(--ngs-space-4)));
-  min-height: var(--ngs-choice-card-min-height, auto);
-  line-height: var(--ngs-control-line-height, var(--ngs-content-line-height, inherit));
-  cursor: pointer;
-  transition: var(--ngs-radio-card-transition);
-  background: var(--ngs-color-surface);
-
   &:focus-visible {
-    outline: 2px solid var(--ngs-state-focus-ring);
-    outline-offset: 2px;
+    outline: var(--ngs-choice-focus-outline, 2px solid var(--ngs-state-focus-ring));
+    outline-offset: var(--ngs-choice-card-focus-offset, 2px);
   }
 
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  gap: --spacing(1);
-  position: relative;
-  justify-content: center;
-  container: ngs-radio-card / inline-size;
-}
+  &:not(.is-disabled, .is-readonly) {
+    &:hover:not(.is-selected) {
+      --_stroke: var(--ngs-radio-card-color-border-hover, var(--ngs-color-primary));
+    }
 
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: inherit;
-  min-width: 0;
-  padding-inline-end: calc(var(--ngs-radio-size, 20px) + 8px);
-}
+    &:hover {
+      box-shadow: var(--ngs-choice-card-hover-shadow, none);
+    }
 
-:host:where(:has(.leading-icon:not(:empty))) .body {
-  padding-inline-start: calc(var(--ngs-choice-card-icon-size, 1.5rem) + var(--ngs-choice-card-icon-gap, 1rem));
-}
-
-.leading-icon {
-  position: absolute;
-  display: flex;
-  inset-inline-start: var(--ngs-radio-card-padding, var(--ngs-space-4));
-  --ngs-icon-size: var(--ngs-choice-card-icon-size, 1.5rem);
-  --ngs-icon-color: var(--ngs-color-on-surface-variant);
-
-  &:empty {
-    display: none;
-  }
-}
-
-:host(.is-selected) .leading-icon {
-  --ngs-icon-color: var(--ngs-color-primary);
-}
-
-.header {
-  display: flex;
-  align-items: center;
-}
-
-:host {
-  &.is-readonly { cursor: default; }
-
-  &:not(.is-disabled, .is-readonly):hover {
-    --_stroke: var(--ngs-radio-card-color-border-hover, var(--ngs-color-primary));
+    &:active {
+      box-shadow: var(--ngs-choice-card-active-shadow, none);
+      @media (prefers-reduced-motion: no-preference) {
+        scale: var(--ngs-choice-card-active-scale, 1);
+      }
+    }
   }
 
   &.is-selected {
     --_stroke: var(--ngs-radio-card-color-selected-border, var(--ngs-color-primary));
-    --_half-stroke: calc(var(--ngs-choice-card-stroke, 0px) / 2);
-    @media (max-resolution: 1dppx) {
-      @supports (width: round(up, 0.8px, 1px)) {
-        --_half-stroke: round(up, calc(var(--ngs-choice-card-stroke, 0px) / 2), 1px);
-      }
-    }
+    --_stroke-width: var(--ngs-choice-card-stroke, 0px);
     background: var(--ngs-radio-card-color-selected-bg, var(--ngs-state-selected-bg));
-    box-shadow: var(--ngs-choice-card-selected-shadow, none);
+
+    &::before {
+      box-shadow: var(--ngs-choice-card-selected-shadow, inset 0 0 0 var(--_stroke-width) var(--_stroke));
+    }
   }
+
+  &.is-readonly { cursor: default; }
 
   &.is-disabled {
     cursor: not-allowed;
     opacity: var(--ngs-choice-disabled-opacity, 0.65);
     pointer-events: none;
   }
+
+  @media (forced-colors: active) {
+    border-color: ButtonText;
+    &.is-selected { border-color: Highlight; }
+  }
 }
 
 .button {
   pointer-events: none;
   display: flex;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  inset-inline-end: var(--ngs-radio-card-padding, var(--ngs-space-4));
+  flex: none;
+  // Align with the first line, independent of wrapping or the height of adjacent cards.
+  margin-block-start: max(0px, (1lh - var(--ngs-checkbox-size, 20px)) / 2);
 }
 
-// Give the label its own row when the icon and radio would squeeze the text.
-@container ngs-radio-card (width < 9rem) {
-  .leading-icon, .button {
-    top: var(--ngs-choice-card-padding-block, var(--ngs-radio-card-padding, var(--ngs-space-4)));
-    transform: none;
+.leading-icon {
+  display: flex;
+  flex: none;
+  --ngs-icon-size: var(--ngs-choice-card-icon-size, 1.5rem);
+  --ngs-icon-color: var(--ngs-color-on-surface-variant);
+
+  &:empty { display: none; }
+}
+
+:host(.is-selected) .leading-icon {
+  --ngs-icon-color: var(--ngs-color-primary);
+}
+
+:host(:has(> .leading-icon:not(:empty))) {
+  column-gap: var(--ngs-choice-card-icon-gap, var(--ngs-choice-card-radio-gap));
+
+  .button { order: 1; }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ngs-choice-card-text-gap, --spacing(1));
+  min-width: 0;
+  flex: 1;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+
+  &:empty { display: none; }
+}
+
+// Stack text below the controls only when there is too little space for a label.
+@container ngs-radio-card (width < 7rem) {
+  .body {
+    order: 2;
+    flex-basis: 100%;
   }
 
-  :host .body {
-    padding-inline: 0;
-    padding-block-start: calc(max(var(--ngs-radio-size, 20px), var(--ngs-choice-card-icon-size, 1.5rem)) + --spacing(2));
-  }
+  .button:has(+ .leading-icon:not(:empty)) { margin-inline-start: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

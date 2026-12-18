@@ -17,8 +17,7 @@ import {
 import { formatDate } from '@angular/common';
 import { OverlayModule, Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
-import { Icon } from '@ngstarter-ui/components/icon';
-import { Option } from '@ngstarter-ui/components/option';
+import { Option, OPTION_PARENT, type _OptionParent } from '@ngstarter-ui/components/option';
 import { TIMEPICKER_CONFIG } from '../timepicker-config';
 
 @Component({
@@ -26,9 +25,15 @@ import { TIMEPICKER_CONFIG } from '../timepicker-config';
   exportAs: 'ngsTimepicker',
   imports: [
     OverlayModule,
-    Icon,
     Option
   ],
+  viewProviders: [{
+    provide: OPTION_PARENT,
+    useFactory: (): _OptionParent => ({
+      multiple: signal(false),
+      hideCheckIcon: signal(true)
+    })
+  }],
   templateUrl: './timepicker.html',
   styleUrl: './timepicker.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

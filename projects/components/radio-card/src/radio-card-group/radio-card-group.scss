@@ -4,7 +4,8 @@
   --ngs-radio-card-group-gap: var(--ngs-choice-card-gap, --spacing(5));
   --ngs-radio-card-border-radius: var(--ngs-choice-card-radius, var(--ngs-radius-xl));
   --ngs-radio-card-padding: --spacing(5);
-  --ngs-radio-card-transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+  --ngs-radio-card-transition: border-color var(--ngs-motion-fast), background-color var(--ngs-motion-fast),
+    box-shadow var(--ngs-motion-fast), scale var(--ngs-motion-fast);
   --ngs-radio-card-color-border-hover: var(--ngs-color-primary);
   --ngs-radio-card-color-selected-border: var(--ngs-color-primary);
   --ngs-radio-card-color-selected-bg: var(--ngs-state-selected-bg);

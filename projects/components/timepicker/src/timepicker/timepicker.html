@@ -6,7 +6,6 @@
                     [selected]="_isSelected(option.value)"
                     (mousedown)="$event.preventDefault()"
                     (onSelectionChange)="_selectValue(option.value)">
-          <ngs-icon name="fluent:clock-24-regular" aria-hidden="true"/>
           {{ option.label }}
         </ngs-option>
       }

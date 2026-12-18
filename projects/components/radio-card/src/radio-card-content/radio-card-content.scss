@@ -4,5 +4,6 @@
   display: block;
   font-weight: var(--ngs-caption-weight, inherit);
   font-size: var(--ngs-radio-card-content-font-size);
+  letter-spacing: var(--ngs-choice-card-content-tracking, inherit);
   color: var(--ngs-radio-card-content-color);
 }

@@ -21,12 +21,6 @@
     outline-offset: -1px;
   }
 
-  ngs-icon {
-    --ngs-icon-size: 1.125rem;
-    vertical-align: middle;
-    margin-inline-end: var(--ngs-space-2);
-  }
-
   .ngs-timepicker-content {
     padding: var(--ngs-timepicker-content-padding, var(--ngs-dropdown-padding, --spacing(2)));
   }

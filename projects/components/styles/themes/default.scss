@@ -163,6 +163,9 @@
   --ngs-button-text-box: normal;
   --ngs-control-letter-spacing: -0.27px;
   --ngs-choice-selected-bg: #242424;
+  --ngs-choice-card-selected-border: #282828;
+  --ngs-choice-card-content-color: #686868;
+  --ngs-choice-card-hover-color: #f3f3f3;
   --ngs-choice-outline: #b1b1b1;
   --ngs-field-invalid-surface: #fff7f8;
   --ngs-tooltip-surface: #222;
@@ -393,6 +396,9 @@
   --ngs-button-filled-bg: var(--ngs-color-primary);
   --ngs-button-outlined-border: var(--ngs-color-outline-variant);
   --ngs-choice-selected-bg: var(--ngs-color-primary);
+  --ngs-choice-card-selected-border: var(--ngs-color-primary);
+  --ngs-choice-card-content-color: var(--ngs-color-on-surface-variant);
+  --ngs-choice-card-hover-color: var(--ngs-state-hover-bg);
   --ngs-field-invalid-surface: var(--ngs-field-bg);
   --ngs-field-error-color: var(--ngs-color-danger);
   --ngs-field-error-stroke: var(--ngs-color-danger);
@@ -788,7 +794,7 @@
   --ngs-button-outline-width: 0px;
   --ngs-button-outline-inset: 0;
   --ngs-button-outline-stroke: 1px;
-  --ngs-button-outlined-surface: var(--ngs-color-surface);
+  --ngs-button-outlined-surface: transparent;
   --ngs-button-outlined-hover-border: var(--ngs-button-outlined-border);
   --ngs-button-variant-hover-bg: var(--ngs-color-surface-container-high);
   --ngs-button-hover-filter: var(--ngs-nav-hover-filter);
@@ -1028,10 +1034,6 @@
   :is(.ngs-select-panel, ngs-tree-select-panel) {
     --ngs-option-gap: 0.5625rem;
     --ngs-option-padding: var(--ngs-autocomplete-option-padding);
-
-    .ngs-option-selected:has(> ngs-icon):not(:hover, :focus-visible, .ngs-option-active) {
-      --ngs-option-selected-background: transparent;
-    }
   }
 
   ngs-tree-select-panel {
@@ -1554,7 +1556,6 @@
   --ngs-choice-label-size: 0.875rem;
   --ngs-choice-label-weight: 550;
   --ngs-choice-description-color: var(--ngs-color-on-surface-variant);
-  --ngs-choice-card-min-height: 4.75rem;
   --ngs-chip-input-basis: 7rem;
   --ngs-chip-grid-top: 0px;
   --ngs-progress-spinner-track: var(--ngs-color-surface-container-highest);
@@ -1592,7 +1593,6 @@
     }
   }
   --ngs-choice-card-icon-size: 1.4375rem;
-  --ngs-choice-card-icon-gap: 1.3125rem;
   --ngs-choice-stroke: 1.5px;
   --ngs-choice-surface: var(--ngs-color-surface);
   // Keep the read-only lock outside the options. Long interactive strips can scroll.
@@ -2160,45 +2160,48 @@
   --ngs-slider-handle-shadow: none;
   --ngs-slider-halo-opacity: 12%;
   --ngs-choice-card-radius: var(--ngs-radius-lg);
-  --ngs-choice-card-gap: 1.0625rem;
-  --ngs-choice-card-padding-block: 0.875rem;
-  --ngs-choice-card-outline: var(--ngs-color-outline-variant);
-  --ngs-choice-card-title-size: var(--ngs-control-text-size);
+  --ngs-choice-card-gap: 1.125rem;
+  --ngs-choice-card-radio-gap: 0.9375rem;
+  --ngs-choice-card-text-gap: 0.1875rem;
+  --ngs-choice-card-bg: var(--ngs-color-surface-container-low);
+  --ngs-choice-card-outline: transparent;
+  --ngs-choice-card-title-size: var(--ngs-font-size-lg);
   --ngs-choice-card-content-size: var(--ngs-control-text-size);
+  --ngs-choice-card-content-tracking: -0.15px;
   --ngs-choice-card-title-weight: 610;
+  --ngs-choice-card-focus-offset: 3px;
+  --ngs-choice-card-hover-shadow: 0 0 0 0.3125rem var(--ngs-choice-card-hover-color);
+  --ngs-choice-card-active-shadow: 0 0 0 0.3125rem var(--ngs-state-active-bg);
+  --ngs-choice-card-active-scale: 0.96;
+
   ngs-radio-card-group {
-    --ngs-radio-card-padding: 0.9375rem;
+    --ngs-radio-card-padding: var(--ngs-space-4);
+    --ngs-radio-card-color-border-hover: transparent;
+    --ngs-radio-card-color-selected-bg: var(--ngs-color-surface-container-high);
+    --ngs-radio-card-color-selected-border: var(--ngs-choice-card-selected-border);
+    --ngs-radio-card-content-color: var(--ngs-choice-card-content-color);
+    --ngs-choice-disabled-opacity: 0.38;
+
+    &:not(:has(ngs-radio-card-content)) {
+      --ngs-radio-card-group-gap: 0.875rem;
+      --ngs-radio-card-padding: 0.875rem;
+    }
 
     @media (max-width: 23.75rem) {
-      --ngs-radio-card-padding: var(--ngs-space-2);
       column-gap: min(var(--ngs-radio-card-group-gap), 6%);
     }
   }
 
-  ngs-radio-card:not(:has(> .leading-icon:not(:empty))) {
-    @container ngs-radio-card (width >= 9rem) {
-      > .body {
-        padding-inline-start: calc(var(--ngs-checkbox-size) + 0.8125rem);
-        padding-inline-end: 0;
-      }
-    }
-
-    > .button {
-      inset-inline: var(--ngs-radio-card-padding) auto;
-    }
+  ngs-radio-card:not(:has(ngs-radio-card-content)) {
+    --ngs-choice-card-bg: var(--ngs-color-surface);
+    --ngs-choice-card-outline: var(--ngs-state-active-bg);
+    --ngs-choice-card-radio-gap: 0.625rem;
+    --ngs-radio-card-color-border-hover: var(--ngs-choice-card-outline);
+    --ngs-radio-card-color-selected-bg: var(--ngs-choice-card-bg);
+    --ngs-choice-card-selected-shadow: inset 0 0 0 1px var(--ngs-choice-card-outline),
+      0 0 0 2px var(--ngs-color-primary);
   }
 
-  ngs-radio-card:has(ngs-radio-card-content):not(.is-selected) {
-    background: var(--ngs-color-surface-container-low);
-    --ngs-choice-card-outline: transparent;
-  }
-
-  ngs-radio-card:not(.is-disabled, .is-readonly) {
-    &:hover { box-shadow: 0 0 0 0.3125rem var(--ngs-state-hover-bg); }
-    &:active { box-shadow: 0 0 0 0.3125rem var(--ngs-state-active-bg); }
-  }
-
-  --ngs-choice-card-selected-shadow: none;
   --ngs-data-view-selection-inset: 0px;
   --ngs-card-title-letter-spacing: var(--ngs-control-letter-spacing);
   ngs-tab-group {

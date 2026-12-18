@@ -2,7 +2,9 @@ import '@angular/compiler';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
+import { RadioCardContent } from '../radio-card-content/radio-card-content';
 import { RadioCardGroup } from '../radio-card-group/radio-card-group';
+import { RadioCardTitle } from '../radio-card-title/radio-card-title';
 import { RadioCard } from './radio-card';
 
 @Component({
@@ -24,7 +26,53 @@ class CardHost {
   readonly disabled = signal(false);
 }
 
+@Component({
+  imports: [RadioCardGroup, RadioCard, RadioCardTitle, RadioCardContent],
+  styles: `
+    ngs-radio-card-group {
+      grid-template-columns: repeat(2, 16rem);
+      --ngs-control-line-height: 1.35;
+      --ngs-checkbox-size: 1.3125rem;
+      --ngs-choice-card-title-size: 1.125rem;
+    }
+  `,
+  template: `
+    <ngs-radio-card-group value="open">
+      <ngs-radio-card value="open">
+        <ngs-radio-card-title>Open</ngs-radio-card-title>
+        <ngs-radio-card-content>Public posts</ngs-radio-card-content>
+      </ngs-radio-card>
+      <ngs-radio-card value="closed">
+        <ngs-radio-card-title>Closed</ngs-radio-card-title>
+        <ngs-radio-card-content>Only members can view community members and posts.</ngs-radio-card-content>
+      </ngs-radio-card>
+    </ngs-radio-card-group>
+  `,
+})
+class CardLayoutHost {}
+
 describe('RadioCard selection', () => {
+  it('keeps both indicators aligned with the first line when descriptions have different heights', () => {
+    const fixture = TestBed.createComponent(CardLayoutHost);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    const cards = host.querySelectorAll<HTMLElement>('ngs-radio-card');
+    const [short, long] = host.querySelectorAll<HTMLElement>('ngs-radio-card-content');
+    expect(long.offsetHeight).toBeGreaterThan(short.offsetHeight);
+    for (const selected of cards) {
+      selected.click();
+      fixture.detectChanges();
+      expect(selected.getAttribute('aria-checked')).toBe('true');
+      const titles = Array.from(cards, card => {
+        const title = card.querySelector('ngs-radio-card-title')!.getBoundingClientRect();
+        const radio = card.querySelector('ngs-radio-button')!.getBoundingClientRect();
+        expect(Math.abs(radio.top + radio.height / 2 - title.top - title.height / 2)).toBeLessThan(1);
+        return title.top;
+      });
+      expect(titles[0]).toEqual(titles[1]);
+    }
+  });
+
   it('keeps a single tab stop and synchronizes arrow navigation, focus and visual selection', async () => {
     const fixture = TestBed.createComponent(CardHost);
     fixture.detectChanges();

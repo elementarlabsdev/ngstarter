@@ -573,27 +573,26 @@ describe('Select', () => {
     expect(getOverlayOptions()[0].classList.contains('ngs-option-active')).toBe(true);
   });
 
-  it('does not highlight checked options when a multiple select is opened and used with the mouse', async () => {
+  it('highlights all checked options independently of keyboard focus in a multiple select', async () => {
     const fixture = await createHost(MultipleSelectHost);
-    const styles = document.createElement('style');
-    styles.textContent = '.ngs-select-panel { --ngs-option-active-background: rgb(17, 34, 51); }';
-    document.head.appendChild(styles);
-    try {
-      await userEvent.click(getSelectHost(fixture));
-      fixture.detectChanges();
-      const options = getOverlayOptions();
-      expect(options[0].getAttribute('aria-selected')).toBe('true');
-      expect(options.some(option => option.classList.contains('ngs-option-active'))).toBe(false);
-      expect(getComputedStyle(options[0]).backgroundColor).not.toBe('rgb(17, 34, 51)');
-      expect(getSelectHost(fixture).getAttribute('aria-activedescendant')).toBeNull();
+    await userEvent.click(getSelectHost(fixture));
+    fixture.detectChanges();
+    const options = getOverlayOptions();
+    const panel = options[0].closest<HTMLElement>('.ngs-select-panel')!;
+    panel.style.setProperty('--ngs-option-selected-background', 'currentColor');
+    const highlighted = () => options.map(option => {
+      const style = getComputedStyle(option);
+      return style.backgroundColor === style.color;
+    });
+    expect(highlighted()).toEqual([true, false, false, true]);
+    expect(getSelectHost(fixture).getAttribute('aria-activedescendant')).toBeNull();
+    for (const selected of [true, false]) {
       await userEvent.click(options[1]);
       fixture.detectChanges();
-      expect(options[1].getAttribute('aria-selected')).toBe('true');
+      expect(options[1].getAttribute('aria-selected')).toBe(String(selected));
       expect(options.some(option => option.classList.contains('ngs-option-active'))).toBe(false);
-      expect(getComputedStyle(options[1]).backgroundColor).not.toBe('rgb(17, 34, 51)');
+      expect(highlighted()).toEqual([true, selected, false, true]);
       expect(getSelect(fixture).panelOpen()).toBe(true);
-    } finally {
-      styles.remove();
     }
   });
 
@@ -865,7 +864,7 @@ describe('Select', () => {
   it('keeps the active background on checked options while navigating and toggling selection', async () => {
     const fixture = await createHost(MultipleSelectHost);
     const styles = document.createElement('style');
-    styles.textContent = '.ngs-select-panel { --ngs-option-active-background: rgb(17, 34, 51); }';
+    styles.textContent = '.ngs-select-panel { --ngs-option-active-background: rgb(17, 34, 51); --ngs-option-selected-background: currentColor; }';
     document.head.appendChild(styles);
     try {
       getSelect(fixture).focus();
@@ -878,11 +877,11 @@ describe('Select', () => {
       expect(options[0].classList.contains('ngs-option-active')).toBe(true);
       expect(getComputedStyle(options[0]).backgroundColor).toBe('rgb(17, 34, 51)');
       expect(checked(3)).toBe(true);
-      expect(getComputedStyle(options[3]).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+      expect(getComputedStyle(options[3]).backgroundColor).toBe(getComputedStyle(options[3]).color);
       await userEvent.keyboard('{ArrowDown}');
       fixture.detectChanges();
       expect(getComputedStyle(options[1]).backgroundColor).toBe('rgb(17, 34, 51)');
-      expect(getComputedStyle(options[0]).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+      expect(getComputedStyle(options[0]).backgroundColor).toBe(getComputedStyle(options[0]).color);
       await userEvent.keyboard('{ArrowUp}');
       fixture.detectChanges();
       expect(checked(0)).toBe(true);
