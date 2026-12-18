@@ -94,10 +94,10 @@ class ProjectedTabsHost {
 
 describe('TabGroup', () => {
   beforeAll(() => {
-    Object.defineProperty(globalThis, 'ResizeObserver', {
-      configurable: true,
-      value: ResizeObserverMock,
-    });
+    vi.stubGlobal('ResizeObserver', ResizeObserverMock);
+    return () => {
+      vi.unstubAllGlobals();
+    };
   });
 
   afterEach(() => {

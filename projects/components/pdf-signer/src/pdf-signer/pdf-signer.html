@@ -1,50 +1,33 @@
 <ngs-layout class="pdf-signer-shell">
   <ngs-layout-header class="pdf-signer-header min-w-0 border-b border-border bg-surface" flex>
-    <ngs-toolbar
-      class="flex h-14 w-full min-w-0 items-center gap-4 overflow-visible px-2 text-on-surface-variant"
-      aria-label="PDF signing controls"
-    >
-      <ngs-toolbar-item class="flex min-w-0 flex-none items-center gap-2 pl-4">
-        <span class="truncate text-sm font-medium text-on-surface">{{ documentName() }}</span>
-      </ngs-toolbar-item>
-
-      <ngs-toolbar-spacer />
-
-      <ngs-toolbar-item class="flex flex-none items-center gap-2" aria-label="Page navigation">
-        <button
-          class="size-10 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
-          ngsIconButton
-          type="button"
-          aria-label="Previous page"
-          [disabled]="!canGoPrevious()"
-          (click)="previousPage()"
-        >
-          <ngs-icon class="text-2xl" name="fluent:chevron-left-24-regular" />
+    <ngs-toolbar class="signer-toolbar" aria-label="PDF signing controls">
+      <span class="document-name truncate text-sm font-medium" [title]="documentName()">{{ documentName() }}</span>
+      <div class="page-controls" role="group" aria-label="Page navigation">
+        <button ngsIconButton type="button" aria-label="Previous page"
+                [disabled]="!canGoPrevious()" (click)="previousPage()">
+          <ngs-icon name="fluent:chevron-left-24-regular" />
         </button>
-        <span class="inline-flex h-9 min-w-16 items-center justify-center gap-2 rounded bg-surface-container-low text-sm font-medium text-on-surface">
-          <span>{{ activePage() }}</span>
-          <span>/</span>
-          <span>{{ pageCount() }}</span>
-        </span>
-        <button
-          class="size-10 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
-          ngsIconButton
-          type="button"
-          aria-label="Next page"
-          [disabled]="!canGoNext()"
-          (click)="nextPage()"
-        >
-          <ngs-icon class="text-2xl" name="fluent:chevron-right-24-regular" />
+        <span class="page-counter">{{ activePage() }} / {{ pageCount() }}</span>
+        <button ngsIconButton type="button" aria-label="Next page"
+                [disabled]="!canGoNext()" (click)="nextPage()">
+          <ngs-icon name="fluent:chevron-right-24-regular" />
         </button>
-      </ngs-toolbar-item>
-
-      <ngs-toolbar-spacer />
-
-      <ngs-toolbar-item class="flex min-w-0 flex-none items-center justify-end gap-2 pr-4">
-        <span class="text-sm text-on-surface-variant">
-          {{ completedCurrentSignerFieldCount() }} / {{ currentSignerFieldCount() }} completed
-        </span>
-      </ngs-toolbar-item>
+      </div>
+      <div class="zoom-controls" role="group" aria-label="Zoom">
+        <button ngsIconButton type="button" aria-label="Zoom out"
+                [disabled]="pdfScale() <= minScale" (click)="zoomBy(-10)">
+          <ngs-icon name="fluent:subtract-24-regular" />
+        </button>
+        <button ngsButton="text" type="button" aria-label="Fit to width" ngsTooltip="Fit to width"
+                (click)="fitWidth()">{{ zoomPercent() }}%</button>
+        <button ngsIconButton type="button" aria-label="Zoom in"
+                [disabled]="pdfScale() >= maxScale" (click)="zoomBy(10)">
+          <ngs-icon name="fluent:add-24-regular" />
+        </button>
+      </div>
+      <span class="completion" role="status">
+        {{ completedCurrentSignerFieldCount() }} / {{ currentSignerFieldCount() }} completed
+      </span>
     </ngs-toolbar>
   </ngs-layout-header>
 
@@ -65,7 +48,7 @@
               [attr.data-ngs-pdf-page-button]="page.page"
               (click)="selectPage(page.page)"
             >
-              <span class="pdf-viewer-sidebar__thumb flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded border border-border shadow-xs group-hover:border-border" aria-hidden="true">
+              <span class="pdf-viewer-sidebar__thumb flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded border border-border group-hover:border-border" aria-hidden="true">
                 @if (isSourcePdfPage(page.page)) {
                   <ngs-pdf-viewer
                     class="thumbnail-pdf-viewer"
@@ -73,6 +56,7 @@
                     [documentName]="documentName()"
                     [wasmUrl]="wasmUrl"
                     [page]="getSourcePageNumber(page.page)"
+                    [minScale]="minScale"
                     [scale]="0.15"
                     [renderAll]="false"
                     [showToolbar]="false"
@@ -114,6 +98,7 @@
     <ngs-scrollbar-area #viewerScrollbar [absolute]="true" class="viewer-scrollbar">
       <div
         class="viewer-stage"
+        [class.is-compact]="pdfScale() < 0.95"
         [class.is-vertical]="scrollLayout() === 'vertical'"
         [class.is-horizontal]="scrollLayout() === 'horizontal'"
       >
@@ -125,7 +110,7 @@
 
             @for (page of spread.pages; track page.page) {
               <div
-                class="pdf-page-shell rounded bg-surface shadow-md"
+                class="pdf-page-shell"
                 [attr.data-page-number]="page.page"
                 [class.is-active-page]="page.page === activePage()"
                 [class.is-rotated-90]="pageRotation() === 1"
@@ -141,6 +126,7 @@
                     [documentName]="documentName()"
                     [wasmUrl]="wasmUrl"
                     [page]="getSourcePageNumber(page.page)"
+                    [minScale]="minScale"
                     [scale]="pdfScale()"
                     [renderAll]="false"
                     [showToolbar]="false"
@@ -158,7 +144,8 @@
                   @for (field of pageFields(page.page); track field.id) {
                     <div
                       class="overlay-field"
-                      [attr.role]="isButtonActionField(field) ? 'button' : null"
+                      [attr.role]="isButtonActionField(field) ? (field.type === 'checkbox' ? 'checkbox' : 'button') : null"
+                      [attr.aria-checked]="field.type === 'checkbox' ? isCheckboxChecked(field) : null"
                       [attr.tabindex]="isButtonActionField(field) ? 0 : null"
                       [attr.data-field-id]="field.id"
                       [attr.data-signer-id]="field.signer?.id ?? null"
@@ -184,8 +171,7 @@
                       ngsTooltipPosition="above"
                       [ngsTooltipDisabled]="!getFieldTooltip(field)"
                       (click)="executeFieldAction(field, $event)"
-                      (keydown.enter)="executeFieldAction(field, $event)"
-                      (keydown.space)="$event.preventDefault(); executeFieldAction(field, $event)"
+                      (keydown)="onFieldKeydown(field, $event)"
                     >
                       @if (field.type === 'checkbox') {
                         @if (isCheckboxChecked(field)) {
@@ -210,7 +196,7 @@
                           spellcheck="false"
                           [attr.data-text-editor-for]="field.id"
                           [attr.data-placeholder]="textFieldPlaceholder"
-                          aria-label="Text field value"
+                          [attr.aria-label]="field.label || textFieldPlaceholder"
                           (focus)="activePage.set(field.page)"
                           (click)="$event.stopPropagation()"
                           (input)="updateTextFieldValueFromEditor(field.id, $any($event.target))"

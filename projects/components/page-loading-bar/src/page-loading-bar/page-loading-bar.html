@@ -1,3 +1,4 @@
-@if (visible) {
-  <ngs-progress-bar [value]="value" class="w-full h-full"/>
+@if (visible()) {
+  <ngs-progress-bar [value]="value()" [mode]="value() === 100 ? 'determinate' : mode()"
+                    [bufferValue]="value() >= 80 ? 100 : value() + 20"/>
 }

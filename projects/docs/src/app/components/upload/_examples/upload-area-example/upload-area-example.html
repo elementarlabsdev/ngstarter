@@ -1,21 +1,23 @@
 <ngs-upload-container class="mb-5">
-  <ngs-upload-area ngsUploadTrigger
-                   accept="image/*"
-                   (fileSelected)="onFileSelected($event)">
-    <ngs-icon name="fluent:attach-24-regular" ngsUploadAreaIcon/>
+  <ngs-upload-area ngsUploadTrigger accept="image/*" (fileSelected)="onFileSelected($event)">
     <ng-container ngsUploadAreaMainState>
-      Drag & drop <button class="text-primary cursor-pointer">or choose file(s)</button> to upload
+      <ngs-icon name="lucide:cloud-upload" class="mb-2"/>
+      <div class="font-semibold">Upload image</div>
+      <div class="my-2 text-sm">Drag an image here</div>
+      <button type="button" ngsButton="filled" size="sm">Choose file</button>
     </ng-container>
     <ng-container ngsUploadAreaDropState>
-      Drop files here
+      <ngs-icon name="fluent:arrow-download-24-regular" class="mb-2"/>
+      <div class="font-semibold">Drop image here</div>
+      <div class="mt-2 text-sm">Release to select</div>
     </ng-container>
     <ng-container ngsUploadAreaInvalidState>
-      Invalid files to drop, image/* accepts only.
+      <ngs-icon name="fluent:warning-24-regular" class="mb-2"/>
+      <div class="font-semibold">Unsupported file</div>
+      <div class="mt-2 text-sm">Choose an image</div>
     </ng-container>
   </ngs-upload-area>
-  <ngs-upload-allowed-types>All file type are allowed to upload</ngs-upload-allowed-types>
-  <ngs-upload-max-file-size>Max size per file: 2MB</ngs-upload-max-file-size>
+  <ngs-upload-allowed-types>Images only</ngs-upload-allowed-types>
+  <ngs-upload-max-file-size>Up to 2 MB</ngs-upload-max-file-size>
 </ngs-upload-container>
-<p>
-  Selected files: {{ files | json }}
-</p>
+<p class="wrap-anywhere text-sm" role="status">{{ message() }}</p>

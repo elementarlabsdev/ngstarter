@@ -9,7 +9,28 @@
   cursor: pointer;
   --ngs-icon-size: --spacing(4.5);
 
-  &:hover {
-    color: var(--ngs-color-primary);
+  align-self: flex-start;
+  border-radius: var(--ngs-radius-sm);
+  padding: --spacing(2);
+  background: var(--ngs-color-surface-container-low);
+  color: var(--ngs-color-on-surface);
+
+  &:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: -2px;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--ngs-state-selected-bg);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--ngs-state-active-bg);
+  }
+
+  &:disabled {
+    background: var(--ngs-state-disabled-bg);
+    color: var(--ngs-state-disabled-color);
+    cursor: not-allowed;
   }
 }

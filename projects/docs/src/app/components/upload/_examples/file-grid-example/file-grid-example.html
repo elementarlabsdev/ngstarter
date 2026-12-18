@@ -1,33 +1,23 @@
 <ngs-files-grid>
-  @for (file of fileList; track file) {
-    <ngs-grid-file [size]="file.size"
-                   [state]="file.state"
-                   [errorMessage]="file.errorMessage"
-                   [remainingTime]="file.remainingTime"
-                   [name]="file.name"
-                   [progress]="file.progress">
-      <ng-container ngsFileIcon>
-        @switch (file.type) {
-          @case ('pdf') {
-            <img src="assets/file-types/pdf.svg" alt="file">
+  @for (file of files(); track file.name) {
+    <ngs-grid-file [name]="file.name" [size]="file.size" [state]="file.state"
+                   [errorMessage]="file.errorMessage" [progress]="file.progress">
+      <img ngsFileIcon [src]="'assets/' + file.preview" class="h-20 w-full object-cover" alt="">
+      @if (file.state === 'rejected') {
+        <ngs-icon ngsGridFileControl name="fluent:warning-24-regular" aria-hidden="true"/>
+      } @else if (file.state !== 'uploaded') {
+        <button type="button" ngsIconButton size="sm" ngsGridFileControl (click)="toggle(file)"
+                [attr.aria-label]="(file.state === 'uploading' ? 'Pause ' : file.state === 'paused' ? 'Resume ' : file.state === 'error' ? 'Retry ' : 'Upload ') + file.name">
+          @switch (file.state) {
+            @case ('uploading') { <ngs-icon name="fluent:pause-24-regular"/> }
+            @case ('paused') { <ngs-icon name="fluent:play-24-regular"/> }
+            @case ('error') { <ngs-icon name="fluent:arrow-clockwise-24-regular"/> }
+            @default { <ngs-icon name="fluent:arrow-upload-24-regular"/> }
           }
-          @case ('doc') {
-            <img src="assets/file-types/doc.svg" alt="file">
-          }
-          @case ('xls') {
-            <img src="assets/file-types/xls.svg" alt="file">
-          }
-        }
-      </ng-container>
-
-      @if (file.state === 'error') {
-        <button ngsIconButton ngsGridFileControl>
-          <ngs-icon name="fluent:arrow-clockwise-24-regular" ngsGridFileControl/>
         </button>
       }
-
-      <button ngsIconButton ngsGridFileControl>
-        <ngs-icon name="fluent:dismiss-24-regular" (click)="delete($index)"/>
+      <button type="button" ngsIconButton size="sm" ngsGridFileControl (click)="remove(file)" [attr.aria-label]="'Remove ' + file.name">
+        <ngs-icon name="fluent:dismiss-20-regular"/>
       </button>
     </ngs-grid-file>
   }

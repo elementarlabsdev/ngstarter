@@ -1,57 +1,65 @@
-<div class="title-container">
-  @if (hasTitle()) {
-    <div class="title">
-      @if (data.titleTplRef) {
-        <ng-container [ngTemplateOutlet]="data.titleTplRef" />
-      } @else if (data.caption) {
-        {{ data.title }}
-      }
-    </div>
-  }
-</div>
-<div class="controls" (click)="onPreventClick($event)">
-  <div class="w-max">
-    <button (click)="pictureRef.close()" class="close">
-      <ngs-icon name="fluent:dismiss-24-regular"/>
-    </button>
-  </div>
-  <div class="w-max">
-    <button class="zoom" (click)="toggleZoom()" [disabled]="scaleMax === 1 || null">
-      @if (scale === this.scaleMin) {
-        <ngs-icon name="fluent:zoom-in-24-regular"/>
-      } @else {
-        <ngs-icon name="fluent:zoom-out-24-regular"/>
-      }
-    </button>
-  </div>
-</div>
-<div class="content" (click)="onBackdropClick()">
-  <div class="image" (dragstart)="onDragStart($event)">
-    @if (loading) {
-      <div class="spinner">
-        <ngs-progress-spinner/>
-      </div>
-    }
-    <img [src]="data.sourceUrl" alt="" (load)="onLoad($event)" (click)="onPreventClick($event)" class="img">
-  </div>
-  @if (hasAside()) {
-    <aside class="aside" (click)="onPreventClick($event)">
-      <div class="aside-header">
-        @if (data.captionTplRef) {
-          <ng-container [ngTemplateOutlet]="data.captionTplRef" />
-        } @else if (data.caption) {
-          {{ data.caption }}
+<div class="viewer" role="dialog" aria-modal="true" [attr.aria-label]="data.title || 'Image viewer'"
+     cdkTrapFocus [cdkTrapFocusAutoCapture]="true" (click)="onBackdropClick()">
+  <div class="viewer-header">
+    @if (hasTitle()) {
+      <div class="title" (click)="$event.stopPropagation()" [title]="data.title || ''">
+        @if (data.titleTplRef) {
+          <ng-container [ngTemplateOutlet]="data.titleTplRef" />
+        } @else {
+          {{ data.title }}
         }
       </div>
-      <div class="aside-body">
-        <div class="aside-body-scroll">
-          @if (data.descriptionTplRef) {
-            <ng-container [ngTemplateOutlet]="data.descriptionTplRef" />
-          } @else if (data.description) {
-            {{ data.description }}
-          }
+    }
+    <div class="controls" (click)="$event.stopPropagation()">
+      <button ngsIconButton type="button" class="zoom" (click)="toggleZoom()"
+              [attr.aria-label]="scaled() ? 'Zoom out' : 'Zoom in'" [disabled]="maxZoom() <= 1">
+        <ngs-icon [name]="scaled() ? 'fluent:zoom-out-24-regular' : 'fluent:zoom-in-24-regular'" />
+      </button>
+      <button ngsIconButton type="button" cdkFocusInitial class="close" aria-label="Close" (click)="pictureRef.close()">
+        <ngs-icon name="fluent:dismiss-24-regular" />
+      </button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="image" #viewport>
+      @if (failed()) {
+        <div class="image-error" role="status">
+          <ngs-icon name="fluent:error-circle-24-regular" />
+          Image unavailable
         </div>
-      </div>
-    </aside>
-  }
+      } @else {
+        @if (loading) {
+          <div class="spinner" role="status" aria-label="Loading image">
+            <ngs-progress-spinner [diameter]="28" mode="indeterminate" />
+          </div>
+        }
+        <img class="img" [src]="data.sourceUrl" [alt]="data.title || data.caption || ''"
+             draggable="false" (load)="onLoad($event)" (error)="onError()"
+             (pointerdown)="startPan($event)" (pointermove)="pan($event)"
+             (lostpointercapture)="endPan()" [style.transform]="transform()" (click)="$event.stopPropagation()">
+      }
+    </div>
+    @if (hasAside()) {
+      <aside class="aside" (click)="$event.stopPropagation()">
+        @if (data.captionTplRef || data.caption) {
+          <div class="aside-header">
+            @if (data.captionTplRef) {
+              <ng-container [ngTemplateOutlet]="data.captionTplRef" />
+            } @else {
+              {{ data.caption }}
+            }
+          </div>
+        }
+        @if (data.descriptionTplRef || data.description) {
+          <div class="aside-body">
+            @if (data.descriptionTplRef) {
+              <ng-container [ngTemplateOutlet]="data.descriptionTplRef" />
+            } @else {
+              {{ data.description }}
+            }
+          </div>
+        }
+      </aside>
+    }
+  </div>
 </div>

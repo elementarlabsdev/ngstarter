@@ -180,7 +180,9 @@ export class Select implements FormValueControl<any>, OnDestroy, AfterContentIni
   origin = viewChild<CdkOverlayOrigin>('origin');
 
   get overlayOrigin(): CdkOverlayOrigin | ElementRef {
-    return this._formField?.container() ?? this.origin() ?? this._elementRef;
+    // Standalone filters include label padding and actions outside the inner trigger.
+    const trigger = this.filterTrigger().length ? this._elementRef : this.origin();
+    return this._formField?.container() ?? trigger ?? this._elementRef;
   }
 
   private readonly _overlayWidth = signal<string | number>('auto');

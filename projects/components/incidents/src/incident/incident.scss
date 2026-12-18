@@ -14,6 +14,19 @@
   color: var(--ngs-incident-color);
 }
 
+@container incidents (max-width: 20rem) {
+  :host {
+    grid-template-areas: "icon close" "content content";
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: var(--ngs-space-3);
+    gap: var(--ngs-space-1);
+  }
+}
+
+:host(.dismissed) {
+  display: none;
+}
+
 .content {
   grid-area: content;
   min-width: 0;

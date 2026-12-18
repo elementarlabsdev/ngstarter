@@ -1,0 +1,17 @@
+@reference 'tailwindcss';
+
+button[ngsIconButton] {
+  height: --spacing(8);
+  width: --spacing(8);
+  background: var(--ngs-color-surface-container-high);
+}
+
+button[aria-pressed="true"] {
+  background: var(--ngs-state-selected-bg);
+}
+
+@each $size in 50, 75, 125, 150 {
+  ngs-visual-builder[data-zoom="#{$size}"] [ngsBuilderItem] {
+    zoom: #{$size + '%'};
+  }
+}

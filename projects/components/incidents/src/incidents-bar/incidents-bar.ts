@@ -19,7 +19,7 @@ import { Button } from '@ngstarter-ui/components/button';
   }
 })
 export class IncidentsBar {
-  private _parent = inject<Incidents>(INCIDENTS, { optional: true });
+  protected _parent = inject<Incidents>(INCIDENTS, { optional: true });
 
   _handleClick(_event?: Event) {
     this._parent?.toggleVisibility();

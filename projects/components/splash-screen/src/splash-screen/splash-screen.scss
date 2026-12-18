@@ -13,11 +13,19 @@
   flex-direction: column;
   visibility: visible;
   background: var(--ngs-splash-screen-bg);
+}
 
-  --ngs-splash-screen-hide-animation-duration: 0.5s;
+:host.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--ngs-splash-screen-hide-animation-duration) ease-in-out,
+    visibility 0s var(--ngs-splash-screen-hide-animation-duration);
+}
 
-  &.hide {
-    opacity: 0;
-    transition: opacity var(--ngs-splash-screen-hide-animation-duration) ease-in-out;
+@media (prefers-reduced-motion: reduce) {
+  :host.hide {
+    transition: none;
   }
 }

@@ -6,6 +6,7 @@ import {
   ElementRef,
   inject,
   input,
+  numberAttribute,
 } from '@angular/core';
 import { Ripple } from '@ngstarter-ui/components/core';
 
@@ -40,7 +41,7 @@ export type ButtonVariant = 'filled' | 'outlined' | 'text' | 'tonal' | '';
     '[class.is-full-width]': 'fullWidth()',
     '[attr.aria-disabled]': '(disabled() || loading()).toString()',
     '(click)': '_haltDisabledEvents($event)',
-    '[attr.tabindex]': '(disabled() || loading()) && disabledInteractive() ? 0 : null',
+    '[attr.tabindex]': 'tabIndex() ?? ((disabled() || loading()) && disabledInteractive() ? 0 : null)',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -52,6 +53,9 @@ export class Button {
   readonly size = input<ButtonSize>();
   readonly ngsButton = input<ButtonVariant>('text');
   readonly ngsIconButton = input(undefined, { transform: booleanAttribute });
+  readonly tabIndex = input<number | null, unknown>(null, {
+    transform: value => value == null ? null : numberAttribute(value, 0),
+  });
   readonly loadingLabel = input<string>();
   readonly loading = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });

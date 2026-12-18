@@ -1,16 +1,8 @@
 import {
-  AfterContentInit,
-  ChangeDetectionStrategy,
-  Component, contentChild, effect,
-  ElementRef,
-  inject, input, numberAttribute,
-  output,
-  PLATFORM_ID,
-  Renderer2,
-  signal,
+  afterRenderEffect, ChangeDetectionStrategy, Component, computed, contentChild, ElementRef, inject,
+  input, numberAttribute, output, signal,
 } from '@angular/core';
 import { ImageResizeHandlerDirective } from '../image-resize-handler.directive';
-import { isPlatformServer } from '@angular/common';
 import { ImageResizedEvent } from '../types';
 import { ImageResizerImageDirective } from '../image-resizer-image.directive';
 
@@ -24,48 +16,59 @@ import { ImageResizerImageDirective } from '../image-resizer-image.directive';
   styleUrl: './image-resizer.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    'class': 'ngs-image-resizer'
+    'class': 'ngs-image-resizer',
+    '[style.max-width]': 'widthLimit()',
   }
 })
-export class ImageResizer implements AfterContentInit {
-  protected _platformId = inject(PLATFORM_ID);
-  protected _elementRef = inject(ElementRef);
-  protected _renderer = inject(Renderer2);
-
+export class ImageResizer {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly containerWidth = signal(0);
+  private readonly initialWidth = signal(0);
+  protected readonly currentWidth = signal(0);
   readonly imageRef = contentChild.required(ImageResizerImageDirective);
 
-  imageMaxWidth = input(null, {
-    transform: numberAttribute
-  });
-  imageMinWidth = input(100, {
-    transform: numberAttribute
-  });
-
+  readonly imageMaxWidth = input<number | null, unknown>(null, { transform: value => numberAttribute(value, 0) });
+  readonly imageMinWidth = input(100, { transform: numberAttribute });
   readonly imageResized = output<ImageResizedEvent>();
 
-  protected _maxWidth = signal<number | null>(null);
+  protected readonly widthLimit = computed(() => {
+    const limit = this.imageMaxWidth();
+    return limit && limit > 0 ? `min(100%, ${limit}px)` : null;
+  });
+  protected readonly maxWidth = computed(() => {
+    const requested = this.imageMaxWidth();
+    const limit = requested && requested > 0 ? requested : this.initialWidth();
+    return Math.min(this.containerWidth(), limit);
+  });
+  protected readonly minWidth = computed(() => Math.min(this.imageMinWidth(), this.maxWidth()));
 
   constructor() {
-    effect(() => {
-      this._maxWidth.set(this.imageMaxWidth());
-    });
-  }
+    afterRenderEffect(onCleanup => {
+      const image = this.imageRef().elementRef.nativeElement;
+      const parent = this.host.nativeElement.parentElement;
+      if (!parent) return;
 
-  ngAfterContentInit() {
-    if (isPlatformServer(this._platformId)) {
-      return;
-    }
-
-    this.imageRef().elementRef.nativeElement
-      .onload = () => {
-        setTimeout(() => {
-          const { width } = this.imageRef().elementRef.nativeElement.getBoundingClientRect();
-
-          if (this.imageMaxWidth() === null) {
-            this._maxWidth.set(width);
+      const loaded = () => this.initialWidth.set(image.getBoundingClientRect().width);
+      if (image.complete) loaded();
+      image.addEventListener('load', loaded);
+      const observer = new ResizeObserver(entries => {
+        for (const entry of entries) {
+          if (entry.target === parent) this.containerWidth.set(entry.contentRect.width);
+          if (entry.target === image) {
+            const width = entry.contentRect.width;
+            this.currentWidth.set(Math.round(width));
+            // The image may finish loading inside a hidden tab.
+            if (image.complete && !this.initialWidth() && width) this.initialWidth.set(width);
           }
-        }, 100);
-      };
+        }
+      });
+      observer.observe(parent);
+      observer.observe(image);
+      onCleanup(() => {
+        observer.disconnect();
+        image.removeEventListener('load', loaded);
+      });
+    });
   }
 
   onDimensionsChanged() {

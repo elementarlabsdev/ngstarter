@@ -5,6 +5,7 @@
   --ngs-pdf-viewer-page-gap: 24px;
   --ngs-pdf-viewer-page-padding: 24px;
 
+  container: pdf-signer / inline-size;
   display: block;
   width: 100%;
   height: 100%;
@@ -19,6 +20,100 @@
 
 .pdf-signer-header {
   min-height: --spacing(14);
+  height: auto;
+}
+
+.signer-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+  gap: --spacing(3);
+  padding: --spacing(2) --spacing(4);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ngs-font-size-sm);
+
+  button[ngsIconButton] {
+    width: --spacing(8);
+    height: --spacing(8);
+    min-width: 0;
+    padding: 0;
+  }
+
+  button[ngsButton], .page-counter {
+    min-width: --spacing(13);
+    padding-inline: --spacing(1);
+    height: --spacing(8);
+    font-size: inherit;
+  }
+}
+
+.page-controls, .zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: --spacing(1);
+}
+
+.page-counter {
+  display: grid;
+  place-items: center;
+  background: var(--ngs-color-surface-container-low);
+  border-radius: var(--ngs-radius-sm);
+}
+
+.completion {
+  justify-self: end;
+  color: var(--ngs-color-on-surface-variant);
+  white-space: nowrap;
+}
+
+@container pdf-signer (width < 42rem) {
+  .signer-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: --spacing(1);
+    padding: --spacing(2);
+    font-size: var(--ngs-font-size-xs);
+  }
+
+  .completion { grid-area: 1 / 2; }
+  .zoom-controls { justify-self: end; }
+  .page-controls, .zoom-controls { gap: 0; }
+
+  .pdf-signer-shell {
+    grid-template-areas: "header" "sidebar" "content";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    --ngs-pdf-viewer-sidebar-width: 100%;
+    --ngs-pdf-viewer-page-gap: --spacing(3);
+    --ngs-pdf-viewer-page-padding: --spacing(3);
+  }
+
+  ngs-layout-sidebar {
+    border-inline-end: none;
+    border-block-end: 1px solid var(--ngs-color-outline-variant);
+  }
+
+  .pdf-viewer-sidebar {
+    padding: --spacing(1) --spacing(2);
+    height: auto;
+  }
+
+  .pdf-viewer-sidebar__title, .pdf-viewer-sidebar__page .pdf-viewer-sidebar__thumb {
+    display: none;
+  }
+
+  .pdf-viewer-sidebar__pages {
+    flex-direction: row;
+    gap: --spacing(1);
+  }
+
+  .pdf-viewer-sidebar__pages .pdf-viewer-sidebar__page {
+    width: auto;
+    flex: none;
+    padding: --spacing(2) --spacing(3);
+    border-radius: var(--ngs-radius-sm);
+    &:hover { background: var(--ngs-state-hover-bg); }
+    &.is-active { background: var(--ngs-state-selected-bg); }
+    &:focus-visible { outline-offset: -2px; }
+  }
 }
 
 button[ngsButton].is-disabled,
@@ -63,7 +158,7 @@ button[ngsIconButton].is-disabled {
   width: --spacing(8);
   min-width: --spacing(8);
   border: 1px solid color-mix(in srgb, var(--ngs-color-warning), transparent 45%);
-  box-shadow: var(--ngs-shadow-sm);
+  box-shadow: none;
   transform: translateY(-50%);
 
   ngs-icon {
@@ -100,7 +195,7 @@ button[ngsIconButton].is-disabled {
   display: grid;
   gap: var(--ngs-pdf-viewer-page-gap);
   width: 100%;
-  min-width: calc(var(--pdf-signer-page-width, 814px) + var(--ngs-pdf-viewer-page-padding) * 2);
+  min-width: min-content;
   min-height: 100%;
   padding: var(--ngs-pdf-viewer-page-padding);
 
@@ -135,9 +230,16 @@ button[ngsIconButton].is-disabled {
   height: var(--pdf-signer-page-height, 1151px);
   pointer-events: none;
   visibility: hidden;
+
+  &:has(+ .is-rotated-90, + .is-rotated-270) {
+    width: var(--pdf-signer-page-height, 1151px);
+    height: var(--pdf-signer-page-width, 814px);
+  }
 }
 
 .pdf-page-shell {
+  background: var(--ngs-color-white);
+  border-radius: var(--ngs-radius-lg);
   position: relative;
   flex: none;
   width: var(--pdf-signer-page-width, 814px);
@@ -205,7 +307,7 @@ button[ngsIconButton].is-disabled {
 .blank-pdf-page {
   width: var(--pdf-signer-page-width, 814px);
   height: var(--pdf-signer-page-height, 1151px);
-  background: #fff;
+  background: var(--ngs-color-white);
 }
 
 :host ::ng-deep .embedded-pdf-viewer,
@@ -218,6 +320,11 @@ button[ngsIconButton].is-disabled {
 
   .pdf-viewer-body {
     overflow: hidden;
+  }
+
+  .pdf-viewer-state--error {
+    // A zoomed sheet can be much taller than the signing viewport.
+    max-height: --spacing(80);
   }
 
   .pdf-viewer-pages {
@@ -242,11 +349,23 @@ button[ngsIconButton].is-disabled {
   }
 }
 
+.embedded-pdf-viewer:is(.has-error, .is-loading) + .pdf-overlay-layer {
+  display: none;
+}
+
 .pdf-overlay-layer {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
+
+  // Form controls sit on white PDF paper in both color schemes.
+  --ngs-color-primary: var(--ngs-pdf-ink, #222);
+  --ngs-color-on-surface: var(--ngs-pdf-ink, #222);
+  --ngs-color-on-surface-variant: var(--ngs-pdf-muted-ink, #606060);
+  --ngs-color-border-strong: var(--ngs-pdf-muted-ink, #606060);
+  --ngs-color-surface: var(--ngs-color-white);
+  --ngs-color-on-primary: var(--ngs-color-white);
 }
 
 .overlay-field {
@@ -275,7 +394,7 @@ button[ngsIconButton].is-disabled {
     background-color 140ms cubic-bezier(0, 0, 0.2, 1),
     border-color 140ms cubic-bezier(0, 0, 0.2, 1);
 
-  &:focus-visible {
+  &:focus-visible, &:has(.text-field-editor:focus) {
     outline: 2px solid var(--ngs-color-primary);
     outline-offset: 2px;
   }
@@ -343,6 +462,8 @@ button[ngsIconButton].is-disabled {
 
   .text-field-editor {
     min-height: 0;
+    max-height: 100%;
+    overflow: auto;
     border: 0;
     outline: 0;
     background: transparent;
@@ -364,6 +485,11 @@ button[ngsIconButton].is-disabled {
 
   .field-badge {
     color: var(--ngs-color-warning);
+  }
+
+  // Warning surfaces follow the interface color scheme, unlike ordinary PDF ink.
+  &:not(.is-readonly, .is-filled) .field-value {
+    color: var(--ngs-color-on-warning-container);
   }
 }
 
@@ -490,7 +616,7 @@ button[ngsIconButton].is-disabled {
 .overlay-type-initials {
   .field-image.is-typed-signature-image {
     width: auto;
-    max-width: none;
+    max-width: 100%;
     height: 85%;
   }
 }
@@ -505,4 +631,50 @@ button[ngsIconButton].is-disabled {
   border: 0;
   opacity: 0;
   pointer-events: none;
+}
+
+.is-compact {
+  .overlay-field {
+    // The schema fixes both dimensions. The field cannot grow into a neighbouring slot.
+    container-type: size;
+    min-width: 0;
+    min-height: 0;
+    border-radius: --spacing(1);
+  }
+
+  .overlay-type-text {
+    align-items: center;
+    padding: 0 --spacing(0.5);
+
+    .text-field-editor, .field-value {
+      max-height: 100%;
+      font-size: min(var(--pdf-signer-text-font-size), clamp(6px, min(15cqi, 80cqb), 0.8125rem));
+      line-height: 1.1;
+    }
+  }
+
+  .overlay-type-stamp, .overlay-type-initials, .overlay-type-signature, .overlay-type-date, .overlay-type-variable {
+    align-items: center;
+    justify-content: center;
+    padding: 0 --spacing(0.5);
+
+    .field-badge { justify-content: center; }
+
+    .field-value {
+      font-size: clamp(5px, min(18cqi, 80cqb, 19px * var(--pdf-signer-scale, 1)), 0.75rem);
+      line-height: 1.1;
+    }
+
+    .field-badge ngs-icon, .initials-mark { display: none; }
+  }
+
+  .overlay-type-checkbox {
+    min-width: var(--pdf-signer-checkbox-min-size, 0);
+    min-height: var(--pdf-signer-checkbox-min-size, 0);
+    border-radius: 20%;
+  }
+
+  .checkbox-mark {
+    --ngs-icon-size: min(100cqmin, --spacing(3));
+  }
 }

@@ -56,12 +56,12 @@ export class UploadArea {
   protected handleDragEnter(event: DragEvent) {
     if (event.dataTransfer) {
       const accept = this.acceptedMimeTypes();
-      const allFilesAreValid = Array.from(event.dataTransfer.items).every(
+      const hasAcceptedFile = Array.from(event.dataTransfer.items).some(
         item => item.kind === 'file' && this.isMimeTypeAllowed(item.type, accept)
       );
 
-      this.isDropActive.set(allFilesAreValid);
-      this.isDropInvalid.set(!allFilesAreValid);
+      this.isDropActive.set(hasAcceptedFile);
+      this.isDropInvalid.set(!hasAcceptedFile);
     }
 
     event.preventDefault();

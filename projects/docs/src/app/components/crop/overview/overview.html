@@ -17,11 +17,11 @@
   </ngs-form-field>
 </div>
 
-@if (selection()) {
-  <div class="mb-5">{{ selection() | json }}</div>
-}
-
-<ngs-crop class="not-prose max-w-full overflow-hidden rounded-2xl text-on-surface"
+<ngs-crop class="not-prose max-w-full rounded-2xl text-on-surface"
           [shape]="cropShape()" (selectionApplied)="onSelectionApplied($event)">
   <img src="assets/thumbnail-maker/photo1.jpeg" width="500" alt="Crop preview">
 </ngs-crop>
+
+@if (selection()) {
+  <div class="mt-5 wrap-anywhere">{{ selection() | json }}</div>
+}

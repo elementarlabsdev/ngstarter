@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { NavigationGroupToggleIconDirective } from '../navigation-group-toggle-icon.directive';
 import { NavigationItemIconDirective } from '../navigation-item-icon.directive';
-import { Ripple } from '@ngstarter-ui/components/core';
+import { NavigationActionDirective, Ripple } from '@ngstarter-ui/components/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { NAVIGATION_GROUP } from '../types';
 import { NavigationGroup } from '../navigation-group/navigation-group';
@@ -25,11 +25,13 @@ import { NavigationStore } from '../navigation.store';
   templateUrl: './navigation-group-toggle.html',
   styleUrl: './navigation-group-toggle.scss',
   hostDirectives: [
-    Ripple
+    Ripple,
+    { directive: NavigationActionDirective, inputs: ['disabled'] }
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'ngs-navigation-group-toggle',
+    '[attr.aria-expanded]': 'active()',
     '[class.is-active]': 'active()',
     '[class.is-badge-text-only]': 'badgeTextOnly()',
     '[class.has-item-icon]': 'hasItemIcon()',

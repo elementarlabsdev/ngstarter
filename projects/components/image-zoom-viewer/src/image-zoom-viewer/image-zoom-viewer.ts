@@ -32,7 +32,12 @@ import { ImageZoomViewerImage } from '../image-zoom-viewer-image';
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
   host: {
-    'class': 'ngs-image-zoom-viewer'
+    'class': 'ngs-image-zoom-viewer',
+    'tabindex': '0',
+    'role': 'button',
+    '[attr.aria-expanded]': 'isZoomed()',
+    '[attr.aria-label]': "imageAlt() || 'Zoom image'",
+    '(keydown)': 'onKey($event)',
   }
 })
 export class ImageZoomViewer implements OnDestroy {
@@ -51,6 +56,9 @@ export class ImageZoomViewer implements OnDestroy {
 
   private overlayRef: OverlayRef | null = null;
   private resizeSubscription?: Subscription;
+  private closeTimer?: ReturnType<typeof setTimeout>;
+  private animationFrame?: number;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   constructor() {
     // Update image source when content changes or initial load
@@ -66,7 +74,15 @@ export class ImageZoomViewer implements OnDestroy {
   }
 
   ngOnDestroy() {
-    this.closeZoom();
+    clearTimeout(this.closeTimer);
+    this.cleanupListeners();
+    this.overlayRef?.dispose();
+  }
+
+  protected onKey(event: KeyboardEvent): void {
+    if (event.repeat || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    this.toggleZoom();
   }
 
   toggleZoom() {
@@ -78,11 +94,13 @@ export class ImageZoomViewer implements OnDestroy {
   }
 
   openZoom() {
+    if (this.overlayRef) return;
     const img = this.getImageElement();
     const template = this.zoomedTemplate();
     this.imageSrc.set(img.src);
     this.imageAlt.set(img.alt);
     const rect = img.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     this.imageRect.set(rect);
     this.isZoomed.set(true);
 
@@ -110,22 +128,29 @@ export class ImageZoomViewer implements OnDestroy {
     this.overlayRef.attach(portal);
 
     // Use requestAnimationFrame to ensure the cloned image is rendered before animating
-    requestAnimationFrame(() => {
+    this.animationFrame = requestAnimationFrame(() => {
       this.calculateZoom();
     });
 
     this.resizeSubscription = fromEvent(window, 'resize')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
+        const rect = this.getImageElement().getBoundingClientRect();
+        if (!rect.width || !rect.height) {
+          this.closeZoom();
+          return;
+        }
+        this.imageRect.set(rect);
         this.calculateZoom();
       });
   }
 
   closeZoom() {
-    if (!this.overlayRef) {
+    if (!this.overlayRef || this.closeTimer !== undefined) {
       return;
     }
 
+    this.cleanupListeners();
     const backdrop = this.overlayRef.backdropElement;
     if (backdrop) {
       backdrop.classList.add('is-closing');
@@ -135,14 +160,15 @@ export class ImageZoomViewer implements OnDestroy {
     this.zoomedTransform.set('translate(0, 0) scale(1)');
 
     // Wait for transition to finish before hiding the overlay and cloned image
-    setTimeout(() => {
+    this.closeTimer = setTimeout(() => {
+      this.closeTimer = undefined;
       this.isZoomed.set(false);
-      this.cleanupListeners();
       if (this.overlayRef) {
         this.overlayRef.dispose();
         this.overlayRef = null;
       }
-    }, 250);
+      this.host.nativeElement.focus({ preventScroll: true });
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250);
   }
 
   private calculateZoom() {
@@ -170,6 +196,7 @@ export class ImageZoomViewer implements OnDestroy {
   }
 
   private cleanupListeners() {
+    if (this.animationFrame !== undefined) cancelAnimationFrame(this.animationFrame);
     if (this.resizeSubscription) {
       this.resizeSubscription.unsubscribe();
       this.resizeSubscription = undefined;

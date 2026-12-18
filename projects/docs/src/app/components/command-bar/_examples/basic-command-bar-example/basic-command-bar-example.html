@@ -1,7 +1,7 @@
 <ngs-checkbox [(ngModel)]="open">Show command bar</ngs-checkbox>
 <div>
-  <ngs-form-field class="w-1/2 mt-4">
-    <ngs-label>Tooltip position</ngs-label>
+  <ngs-form-field class="w-full max-w-64 mt-4">
+    <ngs-label>Command bar position</ngs-label>
     <ngs-select [formField]="position">
       @for (positionOption of positionOptions; track positionOption) {
         <ngs-option [value]="positionOption">{{ positionOption }}</ngs-option>
@@ -12,7 +12,7 @@
 <ngs-command-bar [open]="open" [position]="position().value()!">
   2 selected
   <ngs-command-bar-divider/>
-  <ngs-command-bar-command shortcut="e">Edit</ngs-command-bar-command>
+  <button type="button" ngs-command-bar-command shortcut="e">Edit</button>
   <ngs-command-bar-divider/>
-  <ngs-command-bar-command shortcut="d">Delete</ngs-command-bar-command>
+  <button type="button" ngs-command-bar-command shortcut="d">Delete</button>
 </ngs-command-bar>

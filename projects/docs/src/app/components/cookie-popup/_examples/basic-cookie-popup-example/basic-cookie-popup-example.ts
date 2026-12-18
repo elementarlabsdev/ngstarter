@@ -27,6 +27,7 @@ export class BasicCookiePopupExample {
   acceptType = signal<CookiePopupAcceptType | null>(null);
 
   onCookieAccepted(acceptType: CookiePopupAcceptType) {
+    this.visible.set(false);
     this.acceptType.set(acceptType);
   }
 }

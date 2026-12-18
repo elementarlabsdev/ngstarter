@@ -6,6 +6,7 @@
   --ngs-kanban-board-column-gap: --spacing(5);
 
   display: block;
+  container-type: inline-size;
   height: 100%;
 }
 
@@ -30,7 +31,7 @@
   }
 
   &-column {
-    width: var(--ngs-kanban-board-col-width);
+    width: min(var(--ngs-kanban-board-col-width), 100cqi - 2 * var(--ngs-kanban-board-padding-x));
     flex: none;
   }
 }
@@ -45,36 +46,48 @@
   gap: var(--ngs-kanban-board-column-gap);
 
   &-container {
-    width: var(--ngs-kanban-board-col-width);
+    width: min(var(--ngs-kanban-board-col-width), 100cqi - 2 * var(--ngs-kanban-board-padding-x));
     flex: none;
   }
 }
 
 .cdk-drag-placeholder {
-  opacity: 60%;
+  outline: 1.5px dashed var(--ngs-color-outline);
+  outline-offset: -2px;
 }
 
-:host.is-dragging-active .scroll-container {
-  transition-property: all;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+.empty-column {
+  display: grid;
+  place-items: center;
+  min-height: 7rem;
+  text-align: center;
+  font-size: var(--ngs-control-text-size);
+  color: var(--ngs-color-on-surface-variant);
+  overflow-wrap: anywhere;
+  pointer-events: none;
 }
 
-:host.is-dragging-active .kanban-item {
-  &:hover {
-    outline: none;
-  }
+.column-container:has(.cdk-drag-placeholder) .empty-column {
+  display: none;
 }
 
-.kanban-item {
-  &.cdk-drag-preview {
-    background: var(--ngs-color-surface-container-lowest);
-    padding: --spacing(3);
-    cursor: pointer;
-    flex: none;
-    box-shadow: var(--ngs-shadow-sm);
-    border-radius: var(--ngs-radius-xl);
-  }
+.column-count {
+  flex: none;
+  min-width: var(--ngs-nav-badge-size);
+  padding: var(--ngs-nav-badge-padding);
+  border-radius: var(--ngs-nav-badge-radius);
+  background: var(--ngs-nav-badge-bg);
+  color: var(--ngs-nav-badge-color);
+  font-size: var(--ngs-nav-badge-font-size, var(--ngs-font-size-sm));
+  font-weight: var(--ngs-nav-badge-font-weight, 500);
+  line-height: var(--ngs-nav-badge-size);
+  text-align: center;
+}
+
+.kanban-item.cdk-drag-preview {
+  cursor: grabbing;
+  rotate: var(--ngs-kanban-drag-angle, none);
+  box-shadow: var(--ngs-kanban-drag-shadow, var(--ngs-shadow-sm));
 }
 
 .column-container {
@@ -83,6 +96,7 @@
 }
 
 .kanban-item {
+  overflow-wrap: anywhere;
   padding: var(--ngs-kanban-item-padding, var(--ngs-space-5));
   background: var(--ngs-card-bg);
   color: var(--ngs-color-on-surface);
@@ -90,7 +104,7 @@
   box-shadow: var(--ngs-card-raised-shadow, var(--ngs-shadow-sm));
   transition: box-shadow var(--ngs-motion-fast);
 
-  &:hover {
+  &:not(.cdk-drag-placeholder):hover {
     box-shadow: var(--ngs-kanban-item-hover-shadow, var(--ngs-shadow-md));
   }
 
@@ -104,10 +118,9 @@
   margin-inline-end: 3px;
 }
 
-// Keep the add action stationary while secondary actions are revealed.
+// Keep the add action stationary while the options button is revealed.
 @media (hover: hover) and (pointer: fine) {
   .header-column:not(:hover, :focus-within, :has([aria-expanded='true'])) {
-    .column-count,
     .column-actions button:first-child {
       opacity: 0;
     }

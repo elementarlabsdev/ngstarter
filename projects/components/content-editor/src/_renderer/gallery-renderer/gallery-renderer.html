@@ -4,7 +4,7 @@
       <ngs-carousel tabindex="0" aria-label="Gallery images. Use arrow keys to navigate." (indexChange)="onIndexChange($event)">
         @for (slide of images(); track slide.id) {
           <ngs-carousel-card role="group" aria-roledescription="slide" [attr.aria-label]="($index + 1) + ' of ' + images().length" [attr.aria-hidden]="$index !== selectedIndex()">
-            <button ngsButton type="button" class="gallery-picture" [fullWidth]="true" [attr.tabindex]="$index === selectedIndex() ? 0 : -1" ngsImageViewerPicture [sourceUrl]="slide.src" [caption]="captionText(slide.caption)" [attr.aria-label]="slide.alt || 'View image'">
+            <button ngsButton type="button" class="gallery-picture" [fullWidth]="true" [tabIndex]="$index === selectedIndex() ? 0 : -1" ngsImageViewerPicture [sourceUrl]="slide.src" [caption]="captionText(slide.caption)" [attr.aria-label]="slide.alt || 'View image'">
               <img [src]="slide.src" [alt]="slide.alt" draggable="false">
             </button>
           </ngs-carousel-card>

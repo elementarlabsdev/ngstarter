@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { FileStatus } from '../file-status/file-status';
 import { fileProgress } from '../file-progress';
 import { UploadFileState } from '../types';
-import { Gauge, GaugeValue } from '@ngstarter-ui/components/gauge';
+import { Gauge } from '@ngstarter-ui/components/gauge';
 
 @Component({
   selector: 'ngs-grid-file',
   exportAs: 'ngsGridFile',
   imports: [
-    GaugeValue,
+    FileStatus,
     Gauge
   ],
   templateUrl: './grid-file.html',

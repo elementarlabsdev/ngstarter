@@ -1,5 +1,5 @@
 import { booleanAttribute, Component, ElementRef, inject, input, ChangeDetectionStrategy } from '@angular/core';
-import { Ripple } from '@ngstarter-ui/components/core';
+import { NavigationActionDirective, Ripple } from '@ngstarter-ui/components/core';
 import { SIDEBAR_NAVIGATION } from '../types';
 import { SidebarNav } from '../sidebar-nav/sidebar-nav';
 import { SidebarNavStore } from '../sidebar.store';
@@ -17,9 +17,11 @@ export class SidebarNavItemInterface {
   templateUrl: './sidebar-nav-item.html',
   styleUrl: './sidebar-nav-item.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
+  hostDirectives: [{ directive: NavigationActionDirective, inputs: ['disabled'] }],
   host: {
     'class': 'ngs-sidebar-nav-item',
     '[class.is-active]': 'forceActive() || active',
+    '[attr.aria-current]': '(forceActive() || active) ? "page" : null',
     '(click)': 'click($event)'
   }
 })
@@ -40,7 +42,7 @@ export class SidebarNavItem implements SidebarNavItemInterface {
   });
 
   click(event: MouseEvent) {
-    if (!this.key()) {
+    if (this.key() == null) {
       return;
     }
 

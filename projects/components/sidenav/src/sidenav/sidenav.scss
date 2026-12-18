@@ -19,6 +19,7 @@
   overflow-x: hidden;
   transform: translate3d(-100%, 0, 0);
   width: var(--ngs-sidenav-width);
+  max-width: 100%;
   background: var(--ngs-sidenav-background-color);
   border-radius: var(--ngs-panel-rail-radius, 0);
 

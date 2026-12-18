@@ -12,6 +12,7 @@
              [placeholder]="placeholder()"
              [disabled]="disabled()"
              [readOnly]="readonly()"
+             (paste)="onPaste($event, $index)"
              (input)="onInput(digitInput, $index)"
              (keydown.backspace)="onBackspace(digitInput, $index)"
              maxlength="1">

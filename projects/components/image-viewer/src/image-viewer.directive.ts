@@ -1,3 +1,4 @@
+import { finalize, take } from 'rxjs';
 import { DestroyRef, Directive, inject, Injector } from '@angular/core';
 import { Overlay } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
@@ -29,7 +30,8 @@ export class ImageViewerDirective {
     const pictureRef = new PictureRef();
     const overlayRef = this._overlay.create({
       positionStrategy: this._overlay.position().global(),
-      hasBackdrop: true
+      hasBackdrop: true,
+      scrollStrategy: this._overlay.scrollStrategies.block()
     });
     const injector = Injector.create({
       providers: [
@@ -46,11 +48,20 @@ export class ImageViewerDirective {
     });
     const portal = new ComponentPortal(ImageViewer, null, injector);
     overlayRef.attach(portal);
-    pictureRef.closed.pipe(
-      takeUntilDestroyed(this._destroyRef)
-    ).subscribe(() => {
-      overlayRef.detach();
+    const keyboard = overlayRef.keydownEvents().subscribe(event => {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
+        event.preventDefault();
+        pictureRef.close();
+      }
     });
+    pictureRef.closed.pipe(
+      take(1),
+      takeUntilDestroyed(this._destroyRef),
+      finalize(() => {
+        keyboard.unsubscribe();
+        overlayRef.dispose();
+      }),
+    ).subscribe();
     return pictureRef;
   }
 }

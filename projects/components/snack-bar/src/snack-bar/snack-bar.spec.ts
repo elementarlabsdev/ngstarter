@@ -195,6 +195,20 @@ describe('SimpleSnackBar', () => {
 });
 
 describe('SnackBar', () => {
+  it.each([
+    ['start', 'flex-start'],
+    ['end', 'flex-end'],
+    ['left', 'flex-end'],
+    ['right', 'flex-start'],
+    ['center', 'center'],
+  ] as const)('respects %s positioning in RTL', async (horizontalPosition, alignment) => {
+    const { snackBar, overlayContainer } = await setup();
+    snackBar.open('Saved', 'Undo', { direction: 'rtl', horizontalPosition });
+    detectOverlayChanges();
+    const wrapper = overlayRoot(overlayContainer).querySelector<HTMLElement>('.cdk-global-overlay-wrapper');
+    await expect.poll(() => wrapper?.style.justifyContent).toBe(alignment);
+  });
+
   it('opens simple snack bar content with message, action, and a visible container', async () => {
     const { snackBar, overlayContainer } = await setup();
 

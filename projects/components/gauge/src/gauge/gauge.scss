@@ -2,11 +2,10 @@
 
 :host {
   --ngs-gauge-value-color: var(--ngs-color-on-surface);
-  --ngs-gauge-bg: var(--ngs-color-surface-container-highest);
   --ngs-gauge-fill: var(--ngs-color-primary);
-  --ngs-gauge-size: --spacing(20);
 
   display: flex;
+  container-type: inline-size;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -15,16 +14,17 @@
   user-select: none;
 
   &:not([class*='w-']):not([class*='size-']) {
-    width: var(--ngs-gauge-size);
+    width: var(--ngs-gauge-size, --spacing(20));
+    max-width: 100%;
   }
 
   &:not([class*='h-']):not([class*='size-']) {
-    height: var(--ngs-gauge-size);
+    aspect-ratio: 1;
   }
 }
 
 .bg {
-  color: var(--ngs-gauge-bg);
+  color: var(--ngs-gauge-bg, var(--ngs-color-surface-container-highest));
 }
 
 .fill {

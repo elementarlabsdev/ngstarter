@@ -1,14 +1,16 @@
 import {
-  AfterViewInit,
+  afterNextRender,
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
+  DestroyRef,
   ElementRef,
   inject,
   input,
   output,
   signal,
+  untracked,
 } from '@angular/core';
 
 export interface CropSelection {
@@ -48,12 +50,8 @@ type DragHandle =
   templateUrl: './crop.html',
   styleUrl: './crop.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '(document:mouseup)': 'onDragEnd()',
-    '(document:mousemove)': 'onDrag($event)',
-  },
 })
-export class Crop implements AfterViewInit {
+export class Crop {
   minWidth = input(100);
   minHeight = input(100);
   shape = input<'rectangle' | 'circle'>('rectangle');
@@ -67,52 +65,63 @@ export class Crop implements AfterViewInit {
   private startDragPosition = signal<{ x: number; y: number } | null>(null);
   private startDragSelection = signal<CropInset | null>(null);
 
+  protected readonly handles = computed<DragHandle[]>(() => {
+    const corners: DragHandle[] = ['move', 'top-left', 'top-right', 'bottom-left', 'bottom-right'];
+    return this.isCircle() ? corners : [...corners, 'top', 'right', 'bottom', 'left'];
+  });
+
+  private lastSize?: { width: number; height: number };
+
   constructor() {
-    effect(() => {
-      if (this.isCircle() && this.elementRef.nativeElement.isConnected) {
-        this.resetSelectionToSquare();
-      }
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const observer = new ResizeObserver(() => this.fitSelection());
+      observer.observe(this.elementRef.nativeElement);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+
+    let previousShape: CropSelection['shape'] | undefined;
+    afterRenderEffect(() => {
+      const shape = this.shape();
+      this.minWidth();
+      this.minHeight();
+      untracked(() => this.fitSelection(previousShape !== shape));
+      previousShape = shape;
     });
   }
 
-  ngAfterViewInit(): void {
+  private fitSelection(shapeChanged = false): void {
+    const { width, height } = this.elementRef.nativeElement.getBoundingClientRect();
+    if (!width || !height) return;
+
+    const prev = this.lastSize;
+    this.lastSize = { width, height };
+    const current = this.selection();
+    const scaleX = prev ? width / prev.width : 1;
+    const scaleY = prev ? height / prev.height : 1;
+    const minWidth = Math.min(width, this.minWidth());
+    const minHeight = Math.min(height, this.minHeight());
+    let w = Math.max(minWidth, width - (current.left + current.right) * scaleX);
+    let h = Math.max(minHeight, height - (current.top + current.bottom) * scaleY);
+    const centered = this.isCircle() && (shapeChanged || !prev);
+
     if (this.isCircle()) {
-      const hostEl = this.elementRef.nativeElement;
-      if (hostEl.offsetWidth > 0) {
-        this.resetSelectionToSquare();
-      } else {
-        const observer = new ResizeObserver(() => {
-          if (hostEl.offsetWidth > 0) {
-            this.resetSelectionToSquare();
-            observer.disconnect();
-          }
-        });
-        observer.observe(hostEl);
-      }
+      const ideal = centered ? Math.min(width, height) * 0.8 : Math.min(w, h);
+      w = h = Math.min(width, height, Math.max(minWidth, minHeight, ideal));
     }
-  }
 
-  private resetSelectionToSquare(): void {
-    const hostEl = this.elementRef.nativeElement;
-    const hostWidth = hostEl.offsetWidth;
-    const hostHeight = hostEl.offsetHeight;
-
-    if (hostWidth === 0 || hostHeight === 0) return;
-
-    const size = Math.min(hostWidth, hostHeight) * 0.8;
-    const left = (hostWidth - size) / 2;
-    const top = (hostHeight - size) / 2;
-
-    this.selection.set({
-      top: top,
-      right: (hostWidth - size) / 2,
-      bottom: (hostHeight - size) / 2,
-      left: left,
-    });
-
-    // Emit the new selection state after it has been programmatically changed.
-    // Use a timeout to avoid potential "changed after checked" errors.
-    setTimeout(() => this.emitSelection(), 0);
+    const centerX = centered ? width / 2 : (width + (current.left - current.right) * scaleX) / 2;
+    const centerY = centered ? height / 2 : (height + (current.top - current.bottom) * scaleY) / 2;
+    const left = Math.max(0, Math.min(width - w, centerX - w / 2));
+    const top = Math.max(0, Math.min(height - h, centerY - h / 2));
+    const next = { left, top, right: width - w - left, bottom: height - h - top };
+    const changed = (Object.keys(next) as (keyof CropInset)[]).some(key => Math.abs(current[key] - next[key]) > 0.001);
+    const resized = prev && (prev.width !== width || prev.height !== height);
+    if (changed || resized || (shapeChanged && (prev || this.isCircle()))) {
+      this.activeDragHandle.set(null);
+      this.selection.set(next);
+      this.emitSelection();
+    }
   }
 
   selectionStyle = computed(() => ({
@@ -122,7 +131,9 @@ export class Crop implements AfterViewInit {
     left: `${this.selection().left}px`,
   }));
 
-  onDragStart(event: MouseEvent, handle: DragHandle): void {
+  onDragStart(event: PointerEvent, handle: DragHandle): void {
+    if (event.button !== 0 || !event.isPrimary) return;
+    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
     event.preventDefault();
     event.stopPropagation();
     this.activeDragHandle.set(handle);
@@ -140,8 +151,7 @@ export class Crop implements AfterViewInit {
 
   private emitSelection(): void {
     const hostEl = this.elementRef.nativeElement;
-    const containerWidth = hostEl.offsetWidth;
-    const containerHeight = hostEl.offsetHeight;
+    const { width: containerWidth, height: containerHeight } = hostEl.getBoundingClientRect();
 
     if (containerWidth === 0 || containerHeight === 0) {
       return;
@@ -172,63 +182,54 @@ export class Crop implements AfterViewInit {
     });
   }
 
-  onDrag(event: MouseEvent): void {
+  onDrag(event: PointerEvent): void {
     const handle = this.activeDragHandle();
-    if (!handle) return;
+    if (!handle || !event.isPrimary) return;
+    const start = this.startDragPosition()!;
+    this.adjust(handle, this.startDragSelection()!, event.clientX - start.x, event.clientY - start.y);
+  }
 
-    const startPos = this.startDragPosition()!;
-    const startSelection = this.startDragSelection()!;
-    const dx = event.clientX - startPos.x;
-    const dy = event.clientY - startPos.y;
-    const hostRect = this.elementRef.nativeElement.getBoundingClientRect();
+  protected onHandleKey(event: KeyboardEvent, handle: DragHandle): void {
+    const step = event.shiftKey ? 10 : 1;
+    const dx = event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0;
+    const dy = event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0;
+    if (!dx && !dy) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.adjust(handle, this.selection(), dx, dy);
+    this.emitSelection();
+  }
 
-    this.selection.update(() => {
-      const newSelection = { ...startSelection };
-
-      if (handle === 'move') {
-        const selectionWidth = hostRect.width - startSelection.left - startSelection.right;
-        const selectionHeight = hostRect.height - startSelection.top - startSelection.bottom;
-        newSelection.top = Math.max(0, Math.min(startSelection.top + dy, hostRect.height - selectionHeight));
-        newSelection.left = Math.max(0, Math.min(startSelection.left + dx, hostRect.width - selectionWidth));
-        newSelection.bottom = hostRect.height - newSelection.top - selectionHeight;
-        newSelection.right = hostRect.width - newSelection.left - selectionWidth;
-        return newSelection;
-      }
-
-      let currentDx = dx;
-      let currentDy = dy;
-
-      if (this.isCircle() && handle.includes('-')) {
-        if (handle === 'top-left' || handle === 'bottom-right') {
-          currentDy = currentDx;
-        } else {
-          currentDy = -currentDx;
-        }
-      }
-
-      if (handle.includes('top')) newSelection.top = startSelection.top + currentDy;
-      if (handle.includes('bottom')) newSelection.bottom = startSelection.bottom - currentDy;
-      if (handle.includes('left')) newSelection.left = startSelection.left + currentDx;
-      if (handle.includes('right')) newSelection.right = startSelection.right - currentDx;
-
-      const minW = this.minWidth();
-      const minH = this.isCircle() ? minW : this.minHeight();
-
-      if (hostRect.width - newSelection.left - newSelection.right < minW) {
-        if (handle.includes('left')) newSelection.left = hostRect.width - newSelection.right - minW;
-        else newSelection.right = hostRect.width - newSelection.left - minW;
-      }
-      if (hostRect.height - newSelection.top - newSelection.bottom < minH) {
-        if (handle.includes('top')) newSelection.top = hostRect.height - newSelection.bottom - minH;
-        else newSelection.bottom = hostRect.height - newSelection.top - minH;
-      }
-
-      newSelection.top = Math.max(0, newSelection.top);
-      newSelection.bottom = Math.max(0, newSelection.bottom);
-      newSelection.left = Math.max(0, newSelection.left);
-      newSelection.right = Math.max(0, newSelection.right);
-
-      return newSelection;
-    });
+  private adjust(handle: DragHandle, start: CropInset, dx: number, dy: number): void {
+    const { width, height } = this.elementRef.nativeElement.getBoundingClientRect();
+    const next = { ...start };
+    const clamp = (value: number, max: number) => Math.max(0, Math.min(max, value));
+    if (handle === 'move') {
+      const horizontal = start.left + start.right;
+      const vertical = start.top + start.bottom;
+      next.left = clamp(start.left + dx, horizontal);
+      next.top = clamp(start.top + dy, vertical);
+      next.right = horizontal - next.left;
+      next.bottom = vertical - next.top;
+    } else if (this.isCircle()) {
+      // Clamp the diameter once, keeping the opposite corner fixed on both axes.
+      const left = handle.includes('left');
+      const top = handle.includes('top');
+      const availableX = width - (left ? start.right : start.left);
+      const availableY = height - (top ? start.bottom : start.top);
+      const delta = Math.abs(dx) >= Math.abs(dy) ? (left ? -dx : dx) : (top ? -dy : dy);
+      const desired = width - start.left - start.right + delta;
+      const diameter = Math.min(availableX, availableY, Math.max(this.minWidth(), this.minHeight(), desired));
+      next[left ? 'left' : 'right'] = availableX - diameter;
+      next[top ? 'top' : 'bottom'] = availableY - diameter;
+    } else {
+      const maxX = width - this.minWidth();
+      const maxY = height - this.minHeight();
+      if (handle.includes('left')) next.left = clamp(start.left + dx, maxX - start.right);
+      if (handle.includes('right')) next.right = clamp(start.right - dx, maxX - start.left);
+      if (handle.includes('top')) next.top = clamp(start.top + dy, maxY - start.bottom);
+      if (handle.includes('bottom')) next.bottom = clamp(start.bottom - dy, maxY - start.top);
+    }
+    this.selection.set(next);
   }
 }

@@ -43,5 +43,7 @@ export class Api {
       default: 'false'
     }
   ];
-  events = [];
+  events = [
+    { name: 'closed', description: 'Emitted by an individual incident when dismissed.', type: 'void' }
+  ];
 }

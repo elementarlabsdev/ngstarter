@@ -70,7 +70,7 @@
   </ngs-select-header>
 
   @for (country of visibleCountries(); track country.code) {
-    <ngs-option [value]="country.code">
+    <ngs-option class="ngs-option-wrap" [value]="country.code">
       <div class="select-option-content flex h-full w-full min-w-0 items-center gap-(--ngs-dropdown-item-gap) overflow-hidden whitespace-nowrap">
         <span class="flag-icon inline-flex size-5.5 flex-none items-center justify-center text-[22px] leading-none" aria-hidden="true">{{ country.flag }}</span>
         <span class="select-option-text min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">

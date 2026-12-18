@@ -1,101 +1,44 @@
 import {
-  afterNextRender,
-  Component,
-  effect,
-  ElementRef,
-  inject,
-  input,
-  numberAttribute,
-  Renderer2,
-  ChangeDetectionStrategy
+  afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, inject, input, numberAttribute,
 } from '@angular/core';
-import { getState } from '@ngrx/signals';
-import { SplashScreenState, SplashScreenStore } from '../splash-screen.store';
-import { filter } from 'rxjs';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { filter, Observable, of, switchMap, take, takeUntil, timer } from 'rxjs';
 import { NavigationEnd, Router } from '@angular/router';
+import { SplashScreenStore } from '../splash-screen.store';
 
 @Component({
   selector: 'ngs-splash-screen',
   exportAs: 'ngsSplashScreen',
-  imports: [],
   templateUrl: './splash-screen.html',
   styleUrl: './splash-screen.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'ngs-splash-screen',
-  }
+    '[class.hide]': '!visible()',
+    '[attr.inert]': 'visible() ? null : ""',
+    '[style.--ngs-splash-screen-hide-animation-duration]': 'animationDuration() + "ms"',
+  },
 })
 export class SplashScreen {
-  private _store = inject(SplashScreenStore);
-  private _renderer = inject(Renderer2);
-  private _elementRef = inject(ElementRef);
-  private _router = inject(Router);
+  private readonly store = inject(SplashScreenStore);
+  protected readonly visible = this.store.visible;
 
-  animationDuration = input(500, {
-    transform: numberAttribute
-  }); // in milliseconds
-  hideDelay = input(1000, {
-    transform: numberAttribute
-  }); // in milliseconds
+  readonly animationDuration = input(500, { transform: numberAttribute });
+  readonly hideDelay = input(1000, { transform: numberAttribute });
 
   constructor() {
-    const initialState = getState<SplashScreenState>(this._store);
-
-    effect(() => {
-      const currentState = getState<SplashScreenState>(this._store);
-
-      if (initialState.visible === currentState.visible) {
-        return;
-      }
-
-      if (currentState.visible) {
-        this._show();
-      } else {
-        this._hide();
-      }
-    });
+    const router = inject(Router);
+    const destroyRef = inject(DestroyRef);
+    const hidden = toObservable(this.visible).pipe(filter(visible => !visible));
 
     afterNextRender(() => {
-      const hideOnNavigationEnd = () => {
-        setTimeout(() => {
-          this._hide();
-        }, this.hideDelay());
-      };
-
-      if (this._router.navigated) {
-        hideOnNavigationEnd();
-        return;
-      }
-
-      const subscription = this._router.events
-        .pipe(
-          filter(event=> event instanceof NavigationEnd)
-        )
-        .subscribe(() => {
-          subscription.unsubscribe();
-          hideOnNavigationEnd();
-        });
+      const ready: Observable<NavigationEnd | null> = router.navigated ? of(null) : router.events.pipe(filter(event => event instanceof NavigationEnd));
+      ready.pipe(
+        take(1),
+        switchMap(() => timer(this.hideDelay())),
+        takeUntil(hidden),
+        takeUntilDestroyed(destroyRef),
+      ).subscribe(() => this.store.hide());
     });
-  }
-
-  ngOnInit() {
-    this._renderer.setProperty(
-      this._elementRef.nativeElement, '--ngs-splash-screen-hide-animation-duration', (this.animationDuration() / 1000) + 's'
-    );
-  }
-
-  private _show(): void {
-    const loaderEl = this._elementRef.nativeElement as HTMLElement;
-    this._renderer.setStyle(loaderEl, 'visibility', 'visible');
-    this._renderer.setStyle(loaderEl, 'zIndex', '9999999');
-  }
-
-  private _hide(): void {
-    const loaderEl = this._elementRef.nativeElement as HTMLElement;
-    this._renderer.addClass(loaderEl, 'hide');
-    setTimeout(() => {
-      this._renderer.setStyle(loaderEl, 'visibility', 'hidden');
-      this._renderer.setStyle(loaderEl, 'zIndex', '-9999999');
-    }, this.animationDuration());
   }
 }

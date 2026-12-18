@@ -61,6 +61,7 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
 
   src = input<string | null>(null);
   thumbnailUrl = input<string | null | undefined>(null);
+  protected readonly poster = linkedSignal(this.thumbnailUrl);
   payload = input<any | null>(null);
   orientation = input<VideoPlayerOrientation | undefined>(undefined);
   autoPlay = input(false, {
@@ -112,7 +113,9 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
 
   private videoElement: HTMLVideoElement | null = null;
   loaded = signal(false);
-  isLoading = computed(() => !this.loaded() && !this.error());
+  private readonly waiting = signal(false);
+  protected readonly ended = signal(false);
+  readonly isLoading = computed(() => (!this.loaded() || this.waiting()) && !this.error());
   isPlaying = signal(false);
   isPaused = computed(() => !this.isPlaying());
   hasStarted = signal(false);
@@ -150,23 +153,17 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
 
       if (this.isViewInitialized) {
         untracked(() => {
-          // Only reset loaded state if the source actually changed
-          // This prevents "appearing then disappearing" if src is set to the same value
-          // video.js might have changed the src, or it might be different format
-          const currentSrc = this.player ? this.player.currentSrc() : this.videoElement?.src;
-
-          // Basic comparison, might need improvement for relative URLs
-          if (src && currentSrc !== src && !currentSrc?.endsWith(src)) {
-            this.loaded.set(false);
-            this.isPlaying.set(false);
-            this.hasStarted.set(false);
-            this.error.set(null);
+          this.currentTime.set(0);
+          this.duration.set(0);
+          this.waiting.set(false);
+          this.ended.set(false);
+          this.loaded.set(false);
+          this.isPlaying.set(false);
+          this.hasStarted.set(false);
+          this.error.set(null);
+          if (src) {
             this.updateSrc(src);
-          } else if (!src) {
-            this.loaded.set(false);
-            this.isPlaying.set(false);
-            this.hasStarted.set(false);
-            this.error.set(null);
+          } else {
             this.initPlayer();
           }
         });
@@ -200,6 +197,8 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
   }
 
   private onLoadedData = () => {
+    this.waiting.set(false);
+    if (this.loaded()) return;
     this.loaded.set(true);
     if (this.videoElement && this.duration() === 0) {
       const nativeDuration = this.videoElement.duration;
@@ -224,15 +223,16 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
       this.setPlaybackSpeed(this.playbackSpeed());
     }
     if (this.player) {
-      this.duration.set(this.player.duration());
+      this.duration.set(Number.isFinite(this.player.duration()) ? this.player.duration() : 0);
       return;
     }
     if (this.videoElement) {
-      this.duration.set(this.videoElement.duration);
+      this.duration.set(Number.isFinite(this.videoElement.duration) ? this.videoElement.duration : 0);
     }
   };
 
   private onPlayInternal = () => {
+    this.ended.set(false);
     this.isPlaying.set(true);
     // Explicitly set hasStarted to true when playback actually begins
     if (!this.hasStarted()) {
@@ -240,7 +240,14 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
     }
   };
 
+  private onEndedInternal = () => {
+    this.onPauseInternal();
+    this.ended.set(true);
+    this.onEnded.emit();
+  };
+
   private onPauseInternal = () => {
+    this.waiting.set(false);
     this.isPlaying.set(false);
     this.videoPlayerService.clearActivePlayer(this);
     // Note: we don't reset hasStarted on pause
@@ -261,6 +268,17 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
         this.onLoadedMetadata();
       });
     }
+
+    fromEvent(nativeElement, 'waiting')
+      .pipe(takeUntil(this.elementEventsCleanup$), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.waiting.set(true));
+
+    fromEvent(nativeElement, 'seeked')
+      .pipe(takeUntil(this.elementEventsCleanup$), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.waiting.set(false);
+        if (!nativeElement.ended) this.ended.set(false);
+      });
 
     fromEvent(nativeElement, 'loadeddata')
       .pipe(
@@ -292,6 +310,7 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
         }
         const error = (nativeElement).error;
         console.error('VideoPlayer: element error', error);
+        this.onPauseInternal();
         this.error.set(error);
         this.onError.emit(error);
       });
@@ -317,7 +336,7 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
       )
       .subscribe(() => {
         this.onPlayInternal();
-        this.onPlay.emit();
+        if (!this.player) this.onPlay.emit();
       });
 
     fromEvent(nativeElement, 'playing')
@@ -326,6 +345,7 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe(() => {
+        this.waiting.set(false);
         this.onPlayInternal();
       });
 
@@ -336,7 +356,7 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
       )
       .subscribe(() => {
         this.onPauseInternal();
-        this.onPause.emit();
+        if (!this.player) this.onPause.emit();
       });
 
     fromEvent(nativeElement, 'ended')
@@ -345,8 +365,7 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe(() => {
-        this.onPauseInternal();
-        this.onEnded.emit();
+        if (!this.player) this.onEndedInternal();
       });
 
     fromEvent(this.document, 'fullscreenchange')
@@ -358,7 +377,7 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
   }
 
   private onFullscreenChange = () => {
-    this.isFullscreen.set(!!this.document.fullscreenElement);
+    this.isFullscreen.set(this.document.fullscreenElement === this.videoContainer().nativeElement);
   };
 
   toggleFullscreen() {
@@ -458,6 +477,7 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
       : Number((position.target as HTMLInputElement | null)?.value);
     if (!Number.isFinite(seconds)) return;
 
+    this.ended.set(false);
     this.currentTime.set(seconds);
     if (this.player) {
       this.player.currentTime(seconds);
@@ -500,7 +520,7 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
         this.player = null;
         this.videoElement = null;
       } else if (this.videoElement) {
-        this.videoElement.src = '';
+        this.videoElement.removeAttribute('src');
       }
       return;
     }
@@ -557,9 +577,11 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
       if (autoPlay) {
         this.videoPlayerService.setActivePlayer(this);
       }
-      // Re-trigger events after videojs takes over
-      this.onLoadedMetadata();
-      this.onLoadedData();
+      // The player can be ready before the first video frame is available.
+      if (this.player?.readyState() >= 2) {
+        this.onLoadedMetadata();
+        this.onLoadedData();
+      }
 
       // Ensure the video element inside is actually visible
       const tech = this.videoElement?.querySelector('.vjs-tech');
@@ -586,20 +608,20 @@ export class VideoPlayer implements AfterViewInit, OnDestroy {
       this.onPlayInternal();
       this.onPlay.emit();
     });
+    this.player.on('waiting', () => this.waiting.set(true));
     this.player.on('playing', () => {
+      this.waiting.set(false);
       this.onPlayInternal();
     });
     this.player.on('pause', () => {
       this.onPauseInternal();
       this.onPause.emit();
     });
-    this.player.on('ended', () => {
-      this.isPlaying.set(false);
-      this.onEnded.emit();
-    });
+    this.player.on('ended', this.onEndedInternal);
     this.player.on('error', (e: any) => {
       const error = this.player.error();
       console.error('VideoPlayer: player error', error);
+      this.onPauseInternal();
       this.error.set(error);
       this.onError.emit(error);
     });

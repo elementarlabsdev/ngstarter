@@ -70,20 +70,24 @@
   &:focus-visible {
     outline: none;
     .handle-grip {
-      outline: 2px solid var(--ngs-state-focus-ring);
-      outline-offset: 2px;
+      outline: 2px solid var(--ngs-comparison-grip-focus-color, var(--ngs-state-focus-ring));
+      outline-offset: var(--ngs-comparison-grip-focus-gap, 2px);
+      box-shadow: 0 0 0 var(--ngs-comparison-grip-focus-gap, 2px) #fff;
     }
   }
 
   .handle-grip {
+    --grip-size: var(--ngs-comparison-grip-size, var(--ngs-control-height-md));
+    --edge-inset: calc(var(--grip-size) / 2 + var(--ngs-comparison-grip-focus-gap, 2px) + 2px);
+
     position: relative;
-    left: clamp(calc(var(--ngs-control-height-md) / 2 + 4px - var(--grip-position)),
-      0px, calc(100cqi - var(--grip-position) - var(--ngs-control-height-md) / 2 - 4px));
+    left: clamp(calc(var(--edge-inset) - var(--grip-position)),
+      0px, calc(100cqi - var(--grip-position) - var(--edge-inset)));
     background: #fff;
     color: var(--ngs-comparison-grip-color, #132340);
     flex: none;
-    width: var(--ngs-control-height-md);
-    height: var(--ngs-control-height-md);
+    width: var(--grip-size);
+    height: var(--grip-size);
     border-radius: var(--ngs-comparison-grip-radius, 50%);
     box-shadow: var(--ngs-comparison-grip-shadow, none);
     --ngs-icon-size: var(--ngs-comparison-grip-icon-size, 1rem);
@@ -101,5 +105,11 @@
 
 .slider-handle:hover .handle-grip,
 :host.ngs-comparison-dragging .handle-grip {
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ngs-color-black) 14%, transparent);
+  background: var(--ngs-comparison-grip-hover-bg, #fff);
+  box-shadow: var(--ngs-comparison-grip-hover-shadow, 0 0 0 4px color-mix(in srgb, var(--ngs-color-black) 14%, transparent));
+}
+
+:host.ngs-comparison-dragging .handle-grip {
+  background: var(--ngs-comparison-grip-active-bg, #fff);
+  scale: var(--ngs-comparison-grip-active-scale, none);
 }

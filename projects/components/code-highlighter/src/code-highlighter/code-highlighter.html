@@ -1,42 +1,34 @@
 <figure class="h-full">
-  @if (title()) {
-    <figcaption>
+  @let languageName = showLanguage() ? displayedLanguage() : '';
+  @if (code() && (title() || languageName || showCopyButton())) {
+    <figcaption [class.has-title]="title()">
       @if (title()) {
-        <span class="title">{{ title() }}</span>
+        <span class="title" [title]="title()">{{ title() }}</span>
+      } @else if (languageName) {
+        <span class="languageName">{{ languageName }}</span>
       }
       @if (showCopyButton()) {
-        <button type="button" ngsIconButton size="sm" aria-label="Copy code" i18n-aria-label (click)="copyCode()">
-          <ngs-icon [name]="copied() ? 'fluent:checkmark-24-regular' : 'fluent:copy-24-regular'" />
+        @let feedback = copied() ? 'Copied' : copyFailed() ? 'Copy failed' : '';
+        <button type="button" ngsIconButton size="sm" [attr.aria-label]="feedback || 'Copy code'"
+                [title]="feedback || 'Copy code'" (click)="copyCode()"
+                [class.failed]="copyFailed()" [class.copied]="copied()">
+          <ngs-icon [name]="copied() ? 'fluent:checkmark-24-regular' :
+                            copyFailed() ? 'fluent:error-circle-24-regular' : 'fluent:copy-24-regular'" />
         </button>
+        <span class="sr-only" role="status">{{ feedback }}</span>
       }
     </figcaption>
   }
-
-  <div class="content relative">
-    @if (showLanguage()) {
-      <div class="languageName">{{ displayedLanguage() }}</div>
+  <div class="content" [attr.aria-busy]="isLoading()">
+    @if (!code()) {
+      <div class="empty" i18n>Add code</div>
+    } @else if (title() && languageName) {
+      <div class="languageName">{{ languageName }}</div>
     }
-
-    @if (showCopyButton() && !title()) {
-      <span class="copy-action absolute top-2 end-2 z-1">
-        <button
-          ngsIconButton
-          size="sm"
-          type="button" aria-label="Copy code" i18n-aria-label
-          (click)="copyCode()"
-        >
-          <ngs-icon
-            [name]="copied() ? 'fluent:checkmark-24-regular' : 'fluent:copy-24-regular'"
-            [class.text-positive]="copied()"
-          />
-        </button>
-      </span>
-    }
-
     @if (content()) {
-      <div class="code-output" [innerHTML]="content()"></div>
+      <div class="code-output" dir="ltr" [hidden]="!code()" [innerHTML]="content()"></div>
     } @else if (isLoading()) {
-      <div class="loading">Loading…</div>
+      <div class="loading" role="status" i18n>Loading…</div>
     }
   </div>
 </figure>

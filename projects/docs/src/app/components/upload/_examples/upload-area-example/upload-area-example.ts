@@ -1,9 +1,8 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import {
   UploadAllowedTypes,
   UploadArea,
   UploadAreaDropStateDirective,
-  UploadAreaIconDirective,
   UploadAreaInvalidStateDirective,
   UploadAreaMainStateDirective,
   UploadContainer,
@@ -11,16 +10,15 @@ import {
   UploadMaxFileSize,
   UploadTriggerDirective
 } from '@ngstarter-ui/components/upload';
-import { JsonPipe } from '@angular/common';
+import { Button } from '@ngstarter-ui/components/button';
 import { Icon } from '@ngstarter-ui/components/icon';
 
 @Component({
   selector: 'app-upload-area-example',
   imports: [
-    JsonPipe,
+    Button,
     UploadArea,
     Icon,
-    UploadAreaIconDirective,
     UploadTriggerDirective,
     UploadAllowedTypes,
     UploadMaxFileSize,
@@ -30,18 +28,22 @@ import { Icon } from '@ngstarter-ui/components/icon';
     UploadAreaInvalidStateDirective
   ],
   templateUrl: './upload-area-example.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './upload-area-example.scss'
 })
 export class UploadAreaExample {
-  files: any[] = [];
+  readonly message = signal('No image selected');
 
   onFileSelected(event: UploadFileSelectedEvent): void {
-    this.files = event.files.map(rawFile => {
-      return {
-        name: rawFile.name,
-        size: rawFile.size
-      }
-    });
+    const [file] = event.files;
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      this.message.set('Choose an image file.');
+    } else if (file.size > 2_000_000) {
+      this.message.set('Image exceeds the 2 MB limit.');
+    } else {
+      this.message.set(file.name);
+    }
   }
 }

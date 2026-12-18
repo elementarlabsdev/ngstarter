@@ -1,42 +1,25 @@
-@reference 'tailwindcss';
-
 :host {
-  --ngs-loading-bar-bg: none;
-  --ngs-loading-bar-height: clamp(2px, calc(var(--ngs-progress-bar-height) / 2), 4px);
+  --ngs-loading-bar-bg: var(--ngs-range-track, var(--ngs-color-surface-container-low));
+  --ngs-loading-bar-height: clamp(2px, calc(var(--ngs-progress-bar-height, 4px) / 2), 4px);
 
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: -99999;
+  inset-block-start: 0;
+  inset-inline: 0;
+  pointer-events: none;
   display: none;
 }
 
-.ngs-progress-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--ngs-loading-bar-height);
-
-  &__progress {
-    background: var(--ngs-loading-bar-bg);
-    border-radius: 0;
-  }
-
-  &__value {
-    border-radius: 0;
-  }
+:host.is-fixed {
+  position: fixed;
 }
 
-:host {
-  &.is-fixed {
-    width: 100vw;
-    position: fixed;
-  }
+:host.is-visible {
+  z-index: 999;
+  display: block;
+}
 
-  &.is-visible {
-    z-index: 999;
-    display: block;
-  }
+ngs-progress-bar {
+  --ngs-progress-bar-track-color: var(--ngs-loading-bar-bg);
+
+  height: var(--ngs-loading-bar-height);
 }

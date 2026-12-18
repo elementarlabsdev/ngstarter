@@ -2,6 +2,7 @@
   <ng-content select="ngs-incidents-title"/>
   <ng-content select="ngs-incidents-description"/>
 </div>
-<button ngsIconButton class="ms-auto toggle-icon">
+<button ngsIconButton type="button" aria-label="Toggle incidents" i18n-aria-label
+        [attr.aria-expanded]="_parent?.isVisible" class="ms-auto toggle-icon">
   <ng-content select="[ngsIncidentsToggleIcon]"/>
 </button>

@@ -1,5 +1,12 @@
-<div class="canvas">
-  <ng-content>
-    <div class="placeholder" aria-hidden="true"><span></span><span></span><span></span></div>
-  </ng-content>
+<div class="workspace">
+  <div class="header"><ng-content select="[ngsBuilderHeader]"/></div>
+  <div class="tools" [attr.inert]="readonly() ? '' : null"><ng-content select="[ngsBuilderTools]"/></div>
+  <div class="canvas" [attr.inert]="readonly() ? '' : null">
+    <div class="items"><ng-content/></div>
+    <span class="placeholder">{{ emptyText() }}</span>
+  </div>
+  @if (errorText()) {
+    <div class="error" role="alert">{{ errorText() }}</div>
+  }
+  <div class="footer"><ng-content select="[ngsBuilderFooter]"/></div>
 </div>

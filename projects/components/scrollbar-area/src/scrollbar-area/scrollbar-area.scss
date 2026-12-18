@@ -9,6 +9,10 @@
 
   display: block;
   overflow: hidden;
+  position: relative;
+}
+
+:host.is-absolute {
   position: absolute;
   inset: 0;
 }
@@ -34,7 +38,7 @@
 .scroll-track {
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   width: var(--ngs-scrollbar-area-width);
   background: var(--ngs-scrollbar-area-scroll-track-bg);
@@ -50,8 +54,7 @@
   top: 0;
   left: 0;
   width: var(--ngs-scrollbar-area-width);
-  background: var(--ngs-scrollbar-area-thumb-bg);
-  border-radius: var(--ngs-radius-sm);
+  background-color: var(--ngs-scrollbar-area-thumb-bg);
   transition: background-color 0.2s ease-in-out;
   pointer-events: auto;
 }
@@ -73,20 +76,36 @@
 .scroll-thumb-x {
   position: absolute;
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
   height: var(--ngs-scrollbar-area-width);
-  background: var(--ngs-scrollbar-area-thumb-bg);
-  border-radius: var(--ngs-radius-sm);
+  background-color: var(--ngs-scrollbar-area-thumb-bg);
   transition: background-color 0.2s ease-in-out;
   pointer-events: auto;
 }
 
+// Leave the shared corner free so that both handles remain draggable at the end.
+:host.has-both-axes .scroll-track {
+  bottom: var(--ngs-scrollbar-area-width);
+}
+
+:host.has-both-axes .scroll-track-x {
+  inset-inline-end: var(--ngs-scrollbar-area-width);
+}
+
+.scroll-thumb,
+.scroll-thumb-x {
+  box-sizing: border-box;
+  background-clip: content-box;
+  padding: min(var(--ngs-scrollbar-area-inset, 0px), calc(var(--ngs-scrollbar-area-width) / 4));
+  border-radius: var(--ngs-radius-full);
+}
+
 .scroll-thumb:hover, .scroll-thumb-x:hover {
-  background: var(--ngs-scrollbar-area-thumb-hover-bg);
+  background-color: var(--ngs-scrollbar-area-thumb-hover-bg);
 }
 
 .scroll-thumb:active, .scroll-thumb-x:active {
-  background: var(--ngs-scrollbar-area-thumb-active-bg);
+  background-color: var(--ngs-scrollbar-area-thumb-active-bg);
 }
 
 :host.scrollbar-visible .scroll-track,

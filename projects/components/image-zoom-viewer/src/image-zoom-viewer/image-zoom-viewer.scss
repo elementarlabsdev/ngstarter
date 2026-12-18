@@ -1,10 +1,18 @@
 :host {
   display: inline-block;
   cursor: zoom-in;
+  max-width: 100%;
+  border-radius: var(--ngs-radius-lg);
+  &:focus-visible {
+    outline: 2px solid var(--ngs-color-primary);
+    outline-offset: 3px;
+  }
 }
 
 .ngs-image-zoom-container {
   display: block;
+  border-radius: inherit;
+  overflow: hidden;
 
   &.is-zoomed {
     visibility: hidden;

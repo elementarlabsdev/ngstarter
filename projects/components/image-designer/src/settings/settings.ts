@@ -1,5 +1,5 @@
 import { CommonModule, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { afterNextRender, ElementRef, ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { IMAGE_DESIGNER } from '../tokens';
 import { ImageDesignerService } from '../image-designer.service';
 import { LayerConfig } from '../types';
@@ -65,15 +65,15 @@ export class Settings {
     return ['text', 'shape', 'pattern'].includes(layer.type);
   });
 
-  presetColors = signal<string[]>([
-    '#000000', '#7a7a7a', '#ffffff',
-    '#f44336', '#e91e63', '#9c27b0',
-    '#673ab7', '#3f51b5', '#2196f3',
-    '#03a9f4', '#00bcd4', '#009688',
-    '#4caf50', '#8bc34a', '#cddc39',
-    '#ffeb3b', '#ffc107', '#ff9800',
-    '#ff5722', '#795548', '#607d8b'
-  ]);
+  readonly presetColors = signal<string[]>([]);
+
+  constructor() {
+    const host = inject(ElementRef<HTMLElement>);
+    afterNextRender(() => {
+      const colors = getComputedStyle(host.nativeElement).getPropertyValue('--ngs-designer-layer-colors');
+      this.presetColors.set(colors.trim().split(/\s+/).filter(Boolean));
+    });
+  }
 
   fontWeightNames: Record<number, string> = {
     100: 'Thin',

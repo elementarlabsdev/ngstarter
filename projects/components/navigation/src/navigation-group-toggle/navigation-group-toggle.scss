@@ -125,3 +125,19 @@
     padding-inline-end: var(--ngs-navigation-group-toggle-has-icon-padding-end);
   }
 }
+
+:host([aria-disabled='true']) {
+  opacity: var(--ngs-nav-action-disabled-opacity, 0.38);
+  pointer-events: none;
+}
+
+:host:focus-visible {
+  outline: 2px solid var(--ngs-state-focus-ring);
+  outline-offset: -2px;
+  border-radius: var(--ngs-nav-focus-radius, var(--ngs-navigation-item-border-radius));
+}
+
+:host:active,
+:host.is-active:active {
+  background: var(--ngs-nav-action-pressed-bg, var(--ngs-navigation-item-active-bg));
+}

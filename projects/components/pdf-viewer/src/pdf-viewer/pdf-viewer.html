@@ -253,7 +253,7 @@
     <div class="pdf-viewer-body absolute inset-0 overflow-auto" #viewerBody (scroll)="onViewerScroll()" (wheel)="onViewerWheel($event)">
       <ngs-block-loader [loading]="isLoading()">Loading PDF...</ngs-block-loader>
       @if (errorState()) {
-        <div class="pdf-viewer-state pdf-viewer-state--error absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-danger">
+        <div class="pdf-viewer-state pdf-viewer-state--error absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-error">
           <ngs-icon class="text-3xl" name="fluent:error-circle-24-regular" />
           <span>PDF could not be loaded.</span>
         </div>

@@ -4,6 +4,7 @@
   --ngs-screen-loader-bg: var(--ngs-screen-loader-overlay-bg, var(--ngs-color-background));
 
   opacity: 0;
+  visibility: hidden;
   position: fixed;
   inset: 0;
   z-index: -9999;
@@ -16,16 +17,25 @@
   &.is-opened {
     z-index: 9999;
     opacity: 1;
+    visibility: visible;
   }
 }
 
+ngs-progress-spinner {
+  display: var(--ngs-screen-loader-spinner-display, none);
+  margin-bottom: --spacing(3);
+}
+
 .message {
-  max-width: 600px;
+  font-size: var(--ngs-screen-loader-message-size, inherit);
+  overflow-wrap: anywhere;
+  max-width: min(600px, 90%);
   line-height: var(--leading-snug);
   text-align: center;
 }
 
 .progress-bar {
-  width: --spacing(64);
+  display: var(--ngs-screen-loader-bar-display, block);
+  width: min(--spacing(64), 90%);
   margin-top: --spacing(5);
 }

@@ -40,8 +40,10 @@
     @for (timezoneGroup of timezoneGroups() | filterTimezones:searchTerm(); track timezoneGroup.name) {
       <ngs-optgroup [label]="timezoneGroup.name">
         @for (timezone of timezoneGroup.timezones; track timezone) {
-          <ngs-option [value]="timezone.id">
-            {{ timezone.id }}
+          <ngs-option class="ngs-option-wrap" [value]="timezone.id">
+            @for (segment of timezone.id.split('/'); track $index) {
+              {{ segment }}@if (!$last) {/<wbr>}
+            }
           </ngs-option>
         }
       </ngs-optgroup>

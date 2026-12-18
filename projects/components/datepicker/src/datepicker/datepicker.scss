@@ -69,6 +69,15 @@
     outline-offset: -2px;
   }
 
+  .ngs-calendar-cell[tabindex]:is(
+    .ngs-calendar-cell-selected,
+    .ngs-calendar-cell-range-start,
+    .ngs-calendar-cell-range-end
+  ):focus-visible .ngs-calendar-cell-content {
+    outline-color: var(--ngs-calendar-cell-selected-color);
+    outline-offset: -4px;
+  }
+
   .ngs-datepicker-preset {
     border-radius: var(--ngs-control-radius);
     background: transparent;

@@ -47,6 +47,12 @@ export class Api {
 
   fileProperties = [
     {
+      name: 'state',
+      description: 'The file status. Paused uploads keep the last progress value.',
+      type: 'ready | uploading | uploaded | paused | error | rejected',
+      default: 'uploading'
+    },
+    {
       name: 'size',
       description: 'The size of the file',
       type: 'number',

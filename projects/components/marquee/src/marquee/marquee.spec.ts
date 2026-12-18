@@ -23,7 +23,16 @@ class ResizeObserverMock {
   }
 }
 
+let reportVisibility: (visible: boolean) => void;
+
 class IntersectionObserverMock {
+  constructor(callback: IntersectionObserverCallback) {
+    reportVisibility = isIntersecting => callback(
+      [{ isIntersecting } as IntersectionObserverEntry],
+      this as unknown as IntersectionObserver
+    );
+  }
+
   observe = vi.fn();
   unobserve = vi.fn();
   disconnect = vi.fn();
@@ -45,38 +54,35 @@ class MarqueeHost {
 
 describe('Marquee', () => {
   beforeAll(() => {
-    Object.defineProperty(globalThis, 'ResizeObserver', {
-      configurable: true,
-      value: ResizeObserverMock,
+    vi.stubGlobal('ResizeObserver', ResizeObserverMock);
+    vi.stubGlobal('IntersectionObserver', IntersectionObserverMock);
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+      const id = nextAnimationFrameId++;
+      animationFrames.set(id, callback);
+      return id;
     });
-
-    Object.defineProperty(globalThis, 'IntersectionObserver', {
-      configurable: true,
-      value: IntersectionObserverMock,
+    vi.stubGlobal('cancelAnimationFrame', (id: number) => {
+      animationFrames.delete(id);
     });
-
-    Object.defineProperty(globalThis, 'requestAnimationFrame', {
-      configurable: true,
-      value: (callback: FrameRequestCallback) => {
-        const id = nextAnimationFrameId++;
-        animationFrames.set(id, callback);
-
-        return id;
-      },
-    });
-
-    Object.defineProperty(globalThis, 'cancelAnimationFrame', {
-      configurable: true,
-      value: (id: number) => {
-        animationFrames.delete(id);
-      },
-    });
+    return () => {
+      vi.unstubAllGlobals();
+    };
   });
 
   afterEach(() => {
     animationFrames.clear();
     resizeObservers.length = 0;
     TestBed.resetTestingModule();
+  });
+
+  it('resumes on entering the viewport and pauses on leaving it', async () => {
+    const fixture = await createFixture({ contentWidth: 320, itemWidth: 520 });
+    fixture.autoDetectChanges();
+    for (const visible of [true, false, true]) {
+      reportVisibility(visible);
+      await fixture.whenStable();
+      expect(content(fixture).classList.contains('out-of-view')).toBe(!visible);
+    }
   });
 
   it('creates only one duplicate item to continue the loop', async () => {

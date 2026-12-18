@@ -13,7 +13,7 @@ const formatCreditCardNumber = (value: string): string => {
   exportAs: 'ngsCreditCardNumberMask',
   host: {
     '(input)': 'onInput($event)',
-    '[attr.type]': '"tel"', // Use ‘tel’ to call up the numeric keypad
+    'type': 'tel',
     '[attr.autocomplete]': '"cc-number"',
     '[attr.inputmode]': '"numeric"',
     '[attr.placeholder]': 'placeholder()',

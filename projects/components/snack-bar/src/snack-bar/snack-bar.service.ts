@@ -109,25 +109,13 @@ export class SnackBar {
    * Creates a new overlay and configures it for the snack bar.
    */
   private _createOverlay(config: SnackBarConfig): OverlayRef {
-    const overlayConfig = new OverlayConfig({
-      direction: config.direction,
-      hasBackdrop: false,
-      scrollStrategy: this._overlay.scrollStrategies.noop(),
-      positionStrategy: this._overlay.position()
-        .global()
-        .centerHorizontally()
-        .bottom('0'),
-    });
-
-    // Custom positioning based on config
     const positionStrategy = this._overlay.position().global();
-
-    if (config.horizontalPosition === 'start' || config.horizontalPosition === 'left') {
-      positionStrategy.left('0');
-    } else if (config.horizontalPosition === 'end' || config.horizontalPosition === 'right') {
-      positionStrategy.right('0');
-    } else {
-      positionStrategy.centerHorizontally();
+    switch (config.horizontalPosition) {
+      case 'start': positionStrategy.start(); break;
+      case 'end': positionStrategy.end(); break;
+      case 'left': positionStrategy.left(); break;
+      case 'right': positionStrategy.right(); break;
+      default: positionStrategy.centerHorizontally();
     }
 
     if (config.verticalPosition === 'top') {
@@ -136,9 +124,12 @@ export class SnackBar {
       positionStrategy.bottom('0');
     }
 
-    overlayConfig.positionStrategy = positionStrategy;
-
-    return this._overlay.create(overlayConfig);
+    return this._overlay.create(new OverlayConfig({
+      direction: config.direction,
+      hasBackdrop: false,
+      scrollStrategy: this._overlay.scrollStrategies.noop(),
+      positionStrategy,
+    }));
   }
 
   /**

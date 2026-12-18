@@ -2,19 +2,21 @@ import {
   AfterViewChecked,
   booleanAttribute,
   ChangeDetectionStrategy,
-  Component, DestroyRef,
-  effect,
+  Component,
   ElementRef,
   inject,
   input,
-  numberAttribute, OnDestroy,
-  PLATFORM_ID, TemplateRef,
+  numberAttribute,
+  OnChanges,
+  OnDestroy,
+  SimpleChanges,
+  PLATFORM_ID,
+  TemplateRef,
 } from '@angular/core';
 import { isPlatformServer } from '@angular/common';
 import { pointer, scaleBand, scaleLinear, select } from 'd3';
 import { OverlayPosition } from '@ngstarter-ui/components/overlay';
-import { fromEvent } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MchartState } from '../mchart-state/mchart-state';
 import { BaseChartTooltip } from '../base-chart.tooltip';
 
 let nextId = 0;
@@ -22,34 +24,33 @@ let nextId = 0;
 @Component({
   selector: 'ngs-mchart-bar',
   exportAs: 'ngsMchartBar',
+  imports: [MchartState],
   templateUrl: './mchart-bar.html',
   styleUrl: './mchart-bar.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-busy]': 'loading() ? "true" : null',
     'class': 'ngs-mchart-bar',
+    '(mousemove)': 'onMouseMove($event)',
+    '(mouseleave)': 'onMouseLeave()',
     '[class.fill-gradient]': 'fillGradient()',
     '[class.with-tooltip]': '!!tooltip()',
   }
 })
-export class MchartBar extends BaseChartTooltip implements OnDestroy, AfterViewChecked {
-  private _initialized = false;
-  private _host: any;
-  private _svg: any;
-  private _hlContainer: any;
-  private _dataContainer: any;
-  private _dimensions: DOMRect;
-  private _innerWidth = 0;
-  private _innerHeight = 0;
-  private _hostWidth = 0;
-  private _hostHeight = 0;
-  private _xScale: any;
-  private _yScale: any;
-  private _resizeObserver: ResizeObserver;
-  private _platformId = inject(PLATFORM_ID);
-  private _elementRef = inject(ElementRef);
-  private _destroyRef = inject(DestroyRef);
+export class MchartBar extends BaseChartTooltip implements OnChanges, OnDestroy, AfterViewChecked {
+  private readonly _platformId = inject(PLATFORM_ID);
+  private readonly _element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly _xScale = scaleBand<number>();
+  private readonly _yScale = scaleLinear();
+  private _svg?: SVGSVGElement;
+  private _resizeObserver?: ResizeObserver;
+  private _hoverIndex: number | null = null;
+  private _currentTooltipPosition: OverlayPosition = 'after-center';
+  readonly gradientId = 'ngs-bar-gradient-' + nextId++;
 
   data = input<number[]>([]);
+  readonly loading = input(false, { transform: booleanAttribute });
+  readonly emptyText = input('No data');
   readonly emphasizedIndex = input<number | null>(null);
   labels = input<string[]>([]);
   gap = input(0.2, {
@@ -72,50 +73,25 @@ export class MchartBar extends BaseChartTooltip implements OnDestroy, AfterViewC
   tooltip = input<TemplateRef<any>>();
   tooltipPosition = input<OverlayPosition>('after-center');
 
-  private _currentTooltipPosition: OverlayPosition = 'after-center';
-
-  get gradientId(): string {
-    return 'areaGradient' + this._gradientId;
-  }
-  private _gradientId = nextId++;
-
-  constructor() {
-    super();
-    effect(() => {
-      this._updateEmphasis(this.emphasizedIndex());
-    });
-    effect(() => {
-      this._currentTooltipPosition = this.tooltipPosition();
-    });
-    effect(() => {
-      if (!this._initialized) {
-        return;
-      }
-
-      this._render();
-      this._setupResizeObserver();
-    });
+  ngAfterViewChecked(): void {
+    if (this._svg || isPlatformServer(this._platformId)) return;
+    const { width, height } = this._element.getBoundingClientRect();
+    if (!width || !height) return;
+    this._svg = this._element.querySelector('svg')!;
+    this._render(width, height);
+    this._observeSize();
   }
 
-  ngAfterViewChecked() {
-    if (isPlatformServer(this._platformId)) {
-      return;
-    }
-
-    if (!this._initialized) {
-      const element = this._elementRef.nativeElement as HTMLElement;
-      this._dimensions = element.getBoundingClientRect();
-
-      if (this._dimensions.width !== 0 && this._dimensions.height !==0) {
-        this._initialized = true;
-        this._render();
-        this._setupResizeObserver();
-      }
-    }
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!this._svg) return;
+    if (changes['responsive']) this._observeSize();
+    const { width, height } = this._element.getBoundingClientRect();
+    this._render(width, height);
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this._resizeObserver?.disconnect();
+    this._overlayRef?.dispose();
   }
 
   getTooltipPosition(): OverlayPosition {
@@ -126,207 +102,87 @@ export class MchartBar extends BaseChartTooltip implements OnDestroy, AfterViewC
     return this.tooltip();
   }
 
-  private _render(): void {
-    this._init();
-    this._setupAxisScale();
-    this._setupData();
-    this._initTooltip();
-  }
-
-  private _init(): void {
-    this._hostWidth = this._dimensions.width;
-    this._hostHeight = this._dimensions.height;
-    this._innerWidth = this._dimensions.width;
-    this._innerHeight = this._dimensions.height;
-    this._host = select(this._elementRef.nativeElement);
-    this._svg = this._host
-      .select('svg')
-      .attr('viewBox', `0 0 ${this._hostWidth} ${this._hostHeight}`)
-    ;
-  }
-
-  private _setupAxisScale(): void {
-    if (!this._xScale) {
-      this._xScale = scaleBand()
-        .paddingInner(this.gap())
-        .domain(this.data().map((d, i) => i.toString()))
-      ;
-    }
-
-    this._xScale.range([0, this._innerWidth]);
-
-    if (!this._yScale) {
-      this._yScale = scaleLinear().domain([0, Math.max(...this.data())]);
-    }
-
-    this._yScale.range([this._innerHeight, 0]);
-  }
-
-  private _setupData(): void {
-    if (this.highlight()) {
-      if (!this._hlContainer) {
-        this._hlContainer = this._svg.append('g')
-          .attr('class', 'hl-container')
-          .attr('transform', `translate(0,0)`)
-        ;
-        this._hlContainer.selectAll('rect')
-          .data(this.data())
-          .enter()
-          .append('rect')
-          .attr('rx', this.radius())
-          .attr('x', (d: any, i: number) => this._xScale(i.toString()))
-          .attr('y', 0)
-          .attr('width', this._xScale.bandwidth())
-          .attr('height', this._innerHeight)
-          .attr('class', 'highlight')
-        ;
-      } else {
-        this._hlContainer.selectAll('rect')
-          .attr('x', (d: any, i: number) => this._xScale(i.toString()))
-          .attr('y', 0)
-          .attr('width', this._xScale.bandwidth())
-          .attr('height', this._innerHeight)
-        ;
-      }
-    }
-
-    if (!this._dataContainer) {
-      this._dataContainer = this._svg.append('g')
-        .attr('class', 'data-container')
-        .attr('transform', `translate(0,0)`)
-      ;
-      const allBars = this._dataContainer.selectAll('rect')
-        .data(this.data())
-        .enter()
-        .append('rect')
-        .attr('rx', this.radius())
-        .attr('x', (d: any, i: number) => this._xScale(i.toString()))
-        .attr('y', (d: any) => this._yScale(d))
-        .attr('width', this._xScale.bandwidth())
-        .attr('height', (d: any) => this._innerHeight - this._yScale(d))
-        .attr('class', 'bar')
-      ;
-
-      if (this.fillGradient()) {
-        allBars.attr('fill', `url(#${this.gradientId})`);
-      }
-    } else {
-      this._dataContainer.selectAll('rect')
-        .attr('x', (d: any, i: number) => this._xScale(i.toString()))
-        .attr('y', (d: any) => this._yScale(d))
-        .attr('width', this._xScale.bandwidth())
-        .attr('height', (d: any) => this._innerHeight - this._yScale(d))
-      ;
-    }
-    this._updateEmphasis(this.emphasizedIndex());
-  }
-
-  private _updateEmphasis(index: number | null): void {
-    this._dataContainer?.selectAll('rect')
-      .classed('muted', (_: number, i: number) => index !== null && index >= 0 && index < this.data().length && i !== index);
-  }
-
-  private _setupResizeObserver(): void {
-    if (!this.responsive()) {
-      return;
-    }
-
+  private _observeSize(): void {
     this._resizeObserver?.disconnect();
-    this._resizeObserver = new ResizeObserver((entries) => {
-      if (this._hostWidth !== entries[0].contentRect.width || this._hostHeight !== entries[0].contentRect.height) {
-        this._hostWidth = entries[0].contentRect.width;
-        this._hostHeight = entries[0].contentRect.height;
-        this._innerWidth = entries[0].contentRect.width;
-        this._innerHeight = entries[0].contentRect.height;
-        this._svg.attr('viewBox', `0 0 ${this._hostWidth} ${this._hostHeight}`);
-        this._setupAxisScale();
-        this._setupData();
-      }
+    if (!this.responsive()) return;
+    this._resizeObserver = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      const box = this._svg?.viewBox.baseVal;
+      if (width && height && (width !== box?.width || height !== box.height)) this._render(width, height);
     });
-    this._resizeObserver.observe(this._elementRef.nativeElement);
+    this._resizeObserver.observe(this._element);
   }
 
-  private _initTooltip(): void {
-    if (!this.tooltip()) {
+  private _render(width: number, height: number): void {
+    if (!this._svg) return;
+    this.onMouseLeave();
+    const svg = select(this._svg).attr('viewBox', `0 0 ${width} ${height}`);
+    const values = this.data().map(d => {
+      const value = this.yAccessor()(d);
+      return Number.isFinite(value) ? value : 0;
+    });
+    const lower = values.reduce((low, value) => Math.min(low, value), 0);
+    const upper = values.reduce((high, value) => Math.max(high, value), 0);
+    this._xScale.domain(values.map((_, index) => index))
+      .paddingInner(Math.max(0, Math.min(1, this.gap())))
+      .range([0, width]);
+    this._yScale.domain([lower, upper === lower ? 1 : upper]).range([height, 0]);
+    const baseline = this._yScale(0);
+    const emphasis = this.emphasizedIndex();
+
+    svg.selectAll<SVGRectElement, number>('rect.highlight')
+      .data(this.highlight() ? values : [])
+      .join('rect')
+      .attr('class', 'highlight')
+      .attr('rx', this.radius())
+      .attr('x', (_, i) => this._xScale(i)!)
+      .attr('width', this._xScale.bandwidth())
+      .attr('height', height)
+      .lower();
+
+    svg.selectAll<SVGRectElement, number>('rect.bar')
+      .data(values)
+      .join('rect')
+      .attr('class', 'bar')
+      .attr('rx', this.radius())
+      .attr('x', (_, i) => this._xScale(i)!)
+      .attr('width', this._xScale.bandwidth())
+      .attr('y', d => Math.min(baseline, this._yScale(d)))
+      .attr('height', d => Math.abs(baseline - this._yScale(d)))
+      .attr('fill', this.fillGradient() ? `url(#${this.gradientId})` : null)
+      .classed('muted', (_, i) => emphasis !== null && emphasis >= 0 && emphasis < values.length && i !== emphasis);
+  }
+
+  protected onMouseMove(event: MouseEvent): void {
+    const data = this.data();
+    if (this.loading() || !this._svg || !this.tooltip() || !data.length) return;
+    const [x] = pointer(event, this._svg);
+    const index = Math.floor(x / this._xScale.step());
+    if (index < 0 || index >= data.length) {
+      this.onMouseLeave();
       return;
     }
 
-    const xAccessor = this.xAccessor();
-    const yAccessor = this.yAccessor();
-    this._createTooltipOrigin();
+    if (!this._tooltipOrigin) this._createTooltipOrigin();
+    this._currentTooltipPosition = this.tooltipPosition() === 'after-center' && x >= this._svg.viewBox.baseVal.width / 2
+      ? 'before-center' : this.tooltipPosition();
+    this._setTooltipPositionByEvent(event);
+    this._setTooltipVisible();
+    if (this._hoverIndex === index && this._overlayRef?.hasAttached()) {
+      this._overlayRef.updatePosition();
+      return;
+    }
+    this._hoverIndex = index;
+    this._showTooltip({
+      label: this.labels()[index] ?? this.xAccessor()(data[index], index),
+      value: this.yAccessor()(data[index]),
+    });
+  }
 
-    let x = 0;
-    let y = 0;
-    let label: any;
-    let value: any;
-    let oldX: any;
-
-    fromEvent<MouseEvent>(this._document, 'mousemove')
-      .pipe(
-        takeUntilDestroyed(this._destroyRef)
-      )
-      .subscribe((e: MouseEvent) => {
-        const target = e.target as HTMLElement;
-        const pointerCoords = pointer(e, this._svg.node());
-        const [posX, posY] = pointerCoords;
-        let visible = true;
-
-        if (posX < 0 || posY < 0 || posX > this._hostWidth || posY > this._hostHeight) {
-          visible = false;
-          oldX = null;
-          this._overlayRef?.detach();
-        } else {
-          if (!target.closest('.ngs-mchart-line') ||
-            !target.classList.contains('ngs-mchart-tooltip-overlay') ||
-            !target.closest('.ngs-mchart-tooltip-overlay')
-          ) {
-            oldX = null;
-            this._overlayRef?.detach();
-          }
-        }
-
-        const eachBand = this._xScale.step();
-        const index = Math.floor(posX / eachBand);
-        const dataValue = this.data()[index];
-        label = this.labels()[index] ? this.labels()[index] : xAccessor(index, index);
-        value = yAccessor(dataValue);
-        x = this._xScale(xAccessor(index, index));
-        y = this._yScale(yAccessor(dataValue));
-
-        if (posX < this._hostWidth / 2) {
-          this._currentTooltipPosition = 'after-center';
-        } else {
-          this._currentTooltipPosition = 'before-center';
-        }
-
-        this._setTooltipPositionByEvent(e);
-
-        if (visible) {
-          this._setTooltipVisible();
-
-          if (!this._overlayRef?.hasAttached()) {
-            oldX = x;
-            this._showTooltip({
-              label,
-              value
-            });
-          } else {
-            if (oldX !== x) {
-              oldX = x;
-              this._showTooltip({
-                label,
-                value
-              });
-            } else {
-              this._overlayRef.updatePositionStrategy(this._getOverlayPositionStrategy());
-              this._overlayRef.updatePosition();
-            }
-          }
-        } else {
-          oldX = x;
-          this._setTooltipInVisible();
-        }
-      })
-    ;
+  protected onMouseLeave(): void {
+    if (this._hoverIndex === null) return;
+    this._hoverIndex = null;
+    this._hideTooltip();
+    this._setTooltipInVisible();
   }
 }

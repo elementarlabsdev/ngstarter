@@ -186,12 +186,22 @@ describe('CommentEditor', () => {
     fixture.detectChanges();
 
     const surface = (component as any).surface() as NgsHeadlessEditorSurface;
-    vi.spyOn(surface, 'getSelectionRect').mockReturnValue(new DOMRect(100, 200, 80, 20));
+    const rect = vi.spyOn(surface, 'getSelectionRect').mockReturnValue(new DOMRect(100, 200, 80, 20));
     (component as any).positionBubbleMenu();
 
     const layer = fixture.nativeElement.querySelector('.bubble-menu-layer') as HTMLElement;
     expect(layer.classList.contains('bubble-menu-positioned')).toBe(true);
     expect(layer.style.left).toBe('140px');
+    expect(layer.style.top).toBe('200px');
+
+    rect.mockReturnValue(new DOMRect(100, 1, 80, 20));
+    (component as any).positionBubbleMenu();
+    expect(layer.classList.contains('bubble-menu-below')).toBe(true);
+    expect(layer.style.top).toBe('21px');
+
+    rect.mockReturnValue(new DOMRect(100, 200, 80, 20));
+    (component as any).positionBubbleMenu();
+    expect(layer.classList.contains('bubble-menu-below')).toBe(false);
     expect(layer.style.top).toBe('200px');
     expect(getComputedStyle(layer).position).toBe('fixed');
   });

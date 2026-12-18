@@ -1,4 +1,4 @@
-import { Component, forwardRef, input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, forwardRef, input, linkedSignal, ChangeDetectionStrategy } from '@angular/core';
 import { RAIL_NAV, RailNavAPI } from '../types';
 
 @Component({
@@ -18,20 +18,16 @@ import { RAIL_NAV, RailNavAPI } from '../types';
     'class': 'ngs-rail-nav'
   }
 })
-export class RailNav implements OnInit {
+export class RailNav {
   activeKey = input();
 
-  private _activeKey: any;
+  private readonly _activeKey = linkedSignal(() => this.activeKey());
 
   readonly api: RailNavAPI = {
     activateItem: (key: any) => {
-      this._activeKey = key;
+      this._activeKey.set(key);
     },
-    getActiveKey: () => this._activeKey,
-    isActive: (key: any) => key === this._activeKey,
+    getActiveKey: () => this._activeKey(),
+    isActive: (key: any) => key === this._activeKey(),
   };
-
-  ngOnInit() {
-    this._activeKey = this.activeKey();
-  }
 }

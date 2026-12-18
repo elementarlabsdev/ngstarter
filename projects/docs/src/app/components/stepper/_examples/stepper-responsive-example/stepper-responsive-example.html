@@ -13,7 +13,7 @@
     <form novalidate>
       <ngs-form-field class="w-1/2 mt-2">
         <ngs-label>Name</ngs-label>
-        <input ngsInput placeholder="Last name, First name" [formField]="firstFormGroup.firstCtrl">
+        <input ngsInput placeholder="Alex Morgan" [formField]="firstFormGroup.firstCtrl">
       </ngs-form-field>
       <div>
         <button ngsButton="filled" ngsStepperNext>Next</button>
@@ -24,9 +24,9 @@
     <form novalidate>
       <ngs-form-field class="w-1/2 mt-2">
         <ngs-label>Address</ngs-label>
-        <input ngsInput [formField]="secondFormGroup.secondCtrl" placeholder="Ex. 1 Main St, New York, NY">
+        <input ngsInput [formField]="secondFormGroup.secondCtrl" placeholder="1 Main St">
       </ngs-form-field>
-      <div class="flex gap-3">
+      <div class="flex flex-wrap gap-2">
         <button ngsButton="outlined" ngsStepperPrevious>Back</button>
         <button ngsButton="filled" ngsStepperNext>Next</button>
       </div>
@@ -36,9 +36,9 @@
     <form novalidate>
       <ngs-form-field class="w-1/2 mt-2">
         <ngs-label>Phone number</ngs-label>
-        <input ngsInput [formField]="thirdFormGroup.thirdCtrl" placeholder="Ex. 12345678">
+        <input ngsInput [formField]="thirdFormGroup.thirdCtrl" placeholder="12345678">
       </ngs-form-field>
-      <div class="flex gap-3">
+      <div class="flex flex-wrap gap-2">
         <button ngsButton ngsStepperPrevious>Back</button>
         <button ngsButton="filled" ngsStepperNext>Next</button>
       </div>
@@ -46,7 +46,7 @@
   </ngs-step>
   <ngs-step>
     <ng-template ngsStepLabel>Done</ng-template>
-    <p>You are now done.</p>
+    <p class="mb-3">You are now done.</p>
     <div>
       <button ngsButton="outlined" ngsStepperPrevious>Back</button>
     </div>

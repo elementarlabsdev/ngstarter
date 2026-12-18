@@ -1,13 +1,49 @@
 @reference 'tailwindcss';
 
 :host {
+  --ngs-designer-stroke: var(--ngs-color-black);
+  --ngs-designer-selection: rgb(0 0 0 / 8%);
+  --ngs-designer-mask: var(--ngs-color-surface-container-high);
+  --ngs-designer-frame: var(--ngs-color-outline-variant);
+  --ngs-designer-colors:
+    #000000 #7a7a7a #ffffff #f44336 #d32f2f #ff5252 #e91e63 #c2185b
+    #ff4081 #9c27b0 #7b1fa2 #e040fb #673ab7 #512da8 #7c4dff #3f51b5
+    #303f9f #536dfe #2196f3 #1976d2 #448aff #03a9f4 #0288d1 #40c4ff
+    #00bcd4 #0097a7 #18ffff #009688 #00796b #64ffda #4caf50 #388e3c
+    #00c853 #8bc34a #689f38 #b2ff59 #cddc39 #afb42b #eeff41 #ffeb3b
+    #fbc02d #ffff00 #ffc107 #ffa000 #ffc400 #ff9800 #f57c00 #ff9100
+    #ff5722 #e64a19 #ff3d00 #795548 #5d4037 #8d6e63 #607d8b #455a64
+    #78909c;
+  --ngs-designer-gradient-stops:
+    #ff9a9e #fecfef #f093fb #f5576c #4facfe #00f2fe #43e97b #38f8d4
+    #fa709a #fee140 #30cfd0 #330867 #ff0844 #ffb199 #ff8177 #ff867a
+    #f83600 #f9d423 #b721ff #21d4fd #00dbde #fc00ff #8ec5fc #e0c3fc
+    #6a11cb #2575fc #09203f #537895 #00c6fb #005bea #ffecd2 #fcb69f
+    #ff758c #ff7eb3 #868f96 #596164 #0ba360 #3cba92 #13547a #80d0c7
+    #6a85b6 #bac8e0 #434343 #000000 #92fe9d #00c9ff #f40076 #df98fa
+    #f067b4 #81ffef #ff4b1f #ff9068 #16a085 #f4d03f #00d2ff #3a7bd5
+    #f7971e #ffd200 #f12711 #f5af19 #12c2e9 #c471ed #f64f59 #12c2e9
+    #74ebd5 #acb6e5 #ff9966 #ff5e62 #00b09b #96c93d #654ea3 #eaafc8
+    #4e54c8 #8f94fb #ff0099 #493240 #8e2de2 #4a00e0 #3a1c71 #d76d77
+    #1f4037 #99f2c8 #56ab2f #a8e063 #f11712 #0099f7 #11998e #38ef7d
+    #fc466b #3f5efb #c94b4b #4b134f #00b4db #0083b0 #7b4397 #dc2430
+    #1e3c72 #2a5298 #2c3e50 #fd746c #f00000 #dc281e #ff512f #dd2476
+    #ff5f6d #ffc371 #114357 #f29492 #40e0d0 #ff8c00 #ff0080 #ff8c00
+    #000046 #1cb5e0 #642b73 #c6426e #cb2d3e #ef473a #5614b0 #dbd65d
+    #00c3ff #ffff1c #1d2b64 #f8cdda #1a2a6c #b21f1f #cc2b5e #753a88
+    #2193b0 #6dd5ed #ee9ca7 #ffdde1 #e65100 #fdb813 #360033 #0b8793
+    #141e30 #243b55 #2c3e50 #4ca1af #ff512f #f06292 #70e1f5 #ffd194
+    #1c92d2 #f2fcfe #3ca55c #b5ac49 #4b6cb7 #182848 #00bf8f #001510
+    #517fa4 #243949 #1e130c #9a8478 #000000 #533440 #304352 #d7d2cc
+    #83a4d4 #b6fbff #4568dc #b06ab3 #ef3b36 #ffffff #000000 #434343
+    #0f2027 #203a43 #373b44 #4286f4 #8e9eab #eef2f3;
   display: block;
   width: 100%;
   height: 100%;
 }
 
 ngs-tab-panel {
-  --ngs-tab-panel-aside-width: --spacing(90);
+  --ngs-tab-panel-aside-width: --spacing(80);
   --ngs-tab-panel-nav-padding: --spacing(3) 0;
 }
 
@@ -48,4 +84,104 @@ button.is-dragging {
   * {
     color: currentColor !important;
   }
+}
+
+:host {
+  min-width: 0;
+  container: designer / inline-size;
+}
+
+.designer-layout > ngs-layout-sidebar {
+  --ngs-panel-tab-width: 9.25rem;
+}
+
+.designer-toolbar {
+  --ngs-toolbar-gap: var(--ngs-space-2);
+
+  button[aria-label="Fit canvas"] {
+    min-width: 3.375rem;
+    padding: 0;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.preset-grid {
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+}
+
+@container designer (width < 72rem) {
+  .designer-toolbar ngs-toolbar-title {
+    display: none;
+  }
+}
+
+@container designer (width < 58rem) {
+  .designer-layout {
+    grid-template-areas: "content" "sidebar";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 43%);
+  }
+
+  .designer-layout:has(ngs-tab-panel-aside:empty) {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .designer-layout > ngs-layout-sidebar {
+    --ngs-tab-panel-layout: flex;
+    border-inline-end: 0;
+    border-block-start: 1px solid var(--ngs-color-outline-variant);
+  }
+
+  ngs-tab-panel {
+    --ngs-tab-panel-nav-padding: 0.375rem;
+    --ngs-tab-panel-nav-gap: 0.25rem;
+    --ngs-tab-panel-item-padding: 0.5rem;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  :host ::ng-deep ngs-tab-panel > .panel {
+    width: 100%;
+    min-width: 0;
+  }
+
+  ngs-tab-panel-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  ngs-tab-panel-aside {
+    border: 0;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@container designer (width < 34rem) {
+  .designer-toolbar {
+    padding-inline: 0.25rem;
+    gap: 0.125rem;
+
+    ngs-divider, button[aria-label="Download"] span {
+      display: none;
+    }
+
+    button[ngsIconButton], button[aria-label="Download"] {
+      min-width: 0;
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+    }
+
+    > div { gap: 0; }
+    button[aria-label="Download"] { --ngs-button-content-gap: 0; }
+  }
+}
+
+.resize-error {
+  color: var(--ngs-color-danger);
+  font-size: var(--ngs-font-size-sm);
 }

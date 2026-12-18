@@ -110,6 +110,17 @@ describe('ImageZoomViewer', () => {
     expect(cloned.style.transform).toBe('translate(300px, 300px) scale(4.5)');
   });
 
+  it('opens from the keyboard and exposes the expanded state on the trigger', async () => {
+    const fixture = await createFixture();
+    const trigger = fixture.nativeElement.querySelector('ngs-image-zoom-viewer') as HTMLElement;
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    detectOverlayChanges();
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(clonedImage()).toBeTruthy();
+  });
+
   it('recalculates the zoom transform on resize', async () => {
     const fixture = await createFixture();
     const viewer = getViewer(fixture);

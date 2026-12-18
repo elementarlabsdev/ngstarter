@@ -13,8 +13,16 @@
   overflow: hidden;
   transform: scaleY(0);
 
-  &:not(:empty) {
-    padding: var(--ngs-incidents-list-padding);
+  visibility: hidden;
+}
+
+@container incidents (max-width: 20rem) {
+  :host {
+    --ngs-incidents-list-padding: var(--ngs-space-2);
+    --ngs-incidents-list-gap: var(--ngs-space-2);
+    column-gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "content";
   }
 }
 
@@ -33,17 +41,20 @@
   z-index: 102;
   left: 0;
   right: 0;
-  top: calc(var(--ngs-incidents-bar-height));
-  bottom: 0;
+  top: 100%;
 }
 
 :host-context(.ngs-incidents.is-visible) {
-  height: calc(100% - var(--ngs-incidents-bar-height));
+  visibility: visible;
+  padding: var(--ngs-incidents-list-padding);
+  height: auto;
+  min-height: 0;
+  flex: 1 1 auto;
   transform: scaleY(1);
   opacity: 1;
   overflow-y: auto;
 
   &.is-fixed {
-    height: calc(100vh - var(--ngs-incidents-bar-height));
+    height: calc(100dvh - 100%);
   }
 }

@@ -116,12 +116,14 @@ export class ImageDesignerService implements OnDestroy {
 
   private snapLines: Konva.Line[] = [];
 
+  private selectionStroke = '';
+
   private snapSettings = {
     showGuidelines: true,
     snapToShapes: true,
     snapToStageCenter: true,
     snapToStageBorders: true,
-    guidelineColor: 'blue',
+    guidelineColor: '',
     snapRange: 5
   };
 
@@ -146,10 +148,14 @@ export class ImageDesignerService implements OnDestroy {
     console.log('ImageDesignerService.init starting', { container, imageSize, defaultFont, scale, minScale, maxScale });
     console.log('Container dimensions:', container.offsetWidth, 'x', container.offsetHeight);
 
+    const styles = getComputedStyle(container);
+    const token = (name: string) => styles.getPropertyValue(name).trim();
+    this.selectionStroke = token('--ngs-designer-stroke') || styles.color;
     this.defaultFont = defaultFont;
     this.minScale = minScale;
     this.maxScale = maxScale;
     this.setScale(scale);
+    this.autoFit = scale === 1;
 
     try {
       this.stage = new Konva.Stage({
@@ -175,7 +181,7 @@ export class ImageDesignerService implements OnDestroy {
       width: imageSize.width,
       height: imageSize.height,
       fill: 'white',
-      stroke: '#d9dcdf',
+      stroke: token('--ngs-designer-frame'),
       strokeWidth: 1,
       name: 'canvasRect'
     });
@@ -187,6 +193,10 @@ export class ImageDesignerService implements OnDestroy {
     this.workspaceLayer.add(this.canvasRect);
 
     this.transformer = new Konva.Transformer({
+      borderStroke: this.selectionStroke,
+      anchorStroke: this.selectionStroke,
+      anchorSize: 8,
+      anchorCornerRadius: 2,
       rotateEnabled: true,
       enabledAnchors: ['top-left', 'top-right', 'bottom-left', 'bottom-right', 'top-center', 'bottom-center', 'middle-left', 'middle-right'],
       name: 'transformer',
@@ -312,8 +322,8 @@ export class ImageDesignerService implements OnDestroy {
     });
 
     this.selectionRect = new Konva.Rect({
-      fill: 'rgba(0,0,255,0.1)',
-      stroke: '#3b82f6',
+      fill: token('--ngs-designer-selection'),
+      stroke: this.selectionStroke,
       strokeWidth: 1,
       visible: false,
       name: 'selectionRect',
@@ -322,7 +332,7 @@ export class ImageDesignerService implements OnDestroy {
     this.uiLayer.add(this.selectionRect);
 
     this.hoverRect = new Konva.Rect({
-      stroke: '#3b82f6',
+      stroke: this.selectionStroke,
       strokeWidth: 1,
       listening: false,
       visible: false,
@@ -337,7 +347,7 @@ export class ImageDesignerService implements OnDestroy {
     this.uiLayer.add(this.selectionBordersGroup);
 
     this.maskOverlay = new Konva.Shape({
-      fill: 'rgba(255, 255, 255, 0.8)',
+      fill: token('--ngs-designer-mask'),
       listening: false,
       name: 'maskOverlay',
       zIndex: 1000,
@@ -376,11 +386,11 @@ export class ImageDesignerService implements OnDestroy {
 
     await this.loadAllFonts();
 
-    this.updateSize(container, imageSize);
+    this.updateSize(container, imageSize, this.autoFit);
 
     // Add a small delay to ensure everything is settled and then center again
     setTimeout(() => {
-      this.updateSize(container, imageSize);
+      this.updateSize(container, this.canvasSize(), this.autoFit);
       this.workspaceLayer?.batchDraw();
       this.uiLayer?.batchDraw();
     }, 50);
@@ -391,7 +401,7 @@ export class ImageDesignerService implements OnDestroy {
 
     console.log('Konva Canvas Rect and layers added and drawn');
 
-    this.setupResizeObserver(container, imageSize);
+    this.setupResizeObserver(container);
     this.setupSelectionListeners();
     this.isInitialized.set(true);
     this.undoStack = [this.getSnapshot()];
@@ -1093,7 +1103,7 @@ export class ImageDesignerService implements OnDestroy {
           y: box.y,
           width: box.width,
           height: box.height,
-          stroke: '#3b82f6',
+          stroke: this.selectionStroke,
           strokeWidth: 1,
           listening: false,
           name: 'selectionBorder'
@@ -1640,7 +1650,7 @@ export class ImageDesignerService implements OnDestroy {
     if (vGuide) {
       const line = new Konva.Line({
         points: [vGuide.guide, 0, vGuide.guide, this.stage!.height()],
-        stroke: this.snapSettings.guidelineColor,
+        stroke: this.snapSettings.guidelineColor || this.selectionStroke,
         strokeWidth: 1,
         dash: [4, 6],
         name: 'snap-line'
@@ -1652,7 +1662,7 @@ export class ImageDesignerService implements OnDestroy {
     if (hGuide) {
       const line = new Konva.Line({
         points: [0, hGuide.guide, this.stage!.width(), hGuide.guide],
-        stroke: this.snapSettings.guidelineColor,
+        stroke: this.snapSettings.guidelineColor || this.selectionStroke,
         strokeWidth: 1,
         dash: [4, 6],
         name: 'snap-line'
@@ -1672,16 +1682,25 @@ export class ImageDesignerService implements OnDestroy {
 
   private consecutiveUpdatesCount = 0;
   private lastUpdateSizeTime = 0;
-  private lastUpdateSizeDimensions = { width: 0, height: 0 };
+  private readonly dimensions = signal<ImageSize>({ width: 0, height: 0 }, {
+    equal: (a, b) => a.width === b.width && a.height === b.height,
+  });
+  readonly canvasSize = this.dimensions.asReadonly();
   private isSnapshotLoading = false;
 
-  private setupResizeObserver(container: HTMLDivElement, imageSize: ImageSize) {
+  private autoFit = false;
+
+  fitCanvas(container: HTMLDivElement) {
+    this.updateSize(container, this.canvasSize(), true);
+  }
+
+  private setupResizeObserver(container: HTMLDivElement) {
     this.resizeObserver = new ResizeObserver(() => {
       // Use requestAnimationFrame to avoid "ResizeObserver loop completed with undelivered notifications" error
       // This ensures that the size update happens in the next frame after the layout has settled.
       requestAnimationFrame(() => {
-        if (this.stage) {
-          this.updateSize(container, imageSize);
+        if (this.stage && container.clientWidth && container.clientHeight) {
+          this.updateSize(container, this.canvasSize(), this.autoFit);
         }
       });
     });
@@ -1704,7 +1723,7 @@ export class ImageDesignerService implements OnDestroy {
       this.consecutiveUpdatesCount = 0;
     }
     this.lastUpdateSizeTime = now;
-    this.lastUpdateSizeDimensions = { width: imageSize.width, height: imageSize.height };
+    this.dimensions.set({ width: imageSize.width, height: imageSize.height });
 
     const width = Math.round(container.offsetWidth || imageSize.width || 800);
     const height = Math.round(container.offsetHeight || imageSize.height || 600);
@@ -1718,14 +1737,15 @@ export class ImageDesignerService implements OnDestroy {
     }
 
     if (fitToContainer) {
-      const padding = 40;
+      this.autoFit = true;
+      const padding = Math.min(32, width * 0.05, height * 0.05);
       const availableWidth = width - padding * 2;
       const availableHeight = height - padding * 2;
 
       const scaleX = availableWidth / (imageSize.width || 1);
       const scaleY = availableHeight / (imageSize.height || 1);
 
-      const newScale = Math.min(scaleX, scaleY);
+      const newScale = Math.min(1, scaleX, scaleY);
       const clampedScale = Math.min(Math.max(newScale, this.minScale), this.maxScale);
 
       this.scale.set(clampedScale);
@@ -1808,6 +1828,7 @@ export class ImageDesignerService implements OnDestroy {
   }
 
   setScale(scale: number) {
+    this.autoFit = false;
     const clampedScale = Math.min(Math.max(scale, this.minScale), this.maxScale);
 
     if (!this.isBrowser) {
@@ -1844,7 +1865,11 @@ export class ImageDesignerService implements OnDestroy {
   setMinMaxScale(minScale: number, maxScale: number) {
     this.minScale = minScale;
     this.maxScale = maxScale;
-    this.setScale(this.scale());
+    if (this.autoFit && this.stage) {
+      this.fitCanvas(this.stage.container() as HTMLDivElement);
+    } else {
+      this.setScale(this.scale());
+    }
   }
 
   updateSnapSettings(settings: Partial<typeof this.snapSettings>) {
@@ -1971,7 +1996,7 @@ export class ImageDesignerService implements OnDestroy {
       const { imageSize, layers, background, backgroundConfig } = snapshot;
 
       // Update size BEFORE adding layers so that addLayer uses correct canvas position and scale
-      this.updateSize(this.stage.container() as HTMLDivElement, imageSize);
+      this.updateSize(this.stage.container() as HTMLDivElement, imageSize, this.autoFit);
 
       // Restore background
       if (backgroundConfig) {

@@ -27,6 +27,7 @@
   position: relative;
   display: flex;
   width: 100%;
+  flex-wrap: wrap;
   align-items: center;
   border-radius: var(--ngs-alert-border-radius);
   gap: var(--ngs-alert-gap);
@@ -66,7 +67,7 @@
 }
 
 .content {
-  flex: 1 1 auto;
+  flex: 1 1 min(9rem, 60%);
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -85,6 +86,9 @@
 .actions {
   margin-inline-start: auto;
   display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: var(--ngs-alert-actions-gap);
   line-height: 0;

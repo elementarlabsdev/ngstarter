@@ -2,9 +2,18 @@
   <div class="tour-step-arrow" [ngClass]="getArrowClasses(position())"></div>
 }
 <div class="relative z-[1] transform-gpu">
-  @if (step().title) {
-    <h3 class="mt-0 mb-2 font-semibold text-base leading-none tracking-tight">{{ step().title }}</h3>
-  }
+  <div class="flex items-start justify-between gap-2 mb-3">
+    @if (step().title) {
+      <h3 class="m-0 min-w-0">{{ step().title }}</h3>
+    }
+    @if (step().skipBtnText || config?.skipBtnText; as skipLabel) {
+      <button type="button" ngsButton size="sm" class="ms-auto" (click)="tourService.end()">{{ skipLabel }}</button>
+    } @else {
+      <button type="button" ngsIconButton size="sm" class="ms-auto" aria-label="Close" (click)="tourService.end()">
+        <ngs-icon name="fluent:dismiss-24-regular"/>
+      </button>
+    }
+  </div>
 
   <div class="text-sm text-on-surface-variant">
     @if (step().template) {
@@ -16,15 +25,19 @@
     }
   </div>
 
-  <div class="flex justify-between gap-4 mt-4">
-    <button ngsButton (click)="tourService.end()" class="button">
-      {{ step().skipBtnText || config?.skipBtnText || 'Close' }}
-    </button>
-    <div class="flex gap-2">
-      <button ngsButton="tonal" (click)="tourService.prev()" [disabled]="isFirst()" class="button">
-        {{ step().prevBtnText || config?.prevBtnText || 'Prev' }}
-      </button>
-      <button ngsButton="filled" (click)="tourService.next()" class="button">
+  <div class="flex flex-wrap items-center justify-between gap-2 mt-4">
+    @if (tourService.steps().length) {
+      <span class="text-sm text-on-surface-variant">
+        {{ tourService.currentStepIndex() + 1 }} of {{ tourService.steps().length }}
+      </span>
+    }
+    <div class="ms-auto flex flex-wrap justify-end gap-2">
+      @if (!isFirst()) {
+        <button type="button" ngsButton="tonal" size="sm" (click)="tourService.prev()">
+          {{ step().prevBtnText || config?.prevBtnText || 'Prev' }}
+        </button>
+      }
+      <button type="button" ngsButton="filled" size="sm" (click)="tourService.next()">
         @if (isLast()) {
           {{ step().finishBtnText || config?.finishBtnText || 'Finish' }}
         } @else {

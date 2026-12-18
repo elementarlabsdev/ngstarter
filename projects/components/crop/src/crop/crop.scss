@@ -4,6 +4,7 @@
   display: inline-block;
   position: relative;
   user-select: none;
+  border-radius: var(--ngs-radius-lg);
 }
 
 .crop-viewport {
@@ -61,19 +62,20 @@
 
 .crop-handle {
   position: absolute;
+  touch-action: none;
   width: 14px;
   height: 14px;
-  background: var(--ngs-choice-thumb);
-  border: 2px solid var(--ngs-color-primary);
+  padding: 0;
+  background: var(--ngs-crop-edge, white);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 5px;
   box-sizing: border-box;
 
-  &:not(.move-handle) {
-    box-shadow: var(--ngs-shadow-sm);
-  }
-  border-radius: 50%;
-
-  &.hidden {
-    display: none;
+  &:hover, &:active, &:focus-visible {
+    outline: 2px solid var(--ngs-crop-edge, white);
+    outline-offset: 1px;
+    border-color: var(--ngs-color-black, black);
   }
 }
 
@@ -84,12 +86,10 @@
   height: auto;
   background: transparent;
   border: none;
-  border-radius: 0;
+  border-radius: inherit;
   cursor: move;
 
-  .is-circle & {
-    border-radius: 50%;
-  }
+  &:hover:not(:focus-visible):not(:active) { outline: none; }
 }
 
 .top-left { top: -7px; left: -7px; cursor: nwse-resize; }
@@ -107,11 +107,8 @@
 .bottom { bottom: -7px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
 
 .left { top: 50%; left: -7px; transform: translateY(-50%); cursor: ew-resize; }
-:host(:not(:hover):not(:focus-within)) .crop-handle:not(.move-handle) {
-  border-color: transparent;
-  border-radius: 5px;
-  background-clip: padding-box;
-  box-shadow: none;
-
-  &:is(.top, .bottom, .left, .right) { opacity: 0; }
+@media (hover: hover) {
+  :host(:not(:hover):not(:focus-within)) .crop-handle:is(.top, .bottom, .left, .right) {
+    opacity: 0;
+  }
 }

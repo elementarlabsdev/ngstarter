@@ -1,10 +1,10 @@
 <div class="flex flex-wrap items-center gap-8">
   <ngs-gauge [value]="50" class="size-10"/>
-  <ngs-gauge [value]="75" class="size-40">
-    <ngs-gauge-value>75</ngs-gauge-value>
+  <ngs-gauge #large [value]="75" class="size-40">
+    <ngs-gauge-value>{{ large.value() }}%</ngs-gauge-value>
   </ngs-gauge>
-  <ngs-gauge [value]="22" class="size-32">
-    <ngs-gauge-value>75</ngs-gauge-value>
+  <ngs-gauge #medium [value]="22" class="size-32">
+    <ngs-gauge-value>{{ medium.value() }}%</ngs-gauge-value>
   </ngs-gauge>
   <ngs-gauge [value]="50" class="size-6"/>
 </div>

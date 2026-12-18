@@ -1,6 +1,6 @@
 import {
   AfterContentInit,
-  ChangeDetectorRef,
+  signal,
   Component,
   DestroyRef,
   inject,
@@ -35,7 +35,6 @@ import { LAYOUT_CONTENT } from '@ngstarter-ui/components/layout';
 })
 export class ScrollSpyNav implements AfterContentInit {
   private document = inject(DOCUMENT);
-  private cdr = inject(ChangeDetectorRef);
   private platformId = inject(PLATFORM_ID);
   private zone = inject(NgZone);
   private destroyRef = inject(DestroyRef);
@@ -44,7 +43,13 @@ export class ScrollSpyNav implements AfterContentInit {
   readonly _items = contentChildren(ScrollSpyOn);
 
   private threshold = 10;
-  protected _activeId: string;
+  private readonly currentId = signal('');
+  protected get _activeId(): string {
+    return this.currentId();
+  }
+  protected set _activeId(id: string) {
+    this.currentId.set(id);
+  }
   private scrollContainer: HTMLElement;
   private isDocumentScrollContainer = false;
 
@@ -68,9 +73,8 @@ export class ScrollSpyNav implements AfterContentInit {
           })
         ;
       });
-      setTimeout(() => {
-        this._findActiveItem();
-      }, 10);
+      const timer = setTimeout(() => this._findActiveItem(), 10);
+      this.destroyRef.onDestroy(() => clearTimeout(timer));
     }
   }
 
@@ -83,7 +87,7 @@ export class ScrollSpyNav implements AfterContentInit {
       return;
     }
 
-    const targetElement = this.document.querySelector('#' + targetId) as HTMLElement;
+    const targetElement = this.document.getElementById(targetId);
 
     if (!targetElement) {
       return;
@@ -92,7 +96,6 @@ export class ScrollSpyNav implements AfterContentInit {
     this._activeId = targetId;
     const targetTop = this._getTargetScrollTop(targetElement);
 
-    this.cdr.detectChanges();
     this.scrollContainer.scroll({
       top: targetTop,
       left: 0,
@@ -101,38 +104,21 @@ export class ScrollSpyNav implements AfterContentInit {
   }
 
   private _findActiveItem() {
-    let activeId: string | undefined;
-    let nextId: string | undefined;
-    let nextDistance = Number.POSITIVE_INFINITY;
+    const { scrollTop, clientHeight, scrollHeight } = this.scrollContainer;
+    const atEnd = scrollTop > 0 && scrollTop + clientHeight >= scrollHeight - 1;
+    let activeId = '';
+    let closestTop = -Infinity;
+    for (const item of this._items()) {
+      const target = this.document.getElementById(item.targetId());
+      if (!target || !target.getClientRects().length) continue;
 
-    for (let item of this._items()) {
-      const targetElement = this.document.querySelector('#' + item.targetId()) as HTMLElement;
-
-      if (targetElement) {
-        const bounds = this._getTargetBounds(targetElement);
-
-        if (bounds.top <= this.threshold && bounds.bottom > this.threshold) {
-          activeId = item.targetId();
-          continue;
-        }
-
-        if (!activeId && bounds.top > this.threshold && bounds.top < nextDistance) {
-          nextId = item.targetId();
-          nextDistance = bounds.top;
-        }
+      const { top } = this._getTargetBounds(target);
+      if ((atEnd || top <= this.threshold + 1) && top > closestTop) {
+        closestTop = top;
+        activeId = item.targetId();
       }
     }
-
-    const nextActiveId = activeId ?? nextId;
-
-    if (!nextActiveId || this._activeId === nextActiveId) {
-      return;
-    }
-
-    this.zone.run(() => {
-      this._activeId = nextActiveId;
-      this.cdr.detectChanges();
-    });
+    this._activeId = activeId;
   }
 
   private _getScrollContainer(): HTMLElement {

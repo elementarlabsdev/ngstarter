@@ -2,17 +2,45 @@
 
 :host {
   display: block;
-  width: max-content;
-  padding: --spacing(2) --spacing(5);
+  position: relative;
+  padding: --spacing(2) --spacing(3);
+  margin-inline-start: --spacing(2);
+  border-radius: var(--ngs-radius-sm);
+  overflow-wrap: anywhere;
   font-size: var(--ngs-font-size-sm);
-  border-inline-start: 2px solid var(--ngs-color-border);
+  color: var(--ngs-color-on-surface-variant);
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(-1 * --spacing(2));
+    width: 2px;
+    background: var(--ngs-color-outline-variant);
+  }
 
   &:hover {
-    color: var(--ngs-color-primary);
+    color: var(--ngs-color-on-surface);
+    background: var(--ngs-state-hover-bg);
   }
 
   &.is-active {
-    color: var(--ngs-color-primary);
-    border-inline-start-color: var(--ngs-color-primary);
+    color: var(--ngs-color-on-surface);
+    font-weight: var(--ngs-action-weight, 600);
+    background: var(--ngs-state-selected-bg);
+
+    &::before {
+      background: currentColor;
+    }
+  }
+
+  &:active {
+    background: var(--ngs-state-active-bg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: -2px;
   }
 }

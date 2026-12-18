@@ -144,20 +144,14 @@ async function createFixture<T>(component: new () => T): Promise<ComponentFixtur
 
 describe('StepTracker', () => {
   beforeAll(() => {
-    Object.defineProperty(globalThis, 'ResizeObserver', {
-      configurable: true,
-      value: ResizeObserverMock,
-    });
-
-    Object.defineProperty(globalThis, 'requestAnimationFrame', {
-      configurable: true,
-      value: (callback: FrameRequestCallback) => window.setTimeout(() => callback(Date.now()), 0),
-    });
-
-    Object.defineProperty(globalThis, 'cancelAnimationFrame', {
-      configurable: true,
-      value: (id: number) => window.clearTimeout(id),
-    });
+    vi.stubGlobal('ResizeObserver', ResizeObserverMock);
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) =>
+      window.setTimeout(() => callback(Date.now()), 0),
+    );
+    vi.stubGlobal('cancelAnimationFrame', (id: number) => window.clearTimeout(id));
+    return () => {
+      vi.unstubAllGlobals();
+    };
   });
 
   afterEach(() => {
@@ -257,6 +251,25 @@ describe('StepTracker', () => {
 
     expect(trackerElement.classList.contains('ngs-step-tracker-horizontal')).toBe(true);
     expect(trackerElement.classList.contains('ngs-step-tracker-vertical')).toBe(false);
+  });
+
+  it.each(['ltr', 'rtl'])('reveals the current step in a narrow %s tracker', async direction => {
+    const fixture = await createFixture(StatefulTrackerHost);
+    const host = fixture.nativeElement.querySelector('ngs-step-tracker') as HTMLElement;
+    host.dir = direction;
+    host.style.width = '220px';
+    const items = queryItemElements(fixture);
+    fixture.componentInstance.orientation.set('horizontal');
+    for (const index of [3, 0, 2]) {
+      fixture.componentInstance.activeIndex.set(index);
+      fixture.detectChanges();
+      await expect.poll(() => {
+        const bounds = host.getBoundingClientRect();
+        const item = items[index].getBoundingClientRect();
+        return item.left >= bounds.left - 1 && item.right <= bounds.right + 1;
+      }).toBe(true);
+      expect(host.scrollWidth).toBeGreaterThan(host.clientWidth);
+    }
   });
 
   it('sets and resets horizontal connector CSS variables through item APIs', async () => {

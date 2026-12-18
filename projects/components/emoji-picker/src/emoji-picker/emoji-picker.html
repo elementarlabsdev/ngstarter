@@ -1,3 +1,16 @@
+@if (withSearch()) {
+  <ngs-form-field class="search" subscriptHiddenIfEmpty>
+    <ngs-icon ngsIconPrefix name="fluent:search-24-regular"/>
+    <input #query ngsInput type="text" inputmode="search" autocomplete="off" placeholder="Search emoji" aria-label="Search emoji"
+           i18n-placeholder i18n-aria-label [value]="search()" (input)="search.set(query.value); onMouseLeave()">
+    @if (search()) {
+      <button ngsIconButtonSuffix ngsIconButton type="button" aria-label="Clear search" i18n-aria-label
+              (click)="search.set(''); onMouseLeave(); query.focus()">
+        <ngs-icon name="fluent:dismiss-24-regular"/>
+      </button>
+    }
+  </ngs-form-field>
+}
 @if (shortcuts().length && !search().trim()) {
   <div class="shortcuts">
     @for (item of shortcuts(); track item.emoji) {
@@ -8,29 +21,34 @@
       </button>
     }
   </div>
-} @else if (loaded()) {
-  <dl class="list" (mouseleave)="onMouseLeave()">
+} @else if (dictionary.error()) {
+  <div class="flex flex-col items-center gap-2 p-3">
+    <span role="status" i18n>Emoji unavailable</span>
+    <button ngsButton="text" type="button" (click)="dictionary.reload()" i18n>Retry</button>
+  </div>
+} @else if (dictionary.hasValue()) {
+  <dl class="list" [class.filtered]="search().trim()" (mouseleave)="onMouseLeave()">
     @for (group of filteredGroups(); track group.name) {
       <dt class="px-2">{{ group.name }}</dt>
       <dd>
         <div class="emoji-container">
           @for (emoji of group.emoji; track emoji) {
-            <button type="button" [attr.aria-label]="emoji.label" class="button flex h-9 min-w-0 cursor-pointer items-center justify-center rounded-lg text-2xl"
+            <button type="button" [attr.aria-label]="emoji.label" [attr.aria-pressed]="selectedEmoji() === emoji.emoji" class="button flex h-9 min-w-0 cursor-pointer items-center justify-center rounded-lg text-2xl"
                     (click)="select(emoji)"
-                    (mouseover)="hoverEmoji(emoji)">
+                    (focus)="hoverEmoji(emoji)" (blur)="onMouseLeave()" (mouseover)="hoverEmoji(emoji)">
               {{ emoji.emoji }}
             </button>
           }
         </div>
       </dd>
     } @empty {
-      <dd class="p-3" i18n>No matching emoji</dd>
+      <dd role="status" class="p-3 text-center" i18n>No matching emoji</dd>
     }
   </dl>
   <div class="hovered-emoji">
-    @if (_hoveredEmoji()) {
-      <span class="emoji-preview">{{ _hoveredEmoji().emoji }}</span>
-      <span class="emoji-label">{{ _hoveredEmoji().label }}</span>
+    @if (_hoveredEmoji(); as hovered) {
+      <span class="emoji-preview">{{ hovered.emoji }}</span>
+      <span class="emoji-label" [title]="hovered.label">{{ hovered.label }}</span>
     } @else {
       <span class="select-message">{{ selectEmojiLabel() }}</span>
     }

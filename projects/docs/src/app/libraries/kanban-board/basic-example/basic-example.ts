@@ -20,7 +20,7 @@ export class BasicExample {
     {
       id: 1,
       name: 'To Do',
-      color: '#06b6d4',
+      color: 'var(--board-pending)',
       items: [
         {
           name: 'HINT: Check Dark Theme',
@@ -131,7 +131,7 @@ export class BasicExample {
     {
       id: 2,
       name: 'In Progress',
-      color: '#a855f7',
+      color: 'var(--board-active)',
       items: [
         {
           name: 'Urgent Issue',
@@ -151,7 +151,7 @@ export class BasicExample {
     {
       id: 3,
       name: 'Under Review',
-      color: '#eab308',
+      color: 'var(--board-review)',
       items: [
         {
           name: 'References research',
@@ -223,14 +223,14 @@ export class BasicExample {
     {
       id: 4,
       name: 'Done',
-      color: '#22c55e',
+      color: 'var(--board-done)',
       items: [
       ]
     },
     {
       id: 5,
       name: 'Custom',
-      color: '#2d22c5',
+      color: 'var(--board-custom)',
       items: [
       ]
     }

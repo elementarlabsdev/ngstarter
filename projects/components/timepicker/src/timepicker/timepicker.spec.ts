@@ -1,24 +1,52 @@
 import { OverlayContainer } from '@angular/cdk/overlay';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormField, Label } from '@ngstarter-ui/components/form-field';
 import { describe, expect, it, onTestFinished } from 'vitest';
 import { TimepickerInput } from '../timepicker-input/timepicker-input';
+import { TimepickerToggle } from '../timepicker-toggle/timepicker-toggle';
 import { Timepicker } from './timepicker';
 
 @Component({
-  imports: [FormField, Label, Timepicker, TimepickerInput],
+  imports: [FormField, Label, Timepicker, TimepickerInput, TimepickerToggle],
   template: `
     <ngs-form-field>
       <ngs-label>Pick a time</ngs-label>
-      <input [ngsTimepicker]="picker">
+      <input [ngsTimepicker]="picker" [readonly]="locked()" [(value)]="time">
+      <ngs-timepicker-toggle [for]="picker"/>
       <ngs-timepicker #picker/>
     </ngs-form-field>
   `
 })
-class TimepickerHost {}
+class TimepickerHost {
+  readonly locked = signal(false);
+  readonly time = signal<string | Date | null>(null);
+}
 
 describe('Timepicker placement', () => {
+  it('keeps the toggle in sync with the field and displays the selected option label', async () => {
+    const fixture = TestBed.createComponent(TimepickerHost);
+    const host: HTMLElement = fixture.nativeElement;
+    fixture.componentInstance.locked.set(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const toggle = host.querySelector('button')!;
+    expect(toggle.disabled).toBe(true);
+    fixture.componentInstance.locked.set(false);
+    fixture.detectChanges();
+    expect(toggle.disabled).toBe(false);
+    toggle.click();
+    fixture.detectChanges();
+    const panel = TestBed.inject(OverlayContainer).getContainerElement();
+    const option = panel.querySelector<HTMLElement>('ngs-option')!;
+    const label = option.textContent.trim();
+    option.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(fixture.componentInstance.time()).toBe('00:00');
+    expect(host.querySelector('input')!.value).toBe(label);
+  });
+
   it.each([
     { placement: 'below', fieldEdge: 'top', offset: '8px', limitedSpace: false },
     { placement: 'above', fieldEdge: 'bottom', offset: '8px', limitedSpace: false },

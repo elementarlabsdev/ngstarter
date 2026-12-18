@@ -7,3 +7,13 @@
   gap: var(--ngs-tab-panel-nav-gap);
   padding: var(--ngs-tab-panel-nav-padding);
 }
+
+@container ngs-tab-workspace (width < 19rem) {
+  :host {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: var(--ngs-space-1);
+    --ngs-tab-panel-item-padding: var(--ngs-space-2);
+    --ngs-tab-panel-item-gap: var(--ngs-space-1);
+  }
+}

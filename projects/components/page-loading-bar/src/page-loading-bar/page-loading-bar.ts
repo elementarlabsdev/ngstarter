@@ -1,88 +1,54 @@
-import { booleanAttribute, ChangeDetectorRef, Component, DestroyRef, inject, input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { Subscription, timer } from 'rxjs';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
-import { map, take } from 'rxjs/operators';
+import { take } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ProgressBar } from '@ngstarter-ui/components/progress-bar';
+import { ProgressBar, ProgressBarMode } from '@ngstarter-ui/components/progress-bar';
 
 @Component({
   selector: 'ngs-page-loading-bar',
   exportAs: 'ngsPageLoadingBar',
-  imports: [
-    ProgressBar
-  ],
+  imports: [ProgressBar],
   templateUrl: './page-loading-bar.html',
   styleUrl: './page-loading-bar.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'ngs--page-loading-bar',
-    '[class.is-visible]': 'visible',
-    '[class.is-fixed]': 'fixed()'
-  }
+    '[class.is-visible]': 'visible()',
+    '[class.is-fixed]': 'fixed()',
+  },
 })
-export class PageLoadingBar implements OnInit {
-  private _router = inject(Router);
-  private _destroyRef = inject(DestroyRef);
-  private _cdr = inject(ChangeDetectorRef);
+export class PageLoadingBar {
+  private readonly destroyRef = inject(DestroyRef);
+  private pending?: Subscription;
+  private navigationId?: number;
 
-  fixed = input(false, {
-    transform: booleanAttribute
-  })
+  readonly fixed = input(false, { transform: booleanAttribute });
+  readonly mode = input<ProgressBarMode>('determinate');
+  protected readonly visible = signal(false);
+  protected readonly value = signal(0);
 
-  protected visible = false;
-  protected value = 0;
-  private _subscription?: Subscription;
-
-  ngOnInit(): void {
-    this._router.events
-      .pipe(takeUntilDestroyed(this._destroyRef))
-      .subscribe(event => {
-        if (event instanceof NavigationStart) {
-          this._start();
+  constructor() {
+    inject(Router).events.pipe(takeUntilDestroyed()).subscribe(event => {
+      if (event instanceof NavigationStart) {
+        this.pending?.unsubscribe();
+        this.navigationId = event.id;
+        this.visible.set(true);
+        this.value.set(0);
+        // Keep the indicator below completion while waiting for guards and resolvers.
+        this.pending = timer(0, 250).pipe(take(6), takeUntilDestroyed(this.destroyRef))
+          .subscribe(step => this.value.set((step + 1) * 15));
+      } else if ((event instanceof NavigationEnd || event instanceof NavigationCancel || event instanceof NavigationError)
+          && this.navigationId === event.id) {
+        this.pending?.unsubscribe();
+        this.navigationId = undefined;
+        if (event instanceof NavigationEnd) {
+          this.value.set(100);
+          this.pending = timer(250).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.visible.set(false));
+        } else {
+          this.visible.set(false);
         }
-
-        if ((event instanceof NavigationError || event instanceof NavigationEnd || event instanceof NavigationCancel)) {
-          this._finish();
-        }
-      })
-    ;
-  }
-
-  private _start(): void {
-    this._subscription?.unsubscribe();
-    this.visible = false;
-    this._subscription = timer(0, 250)
-      .pipe(
-        takeUntilDestroyed(this._destroyRef),
-        take(6),
-        map(_result => {
-          const min = ((_result + 1) * 25) - 25;
-          const max = (_result + 1) * 25;
-          const loading = this._getRandom(min, max);
-
-          return loading < 100 ? loading : 100;
-        })
-      ).subscribe(_result => {
-        this.value = _result;
-        this._cdr.markForCheck();
-      }, _ => {
-      }, () => {
-        this.visible = false;
-        this._cdr.markForCheck();
-      })
-    ;
-    this.visible = true;
-    this.value = 0;
-  }
-
-  private _finish(): void {
-    this._subscription?.unsubscribe();
-    this.value = 100;
-    this.visible = false;
-    this._cdr.markForCheck();
-  }
-
-  private _getRandom(min: number, max: number): number {
-    return Math.floor(Math.random() * (max - min) ) + min;
+      }
+    });
   }
 }

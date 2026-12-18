@@ -1,12 +1,12 @@
 <div class="flex flex-col gap-4">
-  <button ngsButton="tonal" type="button" class="w-fit" (click)="toggleCompact()">
+  <button ngsButton="tonal" type="button" class="w-fit max-w-full" size="sm" (click)="toggleCompact()">
     <ngs-icon [name]="compact() ? 'fluent:panel-left-expand-24-regular' : 'fluent:panel-left-contract-24-regular'"/>
     {{ compact() ? 'Expand sidebar' : 'Compact sidebar' }}
   </button>
 
   <div class="h-[420px] w-full relative border border-border rounded-2xl overflow-hidden">
     <ngs-sidenav-container autosize hasBackdrop="false">
-      <ngs-sidenav [opened]="true" mode="side" [collapsed]="compact()" disableClose>
+      <ngs-sidenav [opened]="true" [adaptive]="false" mode="side" [collapsed]="compact()" disableClose>
         <ngs-sidebar class="border-r border-r-muted">
           <ngs-sidebar-header class="h-14 px-4 border-b border-b-muted text-primary font-bold">
             <div *ngsSidenavCollapsed class="text-center w-full">NG</div>
@@ -30,8 +30,8 @@
           </ngs-sidebar-footer>
         </ngs-sidebar>
       </ngs-sidenav>
-      <ngs-sidenav-content class="p-6">
-        <div class="text-sm text-on-surface-variant">
+      <ngs-sidenav-content>
+        <div class="p-3 text-sm text-on-surface-variant">
           Sidebar content
         </div>
       </ngs-sidenav-content>

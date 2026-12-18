@@ -26,40 +26,30 @@
   display: flex;
   align-items: center;
   width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex-wrap: wrap;
   padding: var(--ngs-file-padding);
   border-radius: var(--ngs-file-border-radius);
   background: var(--ngs-file-bg);
 }
 
 .icon {
-  width: 2.5rem;
+  display: grid;
+  place-items: center;
+  width: min(2.5rem, 25%);
+  aspect-ratio: 1;
+  background: var(--ngs-file-icon-bg, transparent);
+  border-radius: var(--ngs-radius-md);
+}
+
+ngs-file-status {
+  flex-basis: min(6.25rem, 60%);
 }
 
 .controls {
+  margin-inline-start: auto;
   display: flex;
   align-items: center;
   gap: var(--ngs-file-controls-gap);
-}
-
-.progress {
-  background: var(--ngs-file-progress-bg);
-  height: var(--ngs-file-progress-height);
-  flex: none;
-  border-radius: var(--ngs-file-progress-border-radius);
-  margin: var(--ngs-file-progress-margin);
-}
-
-.progress-bar {
-  background: var(--ngs-file-progress-bar-bg);
-  border-radius: var(--ngs-file-progress-border-radius);
-  height: 100%;
-}
-
-.error {
-  font-size: var(--ngs-file-error-font-size);
-  color: var(--ngs-file-error-color);
 }
 
 :host {

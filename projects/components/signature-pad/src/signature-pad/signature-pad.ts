@@ -85,38 +85,18 @@ export class SignaturePad implements OnDestroy {
     }
 
     effect(() => {
-      const currentWidth = this.canvasWidth();
-      const currentHeight = this.canvasHeight();
-      this.backgroundColor();
-      if (this.mainContext() && this.memoryContext() && this.mainCanvasRef() && this.memoryCanvasElement && this.lazyBrushInstance) {
-        const mainCanvasEl = this.mainCanvasRef().nativeElement;
-        mainCanvasEl.width = currentWidth;
-        mainCanvasEl.height = currentHeight;
-        this.memoryCanvasElement.width = currentWidth;
-        this.memoryCanvasElement.height = currentHeight;
-        this.configureContextStyling(this.mainContext()!);
-        this.configureContextStyling(this.memoryContext()!);
-        this.mainContext()!.fillStyle = this.backgroundColor();
-        this.mainContext()!.fillRect(0, 0, currentWidth, currentHeight);
-        this.memoryContext()!.clearRect(0,0, currentWidth, currentHeight);
-        this.currentStrokePoints.set([]);
-        this.lazyBrushInstance.pointer.update({x:0, y:0});
-        this.lazyBrushInstance.brush.update({x:0, y:0});
-      }
-    });
+      const ctx = this.mainContext();
+      if (!ctx || !this.memoryContext()) return;
 
-    effect(() => {
-      this.penColor(); this.lineWidth();
-      if (this.mainContext()) {
-        this.mainContext()!.strokeStyle = this.penColor();
-        this.mainContext()!.lineWidth = this.lineWidth();
-        this.mainContext()!.fillStyle = this.penColor();
+      const width = Math.round(this.canvasWidth());
+      const height = this.canvasHeight();
+      if (ctx.canvas.width !== width || ctx.canvas.height !== height) {
+        ctx.canvas.width = width;
+        ctx.canvas.height = height;
+        this.isDrawing.set(false);
+        this.currentStrokePoints.set([]);
       }
-      if (this.memoryContext()) {
-        this.memoryContext()!.strokeStyle = this.penColor();
-        this.memoryContext()!.lineWidth = this.lineWidth();
-        this.memoryContext()!.fillStyle = this.penColor();
-      }
+      this.restoreDrawing(ctx);
     });
 
     effect(() => {
@@ -130,9 +110,7 @@ export class SignaturePad implements OnDestroy {
 
   ngOnDestroy(): void {
     this.subscriptions.forEach(sub => sub.unsubscribe());
-    if (this.resizeObserver && this.mainCanvasRef()) {
-      this.resizeObserver.unobserve(this.mainCanvasRef().nativeElement);
-    }
+    this.resizeObserver?.disconnect();
   }
 
   private setupPointerEvents(): void {
@@ -221,12 +199,19 @@ export class SignaturePad implements OnDestroy {
     this.memoryContext.set(memCtx);
   }
 
-  private configureContextStyling(ctx: CanvasRenderingContext2D): void {
-    ctx.strokeStyle = this.penColor();
-    ctx.lineWidth = this.lineWidth();
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.fillStyle = this.penColor();
+  // Keep the last committed drawing at its original resolution across layout changes.
+  private restoreDrawing(ctx: CanvasRenderingContext2D): void {
+    const { width, height } = ctx.canvas;
+    const drawing = this.memoryCanvasElement;
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = this.backgroundColor();
+    ctx.fillRect(0, 0, width, height);
+    if (!drawing || !drawing.width || !drawing.height) return;
+
+    const scale = Math.min(1, width / drawing.width, height / drawing.height);
+    const w = drawing.width * scale;
+    const h = drawing.height * scale;
+    ctx.drawImage(drawing, (width - w) / 2, (height - h) / 2, w, h);
   }
 
   private handlePointerDownLogic(coords: Point): void {
@@ -243,8 +228,7 @@ export class SignaturePad implements OnDestroy {
     this.lazyBrushInstance.update(coords);
     if (this.lazyBrushInstance.brushHasMoved()) {
       this.currentStrokePoints.update(points => [...points, this.lazyBrushInstance.getBrushCoordinates()]);
-      mainCtx.clearRect(0, 0, this.canvasWidth(), this.canvasHeight());
-      mainCtx.drawImage(memCanvas, 0, 0);
+      this.restoreDrawing(mainCtx);
       this.drawSmoothStroke(mainCtx, this.currentStrokePoints());
     }
   }
@@ -272,12 +256,12 @@ export class SignaturePad implements OnDestroy {
     }
 
     if (this.currentStrokePoints().length > 0) {
-      mainCtx.clearRect(0, 0, this.canvasWidth(), this.canvasHeight());
-      mainCtx.drawImage(this.memoryCanvasElement, 0, 0);
+      this.restoreDrawing(mainCtx);
       this.drawSmoothStroke(mainCtx, this.currentStrokePoints());
     }
 
-    memCtx.clearRect(0, 0, this.canvasWidth(), this.canvasHeight());
+    this.memoryCanvasElement.width = mainCanvasEl.width;
+    this.memoryCanvasElement.height = mainCanvasEl.height;
     memCtx.drawImage(mainCanvasEl, 0, 0);
     this.isDrawing.set(false);
     this.currentStrokePoints.set([]);
@@ -356,7 +340,7 @@ export class SignaturePad implements OnDestroy {
       mainCtx.fillRect(0, 0, this.canvasWidth(), this.canvasHeight());
     }
     if (memCtx) {
-      memCtx.clearRect(0, 0, this.canvasWidth(), this.canvasHeight());
+      memCtx.clearRect(0, 0, memCtx.canvas.width, memCtx.canvas.height);
     }
     this.currentStrokePoints.set([]);
     if (this.lazyBrushInstance) {

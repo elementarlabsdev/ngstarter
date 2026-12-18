@@ -93,12 +93,9 @@ export class SidenavContainer {
   }
 
   _isShowingBackdrop(): boolean {
-    const hasAdaptiveOver = this._sidenavs()?.some(sidenav =>
-      sidenav.opened() &&
-      (sidenav as any).adaptive() &&
-      (sidenav as any)._isBreakpointMatched()
+    return this._sidenavs().some(sidenav =>
+      sidenav.opened() && sidenav.effectiveMode() !== 'side' && (this.hasBackdrop() || sidenav.isMobile())
     );
-    return (this.hasBackdrop() || hasAdaptiveOver) && this._sidenavs()?.some(sidenav => sidenav.opened() && (sidenav as any).effectiveMode() !== 'side');
   }
 
   _onBackdropClicked(): void {
@@ -113,91 +110,20 @@ export class SidenavContainer {
   }
 
   _getContentMarginLeft(): string {
-    if (!this.autosize()) {
-      const startSidenav = this._sidenavs()?.find(
-        s => s.position() === 'start' && s.opened()
-      );
-
-      if (startSidenav) {
-        if (this.fixedWidth() !== null && this.fixedWidth() !== undefined) {
-          return `${parseInt(this.fixedWidth() as string, 10)}px`;
-        }
-
-        if (startSidenav.collapsed()) {
-          return 'var(--ngs-sidenav-collapsed-width)';
-        }
-
-        if (startSidenav.mode() === 'push' || (startSidenav as any).effectiveMode() === 'side') {
-          return 'var(--ngs-sidenav-width)';
-        }
-      }
-
-      return '0px';
-    }
-    // Logic for autosize would typically involve a MutationObserver or ResizeObserver
-    // but the current implementation already uses functions in host bindings which are
-    // re-evaluated on change detection.
-    const startSidenav = this._sidenavs()?.find(
-      s => s.position() === 'start' && s.opened()
-    );
-
-    if (startSidenav) {
-      if (this.fixedWidth() !== null && this.fixedWidth() !== undefined) {
-        return `${parseInt(this.fixedWidth() as string, 10)}px`;
-      }
-
-      if (startSidenav.collapsed()) {
-        return 'var(--ngs-sidenav-collapsed-width)';
-      }
-
-      if (startSidenav.mode() === 'push' || (startSidenav as any).effectiveMode() === 'side') {
-        return 'var(--ngs-sidenav-width)';
-      }
-    }
-
-    return '0px';
+    return this._contentMargin('start');
   }
 
   _getContentMarginRight(): string {
-    if (!this.autosize()) {
-      const endSidenav = this._sidenavs()?.find(
-        s => s.position() === 'end' && s.opened()
-      );
+    return this._contentMargin('end');
+  }
 
-      if (endSidenav) {
-        if (this.fixedWidth() !== null && this.fixedWidth() !== undefined) {
-          return `${parseInt(this.fixedWidth() as string, 10)}px`;
-        }
+  private _contentMargin(position: 'start' | 'end'): string {
+    const panel = this._sidenavs().find(s => s.position() === position && s.opened());
+    if (!panel || panel.effectiveMode() === 'over') return '0px';
 
-        if (endSidenav.collapsed()) {
-          return 'var(--ngs-sidenav-collapsed-width)';
-        }
+    const fixed = this.fixedWidth();
+    if (fixed != null) return parseInt(String(fixed), 10) + 'px';
 
-        if (endSidenav.mode() === 'push' || (endSidenav as any).effectiveMode() === 'side') {
-          return 'var(--ngs-sidenav-width)';
-        }
-      }
-
-      return '0px';
-    }
-    const endSidenav = this._sidenavs()?.find(
-      s => s.position() === 'end' && s.opened()
-    );
-
-    if (endSidenav) {
-      if (this.fixedWidth() !== null && this.fixedWidth() !== undefined) {
-        return `${parseInt(this.fixedWidth() as string, 10)}px`;
-      }
-
-      if (endSidenav.collapsed()) {
-        return 'var(--ngs-sidenav-collapsed-width)';
-      }
-
-      if (endSidenav.mode() === 'push' || (endSidenav as any).effectiveMode() === 'side') {
-        return 'var(--ngs-sidenav-width)';
-      }
-    }
-
-    return '0px';
+    return panel.collapsed() ? 'var(--ngs-sidenav-collapsed-width)' : 'var(--ngs-sidenav-width)';
   }
 }

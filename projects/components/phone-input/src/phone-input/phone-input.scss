@@ -76,7 +76,16 @@ ngs-form-field.country-search {
   border-radius: var(--ngs-control-radius, 0);
   color: var(--ngs-phone-input-color);
   flex-shrink: 0;
-  height: initial;
+  min-height: var(--ngs-button-sm-height, 2rem);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--ngs-state-hover-bg);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--ngs-state-active-bg);
+  }
   opacity: var(--ngs-phone-input-opacity, 1);
   transition: opacity 200ms;
   border: unset;
@@ -87,6 +96,7 @@ ngs-form-field.country-search {
   }
 
   &:disabled {
+    cursor: default;
     opacity: .8;
   }
 }

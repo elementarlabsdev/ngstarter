@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '@angular/core';
 import { ColorSwitcher } from '@ngstarter-ui/components/color-switcher';
 
 @Component({
@@ -7,13 +7,17 @@ import { ColorSwitcher } from '@ngstarter-ui/components/color-switcher';
     ColorSwitcher
   ],
   templateUrl: './basic-brand-colors-example.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './basic-brand-colors-example.scss'
 })
 export class BasicBrandColorsExample {
-  selectedColor = '#08b0fe';
+  readonly selectedColor = signal('');
 
-  onColorChange(color: string): void {
-    this.selectedColor = color;
+  constructor() {
+    const host = inject(ElementRef<HTMLElement>).nativeElement;
+    afterNextRender({ read: () => {
+      const colors = getComputedStyle(host).getPropertyValue('--ngs-swatch-colors').trim().split(/\s+/);
+      this.selectedColor.set(colors[1] ?? '');
+    } });
   }
 }

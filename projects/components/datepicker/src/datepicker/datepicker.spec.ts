@@ -207,6 +207,9 @@ describe('Datepicker', () => {
     host.preventEditing.set(true);
     fixture.detectChanges();
     expect(input(fixture).readOnly).toBe(true);
+    const toggle = fixture.nativeElement.querySelector('.ngs-datepicker-toggle-button');
+    expect(toggle.getAttribute('aria-label')).toBe('Open calendar');
+    expect(toggle.disabled).toBe(true);
     openPicker(fixture);
     expect(overlayContent()).toBeNull();
   });

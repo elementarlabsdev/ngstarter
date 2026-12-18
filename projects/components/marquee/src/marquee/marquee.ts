@@ -5,6 +5,7 @@ import {
   viewChild,
   AfterViewInit,
   inject,
+  signal,
   PLATFORM_ID,
   booleanAttribute,
   OnChanges,
@@ -39,7 +40,7 @@ export class Marquee implements AfterViewInit, OnChanges, OnDestroy {
     transform: booleanAttribute
   });
 
-  protected isInView = false;
+  protected readonly isInView = signal(false);
 
   readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
   readonly sourceItem = viewChild.required<ElementRef<HTMLElement>>('sourceItem');
@@ -64,13 +65,7 @@ export class Marquee implements AfterViewInit, OnChanges, OnDestroy {
     }
 
     this._intersectionObserver = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        if (!this.isInView) {
-          this.isInView = true;
-        }
-      } else if (this.isInView) {
-        this.isInView = false;
-      }
+      this.isInView.set(entry.isIntersecting);
     });
     this._intersectionObserver.observe(this.nativeElement);
 

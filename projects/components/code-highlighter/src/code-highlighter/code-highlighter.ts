@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input, OnChanges, SimpleChanges, signal, computed, inject, booleanAttribute } from '@angular/core';
+import { Component, ChangeDetectionStrategy, DestroyRef, input, OnChanges, SimpleChanges, signal, computed, inject, booleanAttribute } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { codeToHtml, ShikiTransformer } from 'shiki';
 import { Button } from '@ngstarter-ui/components/button';
@@ -290,9 +290,9 @@ export class CodeHighlighter implements OnChanges {
 
     const isHighlighted = (line: number): boolean => {
       if (Array.isArray(highlights[0])) {
-        return (highlights as number[][]).some(([start, end]) => line >= start && line <= end);
+        return (highlights as number[][]).some(([start, end = start]) => line >= start && line <= end);
       } else {
-        const [start, end] = highlights as number[];
+        const [start, end = start] = highlights as number[];
         return line >= start && line <= end;
       }
     };
@@ -307,8 +307,18 @@ export class CodeHighlighter implements OnChanges {
   }
 
   private renderId = 0;
+  private automaticTheme = true;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.resetCopy());
+  }
 
   async ngOnChanges(changes: SimpleChanges) {
+    if (changes['code'] || changes['title'] || changes['language'] || changes['showCopyButton']) {
+      this.resetCopy();
+    }
+    if (changes['theme']) this.automaticTheme = false;
+    if (!['code', 'language', 'theme', 'diff', 'highlightLines'].some(key => changes[key])) return;
     const id = ++this.renderId;
     const code = this.code() ?? '';
 
@@ -323,11 +333,10 @@ export class CodeHighlighter implements OnChanges {
       const highlighted = await codeToHtml(
         code,
         {
-          lang: this.language(),
-          theme: this.theme(),
-          colorReplacements: {
-            'github-light': { '#fff': 'light-dark(var(--ngs-code-highlighter-bg), #f6f8fa)' }
-          },
+          lang: !this.language() || this.language() === 'none' ? 'text' : this.language(),
+          ...(this.automaticTheme
+            ? { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false }
+            : { theme: this.theme() }),
           transformers: [
             diffTransformer,
             this.getHighlightTransformer()
@@ -351,22 +360,32 @@ export class CodeHighlighter implements OnChanges {
     }
   }
 
-  copied = signal(false);
-  private copyTimeout?: any;
+  readonly copied = signal(false);
+  protected readonly copyFailed = signal(false);
+  private copyId = 0;
+  private copyTimeout?: ReturnType<typeof setTimeout>;
 
-  copyCode() {
-    if (this.code()) {
-      navigator.clipboard.writeText(this.code());
+  async copyCode(): Promise<void> {
+    const code = this.code();
+    if (!code) return;
+
+    this.resetCopy();
+    const id = this.copyId;
+    try {
+      await navigator.clipboard.writeText(code);
+      if (id !== this.copyId) return;
       this.copied.set(true);
-
-      if (this.copyTimeout) {
-        clearTimeout(this.copyTimeout);
-      }
-
-      this.copyTimeout = setTimeout(() => {
-        this.copied.set(false);
-        this.copyTimeout = undefined;
-      }, 2000);
+    } catch {
+      if (id !== this.copyId) return;
+      this.copyFailed.set(true);
     }
+    this.copyTimeout = setTimeout(() => this.resetCopy(), 2000);
+  }
+
+  private resetCopy(): void {
+    ++this.copyId;
+    clearTimeout(this.copyTimeout);
+    this.copied.set(false);
+    this.copyFailed.set(false);
   }
 }

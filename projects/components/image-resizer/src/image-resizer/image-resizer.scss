@@ -3,6 +3,7 @@
 :host {
   @apply flex overflow-hidden select-none items-center;
   @apply relative w-max max-w-full;
+  border-radius: var(--ngs-radius-lg);
 
   &.align-start {
     @apply justify-start;
@@ -17,7 +18,7 @@
   }
 }
 
-img {
+:host ::ng-deep img[ngsImageResizerImage] {
   max-width: 100%;
 }
 
@@ -26,19 +27,37 @@ img {
 }
 
 .handler {
-  @apply w-3 border-2 border-white rounded-full max-h-12 h-full shadow-sm cursor-ew-resize;
-  @apply absolute top-1/2 -translate-y-1/2 bg-[var(--ngs-color-white)];
-  border: 3px solid var(--ngs-color-primary);
+  position: absolute;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  height: min(70%, --spacing(12));
+  width: --spacing(6);
+  cursor: ew-resize;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+  transition: opacity 120ms ease;
 
-  &-start {
-    @apply start-3;
+  &::before {
+    content: '';
+    width: --spacing(2);
+    height: 80%;
+    border-radius: var(--ngs-radius-full, 999px);
+    background: var(--ngs-color-white);
+    border: 1px solid color-mix(in srgb, var(--ngs-color-black, black), transparent 60%);
   }
 
-  &-end {
-    @apply end-3;
+  &-start { inset-inline-start: 0; }
+  &-end { inset-inline-end: 0; }
+
+  &:hover::before, &:focus-visible::before, &:active::before {
+    outline: 2px solid var(--ngs-color-black, black);
+    outline-offset: 1px;
   }
 
-  &:active {
-    @apply scale-95;
-  }
+  &:focus-visible { outline: 0; }
+}
+
+@media (hover: none) {
+  :host(:not(:hover):not(:focus-within)) .handler { opacity: 1; }
 }

@@ -8,8 +8,8 @@
   height: var(--ngs-empty-state-icon-container-size, 10rem);
   background: var(--ngs-empty-state-icon-bg, var(--ngs-color-surface-container));
   color: var(--ngs-empty-state-icon-color, inherit);
-  border-radius: calc(infinity * 1px);
-  margin-bottom: --spacing(6);
+  border-radius: var(--ngs-empty-state-icon-radius, calc(infinity * 1px));
+  margin-bottom: var(--ngs-empty-state-icon-margin-bottom, --spacing(6));
 }
 
 :host ::ng-deep {

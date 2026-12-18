@@ -1,13 +1,18 @@
 @reference 'tailwindcss';
 
 :host {
+  position: relative;
   --ngs-mchart-bar-bar-bg: var(--ngs-mchart-series, var(--ngs-color-primary));
-  --ngs-mchart-bar-bar-gradient-start-color: var(--ngs-color-primary-500);
-  --ngs-mchart-bar-bar-gradient-end-color: var(--ngs-color-primary);
+  --ngs-mchart-bar-bar-gradient-start-color: var(--ngs-mchart-series, var(--ngs-color-primary-500));
+  --ngs-mchart-bar-bar-gradient-end-color: var(--ngs-mchart-area-top, var(--ngs-color-primary));
   --ngs-mchart-bar-highlight-bg: var(--ngs-state-selected-bg);
 
   display: block;
   overflow: hidden;
+}
+
+.chart-hidden {
+  visibility: hidden;
 }
 
 svg {

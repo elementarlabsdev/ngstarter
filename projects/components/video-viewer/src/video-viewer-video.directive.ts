@@ -17,6 +17,9 @@ import { VideoViewerVideoTitleDirective } from './video-viewer-video-title.direc
   ],
   host: {
     'class': 'ngs-video-viewer-video',
+    'tabindex': '0',
+    'role': 'button',
+    '(keydown)': 'onKeydown($event)',
     '(click)': 'onClick($event)'
   }
 })
@@ -52,7 +55,13 @@ export class VideoViewerVideoDirective {
     transform: booleanAttribute
   });
 
-  protected onClick(event: MouseEvent) {
+  protected onKeydown(event: KeyboardEvent): void {
+    if (event.target !== event.currentTarget || event.repeat ||
+        (event.key !== 'Enter' && event.key !== ' ')) return;
+    this.onClick(event);
+  }
+
+  protected onClick(event: MouseEvent | KeyboardEvent) {
     event.preventDefault();
     event.stopPropagation();
     this._videoViewer.api.open({

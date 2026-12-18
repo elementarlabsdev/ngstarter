@@ -25,6 +25,10 @@
   &.ngs-stepper-vertical {
     .ngs-stepper-header {
       padding: 16px 0;
+
+      &:focus-visible {
+        outline-offset: 2px;
+      }
     }
 
     .ngs-stepper-content-wrapper {
@@ -220,15 +224,8 @@
   outline: none;
 }
 
-// Preserve the full labels when the wizard is placed in a narrow panel.
-:host(:hover:has(> .ngs-stepper-horizontal)) {
-  background: var(--ngs-stepper-hover-surface, transparent);
-  filter: var(--ngs-stepper-panel-hover, none);
-}
-
 :host-context(ngs-card) {
   --ngs-stepper-panel-border: none;
-  --ngs-stepper-hover-surface: transparent;
 }
 
 .ngs-stepper-horizontal {
@@ -343,7 +340,12 @@
       font-weight: 400;
     }
 
-    &:not(.ngs-stepper-header-active, .ngs-stepper-header-error, .ngs-stepper-header-completed) .ngs-stepper-icon {
+    &.ngs-stepper-header-active .ngs-stepper-label {
+      color: var(--ngs-stepper-label-active-color);
+      font-weight: var(--ngs-stepper-active-weight, 600);
+    }
+
+    &:not(.ngs-stepper-header-active, .ngs-stepper-header-error, .ngs-stepper-header-completed, :hover) .ngs-stepper-icon {
       background: var(--ngs-color-surface-container-high);
       color: var(--ngs-color-on-surface);
     }

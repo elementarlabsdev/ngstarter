@@ -1,52 +1,40 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { Icon } from '@ngstarter-ui/components/icon';
-import { File, FileControl, FileList } from '@ngstarter-ui/components/upload';
+import { File, FileControl, FileList, FileIconDirective, UploadFileState } from '@ngstarter-ui/components/upload';
 
-export interface FileInterface {
+interface ExampleFile {
   name: string;
-  state: 'uploaded' | 'uploading' | 'error';
-  processing?: boolean;
-  errorMessage?: string;
-  remainingTime?: string;
-  size?: string;
+  state: UploadFileState;
+  icon: string;
   progress?: number;
-  type: string;
+  size?: string;
+  errorMessage?: string;
 }
 
 @Component({
   selector: 'app-file-list-example',
-  imports: [
-    Icon,
-    File,
-    FileList,
-    FileControl
-  ],
+  imports: [File, FileControl, FileList, FileIconDirective, Icon],
   templateUrl: './file-list-example.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './file-list-example.scss'
 })
 export class FileListExample {
-  fileList: FileInterface[] = [
-    {
-      name: 'Annual Report.docx',
-      state: 'uploaded',
-      processing: false,
-      type: 'doc'
-    },
-    {
-      name: 'Workflow.pdf',
-      state: 'uploading',
-      processing: false,
-      remainingTime: '(remaining time: 00:2:01)',
-      size: '11MB',
-      progress: 60,
-      type: 'pdf'
-    },
-    {
-      name: 'Financials.xlsx',
-      state: 'error',
-      errorMessage: 'An error occurred',
-      type: 'xls'
-    }
-  ];
+  readonly files = signal<ExampleFile[]>([
+    { name: 'Brief.pdf', state: 'ready', size: '2.4 MB', icon: 'fluent:document-pdf-24-regular' },
+    { name: 'Cover.jpg', state: 'uploading', progress: 42, icon: 'lucide:image' },
+    { name: 'Copy.docx', state: 'uploaded', icon: 'lucide:file' },
+    { name: 'Report.pdf', state: 'error', icon: 'lucide:file-text' },
+    { name: 'Banner.jpg', state: 'paused', progress: 42, icon: 'lucide:image' },
+    { name: 'Archive.zip', state: 'rejected', errorMessage: 'Size limit exceeded', icon: 'lucide:file' }
+  ]);
+
+  toggle(file: ExampleFile): void {
+    this.files.update(files => files.map(item => item === file
+      ? { ...item, state: item.state === 'uploading' ? 'paused' : 'uploading' }
+      : item));
+  }
+
+  remove(file: ExampleFile): void {
+    this.files.update(files => files.filter(item => item !== file));
+  }
 }

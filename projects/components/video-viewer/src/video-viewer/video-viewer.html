@@ -1,59 +1,63 @@
-@if (hasTitle()) {
-  <div class="title-container">
-    <div class="title">
-      @if (data.titleTplRef) {
-        <ng-container [ngTemplateOutlet]="data.titleTplRef" />
-      } @else {
-        {{ data.title }}
-      }
-    </div>
-  </div>
-}
-<div class="controls" (click)="onPreventClick($event)">
-  <div class="w-max">
-    <button (click)="videoViewerRef.close()" class="close">
-      <ngs-icon name="fluent:dismiss-24-regular"/>
-    </button>
-  </div>
-</div>
-<div class="content" (click)="onBackdropClick()">
-  <div class="video-container" [class.is-loaded]="loaded()">
-    @if (!loaded()) {
-      <div class="absolute top-1/2 start-1/2 -transform-1/2 z-[1]">
-        <ngs-progress-spinner/>
-      </div>
-    }
-    <ngs-video-player [src]="data.sourceUrl"
-                      [payload]="data.payload"
-                      [orientation]="data.orientation"
-                      [autoPlay]="data.autoPlay ?? true"
-                      [showControlsOnStart]="true"
-                      [showPlayButton]="data.showPlayButton ?? true"
-                      [showSpeaker]="data.showSpeaker ?? true"
-                      [showFullscreen]="data.showFullscreen ?? true"
-                      [showDurationSlider]="data.showDurationSlider ?? true"
-                      [muted]="data.muted ?? false"
-                      (loaded)="onVideoLoaded()"
-                      (click)="onPreventClick($event)"/>
-  </div>
-  @if (hasAside()) {
-    <aside class="aside" (click)="onPreventClick($event)">
-      <div class="aside-header">
-        @if (data.captionTplRef) {
-          <ng-container [ngTemplateOutlet]="data.captionTplRef" />
-        } @else if (data.caption) {
-          {{ data.caption }}
+<div class="viewer" role="dialog" aria-modal="true" [attr.aria-label]="data.title || 'Video viewer'"
+     cdkTrapFocus [cdkTrapFocusAutoCapture]="true" (click)="onBackdropClick()">
+  <div class="viewer-header">
+    @if (hasTitle()) {
+      <div class="title" (click)="$event.stopPropagation()" [title]="data.title || ''">
+        @if (data.titleTplRef) {
+          <ng-container [ngTemplateOutlet]="data.titleTplRef" />
+        } @else {
+          {{ data.title }}
         }
       </div>
-      <div class="aside-body">
-        <div class="aside-body-scroll">
-          @if (data.descriptionTplRef) {
-            <ng-container [ngTemplateOutlet]="data.descriptionTplRef" />
-          } @else if (data.description) {
-            {{ data.description }}
-          }
+    }
+    <div class="controls" (click)="$event.stopPropagation()">
+      <button ngsIconButton type="button" cdkFocusInitial class="close" aria-label="Close" (click)="videoViewerRef.close()">
+        <ngs-icon name="fluent:dismiss-24-regular" />
+      </button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="video-container" [class.is-loaded]="loaded()">
+      @if (!loaded()) {
+        <div class="absolute top-1/2 start-1/2 -transform-1/2 z-[1]">
+          <ngs-progress-spinner mode="indeterminate" [diameter]="32" aria-label="Loading video"/>
         </div>
-      </div>
-    </aside>
-  }
+      }
+      <ngs-video-player [src]="data.sourceUrl"
+                        [payload]="data.payload"
+                        [orientation]="data.orientation"
+                        [autoPlay]="data.autoPlay ?? true"
+                        [showControlsOnStart]="true"
+                        [showPlayButton]="data.showPlayButton ?? true"
+                        [showSpeaker]="data.showSpeaker ?? true"
+                        [showFullscreen]="data.showFullscreen ?? true"
+                        [showDurationSlider]="data.showDurationSlider ?? true"
+                        [muted]="data.muted ?? false"
+                        (loaded)="onVideoLoaded()"
+                        (error)="loaded.set(true)"
+                        (click)="onPreventClick($event)"/>
+    </div>
+    @if (hasAside()) {
+      <aside class="aside" (click)="$event.stopPropagation()">
+        @if (data.captionTplRef || data.caption) {
+          <div class="aside-header">
+            @if (data.captionTplRef) {
+              <ng-container [ngTemplateOutlet]="data.captionTplRef" />
+            } @else {
+              {{ data.caption }}
+            }
+          </div>
+        }
+        @if (data.descriptionTplRef || data.description) {
+          <div class="aside-body">
+            @if (data.descriptionTplRef) {
+              <ng-container [ngTemplateOutlet]="data.descriptionTplRef" />
+            } @else {
+              {{ data.description }}
+            }
+          </div>
+        }
+      </aside>
+    }
+  </div>
 </div>

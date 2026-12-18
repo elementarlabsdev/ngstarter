@@ -1,5 +1,41 @@
-<button ngsIconButton (click)="toggleScheme()">
-  @if (portal) {
-    <ng-container [cdkPortalOutlet]="portal"/>
+@if (compact()) {
+  <button type="button" ngsIconButton
+          [attr.aria-label]="resolvedColorScheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+          (click)="selectScheme(resolvedColorScheme() === 'dark' ? 'light' : 'dark')">
+    <ng-container [ngTemplateOutlet]="icon" [ngTemplateOutletContext]="{ $implicit: resolvedColorScheme() }"/>
+  </button>
+} @else {
+  <ngs-segmented role="group" aria-label="Color scheme" [value]="colorScheme()" (valueChange)="selectScheme($event)">
+    @for (scheme of choices; track scheme) {
+      <button type="button" ngs-segmented-button iconOnly [value]="scheme"
+              [attr.aria-label]="scheme === 'auto' ? 'System' : scheme === 'light' ? 'Light' : 'Dark'">
+        <span ngsSegmentedIcon>
+          <ng-container [ngTemplateOutlet]="icon" [ngTemplateOutletContext]="{ $implicit: scheme }"/>
+        </span>
+      </button>
+    }
+  </ngs-segmented>
+}
+
+<ng-template #icon let-scheme>
+  @if (iconFor(scheme); as template) {
+    <ng-container [ngTemplateOutlet]="template"/>
+  } @else {
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      @switch (scheme) {
+        @case ('light') {
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        }
+        @case ('auto') {
+          <rect x="3" y="4" width="18" height="13" rx="2"/>
+          <path d="M12 17v3m-4 0h8"/>
+        }
+        @case ('dark') {
+          <path d="M20.7 13A9 9 0 0 1 11 3.3 9 9 0 1 0 20.7 13Z"/>
+        }
+      }
+    </svg>
   }
-</button>
+</ng-template>

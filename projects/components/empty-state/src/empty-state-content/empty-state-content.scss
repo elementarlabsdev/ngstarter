@@ -2,6 +2,7 @@
 
 :host {
   display: block;
+  overflow-wrap: anywhere;
   line-height: var(--ngs-content-line-height, inherit);
   font-size: var(--ngs-empty-state-content-font-size, var(--ngs-font-size-sm));
   font-weight: var(--ngs-empty-state-content-font-weight, inherit);

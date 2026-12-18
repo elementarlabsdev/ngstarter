@@ -22,6 +22,9 @@ export const IncidentsStore = signalStore(
         ...state
       });
     },
+    dismiss(incident: Incident): void {
+      patchState(store, state => ({ incidents: state.incidents.filter(item => item !== incident) }));
+    },
     hide(): void {
       patchState(store, {
         incidents: []

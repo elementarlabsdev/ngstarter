@@ -3,6 +3,7 @@ import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { OverlayContainer, OverlayModule } from '@angular/cdk/overlay';
 import { afterEach, describe, expect, it } from 'vitest';
+import { ChipGrid, ChipInput } from '@ngstarter-ui/components/chips';
 import { Option } from '@ngstarter-ui/components/option';
 import { Autocomplete } from './autocomplete';
 import { AutocompleteTrigger } from '../autocomplete-trigger';
@@ -134,5 +135,81 @@ describe('Autocomplete keyboard access', () => {
     keydown(input(fixture), 'ArrowDown');
     fixture.detectChanges();
     expect(options()).toHaveLength(0);
+  });
+});
+
+@Component({
+  imports: [ChipGrid, ChipInput, Autocomplete, AutocompleteTrigger, Option],
+  template: `
+    <ngs-chip-grid #grid [readonly]="locked()">
+      <input [ngsChipInputFor]="grid" [ngsChipInputSeparatorKeyCodes]="[13, 188]"
+             (chipInputTokenEnd)="tokens.push($event.value)" [ngsAutocomplete]="suggestions">
+    </ngs-chip-grid>
+    <ngs-autocomplete #suggestions="ngsAutocomplete"
+                      (optionSelected)="selected.push($event.option.viewValue)">
+      <ngs-option value="apple">Apple</ngs-option>
+      <ngs-option value="orange">Orange</ngs-option>
+    </ngs-autocomplete>
+  `
+})
+class ChipAutocompleteHost {
+  readonly locked = signal(false);
+  readonly selected: string[] = [];
+  readonly tokens: string[] = [];
+}
+
+describe('Autocomplete with chip separators', () => {
+  async function setup(locked = false) {
+    await TestBed.configureTestingModule({ imports: [OverlayModule, ChipAutocompleteHost] }).compileComponents();
+    const fixture = TestBed.createComponent(ChipAutocompleteHost);
+    overlay = TestBed.inject(OverlayContainer);
+    const host = fixture.componentInstance;
+    host.locked.set(locked);
+    fixture.detectChanges();
+    const field: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    field.value = 'a';
+    field.focus();
+    fixture.detectChanges();
+    return { host, field, fixture };
+  }
+
+  it('commits only the highlighted suggestion when ChipInput is imported first', async () => {
+    const { host, field, fixture } = await setup();
+    keydown(field, 'ArrowDown');
+    expect(keydown(field, 'Enter').defaultPrevented).toBe(true);
+    fixture.detectChanges();
+    expect(host.selected).toEqual(['Apple']);
+    expect(host.tokens).toEqual([]);
+    expect(field.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('accepts free text when no option is active and closes the panel', async () => {
+    const { host, field, fixture } = await setup();
+    expect(field.getAttribute('aria-expanded')).toBe('true');
+    keydown(field, 'Enter');
+    fixture.detectChanges();
+    expect(host.selected).toEqual([]);
+    expect(host.tokens).toEqual(['a']);
+    expect(field.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('ignores Enter during input composition', async () => {
+    const { host, field } = await setup();
+    keydown(field, 'ArrowDown');
+    field.dispatchEvent(new KeyboardEvent('keydown', {
+      bubbles: true, cancelable: true, key: 'Enter', keyCode: 13, isComposing: true
+    }));
+    expect(host.selected).toEqual([]);
+    expect(host.tokens).toEqual([]);
+  });
+
+  it('keeps suggestions closed for a read-only grid', async () => {
+    const { host, field, fixture } = await setup(true);
+    keydown(field, 'ArrowDown');
+    keydown(field, 'Enter');
+    fixture.detectChanges();
+    expect(field.getAttribute('aria-expanded')).toBe('false');
+    expect(host.selected).toEqual([]);
+    expect(host.tokens).toEqual([]);
   });
 });

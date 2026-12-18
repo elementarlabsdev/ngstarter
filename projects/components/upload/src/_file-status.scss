@@ -4,53 +4,12 @@
     max-width: 100%;
   }
 
-  .content {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .name {
-    font-size: var(--ngs-file-name-font-size, var(--ngs-font-size-sm));
-    font-weight: 500;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .info {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 0.5rem;
-    font-size: var(--ngs-file-info-font-size, var(--ngs-font-size-xs));
-    color: var(--ngs-file-info-color, var(--ngs-color-on-surface-variant));
-  }
-
-  .error,
-  .info {
-    overflow-wrap: anywhere;
-  }
-
   .icon,
   .controls {
     flex: none;
 
     &:empty {
       display: none;
-    }
-  }
-
-  :host(.is-uploaded) .controls {
-    display: flex;
-    align-items: center;
-
-    &::before {
-      content: '';
-      width: 0.5rem;
-      height: 0.875rem;
-      margin-inline: 0.375rem;
-      border: solid var(--ngs-color-primary);
-      border-width: 0 2px 2px 0;
-      transform: translateY(-0.125rem) rotate(45deg);
     }
   }
 }

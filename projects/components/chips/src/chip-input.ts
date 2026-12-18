@@ -72,8 +72,8 @@ export class ChipInput implements DoCheck {
     this.chipGrid?._setInputEmpty(!value);
   }
 
-  _onKeydown(event: any) {
-    if (event.defaultPrevented || this.disabled() || this.readonly() || this.chipGrid?.disabled() || this.chipGrid?.readonly()) {
+  _onKeydown(event: KeyboardEvent) {
+    if (event.defaultPrevented || event.isComposing || this.disabled() || this.readonly() || this.chipGrid?.disabled() || this.chipGrid?.readonly()) {
       return;
     }
     const separatorKeyCodes = this.chipInputSeparatorKeyCodes();

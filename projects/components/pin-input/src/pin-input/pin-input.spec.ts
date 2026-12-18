@@ -75,3 +75,33 @@ describe('PinInput display states', () => {
     expect(Array.from(host.querySelectorAll('input'), el => el.value).join('')).toBe('0123');
   });
 });
+
+describe('PinInput paste', () => {
+  it('keeps leading zeros, advances focus and respects locked fields', () => {
+    const fixture = TestBed.createComponent(PinInput);
+    fixture.componentRef.setInput('value', '');
+    fixture.componentRef.setInput('masked', true);
+    fixture.detectChanges();
+    const inputs: NodeListOf<HTMLInputElement> = fixture.nativeElement.querySelectorAll('input');
+    const paste = (index: number, text: string) => {
+      const clipboardData = new DataTransfer();
+      clipboardData.setData('text/plain', text);
+      inputs[index].dispatchEvent(new ClipboardEvent('paste', { clipboardData, cancelable: true }));
+      fixture.detectChanges();
+    };
+    paste(0, '01');
+    expect(document.activeElement).toBe(inputs[2]);
+    paste(2, '3x');
+    expect(fixture.componentInstance.value()).toBe('01');
+    paste(2, '2345');
+    expect(fixture.componentInstance.value()).toBe('0123');
+    expect(document.activeElement).toBe(inputs[3]);
+    for (const state of ['readonly', 'disabled']) {
+      fixture.componentRef.setInput(state, true);
+      fixture.detectChanges();
+      paste(0, '5678');
+      expect(fixture.componentInstance.value()).toBe('0123');
+      fixture.componentRef.setInput(state, false);
+    }
+  });
+});

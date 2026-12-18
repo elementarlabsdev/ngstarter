@@ -5,7 +5,7 @@ import {
   contentChild, TemplateRef, input, ChangeDetectionStrategy, computed
 } from '@angular/core';
 import { NavigationItemIconDirective } from '../navigation-item-icon.directive';
-import { Ripple } from '@ngstarter-ui/components/core';
+import { NavigationActionDirective, Ripple } from '@ngstarter-ui/components/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { NAVIGATION, NAVIGATION_GROUP } from '../types';
 import { Navigation } from '../navigation/navigation';
@@ -24,7 +24,9 @@ let nextKey = 0;
   templateUrl: './navigation-item.html',
   styleUrl: './navigation-item.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  hostDirectives: [{ directive: NavigationActionDirective, inputs: ['disabled'] }],
   host: {
+    '[attr.aria-current]': '(forceActive() || active()) ? "page" : null',
     'class': 'ngs-navigation-item',
     '[class.is-active]': 'forceActive() || active()',
     '[class.is-badge-text-only]': 'badgeTextOnly()',
@@ -57,7 +59,7 @@ export class NavigationItem {
   });
 
   protected click(event: MouseEvent) {
-    if (!this.key()) {
+    if (this.key() == null) {
       return;
     }
 

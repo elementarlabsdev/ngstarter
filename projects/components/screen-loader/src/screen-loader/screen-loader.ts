@@ -1,4 +1,5 @@
 import { booleanAttribute, Component, input, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+import { ProgressSpinner } from '@ngstarter-ui/components/spinner';
 import { ProgressBar } from '@ngstarter-ui/components/progress-bar';
 import { NgTemplateOutlet } from '@angular/common';
 
@@ -7,6 +8,7 @@ import { NgTemplateOutlet } from '@angular/common';
   exportAs: 'ngsScreenLoader',
   imports: [
     ProgressBar,
+    ProgressSpinner,
     NgTemplateOutlet
   ],
   templateUrl: './screen-loader.html',
@@ -14,7 +16,8 @@ import { NgTemplateOutlet } from '@angular/common';
   changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     'class': 'ngs-screen-loader not-prose',
-    '[class.is-opened]': 'opened()'
+    '[class.is-opened]': 'opened()',
+    '[attr.aria-hidden]': '!opened()'
   }
 })
 export class ScreenLoader {

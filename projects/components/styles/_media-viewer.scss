@@ -1,0 +1,108 @@
+@reference 'tailwindcss';
+
+:host {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--ngs-color-background);
+  overflow: hidden;
+}
+
+.viewer {
+  --viewer-inset: clamp(0.75rem, 2vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(3);
+  padding: var(--viewer-inset);
+  box-sizing: border-box;
+  height: 100%;
+  color: var(--ngs-color-on-surface);
+}
+
+.viewer-header {
+  display: flex;
+  gap: --spacing(2);
+  align-items: center;
+}
+
+.title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-inline: --spacing(3);
+  line-height: --spacing(10);
+  background: var(--ngs-color-surface);
+  border-radius: var(--ngs-control-radius);
+  font-size: var(--ngs-font-size-sm);
+  font-weight: 500;
+}
+
+.controls {
+  display: flex;
+  flex: none;
+  gap: --spacing(2);
+  margin-inline-start: auto;
+}
+
+.controls button[ngsIconButton] {
+  background: var(--ngs-color-surface);
+  color: var(--ngs-color-on-surface);
+  width: --spacing(10);
+  height: --spacing(10);
+  border-radius: var(--ngs-control-radius);
+
+  &:enabled:hover { background: var(--ngs-state-hover-bg); }
+  &:enabled:active { background: var(--ngs-state-selected-bg); }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  &:disabled { color: var(--ngs-color-on-surface-variant); }
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: var(--viewer-inset);
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: --spacing(2);
+  box-sizing: border-box;
+  flex: 0 0 clamp(16rem, 30vw, 24rem);
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  align-self: flex-start;
+  padding: --spacing(5);
+  border-radius: var(--ngs-radius-xl);
+  background: var(--ngs-color-surface);
+  font-size: var(--ngs-font-size-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.aside-header {
+  font-size: var(--ngs-font-size-md);
+  font-weight: var(--ngs-viewer-heading-weight, 600);
+}
+
+.aside-body { color: var(--ngs-color-on-surface-variant); }
+
+@media (width < 48rem) and (orientation: portrait) {
+  .content { flex-direction: column; }
+  .aside {
+    width: 100%;
+    flex: none;
+    max-height: 32%;
+    padding: --spacing(4);
+  }
+}
+
+@media (height < 28rem) and (orientation: landscape) {
+  .viewer { padding: --spacing(2); gap: --spacing(2); }
+  .aside { flex-basis: 36%; padding: --spacing(3); }
+}

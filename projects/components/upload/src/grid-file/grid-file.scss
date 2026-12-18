@@ -15,7 +15,9 @@
   --ngs-file-error-color: var(--ngs-color-danger);
 
   display: flex;
-  align-items: center;
+  flex-direction: var(--ngs-grid-file-direction, row);
+  align-items: var(--ngs-grid-file-align, center);
+  flex-wrap: var(--ngs-grid-file-wrap, wrap);
   justify-content: space-between;
   min-width: min(240px, 100%);
   padding: var(--ngs-file-padding);
@@ -25,18 +27,18 @@
 }
 
 .icon {
-  width: 32px;
-  max-height: 40px;
+  width: var(--ngs-grid-file-icon-width, 2rem);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--ngs-radius-md);
 }
 
 .controls {
+  align-items: center;
+  justify-content: space-between;
   display: flex;
   gap: var(--ngs-file-controls-gap);
-}
-
-.error {
-  font-size: var(--ngs-file-error-font-size);
-  color: var(--ngs-file-error-color);
 }
 
 :host {

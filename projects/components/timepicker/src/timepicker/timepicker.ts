@@ -1,3 +1,4 @@
+import type { TimepickerInput } from '../timepicker-input/timepicker-input';
 import {
   Component,
   viewChild,
@@ -49,7 +50,11 @@ export class Timepicker {
   readonly closed = output<void>();
 
   private _overlayRef: OverlayRef | null = null;
-  private _input: any = null;
+  private readonly _input = signal<TimepickerInput | null>(null);
+  readonly inputDisabled = computed(() => {
+    const control = this._input();
+    return !!control && (control.isDisabled() || control.readonly());
+  });
 
   readonly disabled = input(false, {
     transform: booleanAttribute
@@ -62,7 +67,7 @@ export class Timepicker {
   );
 
   protected _timeOptions = computed(() => {
-    const input = this._input;
+    const input = this._input();
     const min = input?.min();
     const max = input?.max();
     const minTime = min ? this._toTimeString(min) : null;
@@ -98,7 +103,7 @@ export class Timepicker {
     }
 
     if (typeof value === 'string') {
-      const input = this._input;
+      const input = this._input();
 
       if (input && !/^\d{2}:\d{2}$/.test(value)) {
         return input._parseValue(value);
@@ -110,16 +115,15 @@ export class Timepicker {
 
   ngOnDestroy(): void { this.close(); }
 
-  _registerInput(input: any) {
-    this._input = input;
+  _registerInput(input: TimepickerInput) {
+    this._input.set(input);
   }
 
   open() {
-    const input = this._input;
+    const input = this._input();
     const disabled = typeof this.disabled === 'function' ? this.disabled() : this.disabled;
-    const inputDisabled = input?.isDisabled() || input?.readonly();
 
-    if (this._overlayRef || !input || disabled || inputDisabled) {
+    if (this._overlayRef || !input || disabled || this.inputDisabled()) {
       return;
     }
 
@@ -183,7 +187,7 @@ export class Timepicker {
   }
 
   _isSelected(value: string): boolean {
-    return this._input?.currentTime === value;
+    return this._input()?.currentTime === value;
   }
 
   private _scrollToSelected() {
@@ -214,7 +218,7 @@ export class Timepicker {
   }
 
   _selectValue(value: string) {
-    const input = this._input;
+    const input = this._input();
 
     if (input) {
       input._setValue(value);

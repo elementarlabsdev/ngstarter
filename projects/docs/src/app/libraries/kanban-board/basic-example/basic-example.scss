@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  height: clamp(24rem, 76dvh, 56rem);
+  min-width: 0;
+  --board-pending: var(--ngs-color-on-surface-variant);
+  --board-active: var(--ngs-color-on-review-container, var(--ngs-color-primary));
+  --board-review: var(--ngs-color-warning);
+  --board-done: var(--ngs-color-success);
+  --board-custom: var(--ngs-color-secondary);
+}

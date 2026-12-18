@@ -1,27 +1,13 @@
 <div class="icon"><ng-content select="[ngsFileIcon]"/></div>
-<div class="content">
-  <div class="name">{{ name() }}</div>
-  <div class="info">
-    @if (size()) { <span>{{ size() }}</span> }
-    @if (state() === 'uploading') {
-      <span>{{ progress() }}%</span>
-      @if (progressingMessage()) { <span>{{ progressingMessage() }}</span> }
-      @if (remainingTime()) { <span>{{ remainingTime() }}</span> }
-    }
-  </div>
-  @if (state() === 'uploading') {
-    <div class="progress" role="progressbar" [attr.aria-label]="name()"
-         [attr.aria-valuenow]="progress()">
-      <div class="progress-bar" [style.width.%]="progress()"></div>
-    </div>
-  }
-  @if (state() === 'paused' || state() === 'ready') {
-    <div class="info">{{ progressingMessage() || (state() === 'paused' ? 'Paused' : 'Ready') }}</div>
-  }
-  @if (state() === 'error' || state() === 'rejected') {
-    <div class="error">{{ errorMessage() || (state() === 'rejected' ? 'Rejected' : 'Upload failed') }}</div>
-  }
-</div>
+<ngs-file-status [name]="name()" [size]="size()" [state]="state()" [progress]="progress()"
+                 [progressingMessage]="progressingMessage()" [remainingTime]="remainingTime()"
+                 [errorMessage]="errorMessage()"/>
 <div class="controls">
+  @if (state() === 'uploaded') {
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m8 12 3 3 5-6"/>
+    </svg>
+  }
   <ng-content select="ngs-file-control,[ngs-file-control]"/>
 </div>

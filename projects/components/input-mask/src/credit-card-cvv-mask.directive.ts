@@ -11,7 +11,7 @@ const formatCvv = (value: string): string => {
   exportAs: 'ngsCreditCardCvvMask',
   host: {
     '(input)': 'onInput($event)',
-    '[attr.type]': '"tel"', // Use ‘tel’ to call up the numeric keypad
+    'type': 'tel',
     '[attr.inputmode]': '"numeric"',
     '[attr.autocomplete]': '"cc-csc"',
     '[attr.placeholder]': 'placeholder()',

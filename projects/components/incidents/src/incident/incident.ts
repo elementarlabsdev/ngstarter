@@ -1,5 +1,4 @@
-import { Component, inject, input, ChangeDetectionStrategy } from '@angular/core';
-import { IncidentsStore } from '../incidents.store';
+import { Component, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Button } from '@ngstarter-ui/components/button';
 
 let incidentId = 0;
@@ -15,15 +14,18 @@ let incidentId = 0;
   styleUrl: './incident.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
   host: {
-    'class': 'ngs-incident'
+    'class': 'ngs-incident',
+    '[class.dismissed]': 'dismissed()'
   }
 })
 export class Incident {
-  private _incidentsStore = inject(IncidentsStore);
+  protected readonly dismissed = signal(false);
+  readonly closed = output<void>();
 
   incidentId = input(`incident-${incidentId++}`);
 
   close() {
-    this._incidentsStore.hide();
+    this.dismissed.set(true);
+    this.closed.emit();
   }
 }

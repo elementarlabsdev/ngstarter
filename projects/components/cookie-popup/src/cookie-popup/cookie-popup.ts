@@ -41,11 +41,10 @@ export class CookiePopup {
   readonly cookieAccepted = output<CookiePopupAcceptType>();
 
   constructor() {
-    effect(() => {
+    effect(onCleanup => {
       if (this.visible()) {
         this._show();
-      } else {
-        this._hide();
+        onCleanup(() => this._hide());
       }
     });
   }
@@ -68,8 +67,8 @@ export class CookiePopup {
     const overlayPositionStrategy = this._overlay
       .position()
       .global()
-      .start('20px')
-      .bottom('20px')
+      .start('1rem')
+      .bottom('1rem')
     ;
     this._overlayRef = this._overlay.create({
       hasBackdrop: false,
@@ -87,7 +86,6 @@ export class CookiePopup {
   private _hide() {
     if (this._overlayRef) {
       this._overlayRef.dispose();
-      this._overlayRef.detach();
       this._overlayRef = null;
     }
   }

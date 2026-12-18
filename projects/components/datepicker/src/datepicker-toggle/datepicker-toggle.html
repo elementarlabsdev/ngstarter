@@ -1,4 +1,5 @@
-<button ngsIconButton type="button" (click)="_open($event)" class="ngs-datepicker-toggle-button">
+<button ngsIconButton type="button" class="ngs-datepicker-toggle-button"
+        [attr.aria-label]="intl.openCalendarLabel" [disabled]="unavailable()" (click)="_open($event)">
   @if (customIcon()) {
     <ng-content select="[ngsDatepickerToggleIcon]"/>
   } @else {

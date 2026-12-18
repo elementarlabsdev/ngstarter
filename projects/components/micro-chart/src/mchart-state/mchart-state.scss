@@ -1,0 +1,50 @@
+:host {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--ngs-space-2);
+  font-size: var(--ngs-control-text-size);
+  font-weight: var(--ngs-action-weight);
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+svg {
+  width: min(3rem, 90cqw, 90cqh);
+  padding: min(0.875rem, 15cqmin);
+  border-radius: var(--ngs-radius-lg);
+  background: var(--ngs-color-surface-container);
+}
+
+@container (height < 5rem) or (width < 4rem) {
+  span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+.loading {
+  display: grid;
+  align-items: center;
+  grid-template-columns: min(2.5rem, 75cqh, 24cqw) 1fr;
+  width: min(10rem, 95cqw);
+  gap: min(0.5rem, 8cqmin);
+}
+
+ngs-skeleton-circle {
+  grid-row: span 2;
+  width: 100%;
+}
+
+ngs-skeleton {
+  height: min(0.75rem, 20cqh);
+  &:last-child { width: 72%; }
+}

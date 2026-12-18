@@ -1,10 +1,10 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-empty-state-title-font-weight: var(--ngs-card-title-font-weight);
-
   display: block;
-  line-height: var(--ngs-content-line-height, inherit);
+  overflow-wrap: anywhere;
+  line-height: var(--ngs-empty-state-title-line-height, var(--ngs-content-line-height, inherit));
+  letter-spacing: var(--ngs-empty-state-title-tracking, inherit);
   font-size: var(--ngs-empty-state-title-font-size, var(--ngs-font-size-xl));
-  font-weight: var(--ngs-empty-state-title-font-weight);
+  font-weight: var(--ngs-empty-state-title-font-weight, var(--ngs-card-title-font-weight));
 }

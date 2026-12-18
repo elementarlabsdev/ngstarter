@@ -45,6 +45,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     '[class.scrollbar-visible]': 'isVisible()',
     '[class.scrollbar-interactive]': 'isInteractive()',
     '[class.is-absolute]': 'absolute()',
+    '[class.has-both-axes]': 'hasScrollX() && hasScrollY()',
+    '[style.--ngs-scrollbar-area-width]': 'scrollbarWidth()',
   }
 })
 export class ScrollbarArea {
@@ -95,7 +97,7 @@ export class ScrollbarArea {
     const trackHeight = this.trackClientHeight();
     const ratio = this.scrollRatioY();
     const calculated = trackHeight * ratio;
-    return Math.max(calculated, this.minThumbHeight);
+    return Math.min(trackHeight, Math.max(calculated, this.minThumbHeight));
   });
   readonly maxScrollTop = computed(() => Math.max(0, this.contentScrollHeight() - this.contentClientHeight()));
   readonly maxThumbTop = computed(() => Math.max(0, this.trackClientHeight() - this.thumbHeight()));
@@ -117,7 +119,7 @@ export class ScrollbarArea {
     const trackWidth = this.trackClientWidth();
     const ratio = this.scrollRatioX();
     const calculated = trackWidth * ratio;
-    return Math.max(calculated, this.minThumbWidth);
+    return Math.min(trackWidth, Math.max(calculated, this.minThumbWidth));
   });
   readonly maxScrollLeft = computed(() => Math.max(0, this.contentScrollWidth() - this.contentClientWidth()));
   readonly maxThumbLeft = computed(() => Math.max(0, this.trackClientWidth() - this.thumbWidth()));
@@ -182,23 +184,6 @@ export class ScrollbarArea {
   }
 
   private setupStyleEffects(): void {
-    // Vertical thickness (width) and horizontal thickness (height)
-    effect(() => {
-      const thickness = this.scrollbarWidth();
-      const trackY = this.scrollTrackRef().nativeElement;
-      const thumbY = this.scrollThumbRef().nativeElement;
-      const trackX = this.scrollTrackXRef().nativeElement;
-      const thumbX = this.scrollThumbXRef().nativeElement;
-      untracked(() => {
-        // Vertical scrollbar: width is thickness
-        this.renderer.setStyle(trackY, 'width', thickness);
-        this.renderer.setStyle(thumbY, 'width', thickness);
-        // Horizontal scrollbar: height is thickness
-        this.renderer.setStyle(trackX, 'height', thickness);
-        this.renderer.setStyle(thumbX, 'height', thickness);
-      });
-    });
-
     // Vertical thumb height
     effect(() => {
       const height = this.thumbHeight();
@@ -254,8 +239,9 @@ export class ScrollbarArea {
     // When scrollability toggles, recompute dimensions after tracks are laid out
     effect(() => {
       // depend on both so we run when either axis scrollability changes
-      const _hasY = this.hasScrollY();
-      const _hasX = this.hasScrollX();
+      this.scrollbarWidth();
+      this.hasScrollY();
+      this.hasScrollX();
       untracked(() => {
         // Wait for style changes (display:block/none) to apply, then measure
         this.raf(() => {
@@ -397,8 +383,8 @@ export class ScrollbarArea {
       switchMap(startEvent => {
         const startY = startEvent.clientY;
         const startScrollTop = scrollableElement.scrollTop;
-        const initialTrackHeight = untracked(() => this.trackClientHeight());
-        const initialContentHeight = untracked(() => this.contentScrollHeight());
+        const travel = untracked(this.maxThumbTop);
+        const range = untracked(this.maxScrollTop);
 
         this.zone.run(() => this.isDragging.set(true));
 
@@ -406,9 +392,7 @@ export class ScrollbarArea {
           map(moveEvent => {
             moveEvent.preventDefault();
             const deltaY = moveEvent.clientY - startY;
-            const scrollDelta = initialTrackHeight > 0
-              ? (deltaY / initialTrackHeight) * initialContentHeight
-              : 0;
+            const scrollDelta = travel > 0 ? (deltaY / travel) * range : 0;
             return startScrollTop + scrollDelta;
           }),
           distinctUntilChanged(),
@@ -438,8 +422,8 @@ export class ScrollbarArea {
       switchMap(startEvent => {
         const startX = startEvent.clientX;
         const startScrollLeft = scrollableElement.scrollLeft;
-        const initialTrackWidth = untracked(() => this.trackClientWidth());
-        const initialContentWidth = untracked(() => this.contentScrollWidth());
+        const travel = untracked(this.maxThumbLeft);
+        const range = untracked(this.maxScrollLeft);
 
         this.zone.run(() => this.isDragging.set(true));
 
@@ -447,9 +431,7 @@ export class ScrollbarArea {
           map(moveEvent => {
             moveEvent.preventDefault();
             const deltaX = moveEvent.clientX - startX;
-            const scrollDelta = initialTrackWidth > 0
-              ? (deltaX / initialTrackWidth) * initialContentWidth
-              : 0;
+            const scrollDelta = travel > 0 ? (deltaX / travel) * range : 0;
             return startScrollLeft + scrollDelta;
           }),
           distinctUntilChanged(),

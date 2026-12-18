@@ -10,7 +10,6 @@ import { DatepickerToggleIcon } from './datepicker-toggle-icon';
 import type { Datepicker } from '../datepicker/datepicker';
 import type { DateRangePicker } from '../date-range-picker/date-range-picker';
 import { Button } from '@ngstarter-ui/components/button';
-import { FORM_FIELD, FormField } from '@ngstarter-ui/components/form-field';
 
 @Component({
   selector: 'ngs-datepicker-toggle',
@@ -26,12 +25,17 @@ import { FORM_FIELD, FormField } from '@ngstarter-ui/components/form-field';
   },
 })
 export class DatepickerToggle<D> {
-  private _intl = inject(DatepickerIntl);
-  private _formField = inject<FormField>(FORM_FIELD, { optional: true });
+  protected readonly intl = inject(DatepickerIntl);
 
   readonly for = input<Datepicker<D> | DateRangePicker<D> | null>(null); // Reference to the datepicker
 
   readonly customIcon = contentChild(DatepickerToggleIcon);
+
+  protected unavailable(): boolean {
+    const control = this.for()?._datepickerInput;
+    if (!control) return false;
+    return 'canSelectDate' in control ? !control.canSelectDate() : control.disabled() || control.readonly();
+  }
 
   _open(event: MouseEvent): void {
     const datepicker = this.for();

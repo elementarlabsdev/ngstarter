@@ -16,15 +16,18 @@ import {
   select
 } from 'd3';
 import { OverlayPosition } from '@ngstarter-ui/components/overlay';
+import { MchartState } from '../mchart-state/mchart-state';
 import { BaseChartTooltip } from '../base-chart.tooltip';
 
 @Component({
   selector: 'ngs-mchart-pie',
   exportAs: 'ngsMchartPie',
+  imports: [MchartState],
   templateUrl: './mchart-pie.html',
   styleUrl: './mchart-pie.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-busy]': 'loading() ? "true" : null',
     'class': 'ngs-mchart-pie'
   }
 })
@@ -50,6 +53,8 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
   private _pieData: any;
 
   data = input<number[]>([]);
+  readonly loading = input(false, { transform: booleanAttribute });
+  readonly emptyText = input('No data');
   /** Fraction of the outer radius to leave empty for a doughnut chart. */
   readonly innerRadiusRatio = input(0, { transform: numberAttribute });
   readonly colors = input<readonly string[]>([]);
@@ -161,7 +166,7 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
     this._dataContainer = this._svg
       .append('g')
       .attr('class', 'data-container')
-      .attr('transform', `translate(${this._radius},${this._innerHeight * .5})`)
+      .attr('transform', `translate(${this.showLegend() ? this._radius : this._hostWidth / 2},${this._hostHeight / 2})`)
     ;
 
     if (this.showLegend()) {
@@ -259,8 +264,17 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
   }
 
   private _draw(): void {
+    const emptyRing = this.data().length > 0 && !this.data().some(value => this.valueAccessor()(value) > 0);
+    this._dataContainer.selectAll('circle.empty-ring')
+      .data(emptyRing ? [this._radius] : [])
+      .join('circle')
+      .attr('class', 'empty-ring')
+      .attr('r', this._radius * 0.85)
+      .attr('fill', 'none')
+      .attr('stroke', 'var(--ngs-state-selected-bg)')
+      .attr('stroke-width', this._radius * 0.3);
     // Each nested SVG group contains one path, so its local D3 index is always zero.
-    this._pieData = this._pieGenerator(this.data()).map((slice: object, sourceIndex: number) => ({
+    this._pieData = this._pieGenerator(emptyRing ? [] : this.data()).map((slice: object, sourceIndex: number) => ({
       ...slice, sourceIndex
     }));
     this._dataContainer
@@ -317,7 +331,8 @@ export class MchartPie extends BaseChartTooltip implements AfterViewChecked, OnC
   }
 
   private _initTooltip(): void {
-    if (!this.tooltip()) {
+    this._hideTooltip();
+    if (this.loading() || !this.tooltip()) {
       this._dataContainer.selectAll('g.data-item-group').on('mousemove', null);
       this._overlayRef?.detach();
       return;

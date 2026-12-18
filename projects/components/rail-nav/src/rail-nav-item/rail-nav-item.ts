@@ -1,7 +1,7 @@
 import { Component, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { v7 as uuid } from 'uuid';
 import { RAIL_NAV, RailNavComponent } from '../types';
-import { Ripple } from '@ngstarter-ui/components/core';
+import { NavigationActionDirective, Ripple } from '@ngstarter-ui/components/core';
 
 @Component({
   selector: 'ngs-rail-nav-item,[ngs-rail-nav-item]',
@@ -12,19 +12,21 @@ import { Ripple } from '@ngstarter-ui/components/core';
     Ripple
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
+  hostDirectives: [{ directive: NavigationActionDirective, inputs: ['disabled'] }],
   host: {
     'class': 'ngs-rail-nav-item',
     '[class.is-active]': 'isActive',
+    '[attr.aria-current]': 'isActive ? "page" : null',
     '(click)': 'click($event)'
   }
 })
 export class RailNavItem {
   protected _railNav = inject<RailNavComponent>(RAIL_NAV);
 
-  key = input(uuid());
+  key = input<string | number>(uuid());
 
   get isActive(): boolean {
-    if (!this.key() || !this._railNav.api.getActiveKey()) {
+    if (this.key() == null) {
       return false;
     }
 
@@ -32,7 +34,7 @@ export class RailNavItem {
   }
 
   click(event: MouseEvent) {
-    if (!this.key()) {
+    if (this.key() == null) {
       return;
     }
 

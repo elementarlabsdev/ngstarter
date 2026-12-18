@@ -210,3 +210,18 @@
     }
   }
 }
+
+@container ngs-paginator (width < 13rem) {
+  .ngs-paginator-container:not(.numbered) {
+    .ngs-paginator-page-size-select {
+      margin-inline: 0;
+      width: 4.25rem;
+    }
+
+    .ngs-paginator-range-label {
+      font-size: var(--ngs-font-size-sm);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+}

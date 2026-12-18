@@ -44,11 +44,22 @@
   }
 }
 
+.states {
+  display: grid;
+}
+
+.content {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .state {
-  display: none;
+  grid-area: 1 / 1;
+  align-self: center;
+  visibility: hidden;
 
   &.is-active {
-    display: block;
+    visibility: visible;
   }
 }
 

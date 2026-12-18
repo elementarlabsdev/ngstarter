@@ -47,6 +47,44 @@ describe('Calendar', () => {
     }
   });
 
+  it('moves keyboard focus without selecting and respects the date limits', async () => {
+    fixture.componentRef.setInput('selected', '2026-01-31');
+    fixture.componentRef.setInput('minDate', '2026-01-31');
+    fixture.componentRef.setInput('maxDate', '2026-02-28');
+    fixture.componentRef.setInput('showAdjacentDays', false);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    const stop = () => host.querySelectorAll<HTMLButtonElement>('[role="gridcell"][tabindex="0"]');
+    const press = async (key: string) => {
+      document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      fixture.detectChanges();
+      await fixture.whenStable();
+    };
+    expect(stop()).toHaveLength(1);
+    const previous = host.querySelector<HTMLButtonElement>('.ngs-calendar-previous-button')!;
+    const next = host.querySelector<HTMLButtonElement>('.ngs-calendar-next-button')!;
+    expect(previous.disabled).toBe(true);
+    expect(next.disabled).toBe(false);
+    stop()[0].focus();
+    await press('ArrowLeft');
+    expect(stop()[0].dataset['date']).toBe('2026-01-31');
+    await press('ArrowRight');
+    expect(stop()).toHaveLength(1);
+    expect(stop()[0].dataset['date']).toBe('2026-02-01');
+    expect(document.activeElement).toBe(stop()[0]);
+    expect(host.querySelector('[aria-selected="true"]')).toBeNull();
+    expect(previous.disabled).toBe(false);
+    expect(next.disabled).toBe(true);
+    await press('ArrowUp');
+    expect(stop()[0].dataset['date']).toBe('2026-02-01');
+    await press('PageUp');
+    expect(stop()[0].dataset['date']).toBe('2026-02-01');
+    await press('ArrowLeft');
+    await press('PageDown');
+    expect(stop()[0].dataset['date']).toBe('2026-02-28');
+    expect(document.activeElement).toBe(stop()[0]);
+  });
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });

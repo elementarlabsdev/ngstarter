@@ -51,9 +51,12 @@ describe('Content editor carousel preview', () => {
   it('synchronizes thumbnail selection, caption, slide accessibility and navigation bounds', async () => {
     const fixture = await createGallery();
     const element: HTMLElement = fixture.nativeElement;
+    const tabStops = () => Array.from(element.querySelectorAll<HTMLButtonElement>('.gallery-picture'), button => button.tabIndex);
+    expect(tabStops()).toEqual([0, -1, -1]);
     (element.querySelector('[aria-label="Select image 2"]') as HTMLButtonElement).click();
     await fixture.whenStable();
     await expect.poll(() => fixture.componentInstance.selectedIndex()).toBe(1);
+    expect(tabStops()).toEqual([-1, 0, -1]);
     expect(element.querySelector('.gallery-caption')?.textContent).toBe('Second caption');
     expect(element.querySelector('.gallery-counter')?.textContent).toBe('2 of 3');
     expect(element.querySelector('[aria-label="Select image 2"]')?.getAttribute('aria-pressed')).toBe('true');

@@ -1,7 +1,8 @@
 @reference 'tailwindcss';
 
 :host {
-  width: 240px;
+  width: min(100%, 15rem);
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: --spacing(3);

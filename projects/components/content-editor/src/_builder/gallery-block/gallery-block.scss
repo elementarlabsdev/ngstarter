@@ -65,3 +65,28 @@ ngs-form-field {
 .cdk-drag-placeholder { opacity: 0.25; }
 
 .cdk-drag-animating { transition: transform 180ms ease; }
+
+.gallery-preview {
+  container: gallery / inline-size;
+}
+
+@container gallery (width < 18rem) {
+  .gallery-picture img {
+    min-height: 8rem;
+  }
+
+  button.preview-action {
+    --ngs-button-height: 1.75rem;
+    --ngs-icon-size: 1rem;
+  }
+
+  button.image-actions {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .image-counter {
+    bottom: 0.5rem;
+    font-size: var(--ngs-font-size-xs);
+  }
+}

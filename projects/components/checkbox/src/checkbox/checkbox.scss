@@ -127,7 +127,7 @@
 
 :host.ngs-checkbox-disabled.ngs-checkbox-checked .ngs-checkbox-background,
 :host.ngs-checkbox-disabled.ngs-checkbox-indeterminate .ngs-checkbox-background {
-  background: color-mix(in srgb, var(--ngs-color-on-surface), transparent 62%);
+  background: var(--ngs-checkbox-disabled-selected-bg, color-mix(in srgb, var(--ngs-color-on-surface), transparent 62%));
   border-color: transparent;
 }
 

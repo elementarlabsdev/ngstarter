@@ -25,7 +25,9 @@
     height: 100%;
 
     &.ngs-divider-inset {
-      margin-block: var(--ngs-divider-inset-block, 8px);
+      --_ngs-divider-inset: var(--ngs-divider-inset-block, 8px);
+      margin-block: var(--_ngs-divider-inset);
+      max-height: max(0px, calc(100% - 2 * var(--_ngs-divider-inset)));
     }
   }
 

@@ -2,6 +2,8 @@
 
 :host {
   display: flex;
+  min-width: 0;
+  padding-block: var(--ngs-nav-rail-focus-inset, 0);
   flex: none;
   align-items: center;
   justify-content: center;
@@ -34,12 +36,12 @@
 :host:focus-visible {
   border-radius: var(--ngs-rail-nav-item-icon-radius);
   outline: 2px solid var(--ngs-state-focus-ring);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 :host:hover .icon {
   background: var(--ngs-rail-nav-bg-item-icon-hover-bg);
-  filter: var(--ngs-nav-hover-filter, none);
+  filter: var(--ngs-nav-action-hover-filter, var(--ngs-nav-hover-filter, none));
 }
 
 :host:active .icon {
@@ -68,9 +70,17 @@
 }
 
 .label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
   font-size: var(--ngs-rail-nav-label-font-size);
 
   &:empty {
     display: none;
   }
+}
+
+:host([aria-disabled='true']) {
+  opacity: var(--ngs-nav-action-disabled-opacity, 0.38);
+  pointer-events: none;
 }

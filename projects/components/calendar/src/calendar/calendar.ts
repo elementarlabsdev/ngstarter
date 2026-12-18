@@ -1,5 +1,9 @@
 import {
+  afterNextRender,
   booleanAttribute,
+  ElementRef,
+  inject,
+  Injector,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -143,10 +147,85 @@ export class Calendar {
     return cells;
   });
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+  private readonly focusKey = signal<string | null>(null);
+
+  protected readonly tabStop = computed(() => {
+    const enabled = this.calendarCells().filter(cell => !cell.disabled);
+    const key = this.focusKey();
+    return (enabled.find(cell => cell.key === key)
+      ?? enabled.find(cell => cell.selected)
+      ?? enabled.find(cell => cell.today)
+      ?? enabled.find(cell => cell.inCurrentMonth)
+      ?? enabled[0])?.key;
+  });
+
+  protected readonly selectedEvents = computed(() =>
+    this.calendarCells().find(cell => cell.selected && cell.inCurrentMonth && !cell.disabled)
+      ?.events.filter(event => event.title) ?? [],
+  );
+
+  protected readonly previousDisabled = computed(() => {
+    const min = this.normalizedMinDate();
+    return !!min && this.activeMonth() <= this.startOfMonth(min);
+  });
+
+  protected readonly nextDisabled = computed(() => {
+    const max = this.normalizedMaxDate();
+    return !!max && this.activeMonth() >= this.startOfMonth(max);
+  });
+
+  protected readonly todayDisabled = computed(() =>
+    this.isDisabled(this.startOfDay(new Date()), this.normalizedMinDate(), this.normalizedMaxDate()),
+  );
+
+  protected moveFocus(event: KeyboardEvent, cell: CalendarCell): void {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const date = cell.date;
+    let next: Date;
+    switch (event.key) {
+      case 'ArrowLeft':
+      case 'ArrowRight': {
+        const rtl = getComputedStyle(this.host.nativeElement).direction === 'rtl';
+        next = this.addDays(date, (event.key === 'ArrowRight') !== rtl ? 1 : -1);
+        break;
+      }
+      case 'ArrowUp':
+      case 'ArrowDown':
+        next = this.addDays(date, event.key === 'ArrowUp' ? -7 : 7);
+        break;
+      case 'Home':
+      case 'End': {
+        const offset = (date.getDay() - this.normalizedFirstDayOfWeek() + 7) % 7;
+        next = this.addDays(date, (event.key === 'Home' ? 0 : 6) - offset);
+        break;
+      }
+      case 'PageUp':
+      case 'PageDown': {
+        const delta = (event.key === 'PageUp' ? -1 : 1) * (event.shiftKey ? 12 : 1);
+        const month = this.addMonths(date, delta);
+        const last = this.addDays(this.addMonths(month, 1), -1);
+        next = this.addDays(month, Math.min(date.getDate(), last.getDate()) - 1);
+        break;
+      }
+      default: return;
+    }
+    event.preventDefault();
+    if (this.isDisabled(next, this.normalizedMinDate(), this.normalizedMaxDate())) return;
+    if (!this.sameMonth(next, this.activeMonth())) this.setActiveMonth(next);
+    const key = this.dateKey(next);
+    this.focusKey.set(key);
+    afterNextRender(() => {
+      this.host.nativeElement.querySelector<HTMLButtonElement>(`[data-date="${key}"]`)?.focus();
+    }, { injector: this.injector });
+  }
+
   constructor() {
     effect(() => {
       const selected = this.normalizeDateInput(this.selected());
 
+      this.focusKey.set(null);
       this.selectedDate.set(selected);
 
       if (selected) {
@@ -158,6 +237,7 @@ export class Calendar {
       const startAt = this.normalizeDateInput(this.startAt());
 
       if (startAt) {
+        this.focusKey.set(null);
         this.activeMonth.set(this.startOfMonth(startAt));
       }
     });
@@ -205,6 +285,7 @@ export class Calendar {
   private selectDate(date: Date): void {
     const value = this.startOfDay(date);
 
+    this.focusKey.set(null);
     this.selectedDate.set(value);
     this.selectedChange.emit(this.cloneDate(value));
   }
@@ -212,6 +293,7 @@ export class Calendar {
   private setActiveMonth(date: Date): void {
     const month = this.startOfMonth(date);
 
+    this.focusKey.set(null);
     this.activeMonth.set(month);
     this.monthChange.emit(this.cloneDate(month));
   }

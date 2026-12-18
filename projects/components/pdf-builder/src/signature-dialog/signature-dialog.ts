@@ -5,7 +5,6 @@ import {
   DialogActions,
   DialogClose,
   DialogContent,
-  DialogRef,
   DialogTitle,
 } from '@ngstarter-ui/components/dialog';
 import { Icon } from '@ngstarter-ui/components/icon';
@@ -80,7 +79,6 @@ export type PdfBuilderSignatureDialogResult =
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PdfBuilderSignatureDialog {
-  private readonly dialogRef = inject<DialogRef<PdfBuilderSignatureDialog, PdfBuilderSignatureDialogResult>>(DialogRef);
   protected readonly data = inject<PdfBuilderSignatureDialogData>(DIALOG_DATA);
   protected readonly title = computed(() => this.data.title ?? 'Signature');
   protected readonly includeDraw = computed(() => this.data.includeDraw ?? true);
@@ -96,74 +94,42 @@ export class PdfBuilderSignatureDialog {
   protected readonly drawnSignature = signal('');
   protected readonly typedSignature = signal<TypedSignaturePadValue | null>(null);
   protected readonly selectedFile = signal<File | null>(null);
-  protected readonly canApply = computed(() =>
-    !!this.selectedSignature() ||
-    !!this.drawnSignature() ||
-    (this.typedSignature()?.value.trim().length ?? 0) >= 2 ||
-    !!this.selectedFile()
-  );
-
-  protected handleDrawnSignature(dataUrl: string): void {
-    this.drawnSignature.set(dataUrl);
-    this.typedSignature.set(null);
-    this.selectedFile.set(null);
-    this.selectedSignature.set(null);
-  }
-
-  protected handleTypedSignature(signature: TypedSignaturePadValue): void {
-    this.typedSignature.set(signature);
-    this.drawnSignature.set('');
-    this.selectedFile.set(null);
-    this.selectedSignature.set(null);
-  }
+  protected readonly invalidFile = signal(false);
+  protected readonly tabIndex = signal(0);
+  protected readonly result = computed<PdfBuilderSignatureDialogResult | undefined>(() => {
+    const tab = this.tabIndex() + (this.includeDraw() ? 0 : 1);
+    switch (tab) {
+      case 0: {
+        const dataUrl = this.drawnSignature();
+        return dataUrl ? { type: 'draw', dataUrl } : undefined;
+      }
+      case 1: {
+        const typed = this.typedSignature();
+        const value = typed?.value.trim();
+        if (!typed || !value || value.length < 2) return undefined;
+        return { type: 'type', value, dataUrl: typed.dataUrl, fontFamily: typed.fontFamily, color: typed.color };
+      }
+      case 2: {
+        const file = this.selectedFile();
+        return file ? { type: 'file', file } : undefined;
+      }
+      case 3: {
+        const signature = this.selectedSignature();
+        return signature ? { type: 'asset', signature } : undefined;
+      }
+      default:
+        return undefined;
+    }
+  });
 
   protected handleFileSelected(event: UploadFileSelectedEvent): void {
-    this.selectedFile.set(event.files[0] ?? null);
-    this.drawnSignature.set('');
-    this.typedSignature.set(null);
-    this.selectedSignature.set(null);
-  }
-
-  protected selectSignature(signature: PdfBuilderSignatureAsset): void {
-    this.selectedSignature.set(signature);
-    this.drawnSignature.set('');
-    this.typedSignature.set(null);
-    this.selectedFile.set(null);
+    const file = event.files[0];
+    const invalid = !!file && !file.type.startsWith('image/');
+    this.invalidFile.set(invalid);
+    this.selectedFile.set(invalid ? null : file ?? null);
   }
 
   protected getSignatureAssetImage(signature: PdfBuilderSignatureAsset): string {
     return signature.dataUrl?.trim() || signature.imageUrl?.trim() || '';
-  }
-
-  protected apply(): void {
-    const selectedSignature = this.selectedSignature();
-    const selectedFile = this.selectedFile();
-    const drawnSignature = this.drawnSignature();
-    const typedSignature = this.typedSignature();
-
-    if (selectedSignature) {
-      this.dialogRef.close({ type: 'asset', signature: selectedSignature });
-      return;
-    }
-
-    if (drawnSignature) {
-      this.dialogRef.close({ type: 'draw', dataUrl: drawnSignature });
-      return;
-    }
-
-    if (typedSignature && typedSignature.value.trim().length >= 2) {
-      this.dialogRef.close({
-        type: 'type',
-        value: typedSignature.value.trim(),
-        dataUrl: typedSignature.dataUrl,
-        fontFamily: typedSignature.fontFamily,
-        color: typedSignature.color,
-      });
-      return;
-    }
-
-    if (selectedFile) {
-      this.dialogRef.close({ type: 'file', file: selectedFile });
-    }
   }
 }

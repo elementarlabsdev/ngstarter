@@ -64,7 +64,7 @@
   </ngs-select-header>
 
   @for (currency of visibleCurrencies(); track currency.code) {
-    <ngs-option [value]="currency.code">
+    <ngs-option class="ngs-option-wrap" [value]="currency.code">
       <div class="select-option-content flex h-full w-full min-w-0 items-center gap-(--ngs-dropdown-item-gap) overflow-hidden whitespace-nowrap">
         <span class="flag-icon inline-flex size-5.5 flex-none items-center justify-center text-[22px] leading-none" aria-hidden="true">{{ displayFlag(currency) }}</span>
         <span class="select-option-text min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">

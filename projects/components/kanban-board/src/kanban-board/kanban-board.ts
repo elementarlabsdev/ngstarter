@@ -12,14 +12,15 @@ import {
 } from '@angular/core';
 import {
   CdkDrag,
-  CdkDragDrop, CdkDragEnd, CdkDragMove, CdkDragStart,
+  CdkDragDrop, CdkDragEnd, CdkDragStart,
   CdkDropList,
   CdkDropListGroup,
   moveItemInArray,
   transferArrayItem
 } from '@angular/cdk/drag-drop';
+import { CdkScrollable } from '@angular/cdk/scrolling';
 import { Icon } from '@ngstarter-ui/components/icon';
-import { Ripple } from '@ngstarter-ui/components/core';
+import { NavigationActionDirective, Ripple } from '@ngstarter-ui/components/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Menu, MenuItem, MenuTrigger } from '@ngstarter-ui/components/menu';
@@ -37,8 +38,10 @@ import { Button } from '@ngstarter-ui/components/button';
     CdkDrag,
     CdkDropList,
     CdkDropListGroup,
+    CdkScrollable,
     Icon,
 
+    NavigationActionDirective,
     Ripple,
     LayoutContent,
     Layout,
@@ -67,6 +70,7 @@ export class KanbanBoard<T extends KanbanColumn<K>, K extends KanbanItem> implem
 
   columns = input<T[]>([]);
   colors = input<string[]>([]);
+  readonly emptyText = input('Drop here');
 
   protected _hasVerticalScroll = signal(false);
 
@@ -79,11 +83,7 @@ export class KanbanBoard<T extends KanbanColumn<K>, K extends KanbanItem> implem
   readonly itemSorted = output<KanbanItemSortedEvent>();
   readonly itemTransferred = output<KanbanItemTransferredEvent<K>>();
 
-  private _startContainerXOffset = 0;
-  private _itemXOffset = 0;
-  private _itemWidth = 0;
   protected isDraggingActive = false;
-  private _autoScrollStarted = false;
 
   ngOnInit() {
     fromEvent(this._scrollContainer().nativeElement, 'scroll')
@@ -125,7 +125,7 @@ export class KanbanBoard<T extends KanbanColumn<K>, K extends KanbanItem> implem
   onScroll(event: Event) {
     const target = event.target as HTMLElement;
     const headerContainerElement = this._headerContainer().nativeElement as HTMLElement;
-    this._renderer.setStyle(headerContainerElement, 'transform', `translate(-${target.scrollLeft}px, 0)`);
+    this._renderer.setStyle(headerContainerElement, 'transform', `translate(${-target.scrollLeft}px, 0)`);
     this._hasVerticalScroll.set(target.scrollTop > 0);
   }
 
@@ -133,51 +133,7 @@ export class KanbanBoard<T extends KanbanColumn<K>, K extends KanbanItem> implem
     this.isDraggingActive = true;
   }
 
-  onDragMoved(event: CdkDragMove<K>) {
-    const space = 100;
-    const scrollContainer = this._scrollContainer().nativeElement as HTMLElement;
-    const scrollContainerWidth = scrollContainer.getBoundingClientRect().width;
-    const itemOffsetXStart = this._startContainerXOffset + event.distance.x;
-    const itemOffsetXEnd = this._startContainerXOffset + event.distance.x + this._itemWidth;
-
-    if (!this._autoScrollStarted) {
-      if (itemOffsetXEnd + space >= scrollContainerWidth) {
-        this._autoScrollStarted = true;
-        scrollContainer.scroll({
-          left: scrollContainer.scrollLeft + this._itemWidth * 2,
-          behavior: 'smooth'
-        });
-        setTimeout(() => {
-          this._autoScrollStarted = false;
-        }, 500);
-      } else if (itemOffsetXStart <= space && scrollContainer.scrollLeft > 0) {
-        this._autoScrollStarted = true;
-        scrollContainer.scroll({
-          left: scrollContainer.scrollLeft - this._itemWidth * 2,
-          behavior: 'smooth'
-        });
-        setTimeout(() => {
-          this._autoScrollStarted = false;
-        }, 500);
-      }
-    }
-  }
-
   onDragEnded(event: CdkDragEnd) {
     this.isDraggingActive = false;
-  }
-
-  protected itemMousedown(event: MouseEvent) {
-    const scrollContainerElement = this._scrollContainer().nativeElement as HTMLElement;
-    let targetElement = event.target as Element;
-
-    if (!targetElement.classList.contains('kanban-item')) {
-      targetElement = targetElement.closest('.kanban-item') as HTMLElement;
-    }
-
-    const targetRect = targetElement.getBoundingClientRect();
-    this._startContainerXOffset = targetRect.x - scrollContainerElement.getBoundingClientRect().x;
-    this._itemXOffset = event.clientX - targetRect.x;
-    this._itemWidth = targetRect.width;
   }
 }

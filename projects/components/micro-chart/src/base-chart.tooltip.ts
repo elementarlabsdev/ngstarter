@@ -41,9 +41,11 @@ export abstract class BaseChartTooltip {
   }
 
   protected _showTooltip(data: object): void {
-    this._overlayRef?.detach();
+    this._overlayRef?.dispose();
     this._overlayRef = this._overlay.create(this._getOverlayConfig());
     this._overlayRef.attach(this._getContentPortal(data));
+    // The overlay follows the pointer. It must not steal the next move from the chart.
+    this._renderer.setStyle(this._overlayRef.overlayElement, 'pointer-events', 'none');
   }
 
   protected _hideTooltip(): void {

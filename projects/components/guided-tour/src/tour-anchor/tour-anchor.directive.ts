@@ -14,8 +14,7 @@ import { ComponentPortal } from '@angular/cdk/portal';
 import { TourService } from '../tour.service';
 import { TourStepConfig, TOUR_STEP_COMPONENT, TOUR_CONFIG } from '../tour.types';
 import { TourStep } from '../tour-step/tour-step';
-import { PositionManager, OverlayPosition } from '@ngstarter-ui/components/overlay';
-import { ConnectedPosition, FlexibleConnectedPositionStrategy, ConnectedOverlayPositionChange } from '@angular/cdk/overlay';
+import { tourPosition } from '../tour-position';
 
 @Directive({
   selector: '[ngsTourAnchor]',
@@ -82,23 +81,7 @@ export class TourAnchorDirective implements OnInit, OnDestroy {
       const style = window.getComputedStyle(this.elementRef.nativeElement);
       const padding = step.padding ?? this.config?.padding ?? 4;
 
-      const positionManager = new PositionManager();
-      const defaultPositions: ConnectedPosition[] = [
-        ...positionManager.build('below-center'),
-        ...positionManager.build('above-center'),
-        ...positionManager.build('after-center'),
-        ...positionManager.build('before-center'),
-      ].map(p => ({ ...p, ...this._getOffset(p, padding) }));
-
-      const preferredPositions = step.position
-        ? positionManager.build(step.position as any as OverlayPosition).map(p => ({ ...p, ...this._getOffset(p, padding) }))
-        : defaultPositions;
-
-      const positionStrategy = this.overlay
-        .position()
-        .flexibleConnectedTo(this.elementRef)
-        .withPush(false)
-        .withPositions(preferredPositions);
+      const positionStrategy = tourPosition(this.overlay, this.elementRef.nativeElement, padding, step.position);
 
       this.overlayRef = this.overlay.create({
         positionStrategy,
@@ -123,14 +106,9 @@ export class TourAnchorDirective implements OnInit, OnDestroy {
         }
       };
 
-      if (positionStrategy instanceof FlexibleConnectedPositionStrategy) {
-        positionStrategy.positionChanges.subscribe((change: ConnectedOverlayPositionChange) => {
-          safeSetInput('position', change.connectionPair);
-        });
-
-        // Trigger position calculation to emit initial value
-        this.overlayRef.updatePosition();
-      }
+      positionStrategy.positionChanges.subscribe(change => {
+        safeSetInput('position', change.connectionPair);
+      });
 
       const steps = this.tourService.steps();
       const index = this.tourService.currentStepIndex();
@@ -140,6 +118,8 @@ export class TourAnchorDirective implements OnInit, OnDestroy {
       safeSetInput('step', step);
       safeSetInput('isFirst', isFirst);
       safeSetInput('isLast', isLast);
+      this.componentRef.changeDetectorRef.detectChanges();
+      this.overlayRef.updatePosition();
     }, timeout);
   }
 
@@ -167,22 +147,5 @@ export class TourAnchorDirective implements OnInit, OnDestroy {
       await new Promise(resolve => setTimeout(resolve, 200));
       overlayRef.dispose();
     }
-  }
-
-  private _getOffset(position: ConnectedPosition, padding: number): { offsetX?: number, offsetY?: number } {
-    const offset = 8 + padding;
-    if (position.originY === 'bottom' && position.overlayY === 'top') {
-      return { offsetY: offset };
-    }
-    if (position.originY === 'top' && position.overlayY === 'bottom') {
-      return { offsetY: -offset };
-    }
-    if (position.originX === 'end' && position.overlayX === 'start') {
-      return { offsetX: offset };
-    }
-    if (position.originX === 'start' && position.overlayX === 'end') {
-      return { offsetX: -offset };
-    }
-    return {};
   }
 }

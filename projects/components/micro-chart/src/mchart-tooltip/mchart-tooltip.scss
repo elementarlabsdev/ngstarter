@@ -3,11 +3,14 @@
 :host {
   display: block;
   width: max-content;
+  max-width: min(16rem, calc(100vw - 2rem));
+  overflow-wrap: anywhere;
+  pointer-events: none;
   box-shadow: var(--ngs-dropdown-shadow);
-  border-radius: var(--ngs-radius-lg);
-  background: var(--ngs-dropdown-bg);
-  color: var(--ngs-color-on-surface);
-  font-size: var(--ngs-font-size-xs);
+  border-radius: var(--ngs-tooltip-radius, var(--ngs-radius-lg));
+  background: var(--ngs-mchart-tooltip-bg, var(--ngs-dropdown-bg));
+  color: var(--ngs-mchart-tooltip-color, var(--ngs-color-on-surface));
+  font-size: var(--ngs-mchart-tooltip-font-size, var(--ngs-font-size-xs));
   overflow: hidden;
 }
 

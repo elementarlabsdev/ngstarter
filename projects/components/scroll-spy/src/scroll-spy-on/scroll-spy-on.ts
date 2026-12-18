@@ -14,6 +14,7 @@ import { SCROLL_SPY_NAV } from '../types';
     'class': 'ngs-scroll-spy-on',
     '[attr.href]': 'href',
     '[class.is-active]': 'isActive',
+    '[attr.aria-current]': "isActive ? 'location' : null",
     '(click)': '_handleClick($event)'
   }
 })

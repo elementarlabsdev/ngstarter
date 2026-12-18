@@ -1,1 +1,41 @@
-<ngs-visual-builder/>
+<ngs-visual-builder [attr.data-zoom]="zoom()" [readonly]="locked()" [errorText]="populated() && !title().trim() ? 'Enter a title' : ''">
+  <div ngsBuilderHeader class="flex items-center justify-between">
+    Canvas
+    <button ngsIconButton type="button" [attr.aria-label]="locked() ? 'Unlock' : 'Read only'" (click)="locked.set(!locked())">
+      <ngs-icon [name]="locked() ? 'fluent:lock-closed-24-regular' : 'fluent:lock-open-24-regular'"/>
+    </button>
+  </div>
+  <div ngsBuilderTools class="flex gap-1">
+    <button ngsIconButton type="button" aria-label="Bold" [attr.aria-pressed]="bold()" (click)="bold.set(!bold())">
+      <ngs-icon name="fluent:text-bold-24-regular"/>
+    </button>
+    <button ngsIconButton type="button" aria-label="Italic" [attr.aria-pressed]="italic()" (click)="italic.set(!italic())">
+      <ngs-icon name="fluent:text-italic-24-regular"/>
+    </button>
+    <button ngsIconButton type="button" [attr.aria-label]="populated() ? 'Remove element' : 'Add element'" (click)="populated.set(!populated())">
+      <ngs-icon [name]="populated() ? 'fluent:delete-24-regular' : 'fluent:add-24-regular'"/>
+    </button>
+  </div>
+  @if (populated()) {
+    <div ngsBuilderItem tabindex="0" aria-label="Cover image">
+      <img src="/assets/thumbnail-maker/photo1.jpeg" alt="Cover" class="w-full rounded-lg object-cover aspect-[2.4]"/>
+    </div>
+    <div ngsBuilderItem class="mt-5">
+      <input ngsInput aria-label="Title" [value]="title()" (input)="title.set($event.target.value)"
+             [class.font-bold]="bold()" [class.italic]="italic()" class="w-full text-lg"/>
+    </div>
+  }
+  <div ngsBuilderFooter class="flex items-center gap-1">
+    <button ngsIconButton type="button" aria-label="Reset" [disabled]="locked()" (click)="reset()">
+      <ngs-icon name="fluent:arrow-undo-24-regular"/>
+    </button>
+    <div class="grow"></div>
+    <button ngsIconButton type="button" aria-label="Zoom out" [disabled]="zoom() <= 50" (click)="zoom.set(zoom() - 25)">
+      <ngs-icon name="fluent:subtract-24-regular"/>
+    </button>
+    <span class="w-12 text-center text-sm">{{zoom()}}%</span>
+    <button ngsIconButton type="button" aria-label="Zoom in" [disabled]="zoom() >= 150" (click)="zoom.set(zoom() + 25)">
+      <ngs-icon name="fluent:add-24-regular"/>
+    </button>
+  </div>
+</ngs-visual-builder>

@@ -2145,10 +2145,10 @@ export class PdfBuilder {
           return;
         }
 
-        reject(new Error('The selected stamp image could not be read.'));
+        reject(new Error('The selected image could not be read.'));
       });
       reader.addEventListener('error', () => {
-        reject(reader.error ?? new Error('The selected stamp image could not be read.'));
+        reject(reader.error ?? new Error('The selected image could not be read.'));
       });
       reader.readAsDataURL(file);
     });
@@ -2269,7 +2269,7 @@ export class PdfBuilder {
     if (result.type === 'file') {
       const callback = this.signatureImageUploadCallback();
 
-      return callback ? callback({ field, file: result.file }) : null;
+      return callback ? callback({ field, file: result.file }) : this.readImageFileAsDataUrl(result.file);
     }
 
     return null;
@@ -2282,7 +2282,7 @@ export class PdfBuilder {
     if (result.type === 'file') {
       const callback = this.initialsImageUploadCallback();
 
-      return callback ? callback({ field, file: result.file }) : null;
+      return callback ? callback({ field, file: result.file }) : this.readImageFileAsDataUrl(result.file);
     }
 
     return null;

@@ -1,0 +1,14 @@
+@if (loading()) {
+  <div class="loading" aria-hidden="true">
+    <ngs-skeleton-circle />
+    <ngs-skeleton />
+    <ngs-skeleton />
+  </div>
+} @else {
+  <div class="empty">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M5 5v14m5-9v9m5-12v12m5-6v6" />
+    </svg>
+    <span>{{ emptyText() }}</span>
+  </div>
+}

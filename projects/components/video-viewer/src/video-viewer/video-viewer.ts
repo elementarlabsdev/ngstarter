@@ -1,3 +1,5 @@
+import { CdkTrapFocus } from '@angular/cdk/a11y';
+import { Button } from '@ngstarter-ui/components/button';
 import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { VIDEO_VIEWER_DATA, VIDEO_VIEWER_REF } from '../types';
 import { Icon } from '@ngstarter-ui/components/icon';
@@ -10,6 +12,8 @@ import { NgTemplateOutlet } from '@angular/common';
   exportAs: 'ngsVideoViewer',
   standalone: true,
   imports: [
+    Button,
+    CdkTrapFocus,
     Icon,
     VideoPlayer,
     ProgressSpinner,
@@ -17,7 +21,7 @@ import { NgTemplateOutlet } from '@angular/common';
   ],
   templateUrl: './video-viewer.html',
   styleUrl: './video-viewer.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'ngs-video-viewer',
   }
@@ -41,13 +45,10 @@ export class VideoViewer {
   }
 
   onPreventClick(event: MouseEvent) {
-    event.preventDefault();
     event.stopPropagation();
   }
 
   onVideoLoaded() {
-    setTimeout(() => {
-      this.loaded.set(true);
-    }, 250);
+    this.loaded.set(true);
   }
 }

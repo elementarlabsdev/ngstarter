@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, contentChild, inject, signal } from '@angular/core';
-import { Ripple } from '@ngstarter-ui/components/core';
+import { NavigationActionDirective, Ripple } from '@ngstarter-ui/components/core';
 import { SidebarNavStore } from '../sidebar.store';
 import { SidebarNavItemIconDirective } from '../sidebar-nav-item-icon.directive';
 
@@ -10,12 +10,14 @@ import { SidebarNavItemIconDirective } from '../sidebar-nav-item-icon.directive'
   styleUrl: './sidebar-nav-group-toggle.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [
-    Ripple
+    Ripple,
+    { directive: NavigationActionDirective, inputs: ['disabled'] },
   ],
   host: {
     'class': 'ngs-sidebar-nav-group-toggle',
     '[class.is-active]': 'active',
     '[class.has-item-icon]': 'hasItemIcon()',
+    '[attr.aria-expanded]': 'active',
     '(click)': 'toggle($event)'
   }
 })

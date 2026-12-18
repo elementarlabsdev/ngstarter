@@ -9,8 +9,12 @@
   --ngs-emoji-picker-list-width: 278px;
   --ngs-emoji-picker-list-height: 260px;
 
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: var(--ngs-emoji-picker-list-width);
+  max-width: 100%;
+  max-height: calc(100dvh - 2 * var(--ngs-emoji-picker-margin));
+  overflow: auto;
   background: var(--ngs-emoji-picker-bg);
   border-radius: var(--ngs-emoji-picker-border-radius);
   border: var(--ngs-emoji-picker-border);
@@ -26,13 +30,21 @@ ngs-skeleton {
 }
 
 .list {
+  min-height: 0;
+  overscroll-behavior: contain;
   padding: --spacing(0) --spacing(2) --spacing(2) --spacing(2);
   height: var(--ngs-emoji-picker-list-height);
   overflow-x: hidden;
   overflow-y: auto;
 }
 
+.list.filtered {
+  height: auto;
+  max-height: var(--ngs-emoji-picker-list-height);
+}
+
 .hovered-emoji {
+  flex: none;
   height: --spacing(11);
   display: flex;
   padding: 0 --spacing(4);
@@ -47,6 +59,12 @@ ngs-skeleton {
 
 .emoji-label,
 .select-message {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
   font-size: var(--ngs-font-size-xs);
 }
 
@@ -56,6 +74,7 @@ ngs-skeleton {
 
 dt {
   position: sticky;
+  z-index: 1;
   top: 0;
   left: 0;
   right: 0;
@@ -70,12 +89,24 @@ dt {
 .skeleton-list,
 .emoji-container {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--ngs-emoji-picker-columns, 7), minmax(0, 1fr));
 }
 
 .skeleton-list {
   row-gap: --spacing(1);
   justify-items: center;
+}
+
+.search {
+  flex: none;
+  display: block;
+  padding: --spacing(2) --spacing(2) --spacing(1);
+}
+
+.button:focus-visible,
+.button[aria-pressed="true"] {
+  outline: 2px solid var(--ngs-state-focus-ring);
+  outline-offset: -2px;
 }
 
 .button:hover {
@@ -124,4 +155,8 @@ dt {
       }
     }
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host { animation: none; }
 }

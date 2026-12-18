@@ -1,6 +1,6 @@
 <button ngsButton="filled" [ngsEmojiPickerTriggerFor]="emojiPicker">Pick an emoji</button>
 <ng-template #emojiPicker>
-  <ngs-emoji-picker language="en" (emojiSelected)="onEmojiSelected($event)"/>
+  <ngs-emoji-picker language="en" withSearch [selectedEmoji]="selectedEmoji() ?? ''" (emojiSelected)="onEmojiSelected($event)"/>
 </ng-template>
 
 @if (selectedEmoji()) {

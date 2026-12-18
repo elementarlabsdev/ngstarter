@@ -17,6 +17,7 @@ describe('VideoViewer sizing', () => {
       const host: HTMLElement = fixture.nativeElement;
       const container = host.querySelector<HTMLElement>('.video-container')!;
       const player = container.querySelector<HTMLElement>('ngs-video-player')!;
+      expect(host.querySelector('.title, aside')).toBeNull();
       expect(player.offsetWidth).toBeGreaterThan(0);
       expect(player.offsetHeight).toBeGreaterThan(0);
       expect(player.offsetWidth).toBeLessThanOrEqual(container.clientWidth);

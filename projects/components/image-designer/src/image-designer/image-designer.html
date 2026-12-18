@@ -1,5 +1,5 @@
-<ngs-layout class="h-full">
-  <ngs-layout-sidebar class="border-r border-border h-full">
+<ngs-layout class="designer-layout h-full">
+  <ngs-layout-sidebar class="border-e border-border h-full">
     <ngs-tab-panel hideContentIfTabNotSelected [activeItemId]="activeItemId()" class="h-full">
       <ngs-tab-panel-content>
         <ngs-tab-panel-nav>
@@ -323,12 +323,12 @@
                   <div class="flex flex-col gap-4">
                     <ngs-form-field subscriptHiddenIfEmpty>
                       <ngs-label>Width (px)</ngs-label>
-                      <input ngsInput type="number" [(ngModel)]="resizeWidth">
+                      <input ngsInput type="number" min="1" step="1" [(ngModel)]="resizeWidth">
                     </ngs-form-field>
 
                     <ngs-form-field subscriptHiddenIfEmpty>
                       <ngs-label>Height (px)</ngs-label>
-                      <input ngsInput type="number" [(ngModel)]="resizeHeight">
+                      <input ngsInput type="number" min="1" step="1" [(ngModel)]="resizeHeight">
                     </ngs-form-field>
 
                     <ngs-form-field subscriptHiddenIfEmpty>
@@ -338,7 +338,10 @@
                       </ngs-select>
                     </ngs-form-field>
 
-                    <button ngsButton="filled" fullWidth (click)="applyResize()">Resize</button>
+                    @if (!validSize()) {
+                      <span class="resize-error" role="alert">Use whole numbers greater than zero for both dimensions.</span>
+                    }
+                    <button ngsButton="filled" fullWidth [disabled]="!validSize()" (click)="applyResize()">Resize</button>
                   </div>
 
                   <div class="flex flex-col gap-6 mt-2">
@@ -349,7 +352,7 @@
                           {{ category.name }}
                         </div>
 
-                        <div class="grid grid-cols-3 gap-3">
+                        <div class="preset-grid grid gap-3">
                           @for (preset of category.presets; track preset.name) {
                             <button (click)="selectPreset(preset)"
                                     class="flex flex-col items-center gap-1 p-2 rounded-lg border border-border hover:bg-surface-container transition-colors text-center">
@@ -379,33 +382,36 @@
   <ngs-layout-content class="h-full">
     <ngs-layout class="h-full">
       <ngs-layout-header>
-        <ngs-toolbar class="h-full px-3 border-b border-border">
-          <button ngsIconButton (click)="toggleAside()">
+        <ngs-toolbar class="designer-toolbar h-full px-3 border-b border-border">
+          <button ngsIconButton type="button" aria-label="Toggle tools" (click)="toggleAside()">
             <ngs-icon name="fluent:navigation-24-regular"/>
           </button>
           <ngs-toolbar-title>{{ title() }}</ngs-toolbar-title>
           <ngs-toolbar-spacer/>
           <div class="flex items-center gap-2">
-            <button ngsIconButton (click)="zoomOut()">
+            <button ngsIconButton type="button" aria-label="Zoom out" (click)="zoomOut()">
               <ngs-icon name="fluent:zoom-out-24-regular"/>
             </button>
-            <span class="text-sm font-medium w-12 text-center">{{ zoomPercentage() }}%</span>
-            <button ngsIconButton (click)="zoomIn()">
+            <button ngsButton type="button" aria-label="Fit canvas" (click)="resetZoom()">{{ zoomPercentage() }}%</button>
+            <button ngsIconButton type="button" aria-label="Zoom in" (click)="zoomIn()">
               <ngs-icon name="fluent:zoom-in-24-regular"/>
             </button>
           </div>
           <ngs-toolbar-spacer/>
           <div class="flex">
-            <button ngsIconButton (click)="undo()" [disabled]="!designerService.canUndo()">
+            <button ngsIconButton type="button" aria-label="Undo" (click)="undo()" [disabled]="!designerService.canUndo()">
               <ngs-icon name="fluent:arrow-hook-up-left-24-regular"/>
             </button>
-            <button ngsIconButton (click)="redo()" [disabled]="!designerService.canRedo()">
+            <button ngsIconButton type="button" aria-label="Redo" (click)="redo()" [disabled]="!designerService.canRedo()">
               <ngs-icon name="fluent:arrow-hook-up-right-24-regular"/>
             </button>
           </div>
           @if (showDownloadButton()) {
             <ngs-divider vertical/>
-            <button ngsButton="filled" (click)="download()" class="mr-2">Download</button>
+            <button ngsButton="filled" (click)="download()" aria-label="Download">
+              <ngs-icon name="fluent:arrow-download-24-regular"/>
+              <span>Download</span>
+            </button>
           }
         </ngs-toolbar>
       </ngs-layout-header>

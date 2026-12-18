@@ -9,6 +9,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { TourService } from '../tour.service';
 import { ConnectedPosition } from '@angular/cdk/overlay';
 import { TourStepConfig, TOUR_CONFIG } from '../tour.types';
+import { Icon } from '@ngstarter-ui/components/icon';
 import { Button } from '@ngstarter-ui/components/button';
 
 @Component({
@@ -18,6 +19,7 @@ import { Button } from '@ngstarter-ui/components/button';
     NgTemplateOutlet,
     NgClass,
     CommonModule,
+    Icon,
     Button
   ],
   templateUrl: './tour-step.html',

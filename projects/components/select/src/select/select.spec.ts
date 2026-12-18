@@ -191,7 +191,7 @@ class CustomTriggerHost {
   ],
   template: `
     <ngs-select [formControl]="statuses()" multiple aria-label="Status filter">
-      <ngs-filter-trigger [maxCount]="maxCount()" [showZero]="showZero()">Status</ngs-filter-trigger>
+      <ngs-filter-trigger [maxCount]="maxCount()" [showZero]="showZero()">{{ label() }}</ngs-filter-trigger>
 
       @for (status of statusOptions(); track status.id) {
         <ngs-option [value]="status.id" [data]="status">{{ status.label }}</ngs-option>
@@ -200,6 +200,7 @@ class CustomTriggerHost {
   `
 })
 class MultipleFilterTriggerHost {
+  readonly label = signal('Status');
   readonly statuses = signal(new FormControl<string[]>(['active', 'pending', 'blocked']));
   readonly maxCount = signal(2);
   readonly showZero = signal(false);
@@ -1124,6 +1125,22 @@ describe('Select', () => {
     expect(host.textContent).not.toContain('Native placeholder');
   });
 
+  it('keeps the selection count visible when the filter label is truncated', async () => {
+    const fixture = await createHost(MultipleFilterTriggerHost);
+    fixture.componentInstance.label.set('Current department and location');
+    const host = getSelectHost(fixture);
+    host.style.width = '150px';
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const label = host.querySelector<HTMLElement>('.ngs-filter-trigger-label')!;
+    const badge = host.querySelector<HTMLElement>('.ngs-filter-trigger-badge')!;
+    const value = host.querySelector<HTMLElement>('.ngs-select-value')!;
+    expect(label.scrollWidth).toBeGreaterThan(label.clientWidth);
+    expect(badge.offsetWidth).toBeGreaterThan(0);
+    expect(badge.getBoundingClientRect().right).toBeLessThanOrEqual(value.getBoundingClientRect().right);
+  });
+
   it('renders multiple filter trigger count with maxCount and showZero behavior', async () => {
     const fixture = await createHost(MultipleFilterTriggerHost);
     const component = fixture.componentInstance;
@@ -1131,6 +1148,7 @@ describe('Select', () => {
     const host = getSelectHost(fixture);
 
     expect(host.classList.contains('ngs-select-has-filter-trigger')).toBe(true);
+    expect(select.overlayOrigin).toMatchObject({ nativeElement: host });
     expect(host.textContent).toContain('Status');
     expect(host.querySelector('.ngs-filter-trigger-badge')?.textContent?.trim()).toBe('2+');
     expect(select.selectedData()).toEqual([

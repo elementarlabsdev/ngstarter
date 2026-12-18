@@ -3,5 +3,9 @@
 :host {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: var(--ngs-kbd-group-gap, 0);
   user-select: none;
 }

@@ -66,10 +66,7 @@
   }
 }
 
-:host {
-  --ngs-brand-colors: var(--ngs-swatch-colors, #35d1b3 #08b0fe #8268f2 #ae52d3 #eb4ea3 #fb811e #fac624 #c2c2c2 #4ed7ff);
-  &.is-disabled {
-    pointer-events: none;
-    opacity: var(--ngs-choice-disabled-opacity, 60%);
-  }
+:host(.is-disabled) {
+  pointer-events: none;
+  opacity: var(--ngs-choice-disabled-opacity, 60%);
 }

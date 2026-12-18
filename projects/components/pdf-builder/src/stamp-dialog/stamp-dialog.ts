@@ -5,7 +5,6 @@ import {
   DialogActions,
   DialogClose,
   DialogContent,
-  DialogRef,
   DialogTitle,
 } from '@ngstarter-ui/components/dialog';
 import { Icon } from '@ngstarter-ui/components/icon';
@@ -55,40 +54,31 @@ export type PdfBuilderStampDialogResult =
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PdfBuilderStampDialog {
-  private readonly dialogRef = inject<DialogRef<PdfBuilderStampDialog, PdfBuilderStampDialogResult>>(DialogRef);
   protected readonly data = inject<PdfBuilderStampDialogData>(DIALOG_DATA);
   protected readonly selectedStamp = signal<PdfBuilderStampAsset | null>(null);
   protected readonly selectedFile = signal<File | null>(null);
+  protected readonly invalidFile = signal(false);
   protected readonly savedStamps = computed(() =>
     this.data.stamps.filter(stamp => !!this.getStampAssetImage(stamp)),
   );
-  protected readonly canApply = computed(() => !!this.selectedStamp() || !!this.selectedFile());
-
-  protected selectStamp(stamp: PdfBuilderStampAsset): void {
-    this.selectedStamp.set(stamp);
-    this.selectedFile.set(null);
-  }
+  protected readonly tabIndex = signal(0);
+  protected readonly result = computed<PdfBuilderStampDialogResult | undefined>(() => {
+    if (this.tabIndex() === 0) {
+      const file = this.selectedFile();
+      return file ? { type: 'file', file } : undefined;
+    }
+    const stamp = this.selectedStamp();
+    return stamp ? { type: 'asset', stamp } : undefined;
+  });
 
   protected handleFileSelected(event: UploadFileSelectedEvent): void {
-    this.selectedFile.set(event.files[0] ?? null);
-    this.selectedStamp.set(null);
+    const file = event.files[0];
+    const invalid = !!file && !file.type.startsWith('image/');
+    this.invalidFile.set(invalid);
+    this.selectedFile.set(invalid ? null : file ?? null);
   }
 
   protected getStampAssetImage(stamp: PdfBuilderStampAsset): string {
     return stamp.dataUrl?.trim() || stamp.imageUrl?.trim() || '';
-  }
-
-  protected apply(): void {
-    const selectedFile = this.selectedFile();
-    const selectedStamp = this.selectedStamp();
-
-    if (selectedFile) {
-      this.dialogRef.close({ type: 'file', file: selectedFile });
-      return;
-    }
-
-    if (selectedStamp) {
-      this.dialogRef.close({ type: 'asset', stamp: selectedStamp });
-    }
   }
 }

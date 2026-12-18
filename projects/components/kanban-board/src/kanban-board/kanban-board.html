@@ -7,14 +7,14 @@
             @if (column.color) {
               <div class="column-color size-2.5 rounded-full" [style.background-color]="column.color"></div>
             }
-            <span class="truncate">{{ column.name }}</span>
-            <span class="column-count text-sm font-medium text-on-surface-variant">{{ column.items.length }}</span>
+            <span class="truncate" [attr.title]="column.name">{{ column.name }}</span>
+            <span class="column-count">{{ column.items.length }}</span>
           </div>
           <div class="column-actions flex gap-0.5 items-center">
-            <button ngsIconButton [attr.aria-label]="column.name + ' options'" [ngsMenuTriggerFor]="columnMenu">
+            <button ngsIconButton size="sm" [attr.aria-label]="column.name + ' options'" [ngsMenuTriggerFor]="columnMenu">
               <ngs-icon name="fluent:more-horizontal-24-regular"/>
             </button>
-            <button ngsIconButton [attr.aria-label]="'Add item to ' + column.name" (click)="itemAdd.emit(); columnItemAdd.emit(column)">
+            <button ngsIconButton size="sm" [attr.aria-label]="'Add item to ' + column.name" (click)="itemAdd.emit(); columnItemAdd.emit(column)">
               <ngs-icon name="fluent:add-24-regular"/>
             </button>
           </div>
@@ -25,7 +25,7 @@
 
           <ngs-menu #columnMenu="ngsMenu">
             <button ngs-menu-item (click)="columnEdit.emit(column)">
-              <ngs-icon name="fluent:share-24-regular"/>
+              <ngs-icon name="fluent:edit-24-regular"/>
               <span>Edit</span>
             </button>
             <button ngs-menu-item (click)="columnDelete.emit({ column, index })">
@@ -38,13 +38,13 @@
     </div>
   </ngs-layout-header>
   <ngs-layout-content class="relative overflow-hidden">
-    <div #scrollContainer
+    <div #scrollContainer cdkScrollable
          class="scroll-container h-full absolute overflow-auto inset-0 flex body items-baseline">
       <div #scrollContainerContent
            class="flex min-h-full flex-nowrap column" cdkDropListGroup>
         @for (column of columns(); track column) {
           <div class="column-container flex-none p-3 min-h-full flex flex-col gap-3"
-               cdkDropList
+               cdkDropList [cdkDropListAutoScrollStep]="6"
                [cdkDropListData]="column.items"
                (cdkDropListDropped)="onDropped($event)">
             @for (item of column.items; track item) {
@@ -52,14 +52,17 @@
                    class="kanban-item flex-none
                           p-4 cursor-pointer"
                    cdkDrag [cdkDragData]="item" ngsRipple
-                   (mousedown)="itemMousedown($event)"
+                   ngsNavigationAction
                    (click)="itemClick.emit(item)"
                    (cdkDragStarted)="onDragStarted($event, element)"
-                   (cdkDragMoved)="onDragMoved($event)"
                    (cdkDragEnded)="onDragEnded($event)">
                 <ng-container [ngTemplateOutlet]="_itemTplDef().templateRef"
                               [ngTemplateOutletContext]="{ $implicit: item, column }"/>
               </div>
+            } @empty {
+              @if (emptyText()) {
+                <div class="empty-column">{{ emptyText() }}</div>
+              }
             }
           </div>
         }

@@ -156,6 +156,14 @@
   }
 }
 
+@container notification (max-width: 11rem) {
+  :host .time:not(:empty) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-inline-end: 0;
+  }
+}
+
 @container notification (max-width: 24rem) {
   .avatar {
     grid-column: 1;

@@ -10,7 +10,7 @@
     <circle
       class="bg"
       pathLength="360"
-      stroke-linecap="round"
+      [attr.stroke-linecap]="sweep() > 0 ? 'round' : 'butt'"
       [attr.stroke-dasharray]="sweep() + ' 360'"
       [attr.stroke-width]="strokeWidth()"
       stroke="currentColor"

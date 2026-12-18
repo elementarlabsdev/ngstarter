@@ -32,10 +32,22 @@ import { ProgressBar } from '@ngstarter-ui/components/progress-bar';
   }
 })
 export class PasswordStrength implements OnChanges, FormValueControl<number> {
+  readonly showLabel = input(false, { transform: booleanAttribute });
   readonly segments = input(4, { transform: numberAttribute });
   protected readonly markers = computed(() => {
     const count = Math.max(1, Math.min(20, Math.floor(this.segments())));
     return Array.from({length: count}, (_, index) => 100 * (index + 0.5) / count);
+  });
+  protected readonly level = computed(() => {
+    if (this.externalError()) return 'rejected';
+    const score = this.strength;
+    if (!score) return 'empty';
+    // Use the same midpoint rounding as the four-segment meter.
+    if (this.markers().length === 4) {
+      const filled = this.markers().filter(marker => score >= marker).length;
+      return (['empty', 'weak', 'fair', 'good', 'strong'] as const)[filled];
+    }
+    return this.isLow ? 'weak' : this.isWeak ? 'fair' : this.isMedium ? 'good' : 'strong';
   });
   password = input.required<any>();
   externalError = input(false, {

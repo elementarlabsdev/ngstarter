@@ -39,7 +39,7 @@
 }
 
 :host:hover {
-  filter: var(--ngs-nav-hover-filter, none);
+  filter: var(--ngs-nav-action-hover-filter, var(--ngs-nav-hover-filter, none));
 }
 
 :host.is-active:hover {
@@ -62,8 +62,7 @@
   white-space: nowrap;
   position: relative;
   line-height: var(--ngs-nav-item-line-height, 1);
-  overflow: clip;
-  overflow-clip-margin: 1px;
+  overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
   text-align: center;
@@ -77,4 +76,14 @@
 :host-context(.ngs-tab-panel.is-compact) .text {
   display: none;
   width: var(--ngs-tab-panel-compact-item-width);
+}
+
+:host([aria-disabled='true']) {
+  opacity: var(--ngs-nav-action-disabled-opacity, 0.38);
+  pointer-events: none;
+}
+
+:host:active,
+:host.is-active:active {
+  background: var(--ngs-nav-action-pressed-bg, var(--ngs-nav-item-active-bg));
 }

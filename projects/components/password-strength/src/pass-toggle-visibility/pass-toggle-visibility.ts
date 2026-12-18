@@ -1,4 +1,4 @@
-import { booleanAttribute, Component, input, ChangeDetectionStrategy } from '@angular/core';
+import { booleanAttribute, Component, input, linkedSignal, ChangeDetectionStrategy } from '@angular/core';
 import { Icon } from '@ngstarter-ui/components/icon';
 import { Button } from '@ngstarter-ui/components/button';
 
@@ -22,9 +22,9 @@ export class PassToggleVisibility {
   });
   tabindex = input('');
 
-  protected _visible = this.visible();
+  protected readonly _visible = linkedSignal(this.visible);
 
   get type() {
-    return this._visible ? 'text' : 'password';
+    return this._visible() ? 'text' : 'password';
   }
 }

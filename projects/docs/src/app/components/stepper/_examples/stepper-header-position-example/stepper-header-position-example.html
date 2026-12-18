@@ -3,7 +3,7 @@
     <form novalidate>
       <ng-template ngsStepLabel>Fill out your name</ng-template>
       <ngs-form-field class="w-1/2">
-        <input ngsInput placeholder="Last name, First name" [formField]="firstFormGroup.firstCtrl">
+        <input ngsInput placeholder="Alex Morgan" [formField]="firstFormGroup.firstCtrl">
       </ngs-form-field>
       <div>
         <button ngsButton="filled" ngsStepperNext>Next</button>
@@ -16,7 +16,7 @@
       <ngs-form-field class="w-1/2">
         <input ngsInput placeholder="Address" [formField]="secondFormGroup.secondCtrl">
       </ngs-form-field>
-      <div class="flex gap-3">
+      <div class="flex flex-wrap gap-2">
         <button ngsButton="outlined" ngsStepperPrevious>Back</button>
         <button ngsButton="filled" ngsStepperNext>Next</button>
       </div>
@@ -25,7 +25,7 @@
   <ngs-step>
     <ng-template ngsStepLabel>Done</ng-template>
     You are now done.
-    <div class="flex gap-3">
+    <div class="flex flex-wrap gap-2">
       <button ngsButton="outlined" ngsStepperPrevious>Back</button>
       <button ngsButton="filled" (click)="stepper.reset()">Reset</button>
     </div>

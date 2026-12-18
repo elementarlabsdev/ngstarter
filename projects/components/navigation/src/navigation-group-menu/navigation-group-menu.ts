@@ -1,6 +1,4 @@
 import {
-  AfterContentInit,
-  ChangeDetectorRef,
   Component,
   inject,
   contentChildren,
@@ -29,10 +27,12 @@ import { NavigationItemDefDirective } from '../navigation-item-def.directive';
   standalone: true,
   host: {
     'class': 'ngs-navigation-group-menu',
-    '[class.is-active]': 'active()'
+    '[class.is-active]': 'active()',
+    '[attr.aria-hidden]': 'active() ? null : "true"',
+    '[attr.inert]': 'active() ? null : ""'
   }
 })
-export class NavigationGroupMenu implements AfterContentInit {
+export class NavigationGroupMenu {
   private store= inject(NavigationStore);
   private _group = inject<NavigationGroup>(NAVIGATION_GROUP);
 
@@ -48,6 +48,7 @@ export class NavigationGroupMenu implements AfterContentInit {
   itemTypeProperty = input<string>('type');
 
   readonly hasActiveItemInGroup = computed(() => {
+    if (this.store.activeKey() == null) return false;
     const fromItems = this._items().some(item => this.store.activeKey() === item.key());
 
     if (fromItems) {
@@ -63,8 +64,12 @@ export class NavigationGroupMenu implements AfterContentInit {
     return false;
   });
 
-  ngAfterContentInit() {
-    this._detectGroupIsActive();
+  constructor() {
+    effect(() => {
+      if (this.hasActiveItemInGroup()) {
+        this.store.setActiveGroupKey(this._group.key());
+      }
+    });
   }
 
   getTemplate(item: any): TemplateRef<any> | null {
@@ -81,18 +86,6 @@ export class NavigationGroupMenu implements AfterContentInit {
     }) || this._defs().find(d => !d.when());
 
     return def?.template || null;
-  }
-
-  private _detectGroupIsActive() {
-    if (this.hasActiveItemInGroup() && !this.active()) {
-      this.store.setActiveGroupKey(this._group.key());
-    } else {
-      if (this.store.activeGroupKey() === this._group.key()) {
-        this.store.setActiveGroupKey(null);
-      } else {
-        this.store.setActiveGroupKey(this._group.key());
-      }
-    }
   }
 
   private _isActive(item: any, activeKey: any): boolean {

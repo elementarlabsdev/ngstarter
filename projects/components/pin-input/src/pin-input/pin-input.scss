@@ -8,10 +8,11 @@
   --ngs-field-padding-x: 0px;
   font-variant-numeric: tabular-nums;
   --ngs-form-field-input-text-align: center;
-  --ngs-form-field-width: var(--ngs-pin-input-width);
+  --ngs-form-field-width: 100%;
 
   display: block;
-  width: max-content;
+  container-type: inline-size;
+  width: calc(var(--ngs-pin-count) * (var(--ngs-pin-input-width) + var(--ngs-pin-gap)) - var(--ngs-pin-gap));
   max-width: 100%;
 }
 
@@ -28,4 +29,18 @@ ngs-form-field {
   flex: 1 1 1.375rem;
   max-width: var(--ngs-pin-input-width);
   min-width: 0;
+}
+
+// Keep long codes in equal columns when a single row would squeeze the digits.
+@container (width < 19rem) {
+  .inputs:has(> :nth-child(8)) {
+    display: grid;
+    grid-template-columns: repeat(round(up, var(--ngs-pin-count) / 2, 1), minmax(0, var(--ngs-pin-input-width)));
+  }
+}
+
+@container (width < 13rem) {
+  .inputs:has(> :nth-child(5)) {
+    gap: min(var(--ngs-pin-gap), var(--ngs-space-1));
+  }
 }

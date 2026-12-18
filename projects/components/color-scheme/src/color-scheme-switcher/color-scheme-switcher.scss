@@ -4,3 +4,24 @@
   display: block;
   width: max-content;
 }
+
+ngs-segmented {
+  --ngs-segmented-bg: var(--ngs-color-surface-container-high);
+  --ngs-segmented-inset: --spacing(1);
+  --ngs-segmented-item-gap: --spacing(1);
+  --ngs-segmented-item-bg: transparent;
+  --ngs-segmented-button-selected-bg: var(--ngs-color-surface);
+  --ngs-segmented-active-color: var(--ngs-color-on-surface);
+  --ngs-segmented-item-color: var(--ngs-color-on-surface-variant);
+  --ngs-segmented-button-radius: var(--ngs-radius-sm);
+}
+
+button[ngs-segmented-button] {
+  width: --spacing(10);
+}
+
+svg {
+  display: block;
+  width: var(--ngs-icon-size, 1.125rem);
+  height: var(--ngs-icon-size, 1.125rem);
+}

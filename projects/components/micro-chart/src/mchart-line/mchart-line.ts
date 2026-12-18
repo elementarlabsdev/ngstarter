@@ -29,6 +29,7 @@ import { OverlayPosition } from '@ngstarter-ui/components/overlay';
 import { fromEvent } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MchartLineCurveType } from '../types';
+import { MchartState } from '../mchart-state/mchart-state';
 import { BaseChartTooltip } from '../base-chart.tooltip';
 
 let nextId = 0;
@@ -36,10 +37,12 @@ let nextId = 0;
 @Component({
   selector: 'ngs-mchart-line',
   exportAs: 'ngsMchartLine',
+  imports: [MchartState],
   templateUrl: './mchart-line.html',
   styleUrl: './mchart-line.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    '[attr.aria-busy]': 'loading() ? "true" : null',
     'class': 'ngs-mchart-line',
     '[class.fill-area-gradient]': 'fillAreaGradient()',
   }
@@ -69,6 +72,8 @@ export class MchartLine extends BaseChartTooltip implements OnChanges, OnDestroy
   private _elementRef = inject(ElementRef);
 
   data = input<number[]>([]);
+  readonly loading = input(false, { transform: booleanAttribute });
+  readonly emptyText = input('No data');
   labels = input<any[]>([]);
   strokeWidth = input(2, {
     transform: numberAttribute
@@ -233,8 +238,17 @@ export class MchartLine extends BaseChartTooltip implements OnChanges, OnDestroy
         .attr('d', lineGenerator.curve(this._curveMap[this.curve()]));
     }
 
+    // A one-point path has no segment to draw.
+    this._svg.selectAll('circle.single-point')
+      .data(values.length === 1 ? values : [])
+      .join('circle')
+      .attr('class', 'single-point')
+      .attr('cx', this._innerWidth / 2)
+      .attr('cy', (value: number) => this._yScale(value))
+      .attr('r', markerDotSize);
+
     if (this.tooltip() && !this._tooltipOrigin) this._createTooltipOrigin();
-    if (!this.tooltip() || !this.data().length) this._hideTooltip();
+    this._hideTooltip();
     if (this._trackingPointer) {
       this._svg.select('.marker-line').attr('y2', this._innerHeight - markerDotSize).attr('opacity', 0);
       this._svg.select('.marker-dot').attr('r', markerDotSize).attr('opacity', 0);
@@ -279,7 +293,7 @@ export class MchartLine extends BaseChartTooltip implements OnChanges, OnDestroy
           const data = this.data();
           const visible = posX >= 0 && posY >= 0 && posX <= this._hostWidth && posY <= this._hostHeight
             && (this._elementRef.nativeElement.contains(target) || target.closest('.ngs-mchart-tooltip-overlay'));
-          if (!visible || !data.length) {
+          if (this.loading() || !visible || !data.length) {
             this._overlayRef?.detach();
             if (this.tooltip()) this._setTooltipInVisible();
             markerLine.attr('opacity', 0);

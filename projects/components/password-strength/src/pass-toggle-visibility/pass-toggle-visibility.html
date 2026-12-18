@@ -1,6 +1,7 @@
-<button (click)="_visible = !_visible" ngsIconButton
-        [attr.tabindex]="tabindex() ? tabindex() : null" type="button">
-  @if (_visible) {
+<button (click)="_visible.set(!_visible())" ngsIconButton
+        [attr.aria-label]="_visible() ? 'Hide password' : 'Show password'"
+        [tabIndex]="tabindex() || null" type="button">
+  @if (_visible()) {
     <ngs-icon name="fluent:eye-24-regular"/>
   } @else {
     <ngs-icon name="fluent:eye-off-24-regular"/>

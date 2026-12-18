@@ -4,6 +4,7 @@
     type="button"
     class="ngs-calendar-previous-button"
     aria-label="Previous month"
+    [disabled]="previousDisabled()"
     (click)="previousMonth()"
   >
     <ngs-icon name="fluent:chevron-left-24-regular" />
@@ -13,7 +14,7 @@
 
   <div class="ngs-calendar-actions">
     @if (showTodayButton()) {
-      <button ngsButton type="button" class="ngs-calendar-today-button" (click)="selectToday()">
+      <button ngsButton type="button" class="ngs-calendar-today-button" [disabled]="todayDisabled()" (click)="selectToday()">
         Today
       </button>
     }
@@ -23,6 +24,7 @@
       type="button"
       class="ngs-calendar-next-button"
       aria-label="Next month"
+      [disabled]="nextDisabled()"
       (click)="nextMonth()"
     >
       <ngs-icon name="fluent:chevron-right-24-regular" />
@@ -51,6 +53,9 @@
       [attr.aria-label]="cell.ariaLabel"
       [attr.aria-selected]="cell.selected"
       [attr.data-date]="cell.key"
+      [tabIndex]="cell.key === tabStop() ? 0 : -1"
+      [attr.aria-current]="cell.today ? 'date' : null"
+      (keydown)="moveFocus($event, cell)"
       role="gridcell"
       (click)="selectCell(cell)"
     >
@@ -76,3 +81,14 @@
     </button>
   }
 </div>
+
+@if (showEventTitles() && selectedEvents().length) {
+  <div class="ngs-calendar-selected-events">
+    @for (event of selectedEvents(); track event.id ?? $index) {
+      <button type="button" ngsButton="tonal" (click)="selectEvent(event, $event)">
+        <span class="ngs-calendar-event-marker {{ markerClass(event.color ?? 'primary') }}"></span>
+        {{ event.title }}
+      </button>
+    }
+  </div>
+}

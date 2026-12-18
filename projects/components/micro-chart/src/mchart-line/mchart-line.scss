@@ -1,6 +1,7 @@
 @reference 'tailwindcss';
 
 :host {
+  position: relative;
   --ngs-mchart-line-line-bg: var(--ngs-mchart-series, var(--ngs-color-primary));
   --ngs-mchart-line-area-bg: var(--ngs-color-primary-container);
   --ngs-mchart-line-marker-line-bg: var(--ngs-color-neutral);
@@ -10,6 +11,10 @@
 
   display: block;
   overflow: hidden;
+}
+
+.chart-hidden {
+  visibility: hidden;
 }
 
 svg {
@@ -35,6 +40,7 @@ svg {
     stroke-dasharray: 3;
   }
 
+  .single-point,
   .marker-dot {
     fill: var(--ngs-mchart-line-marker-dot-bg);
   }

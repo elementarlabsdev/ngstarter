@@ -2,7 +2,7 @@
   ngsIconButton
   type="button"
   [attr.aria-label]="'Open timepicker'"
-  [disabled]="(disabled() || timepicker()?.disabled()) || null"
+  [disabled]="disabled() || timepicker()?.disabled() || timepicker()?.inputDisabled()"
   (click)="_open($event)"
 >
   <ng-content select="[ngsTimepickerToggleIcon]"/>

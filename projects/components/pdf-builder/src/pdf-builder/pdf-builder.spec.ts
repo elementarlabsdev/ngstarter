@@ -36,6 +36,18 @@ describe('PdfBuilder', () => {
     fixture.detectChanges();
   });
 
+  function checkSavedTabSelection(applyButton: HTMLButtonElement, savedTab: HTMLElement): void {
+    const uploadTab = Array.from(document.querySelectorAll<HTMLElement>('.ngs-tab-label'))
+      .find(tab => tab.textContent?.trim() === 'Upload')!;
+    expect(applyButton.disabled).toBe(false);
+    uploadTab.click();
+    fixture.detectChanges();
+    expect(applyButton.disabled).toBe(true);
+    savedTab.click();
+    fixture.detectChanges();
+    expect(applyButton.disabled).toBe(false);
+  }
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });
@@ -1325,8 +1337,7 @@ describe('PdfBuilder', () => {
     const applyButton = Array.from(document.querySelectorAll<HTMLButtonElement>('button'))
       .find(button => button.textContent?.includes('Accept and sign'));
 
-    expect(applyButton).not.toBeNull();
-
+    checkSavedTabSelection(applyButton!, mySignatureTab!);
     applyButton!.click();
     fixture.detectChanges();
     await new Promise<void>(resolve => setTimeout(resolve, 260));
@@ -1619,8 +1630,7 @@ describe('PdfBuilder', () => {
     const applyButton = Array.from(document.querySelectorAll<HTMLButtonElement>('button'))
       .find(button => button.textContent?.includes('Accept initials'));
 
-    expect(applyButton).not.toBeNull();
-
+    checkSavedTabSelection(applyButton!, myInitialsTab!);
     applyButton!.click();
     fixture.detectChanges();
     await new Promise<void>(resolve => setTimeout(resolve, 260));
@@ -1871,8 +1881,7 @@ describe('PdfBuilder', () => {
     const applyButton = Array.from(document.querySelectorAll<HTMLButtonElement>('button'))
       .find(button => button.textContent?.includes('Accept and apply'));
 
-    expect(applyButton).not.toBeNull();
-
+    checkSavedTabSelection(applyButton!, uploadedTab!);
     applyButton!.click();
     fixture.detectChanges();
     await new Promise<void>(resolve => setTimeout(resolve, 260));

@@ -31,6 +31,7 @@
 }
 
 .panel {
+  grid-row: 1 / -1;
   display: flex;
   flex-direction: column;
   width: var(--ngs-tab-panel-width);
@@ -46,4 +47,21 @@
 
 :host.is-compact .panel {
   width: var(--ngs-tab-panel-compact-width);
+}
+
+// Keep the active pane legible when a workspace is narrower than both columns.
+:host(:not(.is-compact):has(> ngs-tab-panel-aside:not(:empty))) {
+  container: ngs-tab-workspace / inline-size;
+  width: calc(var(--ngs-tab-panel-width) + var(--ngs-tab-panel-aside-width));
+  display: var(--ngs-tab-panel-layout, grid);
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+@container ngs-tab-workspace (width < 19rem) {
+  .panel {
+    grid-area: 1 / 1 / 2 / -1;
+    width: 100%;
+    min-width: 0;
+  }
 }

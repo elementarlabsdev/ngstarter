@@ -1,0 +1,22 @@
+<div class="name" [attr.title]="name()">{{ name() }}</div>
+<div class="info">
+  @if (size()) { <span>{{ size() }}</span> }
+  @switch (state()) {
+    @case ('ready') { <span>{{ progressingMessage() || 'Ready' }}</span> }
+    @case ('uploading') {
+      <span>{{ progress() }}%</span>
+      @if (progressingMessage()) { <span>{{ progressingMessage() }}</span> }
+      @if (remainingTime()) { <span>{{ remainingTime() }}</span> }
+    }
+    @case ('paused') { <span>{{ progressingMessage() || 'Paused' }}</span> }
+    @case ('uploaded') { <span>Uploaded</span> }
+  }
+</div>
+@if (state() === 'error' || state() === 'rejected') {
+  <div class="error">{{ errorMessage() || (state() === 'rejected' ? 'Rejected' : 'Upload failed') }}</div>
+}
+@if (state() === 'uploading' || state() === 'paused') {
+  <div class="progress" role="progressbar" [attr.aria-label]="name()" [attr.aria-valuenow]="progress()">
+    <div class="progress-bar" [style.width.%]="progress()"></div>
+  </div>
+}

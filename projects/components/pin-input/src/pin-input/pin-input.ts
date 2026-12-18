@@ -23,6 +23,7 @@ import { Input } from '@ngstarter-ui/components/input';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'ngs-pin-input',
+    '[style.--ngs-pin-count]': 'digits().length',
     '[class.is-disabled]': 'disabled()',
     '(focusout)': 'onFocusOut($event)',
   },
@@ -58,6 +59,17 @@ export class PinInput implements FormValueControl<number | string | null> {
     if (character) this.inputs()[index + 1]?.api.focus();
   }
 
+  protected onPaste(event: ClipboardEvent, index: number): void {
+    if (this.readonly() || this.disabled()) return;
+    const text = event.clipboardData?.getData('text/plain');
+    if (!text) return;
+    event.preventDefault();
+    const chars = Array.from(text.trim()).slice(0, this.digits().length - index);
+    if (!chars.length || !chars.every(char => this.acceptOnly().test(char))) return;
+    this.updateDigits(index, ...chars);
+    this.inputs()[Math.min(index + chars.length, this.inputs().length - 1)]?.api.focus();
+  }
+
   protected onBackspace(input: HTMLInputElement, index: number): void {
     if (!input.value && !this.disabled() && !this.readonly() && index > 0) {
       this.inputs()[index - 1]?.api.focus();
@@ -74,9 +86,9 @@ export class PinInput implements FormValueControl<number | string | null> {
     this.inputs()[0]?.api.focus();
   }
 
-  private updateDigits(index: number, character: string): void {
+  private updateDigits(index: number, ...characters: string[]): void {
     const digits = [...this.digits()];
-    digits[index] = character;
+    digits.splice(index, characters.length, ...characters);
     const text = digits.join('');
     const asText = typeof this.value() === 'string' || /[^0-9]/.test(text);
     this.value.set(asText ? text : text ? Number(text) : null);

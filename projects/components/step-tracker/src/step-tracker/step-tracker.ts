@@ -44,6 +44,11 @@ export class StepTracker {
   readonly errorIcon = contentChild(StepTrackerErrorIcon);
   readonly itemsCount = computed(() => this.items().length);
 
+  private readonly _itemToReveal = computed(() =>
+    this.items().find(item => item.resolvedState() === 'current')
+      ?? this.items().find(item => item.resolvedState() === 'error')
+  );
+
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly _ngZone = inject(NgZone);
@@ -88,6 +93,7 @@ export class StepTracker {
     effect(() => {
       this.orientation();
       this.items();
+      this._itemToReveal();
       this._observeItems();
       this._scheduleConnectorSync();
     });
@@ -201,6 +207,16 @@ export class StepTracker {
         item.resetHorizontalConnector();
       });
       return;
+    }
+
+    // Keep the current step or the first error visible without scrolling the page.
+    const host = this._elementRef.nativeElement;
+    const current = this._itemToReveal()?.getHostElement();
+    if (current && host.scrollWidth > host.clientWidth) {
+      const bounds = host.getBoundingClientRect();
+      const step = current.getBoundingClientRect();
+      if (step.left < bounds.left) host.scrollLeft += step.left - bounds.left;
+      else if (step.right > bounds.right) host.scrollLeft += step.right - bounds.right;
     }
 
     const connectorGap = this._readConnectorGap();

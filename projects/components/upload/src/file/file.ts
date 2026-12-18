@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { FileStatus } from '../file-status/file-status';
 import { fileProgress } from '../file-progress';
 import { UploadFileState } from '../types';
 
 @Component({
   selector: 'ngs-file',
   exportAs: 'ngsFile',
+  imports: [FileStatus],
   templateUrl: './file.html',
   styleUrl: './file.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

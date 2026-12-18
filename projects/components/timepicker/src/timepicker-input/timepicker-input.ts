@@ -258,7 +258,11 @@ export class TimepickerInput<D = any> implements FormValueControl<D | string | n
 
   _setValue(value: string): void {
     if (this.isDisabled() || this.readonly()) return;
-    this._onInput(value);
+    this.value.set(this._lastExternalDate
+      ? this._mergeTimeIntoDate(value, this._lastExternalDate) as D
+      : value);
+    this._modelValue = value;
+    this._formField?.control()?.stateChanges.set(undefined);
     this._elementRef.nativeElement.value = this._formatValue(value);
     this._elementRef.nativeElement.focus();
   }

@@ -30,6 +30,11 @@
     display: flex;
     flex-shrink: 0;
     white-space: nowrap;
+
+    // Include the separator in the measured width so repeated text loops seamlessly.
+    &:not(:has(> *)) {
+      padding-inline-end: var(--ngs-marquee-gap);
+    }
   }
 }
 
@@ -68,6 +73,10 @@
     .track {
       animation: none;
       will-change: auto;
+    }
+
+    [data-ngs-marquee-clone] {
+      display: none;
     }
   }
 }

@@ -117,4 +117,41 @@ describe('VideoPlayer', () => {
     component.onLoadedData();
     expect(onLoadedSpy).toHaveBeenCalled();
   });
+
+  it('falls back to the video frame when the poster fails and accepts another poster', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    fixture.componentRef.setInput('thumbnailUrl', 'data:image/png;base64,AAAA');
+    fixture.detectChanges();
+    host.querySelector('img')!.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(host.querySelector('img')).toBeNull();
+    expect(host.querySelector('.error-container')).toBeNull();
+    fixture.componentRef.setInput('thumbnailUrl', 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"/>');
+    fixture.detectChanges();
+    expect(host.querySelector('img')).not.toBeNull();
+  });
+
+  it('switches between buffering, playback, pause and replay without duplicate controls', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    const video = host.querySelector('video')!;
+    const dispatch = (event: string) => {
+      video.dispatchEvent(new Event(event));
+      fixture.detectChanges();
+    };
+    component.loaded.set(true);
+    dispatch('play');
+    dispatch('waiting');
+    expect(host.querySelectorAll('ngs-progress-spinner')).toHaveLength(1);
+    expect(host.querySelector('.play-button')).toBeNull();
+    dispatch('playing');
+    expect(host.querySelector('ngs-progress-spinner')).toBeNull();
+    dispatch('pause');
+    expect(host.querySelector('.play-button')?.getAttribute('aria-label')).toBe('Play');
+    dispatch('ended');
+    expect(host.querySelector('.play-button')?.getAttribute('aria-label')).toBe('Replay');
+    dispatch('play');
+    expect(host.querySelector('.play-button')).toBeNull();
+    dispatch('pause');
+    expect(host.querySelector('.play-button')?.getAttribute('aria-label')).toBe('Play');
+  });
 });

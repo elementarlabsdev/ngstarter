@@ -1,120 +1,13 @@
-@reference 'tailwindcss';
-
-:host {
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.title-container {
-  @apply absolute start-4 top-4 z-[3];
-}
-
-.controls {
-  @apply absolute end-4 top-4 flex flex-col gap-4 z-[3];
-}
-
-.content {
-  box-shadow: var(--ngs-shadow-sm);
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: --spacing(8);
-  width: 100vw;
-  height: 100vh;
-}
-
-:host:has(.aside) .content {
-  padding-inline-end: 420px;
-}
-
-.title {
-  background: var(--ngs-color-surface);
-  font-weight: 500;
-  height: --spacing(10);
-  border-radius: var(--ngs-control-radius);
-  padding-left: --spacing(4);
-  padding-right: --spacing(4);
-  font-size: var(--ngs-font-size-sm);
-  display: flex;
-  align-items: center;
-  background: var(--ngs-color-surface);
-  color: var(--ngs-color-on-surface);
-}
-
-.close {
-  width: --spacing(10);
-  height: --spacing(10);
-  border-radius: var(--ngs-control-radius);
-  cursor: pointer;
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  background: var(--ngs-color-surface);
-  color: var(--ngs-color-on-surface);
-
-  &:hover {
-    background: var(--ngs-state-hover-bg);
-    color: var(--ngs-color-on-surface);
-  }
-
-  &:active {
-    background: var(--ngs-state-selected-bg);
-    color: var(--ngs-state-selected-color);
-  }
-}
-
-.aside {
-  width: 420px;
-  position: absolute;
-  inset-inline-end: 0;
-  top: 0;
-  bottom: 0;
-  flex: none;
-  background: var(--ngs-color-neutral-50);
-  display: flex;
-  flex-direction: column;
-  gap: --spacing(5);
-  height: 100%;
-  padding-inline-end: --spacing(10);
-
-  &-header {
-    font-weight: var(--ngs-viewer-heading-weight, 700);
-    padding-left: --spacing(8);
-    padding-right: --spacing(8);
-    padding-top: --spacing(8);
-  }
-
-  &-body {
-    position: relative;
-    flex-grow: 1;
-    font-size: var(--ngs-font-size-sm);
-    color: var(--ngs-color-on-surface-variant);
-    line-height: var(--leading-relaxed);
-
-    &-scroll {
-      position: absolute;
-      inset: 0;
-      overflow-y: auto;
-      padding-left: --spacing(8);
-      padding-right: --spacing(8);
-      padding-bottom: --spacing(8);
-    }
-  }
-}
+@use '../../../styles/media-viewer';
 
 .video-container {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 90%;
-  width: 90%;
-  max-height: 90%;
-  max-width: 90%;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
 
   container-type: size;
 

@@ -16,7 +16,7 @@
 </div>
 @if (closable()) {
   <div class="close">
-    <button ngsIconButton (click)="close()">
+    <button type="button" aria-label="Close" ngsIconButton (click)="close()">
       <ngs-icon name="fluent:dismiss-24-regular"/>
     </button>
   </div>

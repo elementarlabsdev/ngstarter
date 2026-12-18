@@ -1,0 +1,40 @@
+:host {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  font-size: var(--ngs-file-name-font-size, var(--ngs-font-size-sm));
+  font-weight: var(--ngs-file-name-weight, 500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  font-size: var(--ngs-file-info-font-size, var(--ngs-font-size-xs));
+  color: var(--ngs-file-info-color, var(--ngs-color-on-surface-variant));
+}
+
+.error {
+  font-size: var(--ngs-file-error-font-size);
+  color: var(--ngs-file-error-color);
+}
+
+.progress {
+  background: var(--ngs-file-progress-bg, var(--ngs-color-surface-container-highest));
+  height: var(--ngs-file-progress-height, var(--ngs-progress-bar-height));
+  border-radius: var(--ngs-file-progress-border-radius, var(--ngs-radius-lg));
+  margin: var(--ngs-file-progress-margin, 0.5rem 0 0);
+}
+
+.progress-bar {
+  background: var(--ngs-file-progress-bar-bg, var(--ngs-color-primary));
+  border-radius: inherit;
+  height: 100%;
+}

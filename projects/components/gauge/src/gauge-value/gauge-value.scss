@@ -4,3 +4,12 @@
   position: absolute;
   color: var(--ngs-gauge-value-color);
 }
+
+@layer components {
+  :host {
+    font-size: var(--ngs-gauge-value-font-size, inherit);
+    font-weight: var(--ngs-gauge-value-font-weight, inherit);
+    line-height: var(--ngs-gauge-value-line-height, inherit);
+    letter-spacing: var(--ngs-gauge-value-tracking, inherit);
+  }
+}

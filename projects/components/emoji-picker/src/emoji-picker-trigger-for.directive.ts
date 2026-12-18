@@ -55,19 +55,38 @@ export class EmojiPickerTriggerForDirective {
     }
   }
 
+  constructor() {
+    this._destroyRef.onDestroy(() => this._overlayRef?.dispose());
+  }
+
   protected _onClick(event: Event) {
     event.stopPropagation();
     event.preventDefault();
 
+    if (this._overlayRef?.hasAttached()) {
+      this._close();
+      return;
+    }
     this.opened.emit();
     this._overlayRef = this._overlay.create(this._getOverlayConfig());
     this._overlayRef.attach(this._getPopoverContentPortal());
+    this._overlayRef.keydownEvents().subscribe(event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        this._close();
+        this._elementRef.nativeElement.focus();
+      }
+    });
     this._subscribeToOutsideClicks();
   }
 
   private _close() {
+    const overlay = this._overlayRef;
+    if (!overlay) return;
+    this._overlayRef = null;
+    overlay.dispose();
     this.closed.emit();
-    this._overlayRef!?.detach();
   }
 
   private _subscribeToOutsideClicks() {
@@ -118,6 +137,7 @@ export class EmojiPickerTriggerForDirective {
       .position()
       .flexibleConnectedTo(this._elementRef)
       .setOrigin(this._elementRef)
+      .withViewportMargin(8)
       .withGrowAfterOpen()
       .withPositions(this._getOverlayPositions())
     ;

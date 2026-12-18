@@ -1,11 +1,19 @@
 <div ngsImageResizeHandler direction="right"
-     [maxWidth]="_maxWidth()"
-     [minWidth]="imageMinWidth()"
+     aria-label="Image width"
+     [attr.aria-valuenow]="currentWidth()"
+     [attr.aria-valuemin]="minWidth()"
+     [attr.aria-valuemax]="maxWidth()"
+     [maxWidth]="maxWidth()"
+     [minWidth]="minWidth()"
      [targetElement]="imageRef().elementRef.nativeElement" class="handler handler-start"
      (dimensionsChanged)="onDimensionsChanged()"></div>
 <ng-content select="[ngsImageResizerImage]"/>
 <div ngsImageResizeHandler direction="left"
-     [maxWidth]="_maxWidth()"
-     [minWidth]="imageMinWidth()"
+     aria-label="Image width"
+     [attr.aria-valuenow]="currentWidth()"
+     [attr.aria-valuemin]="minWidth()"
+     [attr.aria-valuemax]="maxWidth()"
+     [maxWidth]="maxWidth()"
+     [minWidth]="minWidth()"
      [targetElement]="imageRef().elementRef.nativeElement" class="handler handler-end"
      (dimensionsChanged)="onDimensionsChanged()"></div>

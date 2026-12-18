@@ -14,7 +14,7 @@
 <div class="flex flex-wrap items-center gap-4">
   Toggle visibility
   <button ngsButton="tonal" ngsBadge="7" [ngsBadgeHidden]="hidden" (click)="toggleBadgeVisibility()">
-    Hide
+    {{ hidden ? 'Show' : 'Hide' }}
   </button>
 </div>
 

@@ -37,6 +37,12 @@ export class Api {
       default: '–'
     },
     {
+      name: 'showLabel',
+      description: 'Show a text description below the strength meter.',
+      type: 'boolean',
+      default: 'false'
+    },
+    {
       name: 'externalError',
       description: 'External error state',
       type: 'boolean',

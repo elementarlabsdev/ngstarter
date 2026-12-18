@@ -1,9 +1,11 @@
 import { DOCUMENT } from '@angular/common';
 import {
+  afterNextRender,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   effect,
   ElementRef,
   inject,
@@ -61,13 +63,13 @@ import {
   type PdfViewerSource,
 } from '@ngstarter-ui/components/pdf-viewer';
 import { ScrollbarArea } from '@ngstarter-ui/components/scrollbar-area';
-import { Toolbar, ToolbarItem, ToolbarSpacer } from '@ngstarter-ui/components/toolbar';
+import { Toolbar } from '@ngstarter-ui/components/toolbar';
 import { Tooltip } from '@ngstarter-ui/components/tooltip';
 
 const PDF_SIGNER_PAGE_WIDTH = 595.276;
 const PDF_SIGNER_PAGE_HEIGHT = 841.89;
 const PDF_SIGNER_MAX_PORTRAIT_PAGE_WIDTH = 814;
-const PDF_SIGNER_FIXED_PAGE_SCALE = PDF_SIGNER_MAX_PORTRAIT_PAGE_WIDTH / PDF_SIGNER_PAGE_WIDTH;
+const PDF_SIGNER_DEFAULT_PAGE_SCALE = PDF_SIGNER_MAX_PORTRAIT_PAGE_WIDTH / PDF_SIGNER_PAGE_WIDTH;
 
 interface PdfSignerPage {
   readonly page: number;
@@ -104,8 +106,6 @@ export interface PdfSignerFieldValueChange {
     PdfViewer,
     ScrollbarArea,
     Toolbar,
-    ToolbarItem,
-    ToolbarSpacer,
     Tooltip,
   ],
   providers: [provideNativeDateAdapter()],
@@ -154,7 +154,20 @@ export class PdfSigner {
   protected readonly dateFieldInput = viewChild<DatepickerInput<Date>>('dateFieldInput');
   protected readonly viewerScrollbar = viewChild<ScrollbarArea>('viewerScrollbar');
   protected readonly wasmUrl = '/assets/embedpdf/pdfium.wasm';
-  protected readonly pdfScale = signal(PDF_SIGNER_FIXED_PAGE_SCALE);
+  protected readonly minScale = 0.1;
+  protected readonly maxScale = 2;
+  private readonly manualScale = signal<number | null>(null);
+  private readonly availableWidth = signal(0);
+  protected readonly pdfScale = computed(() => {
+    const manual = this.manualScale();
+    if (manual !== null) return manual;
+    const width = this.availableWidth();
+    if (!width) return PDF_SIGNER_DEFAULT_PAGE_SCALE;
+    const pageWidth = this.pageRotation() % 2 ? PDF_SIGNER_PAGE_HEIGHT : PDF_SIGNER_PAGE_WIDTH;
+    const spreadWidth = this.spreadMode() === 'single' ? width : (width - 16) / 2;
+    return this.clamp(spreadWidth / pageWidth, this.minScale, PDF_SIGNER_DEFAULT_PAGE_SCALE);
+  });
+  protected readonly zoomPercent = computed(() => Math.round(this.pdfScale() * 100));
   protected readonly textFieldPlaceholder = 'Enter value';
   protected readonly documentPages = signal<readonly PdfBuilderSchemaPage[]>([
     this.createVirtualPage(1),
@@ -170,15 +183,16 @@ export class PdfSigner {
   protected readonly pageRotation = computed(() => this.schema()?.view.pageRotation ?? 0);
   protected readonly canGoPrevious = computed(() => this.activePage() > 1);
   protected readonly canGoNext = computed(() => this.activePage() < this.pageCount());
-  protected readonly currentSignerFieldCount = computed(() =>
-    this.fields().filter(field => this.isOwnedByCurrentSigner(field)).length,
+  private readonly interactiveFields = computed(() =>
+    this.fields().filter(field => this.isFieldInteractive(field)),
   );
+  protected readonly currentSignerFieldCount = computed(() => this.interactiveFields().length);
   protected readonly completedCurrentSignerFieldCount = computed(() =>
-    this.fields().filter(field => this.isOwnedByCurrentSigner(field) && this.isFieldFilled(field)).length,
+    this.interactiveFields().filter(field => this.isFieldFilled(field)).length,
   );
   protected readonly nextIncompleteField = computed(() =>
-    [...this.fields()]
-      .filter(field => this.isFieldInteractive(field) && !this.isFieldFilled(field))
+    this.interactiveFields()
+      .filter(field => !this.isFieldFilled(field))
       .sort((left, right) =>
         left.page - right.page ||
         left.y - right.y ||
@@ -204,6 +218,19 @@ export class PdfSigner {
   );
 
   constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const viewport = this.viewerScrollbar()?.scrollableContentRef().nativeElement;
+      const stage = this.elementRef.nativeElement.querySelector<HTMLElement>('.viewer-stage');
+      if (!viewport || !stage) return;
+      const observer = new ResizeObserver(() => {
+        const style = getComputedStyle(stage);
+        this.availableWidth.set(viewport.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+      });
+      observer.observe(viewport);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+
     effect(() => {
       const schema = this.schema();
 
@@ -218,6 +245,7 @@ export class PdfSigner {
       this.documentPages();
       this.pdfScale();
       this.pageRotation();
+      this.spreadMode();
 
       this.scheduleDomSync(() => this.syncPageGeometry());
     });
@@ -226,6 +254,8 @@ export class PdfSigner {
       this.fields();
       this.showOtherSignerFields();
       this.signer();
+      this.pageRotation();
+      this.spreadMode();
       this.pdfScale();
 
       this.scheduleDomSync(() => this.syncOverlayGeometry());
@@ -273,7 +303,7 @@ export class PdfSigner {
     }
 
     if (field.type === 'date') {
-      return field.value.trim() || 'Select date';
+      return field.value.trim() || (field.width * this.pdfScale() < 60 ? 'Date' : 'Select date');
     }
 
     if (field.type === 'variable') {
@@ -333,6 +363,12 @@ export class PdfSigner {
     return value.trim().toLowerCase().startsWith('data:image/svg+xml');
   }
 
+  protected onFieldKeydown(field: PdfBuilderField, event: KeyboardEvent): void {
+    if (!this.isButtonActionField(field) || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    if (!event.repeat) this.executeFieldAction(field, event);
+  }
+
   protected executeFieldAction(field: PdfBuilderField, event?: Event): void {
     event?.stopPropagation();
 
@@ -375,12 +411,29 @@ export class PdfSigner {
 
     this.activePage.set(nextPage);
     this.scheduleDomSync(() => {
-      this.getPageShellElement(nextPage)?.scrollIntoView({
-        block: 'start',
-        inline: 'nearest',
+      const viewport = this.viewerScrollbar()?.scrollableContentRef().nativeElement;
+      const page = this.getPageShellElement(nextPage);
+      if (!viewport || !page) return;
+
+      const bounds = viewport.getBoundingClientRect();
+      const target = page.getBoundingClientRect();
+      const offset = Math.max(0, (viewport.clientWidth - target.width) / 2);
+      viewport.scrollTo({
+        top: viewport.scrollTop + target.top - bounds.top,
+        left: viewport.scrollLeft + target.left - bounds.left - offset,
         behavior: 'smooth',
       });
     });
+  }
+
+  protected zoomBy(percentagePoints: number): void {
+    this.manualScale.set(this.clamp((this.zoomPercent() + percentagePoints) / 100, this.minScale, this.maxScale));
+    this.selectPage(this.activePage());
+  }
+
+  protected fitWidth(): void {
+    this.manualScale.set(null);
+    this.selectPage(this.activePage());
   }
 
   protected previousPage(): void {
@@ -755,10 +808,10 @@ export class PdfSigner {
           return;
         }
 
-        reject(new Error('The selected stamp image could not be read.'));
+        reject(new Error('The selected image could not be read.'));
       });
       reader.addEventListener('error', () => {
-        reject(reader.error ?? new Error('The selected stamp image could not be read.'));
+        reject(reader.error ?? new Error('The selected image could not be read.'));
       });
       reader.readAsDataURL(file);
     });
@@ -908,7 +961,7 @@ export class PdfSigner {
     if (result.type === 'file') {
       const callback = this.signatureImageUploadCallback();
 
-      return callback ? callback({ field, file: result.file }) : null;
+      return callback ? callback({ field, file: result.file }) : this.readImageFileAsDataUrl(result.file);
     }
 
     return null;
@@ -921,7 +974,7 @@ export class PdfSigner {
     if (result.type === 'file') {
       const callback = this.initialsImageUploadCallback();
 
-      return callback ? callback({ field, file: result.file }) : null;
+      return callback ? callback({ field, file: result.file }) : this.readImageFileAsDataUrl(result.file);
     }
 
     return null;
@@ -987,7 +1040,9 @@ export class PdfSigner {
     const width = PDF_SIGNER_PAGE_WIDTH * this.pdfScale();
     const height = PDF_SIGNER_PAGE_HEIGHT * this.pdfScale();
 
-    for (const element of this.getPageShellElements()) {
+    const element = this.elementRef.nativeElement.querySelector<HTMLElement>('.viewer-stage');
+    if (element) {
+      this.setCssVar(element, '--pdf-signer-scale', String(this.pdfScale()));
       this.setCssVar(element, '--pdf-signer-page-width', `${width}px`);
       this.setCssVar(element, '--pdf-signer-page-height', `${height}px`);
     }
@@ -1011,12 +1066,34 @@ export class PdfSigner {
       this.setCssVar(element, '--pdf-signer-field-width', `${field.width * scale.x}px`);
       this.setCssVar(element, '--pdf-signer-field-height', `${field.height * scale.y}px`);
 
+      if (field.type === 'checkbox') {
+        const size = this.getCheckboxMinSize(field, scale);
+        this.setCssVar(element, '--pdf-signer-checkbox-min-size', `${size}px`);
+      }
+
       if (field.type === 'text') {
         this.setCssVar(element, '--pdf-signer-text-font-size', `${this.getTextFieldFontSize(field)}px`);
         this.setCssVar(element, '--pdf-signer-text-font-family', this.getTextFieldFontFamily(field));
         this.setCssVar(element, '--pdf-signer-text-font-color', this.getTextFieldFontColor(field));
       }
     }
+  }
+
+  // Keep small checkboxes usable at fit width without covering a neighbouring field.
+  private getCheckboxMinSize(field: PdfBuilderField, scale: { x: number; y: number }): number {
+    const size = 16;
+    if (field.width * scale.x >= size && field.height * scale.y >= size) return 0;
+
+    const right = field.x + size / scale.x;
+    const bottom = field.y + size / scale.y;
+    if (right > PDF_SIGNER_PAGE_WIDTH || bottom > PDF_SIGNER_PAGE_HEIGHT) return 0;
+
+    const overlaps = this.fields().some(other =>
+      other.page === field.page && other.id !== field.id &&
+      other.x < right && other.y < bottom &&
+      other.x + other.width > field.x && other.y + other.height > field.y,
+    );
+    return overlaps ? 0 : size;
   }
 
   private getRenderedPageScale(pageNumber: number): { x: number; y: number } {
@@ -1040,10 +1117,6 @@ export class PdfSigner {
     return this.elementRef.nativeElement.querySelector<HTMLElement>(
       `.pdf-page-shell[data-page-number="${pageNumber}"]`,
     );
-  }
-
-  private getPageShellElements(): HTMLElement[] {
-    return Array.from(this.elementRef.nativeElement.querySelectorAll<HTMLElement>('.pdf-page-shell'));
   }
 
   private getOverlayFieldElements(): HTMLElement[] {

@@ -232,7 +232,7 @@
           "name": "alert-actions-example",
           "title": "Alert actions",
           "file": "projects/docs/src/app/components/alert/_examples/alert-actions-example/alert-actions-example.html",
-          "source": "<div class=\"flex flex-col gap-6\">\n  <ngs-alert>\n    This is a NgStarter Admin alert — check it out!\n    <button ngsIconButton ngsAlertAction ngsAlertClose>\n      <ngs-icon name=\"fluent:dismiss-24-regular\"/>\n    </button>\n  </ngs-alert>\n  <ngs-alert variant=\"informative\">\n    This is a NgStarter Admin alert — check it out!\n    <button ngsIconButton ngsAlertAction ngsAlertClose>\n      <ngs-icon name=\"fluent:dismiss-24-regular\"/>\n    </button>\n  </ngs-alert>\n  <ngs-alert variant=\"negative\">\n    This is a NgStarter Admin alert — check it out!\n    <button ngsButton ngsAlertAction>ACTION</button>\n    <button ngsIconButton ngsAlertAction ngsAlertClose>\n      <ngs-icon name=\"fluent:dismiss-24-regular\"/>\n    </button>\n  </ngs-alert>\n  <ngs-alert variant=\"positive\">\n    <ngs-alert-title>Alert Title</ngs-alert-title>\n    This is a NgStarter Admin alert — check it out!\n    <button ngsIconButton ngsAlertAction ngsAlertClose>\n      <ngs-icon name=\"fluent:dismiss-24-regular\"/>\n    </button>\n  </ngs-alert>\n  <ngs-alert variant=\"notice\">\n    <ngs-alert-title>Alert Title</ngs-alert-title>\n    This is a NgStarter Admin alert — check it out!\n    <button ngsButton ngsAlertAction>ACTION</button>\n    <button ngsIconButton ngsAlertAction ngsAlertClose>\n      <ngs-icon name=\"fluent:dismiss-24-regular\"/>\n    </button>\n  </ngs-alert>\n</div>"
+          "source": "<div class=\"flex flex-col gap-6\">\n  <ngs-alert>\n    This is a NgStarter Admin alert — check it out!\n    <button ngsIconButton size=\"sm\" ngsAlertAction ngsAlertClose aria-label=\"Close\">\n      <ngs-icon name=\"fluent:dismiss-24-regular\"/>\n    </button>\n  </ngs-alert>\n  <ngs-alert variant=\"informative\">\n    This is a NgStarter Admin alert — check it out!\n    <button ngsIconButton size=\"sm\" ngsAlertAction ngsAlertClose aria-label=\"Close\">\n      <ngs-icon name=\"fluent:dismiss-24-regular\"/>\n    </button>\n  </ngs-alert>\n  <ngs-alert variant=\"negative\">\n    This is a NgStarter Admin alert — check it out!\n    <button ngsButton size=\"sm\" ngsAlertAction>Action</button>\n    <button ngsIconButton size=\"sm\" ngsAlertAction ngsAlertClose aria-label=\"Close\">\n      <ngs-icon name=\"fluent:dismiss-24-regular\"/>\n    </button>\n  </ngs-alert>\n  <ngs-alert variant=\"positive\">\n    <ngs-alert-title>Alert Title</ngs-alert-title>\n    This is a NgStarter Admin alert — check it out!\n    <button ngsIconButton size=\"sm\" ngsAlertAction ngsAlertClose aria-label=\"Close\">\n      <ngs-icon name=\"fluent:dismiss-24-regular\"/>\n    </button>\n  </ngs-alert>\n  <ngs-alert variant=\"notice\">\n    <ngs-alert-title>Alert Title</ngs-alert-title>\n    This is a NgStarter Admin alert — check it out!\n    <button ngsButton size=\"sm\" ngsAlertAction>Action</button>\n    <button ngsIconButton size=\"sm\" ngsAlertAction ngsAlertClose aria-label=\"Close\">\n      <ngs-icon name=\"fluent:dismiss-24-regular\"/>\n    </button>\n  </ngs-alert>\n</div>"
         },
         {
           "name": "alert-variants-example",
@@ -685,13 +685,13 @@
       "exampleTopics": [
         "Basic Badges"
       ],
-      "minimalExample": "<div ngsBadge=\"4\" ngsBadgeOverlap=\"true\">Overlapping badge</div>\n<div ngsBadge=\"4\" ngsBadgeOverlap=\"false\">Separate badge</div>\n<div ngsBadge=\"1\" ngsBadgeSize=\"small\">Small badge</div>\n<div ngsBadge=\"1\" ngsBadgeSize=\"large\">Large badge</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Leading badge\n  <button ngsButton=\"tonal\" ngsBadge=\"8\" ngsBadgePosition=\"before\">\n    Action\n  </button>\n</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Toggle visibility\n  <button ngsButton=\"tonal\" ngsBadge=\"7\" [ngsBadgeHidden]=\"hidden\" (click)=\"toggleBadgeVisibility()\">\n    Hide\n  </button>\n</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Icon with a badge\n  <ngs-icon name=\"fluent:home-24-regular\" ngsBadge=\"15\"/>\n</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Unread notifications\n  <ngs-icon name=\"fluent:alert-24-regular\" ngsBadge ngsBadgeDot ngsBadgeDescription=\"Unread notifications\"/>\n</div>",
+      "minimalExample": "<div ngsBadge=\"4\" ngsBadgeOverlap=\"true\">Overlapping badge</div>\n<div ngsBadge=\"4\" ngsBadgeOverlap=\"false\">Separate badge</div>\n<div ngsBadge=\"1\" ngsBadgeSize=\"small\">Small badge</div>\n<div ngsBadge=\"1\" ngsBadgeSize=\"large\">Large badge</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Leading badge\n  <button ngsButton=\"tonal\" ngsBadge=\"8\" ngsBadgePosition=\"before\">\n    Action\n  </button>\n</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Toggle visibility\n  <button ngsButton=\"tonal\" ngsBadge=\"7\" [ngsBadgeHidden]=\"hidden\" (click)=\"toggleBadgeVisibility()\">\n    {{ hidden ? 'Show' : 'Hide' }}\n  </button>\n</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Icon with a badge\n  <ngs-icon name=\"fluent:home-24-regular\" ngsBadge=\"15\"/>\n</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Unread notifications\n  <ngs-icon name=\"fluent:alert-24-regular\" ngsBadge ngsBadgeDot ngsBadgeDescription=\"Unread notifications\"/>\n</div>",
       "exampleFiles": [
         {
           "name": "basic-badges-example",
           "title": "Basic badges",
           "file": "projects/docs/src/app/components/badge/_examples/basic-badges-example/basic-badges-example.html",
-          "source": "<div ngsBadge=\"4\" ngsBadgeOverlap=\"true\">Overlapping badge</div>\n<div ngsBadge=\"4\" ngsBadgeOverlap=\"false\">Separate badge</div>\n<div ngsBadge=\"1\" ngsBadgeSize=\"small\">Small badge</div>\n<div ngsBadge=\"1\" ngsBadgeSize=\"large\">Large badge</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Leading badge\n  <button ngsButton=\"tonal\" ngsBadge=\"8\" ngsBadgePosition=\"before\">\n    Action\n  </button>\n</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Toggle visibility\n  <button ngsButton=\"tonal\" ngsBadge=\"7\" [ngsBadgeHidden]=\"hidden\" (click)=\"toggleBadgeVisibility()\">\n    Hide\n  </button>\n</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Icon with a badge\n  <ngs-icon name=\"fluent:home-24-regular\" ngsBadge=\"15\"/>\n</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Unread notifications\n  <ngs-icon name=\"fluent:alert-24-regular\" ngsBadge ngsBadgeDot ngsBadgeDescription=\"Unread notifications\"/>\n</div>"
+          "source": "<div ngsBadge=\"4\" ngsBadgeOverlap=\"true\">Overlapping badge</div>\n<div ngsBadge=\"4\" ngsBadgeOverlap=\"false\">Separate badge</div>\n<div ngsBadge=\"1\" ngsBadgeSize=\"small\">Small badge</div>\n<div ngsBadge=\"1\" ngsBadgeSize=\"large\">Large badge</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Leading badge\n  <button ngsButton=\"tonal\" ngsBadge=\"8\" ngsBadgePosition=\"before\">\n    Action\n  </button>\n</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Toggle visibility\n  <button ngsButton=\"tonal\" ngsBadge=\"7\" [ngsBadgeHidden]=\"hidden\" (click)=\"toggleBadgeVisibility()\">\n    {{ hidden ? 'Show' : 'Hide' }}\n  </button>\n</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Icon with a badge\n  <ngs-icon name=\"fluent:home-24-regular\" ngsBadge=\"15\"/>\n</div>\n<div class=\"flex flex-wrap items-center gap-4\">\n  Unread notifications\n  <ngs-icon name=\"fluent:alert-24-regular\" ngsBadge ngsBadgeDot ngsBadgeDescription=\"Unread notifications\"/>\n</div>"
         }
       ],
       "previewAsset": "projects/components/badge/preview.svg",
@@ -770,13 +770,13 @@
         "Block loader in modal",
         "_modals"
       ],
-      "minimalExample": "<div class=\"border border-border rounded-2xl p-5 w-1/2 h-[400px]\" ngsBlockLoaderContainer>\n  Some text data for example..\n  <ngs-block-loader [loading]=\"loading()\">\n    Loading large data..\n  </ngs-block-loader>\n</div>\n<div class=\"mt-8\">\n  <button ngsButton=\"filled\" (click)=\"toggleLoading()\">Toggle Loading</button>\n</div>",
+      "minimalExample": "<div class=\"border border-border rounded-2xl p-5 w-full sm:w-1/2 h-[400px]\" ngsBlockLoaderContainer>\n  Some text data for example..\n  <ngs-block-loader [loading]=\"loading()\">\n    Loading large data..\n  </ngs-block-loader>\n</div>\n<div class=\"mt-8\">\n  <button ngsButton=\"filled\" (click)=\"toggleLoading()\">Toggle Loading</button>\n</div>",
       "exampleFiles": [
         {
           "name": "basic-block-loader-example",
           "title": "Basic block loader",
           "file": "projects/docs/src/app/components/block-loader/_examples/basic-block-loader-example/basic-block-loader-example.html",
-          "source": "<div class=\"border border-border rounded-2xl p-5 w-1/2 h-[400px]\" ngsBlockLoaderContainer>\n  Some text data for example..\n  <ngs-block-loader [loading]=\"loading()\">\n    Loading large data..\n  </ngs-block-loader>\n</div>\n<div class=\"mt-8\">\n  <button ngsButton=\"filled\" (click)=\"toggleLoading()\">Toggle Loading</button>\n</div>"
+          "source": "<div class=\"border border-border rounded-2xl p-5 w-full sm:w-1/2 h-[400px]\" ngsBlockLoaderContainer>\n  Some text data for example..\n  <ngs-block-loader [loading]=\"loading()\">\n    Loading large data..\n  </ngs-block-loader>\n</div>\n<div class=\"mt-8\">\n  <button ngsButton=\"filled\" (click)=\"toggleLoading()\">Toggle Loading</button>\n</div>"
         },
         {
           "name": "_modals",
@@ -965,6 +965,7 @@
       "outputs": [],
       "cssTokens": [
         "--ngs-breadcrumb-gap",
+        "--ngs-breadcrumb-icon-size",
         "--ngs-breadcrumb-weight",
         "--ngs-breadcrumbs-active-item-color",
         "--ngs-breadcrumbs-active-item-font-weight",
@@ -1065,7 +1066,8 @@
         "ngsButton",
         "ngsIconButton",
         "reverse",
-        "size"
+        "size",
+        "tabIndex"
       ],
       "outputs": [],
       "cssTokens": [
@@ -1407,6 +1409,8 @@
         "--ngs-icon-size",
         "--ngs-radius-md",
         "--ngs-radius-sm",
+        "--ngs-space-2",
+        "--ngs-state-focus-ring",
         "--ngs-state-hover-bg"
       ],
       "example": null
@@ -1796,6 +1800,7 @@
         "--ngs-checkbox-description-color",
         "--ngs-checkbox-description-font-size",
         "--ngs-checkbox-disabled-color",
+        "--ngs-checkbox-disabled-selected-bg",
         "--ngs-checkbox-gap",
         "--ngs-checkbox-group-gap",
         "--ngs-checkbox-label-font-size",
@@ -1944,15 +1949,19 @@
       "cssTokens": [
         "--ngs-avatar-size",
         "--ngs-button-font-weight",
+        "--ngs-chip-active-scale",
+        "--ngs-chip-active-shadow",
         "--ngs-chip-background",
         "--ngs-chip-border-color",
         "--ngs-chip-color",
         "--ngs-chip-controls-order",
+        "--ngs-chip-disabled-opacity",
         "--ngs-chip-dot-color",
         "--ngs-chip-font-size",
         "--ngs-chip-font-weight",
         "--ngs-chip-height",
         "--ngs-chip-hover-bg",
+        "--ngs-chip-hover-shadow",
         "--ngs-chip-input-basis",
         "--ngs-chip-input-height",
         "--ngs-chip-listbox-gap",
@@ -2087,20 +2096,21 @@
         "--ngs-code-highlighter-bg",
         "--ngs-code-highlighter-gutter-color",
         "--ngs-code-highlighter-gutter-width",
-        "--ngs-code-highlighter-margin",
+        "--ngs-code-highlighter-highlight",
         "--ngs-code-highlighter-padding",
         "--ngs-code-highlighter-title-color",
         "--ngs-code-highlighter-title-padding",
         "--ngs-color-border",
         "--ngs-color-danger",
+        "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
-        "--ngs-color-primary",
+        "--ngs-color-review-container",
         "--ngs-color-success",
-        "--ngs-color-surface-container-low",
+        "--ngs-color-surface-container",
+        "--ngs-control-radius",
         "--ngs-font-family-base",
         "--ngs-font-size-sm",
-        "--ngs-icon-color",
-        "--ngs-radius-lg"
+        "--ngs-icon-color"
       ],
       "example": null
     },
@@ -2265,7 +2275,22 @@
       "outputs": [
         "colorSchemeChanged"
       ],
-      "cssTokens": [],
+      "cssTokens": [
+        "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-surface",
+        "--ngs-color-surface-container-high",
+        "--ngs-icon-size",
+        "--ngs-radius-sm",
+        "--ngs-segmented-active-color",
+        "--ngs-segmented-bg",
+        "--ngs-segmented-button-radius",
+        "--ngs-segmented-button-selected-bg",
+        "--ngs-segmented-inset",
+        "--ngs-segmented-item-bg",
+        "--ngs-segmented-item-color",
+        "--ngs-segmented-item-gap"
+      ],
       "example": null
     },
     {
@@ -2291,25 +2316,25 @@
         "Brand colors disabled",
         "Brand colors as form control"
       ],
-      "minimalExample": "<ngs-color-switcher [selectedColor]=\"selectedColor\"\n                    (colorChange)=\"onColorChange($event)\"/>\n<div class=\"mt-3\">\n  Selected color: <span class=\"uppercase\">{{ selectedColor }}</span>\n</div>",
+      "minimalExample": "<ngs-color-switcher [selectedColor]=\"selectedColor()\"\n                    (colorChange)=\"selectedColor.set($event)\"/>\n<div class=\"mt-3\">\n  Selected color: <span class=\"uppercase\">{{ selectedColor() }}</span>\n</div>",
       "exampleFiles": [
         {
           "name": "basic-brand-colors-example",
           "title": "Basic brand colors",
           "file": "projects/docs/src/app/components/color-switcher/_examples/basic-brand-colors-example/basic-brand-colors-example.html",
-          "source": "<ngs-color-switcher [selectedColor]=\"selectedColor\"\n                    (colorChange)=\"onColorChange($event)\"/>\n<div class=\"mt-3\">\n  Selected color: <span class=\"uppercase\">{{ selectedColor }}</span>\n</div>"
+          "source": "<ngs-color-switcher [selectedColor]=\"selectedColor()\"\n                    (colorChange)=\"selectedColor.set($event)\"/>\n<div class=\"mt-3\">\n  Selected color: <span class=\"uppercase\">{{ selectedColor() }}</span>\n</div>"
         },
         {
           "name": "brand-colors-as-form-control-example",
           "title": "Brand colors as form control",
           "file": "projects/docs/src/app/components/color-switcher/_examples/brand-colors-as-form-control-example/brand-colors-as-form-control-example.html",
-          "source": "<ngs-color-switcher [(ngModel)]=\"selectedColor\"/>\n<div class=\"mt-3\">\n  Selected color: <span class=\"uppercase\">{{ selectedColor }}</span>\n</div>"
+          "source": "<ngs-color-switcher [(ngModel)]=\"selectedColor\"/>\n<div class=\"mt-3\">\n  Selected color: <span class=\"uppercase\">{{ selectedColor() }}</span>\n</div>"
         },
         {
           "name": "brand-colors-custom-colors-example",
           "title": "Brand colors custom colors",
           "file": "projects/docs/src/app/components/color-switcher/_examples/brand-colors-custom-colors-example/brand-colors-custom-colors-example.html",
-          "source": "<ngs-color-switcher [colors]=\"colors\"\n                    [selectedColor]=\"selectedColor\"\n                    (colorChange)=\"onColorChange($event)\"/>\n<div class=\"mt-3\">\n  Selected color: <span class=\"uppercase\">{{ selectedColor }}</span>\n</div>"
+          "source": "<ngs-color-switcher [colors]=\"colors()\"\n                    [selectedColor]=\"selectedColor()\"\n                    (colorChange)=\"selectedColor.set($event)\"/>\n<div class=\"mt-3\">\n  Selected color: <span class=\"uppercase\">{{ selectedColor() }}</span>\n</div>"
         }
       ],
       "previewAsset": "projects/components/color-switcher/preview.svg",
@@ -2363,13 +2388,13 @@
       "exampleTopics": [
         "Basic Command Bar"
       ],
-      "minimalExample": "<ngs-checkbox [(ngModel)]=\"open\">Show command bar</ngs-checkbox>\n<div>\n  <ngs-form-field class=\"w-1/2 mt-4\">\n    <ngs-label>Tooltip position</ngs-label>\n    <ngs-select [formField]=\"position\">\n      @for (positionOption of positionOptions; track positionOption) {\n        <ngs-option [value]=\"positionOption\">{{ positionOption }}</ngs-option>\n      }\n    </ngs-select>\n  </ngs-form-field>\n</div>\n<ngs-command-bar [open]=\"open\" [position]=\"position().value()!\">\n  2 selected\n  <ngs-command-bar-divider/>\n  <ngs-command-bar-command shortcut=\"e\">Edit</ngs-command-bar-command>\n  <ngs-command-bar-divider/>\n  <ngs-command-bar-command shortcut=\"d\">Delete</ngs-command-bar-command>\n</ngs-command-bar>",
+      "minimalExample": "<ngs-checkbox [(ngModel)]=\"open\">Show command bar</ngs-checkbox>\n<div>\n  <ngs-form-field class=\"w-full max-w-64 mt-4\">\n    <ngs-label>Command bar position</ngs-label>\n    <ngs-select [formField]=\"position\">\n      @for (positionOption of positionOptions; track positionOption) {\n        <ngs-option [value]=\"positionOption\">{{ positionOption }}</ngs-option>\n      }\n    </ngs-select>\n  </ngs-form-field>\n</div>\n<ngs-command-bar [open]=\"open\" [position]=\"position().value()!\">\n  2 selected\n  <ngs-command-bar-divider/>\n  <button type=\"button\" ngs-command-bar-command shortcut=\"e\">Edit</button>\n  <ngs-command-bar-divider/>\n  <button type=\"button\" ngs-command-bar-command shortcut=\"d\">Delete</button>\n</ngs-command-bar>",
       "exampleFiles": [
         {
           "name": "basic-command-bar-example",
           "title": "Basic command bar",
           "file": "projects/docs/src/app/components/command-bar/_examples/basic-command-bar-example/basic-command-bar-example.html",
-          "source": "<ngs-checkbox [(ngModel)]=\"open\">Show command bar</ngs-checkbox>\n<div>\n  <ngs-form-field class=\"w-1/2 mt-4\">\n    <ngs-label>Tooltip position</ngs-label>\n    <ngs-select [formField]=\"position\">\n      @for (positionOption of positionOptions; track positionOption) {\n        <ngs-option [value]=\"positionOption\">{{ positionOption }}</ngs-option>\n      }\n    </ngs-select>\n  </ngs-form-field>\n</div>\n<ngs-command-bar [open]=\"open\" [position]=\"position().value()!\">\n  2 selected\n  <ngs-command-bar-divider/>\n  <ngs-command-bar-command shortcut=\"e\">Edit</ngs-command-bar-command>\n  <ngs-command-bar-divider/>\n  <ngs-command-bar-command shortcut=\"d\">Delete</ngs-command-bar-command>\n</ngs-command-bar>"
+          "source": "<ngs-checkbox [(ngModel)]=\"open\">Show command bar</ngs-checkbox>\n<div>\n  <ngs-form-field class=\"w-full max-w-64 mt-4\">\n    <ngs-label>Command bar position</ngs-label>\n    <ngs-select [formField]=\"position\">\n      @for (positionOption of positionOptions; track positionOption) {\n        <ngs-option [value]=\"positionOption\">{{ positionOption }}</ngs-option>\n      }\n    </ngs-select>\n  </ngs-form-field>\n</div>\n<ngs-command-bar [open]=\"open\" [position]=\"position().value()!\">\n  2 selected\n  <ngs-command-bar-divider/>\n  <button type=\"button\" ngs-command-bar-command shortcut=\"e\">Edit</button>\n  <ngs-command-bar-divider/>\n  <button type=\"button\" ngs-command-bar-command shortcut=\"d\">Delete</button>\n</ngs-command-bar>"
         }
       ],
       "previewAsset": "projects/components/command-bar/preview.svg",
@@ -2612,6 +2637,18 @@
         "--ngs-comment-editor-bg",
         "--ngs-comment-editor-content-max-height",
         "--ngs-comment-editor-content-padding",
+        "--ngs-comment-footer-height",
+        "--ngs-comment-footer-padding",
+        "--ngs-comment-menu-active-bg",
+        "--ngs-comment-menu-active-color",
+        "--ngs-comment-menu-bg",
+        "--ngs-comment-menu-button-radius",
+        "--ngs-comment-menu-button-size",
+        "--ngs-comment-menu-color",
+        "--ngs-comment-menu-hover-bg",
+        "--ngs-comment-toolbar-border",
+        "--ngs-comment-toolbar-height",
+        "--ngs-comment-toolbar-padding",
         "--ngs-dropdown-radius",
         "--ngs-dropdown-shadow",
         "--ngs-field-label-color",
@@ -2626,6 +2663,7 @@
         "--ngs-radius-sm",
         "--ngs-radius-xs",
         "--ngs-shadow-sm",
+        "--ngs-state-focus-ring",
         "--ngs-state-selected-bg"
       ],
       "example": null
@@ -2672,10 +2710,17 @@
       "outputs": [],
       "cssTokens": [
         "--ngs-color-black",
+        "--ngs-comparison-grip-active-bg",
+        "--ngs-comparison-grip-active-scale",
         "--ngs-comparison-grip-color",
+        "--ngs-comparison-grip-focus-color",
+        "--ngs-comparison-grip-focus-gap",
+        "--ngs-comparison-grip-hover-bg",
+        "--ngs-comparison-grip-hover-shadow",
         "--ngs-comparison-grip-icon-size",
         "--ngs-comparison-grip-radius",
         "--ngs-comparison-grip-shadow",
+        "--ngs-comparison-grip-size",
         "--ngs-comparison-line-color",
         "--ngs-comparison-line-edge",
         "--ngs-comparison-line-width",
@@ -3186,6 +3231,7 @@
         "--ngs-field-border-color",
         "--ngs-font-size-md",
         "--ngs-font-size-sm",
+        "--ngs-font-size-xs",
         "--ngs-form-field-border-color",
         "--ngs-form-field-container-min-height",
         "--ngs-form-field-input-height",
@@ -3225,13 +3271,13 @@
       "exampleTopics": [
         "Basic Cookie Popup"
       ],
-      "minimalExample": "<ngs-cookie-popup [visible]=\"visible()\"\n                  (cookieAccepted)=\"onCookieAccepted($event)\">\n  <ng-container ngsCookiePopupTitle>Cookie Settings</ng-container>\n  We use cookies to provide and improve services and ensure security. Click to view our\n  <a href=\"https://ngstarter.com/cookie-policy\" class=\"link\">cookie policy</a>.\n  You can choose to accept all or only necessary cookies, which may affect some functionalities.\n  <ng-container ngsCookiePopupAcceptNecessaryOnlyButton>Necessary cookies only</ng-container>\n  <ng-container ngsCookiePopupAcceptAllButton>Accept all cookies</ng-container>\n</ngs-cookie-popup>\n<button ngsButton=\"filled\" (click)=\"visible.set(false)\">Hide cookie popup</button>\n@if (acceptType()) {\n  <div class=\"mt-4\">\n    You are selected: <span class=\"font-bold\">{{ acceptType() }}</span> cookies type.\n  </div>\n}",
+      "minimalExample": "<ngs-cookie-popup [visible]=\"visible()\"\n                  (cookieAccepted)=\"onCookieAccepted($event)\">\n  <ng-container ngsCookiePopupTitle>Cookie Settings</ng-container>\n  We use cookies to provide and improve services and ensure security. Click to view our\n  <a href=\"https://ngstarter.com/cookie-policy\" class=\"link\">cookie policy</a>.\n  You can choose to accept all or only necessary cookies, which may affect some functionalities.\n  <ng-container ngsCookiePopupAcceptNecessaryOnlyButton>Necessary cookies only</ng-container>\n  <ng-container ngsCookiePopupAcceptAllButton>Accept all cookies</ng-container>\n</ngs-cookie-popup>\n<button ngsButton=\"filled\" (click)=\"visible.set(!visible())\">\n  {{ visible() ? 'Hide cookie popup' : 'Show cookie popup' }}\n</button>\n@if (acceptType()) {\n  <div class=\"mt-4\">\n    {{ acceptType() === 'all' ? 'All cookies accepted.' : 'Only necessary cookies accepted.' }}\n  </div>\n}",
       "exampleFiles": [
         {
           "name": "basic-cookie-popup-example",
           "title": "Basic cookie popup",
           "file": "projects/docs/src/app/components/cookie-popup/_examples/basic-cookie-popup-example/basic-cookie-popup-example.html",
-          "source": "<ngs-cookie-popup [visible]=\"visible()\"\n                  (cookieAccepted)=\"onCookieAccepted($event)\">\n  <ng-container ngsCookiePopupTitle>Cookie Settings</ng-container>\n  We use cookies to provide and improve services and ensure security. Click to view our\n  <a href=\"https://ngstarter.com/cookie-policy\" class=\"link\">cookie policy</a>.\n  You can choose to accept all or only necessary cookies, which may affect some functionalities.\n  <ng-container ngsCookiePopupAcceptNecessaryOnlyButton>Necessary cookies only</ng-container>\n  <ng-container ngsCookiePopupAcceptAllButton>Accept all cookies</ng-container>\n</ngs-cookie-popup>\n<button ngsButton=\"filled\" (click)=\"visible.set(false)\">Hide cookie popup</button>\n@if (acceptType()) {\n  <div class=\"mt-4\">\n    You are selected: <span class=\"font-bold\">{{ acceptType() }}</span> cookies type.\n  </div>\n}"
+          "source": "<ngs-cookie-popup [visible]=\"visible()\"\n                  (cookieAccepted)=\"onCookieAccepted($event)\">\n  <ng-container ngsCookiePopupTitle>Cookie Settings</ng-container>\n  We use cookies to provide and improve services and ensure security. Click to view our\n  <a href=\"https://ngstarter.com/cookie-policy\" class=\"link\">cookie policy</a>.\n  You can choose to accept all or only necessary cookies, which may affect some functionalities.\n  <ng-container ngsCookiePopupAcceptNecessaryOnlyButton>Necessary cookies only</ng-container>\n  <ng-container ngsCookiePopupAcceptAllButton>Accept all cookies</ng-container>\n</ngs-cookie-popup>\n<button ngsButton=\"filled\" (click)=\"visible.set(!visible())\">\n  {{ visible() ? 'Hide cookie popup' : 'Show cookie popup' }}\n</button>\n@if (acceptType()) {\n  <div class=\"mt-4\">\n    {{ acceptType() === 'all' ? 'All cookies accepted.' : 'Only necessary cookies accepted.' }}\n  </div>\n}"
         }
       ],
       "previewAsset": "projects/components/cookie-popup/preview.svg",
@@ -3288,6 +3334,7 @@
       "selectors": [
         "[ngsAutoFocus]",
         "[ngsFocusElement]",
+        "[ngsNavigationAction]",
         "[ngsRipple]",
         "[ngsSoundEffect]",
         "input[ngsDebounceTime][ngModel]",
@@ -3330,6 +3377,7 @@
         "isDropdownTextInput",
         "isElement",
         "MutationObserverService",
+        "NavigationActionDirective",
         "NGS_THEME_COLOR_PRESET_IDS",
         "NGS_THEME_COLOR_PRESETS",
         "NGS_THEME_OPTIONS",
@@ -3550,12 +3598,11 @@
         "selectionApplied"
       ],
       "cssTokens": [
-        "--ngs-choice-thumb",
-        "--ngs-color-primary",
+        "--ngs-color-black",
         "--ngs-crop-backdrop",
         "--ngs-crop-edge",
         "--ngs-overlay-backdrop-bg",
-        "--ngs-shadow-sm"
+        "--ngs-radius-lg"
       ],
       "example": null
     },
@@ -4288,7 +4335,7 @@
           "name": "digit-roller-progress-bar-example",
           "title": "Digit roller progress bar",
           "file": "projects/docs/src/app/components/digit-roller/_examples/digit-roller-progress-bar-example/digit-roller-progress-bar-example.html",
-          "source": "<div class=\"grid gap-4 rounded-3xl bg-surface shadow-sm p-5\" ngsDigitRollerGroup>\n  <div class=\"flex items-end justify-between gap-4\">\n    <div>\n      <p class=\"text-sm font-medium text-on-surface\">Deployment progress</p>\n      <p class=\"mt-1 flex flex-wrap items-baseline gap-1 text-sm text-on-surface-variant\">\n        <ngs-digit-roller [value]=\"remaining()\" [format]=\"integerFormat\"/>\n        <span>steps remaining</span>\n      </p>\n    </div>\n    <ngs-digit-roller\n      class=\"text-2xl font-bold leading-none text-primary\"\n      [value]=\"progress() / 100\"\n      [format]=\"percentFormat\"\n      [continuous]=\"true\"\n      [stagger]=\"14\"\n    />\n  </div>\n  <ngs-progress-bar [value]=\"progress()\"/>\n</div>"
+          "source": "<div class=\"grid gap-4 rounded-3xl bg-surface shadow-sm p-5\" ngsDigitRollerGroup>\n  <div class=\"flex flex-wrap items-end justify-between gap-3\">\n    <div>\n      <p class=\"text-sm font-medium text-on-surface\">Deployment progress</p>\n      <p class=\"mt-1 flex flex-wrap items-baseline gap-1 text-sm text-on-surface-variant\">\n        <ngs-digit-roller [value]=\"remaining()\" [format]=\"integerFormat\"/>\n        <span>steps remaining</span>\n      </p>\n    </div>\n    <ngs-digit-roller\n      class=\"text-2xl font-bold leading-none text-primary\"\n      [value]=\"progress() / 100\"\n      [format]=\"percentFormat\"\n      [continuous]=\"true\"\n      [stagger]=\"14\"\n    />\n  </div>\n  <ngs-progress-bar [value]=\"progress()\"/>\n</div>"
         }
       ],
       "previewAsset": "projects/components/digit-roller/preview.svg",
@@ -4416,7 +4463,11 @@
         "--ngs-divider-inset-block",
         "--ngs-divider-inset-end",
         "--ngs-divider-inset-start",
-        "--ngs-divider-vertical-fixed-height"
+        "--ngs-divider-vertical-fixed-height",
+        "--ngs-text-divider-color",
+        "--ngs-text-divider-font-size",
+        "--ngs-text-divider-gap",
+        "--ngs-text-divider-line-height"
       ],
       "example": null
     },
@@ -4497,13 +4548,13 @@
       "exampleTopics": [
         "Basic emoji picker"
       ],
-      "minimalExample": "<button ngsButton=\"filled\" [ngsEmojiPickerTriggerFor]=\"emojiPicker\">Pick an emoji</button>\n<ng-template #emojiPicker>\n  <ngs-emoji-picker language=\"en\" (emojiSelected)=\"onEmojiSelected($event)\"/>\n</ng-template>\n@if (selectedEmoji()) {\n  <div class=\"mt-5 text-2xl\">\n    {{ selectedEmoji() }}\n  </div>\n}",
+      "minimalExample": "<button ngsButton=\"filled\" [ngsEmojiPickerTriggerFor]=\"emojiPicker\">Pick an emoji</button>\n<ng-template #emojiPicker>\n  <ngs-emoji-picker language=\"en\" withSearch [selectedEmoji]=\"selectedEmoji() ?? ''\" (emojiSelected)=\"onEmojiSelected($event)\"/>\n</ng-template>\n@if (selectedEmoji()) {\n  <div class=\"mt-5 text-2xl\">\n    {{ selectedEmoji() }}\n  </div>\n}",
       "exampleFiles": [
         {
           "name": "basic-emoji-picker-example",
           "title": "Basic emoji picker",
           "file": "projects/docs/src/app/components/emoji-picker/_examples/basic-emoji-picker-example/basic-emoji-picker-example.html",
-          "source": "<button ngsButton=\"filled\" [ngsEmojiPickerTriggerFor]=\"emojiPicker\">Pick an emoji</button>\n<ng-template #emojiPicker>\n  <ngs-emoji-picker language=\"en\" (emojiSelected)=\"onEmojiSelected($event)\"/>\n</ng-template>\n@if (selectedEmoji()) {\n  <div class=\"mt-5 text-2xl\">\n    {{ selectedEmoji() }}\n  </div>\n}"
+          "source": "<button ngsButton=\"filled\" [ngsEmojiPickerTriggerFor]=\"emojiPicker\">Pick an emoji</button>\n<ng-template #emojiPicker>\n  <ngs-emoji-picker language=\"en\" withSearch [selectedEmoji]=\"selectedEmoji() ?? ''\" (emojiSelected)=\"onEmojiSelected($event)\"/>\n</ng-template>\n@if (selectedEmoji()) {\n  <div class=\"mt-5 text-2xl\">\n    {{ selectedEmoji() }}\n  </div>\n}"
         }
       ],
       "previewAsset": "projects/components/emoji-picker/preview.svg",
@@ -4522,7 +4573,8 @@
         "search",
         "selectedEmoji",
         "selectEmojiLabel",
-        "shortcuts"
+        "shortcuts",
+        "withSearch"
       ],
       "outputs": [
         "closed",
@@ -4546,6 +4598,7 @@
         "--ngs-emoji-picker-bg",
         "--ngs-emoji-picker-border",
         "--ngs-emoji-picker-border-radius",
+        "--ngs-emoji-picker-columns",
         "--ngs-emoji-picker-list-height",
         "--ngs-emoji-picker-list-width",
         "--ngs-emoji-picker-margin",
@@ -4557,6 +4610,7 @@
         "--ngs-menu-border",
         "--ngs-skeleton-from-bg",
         "--ngs-skeleton-to-bg",
+        "--ngs-state-focus-ring",
         "--ngs-status-"
       ],
       "example": null
@@ -4629,15 +4683,20 @@
         "--ngs-color-on-surface-variant",
         "--ngs-color-surface-container",
         "--ngs-content-line-height",
+        "--ngs-empty-state-actions-margin-top",
         "--ngs-empty-state-content-font-size",
         "--ngs-empty-state-content-font-weight",
         "--ngs-empty-state-icon-bg",
         "--ngs-empty-state-icon-color",
         "--ngs-empty-state-icon-container-size",
+        "--ngs-empty-state-icon-margin-bottom",
+        "--ngs-empty-state-icon-radius",
         "--ngs-empty-state-icon-size",
         "--ngs-empty-state-padding",
         "--ngs-empty-state-title-font-size",
         "--ngs-empty-state-title-font-weight",
+        "--ngs-empty-state-title-line-height",
+        "--ngs-empty-state-title-tracking",
         "--ngs-font-size-sm",
         "--ngs-font-size-xl",
         "--ngs-icon-size",
@@ -4664,19 +4723,19 @@
         "Weekly events",
         "Empty events"
       ],
-      "minimalExample": "<ngs-events-list>\n  <ngs-events-section label=\"This week\">\n    <ngs-event>\n      <ngs-event-date weekday=\"Thu\" day=\"19\"/>\n      <ngs-event-title>Octolane Check-in</ngs-event-title>\n      <ngs-event-status tone=\"success\">Confirmed</ngs-event-status>\n      <ngs-event-time>9:00 - 9:30 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/75.jpg\" label=\"DK\" class=\"size-9\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n    <ngs-event>\n      <ngs-event-date weekday=\"Fri\" day=\"20\"/>\n      <ngs-event-title>POC Progress</ngs-event-title>\n      <ngs-event-status tone=\"neutral\">Draft</ngs-event-status>\n      <ngs-event-time>9:00 - 9:15 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar label=\"PO\" class=\"size-9 bg-neutral-950 text-white\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n    <ngs-event>\n      <ngs-event-date weekday=\"Sat\" day=\"21\"/>\n      <ngs-event-title>Octolane Weekly Review</ngs-event-title>\n      <ngs-event-time>9:00 - 10:00 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/46.jpg\" label=\"MR\" class=\"size-9\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n  </ngs-events-section>\n</ngs-events-li\n...",
+      "minimalExample": "<ngs-events-list>\n  <ngs-events-section label=\"This week\">\n    <ngs-event>\n      <ngs-event-date weekday=\"Thu\" day=\"19\"/>\n      <ngs-event-title>Octolane Check-in</ngs-event-title>\n      <ngs-event-status tone=\"success\">Confirmed</ngs-event-status>\n      <ngs-event-time>9:00 - 9:30 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/75.jpg\" label=\"DK\" class=\"size-9\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n    <ngs-event>\n      <ngs-event-date weekday=\"Fri\" day=\"20\"/>\n      <ngs-event-title>POC Progress</ngs-event-title>\n      <ngs-event-status tone=\"neutral\">Draft</ngs-event-status>\n      <ngs-event-time>9:00 - 9:15 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar label=\"PO\" class=\"size-9 bg-primary text-on-primary\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n    <ngs-event>\n      <ngs-event-date weekday=\"Sat\" day=\"21\"/>\n      <ngs-event-title>Octolane Weekly Review</ngs-event-title>\n      <ngs-event-time>9:00 - 10:00 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/46.jpg\" label=\"MR\" class=\"size-9\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n  </ngs-events-section>\n</ngs-events-l\n...",
       "exampleFiles": [
         {
           "name": "basic-events-example",
           "title": "Basic events",
           "file": "projects/docs/src/app/components/events/_examples/basic-events-example/basic-events-example.html",
-          "source": "<ngs-events-list>\n  <ngs-events-section label=\"This week\">\n    <ngs-event>\n      <ngs-event-date weekday=\"Thu\" day=\"19\"/>\n      <ngs-event-title>Octolane Check-in</ngs-event-title>\n      <ngs-event-status tone=\"success\">Confirmed</ngs-event-status>\n      <ngs-event-time>9:00 - 9:30 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/75.jpg\" label=\"DK\" class=\"size-9\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n    <ngs-event>\n      <ngs-event-date weekday=\"Fri\" day=\"20\"/>\n      <ngs-event-title>POC Progress</ngs-event-title>\n      <ngs-event-status tone=\"neutral\">Draft</ngs-event-status>\n      <ngs-event-time>9:00 - 9:15 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar label=\"PO\" class=\"size-9 bg-neutral-950 text-white\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n    <ngs-event>\n      <ngs-event-date weekday=\"Sat\" day=\"21\"/>\n      <ngs-event-title>Octolane Weekly Review</ngs-event-title>\n      <ngs-event-time>9:00 - 10:00 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/46.jpg\" label=\"MR\" class=\"size-9\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n  </ngs-events-section>\n</ngs-events-li\n..."
+          "source": "<ngs-events-list>\n  <ngs-events-section label=\"This week\">\n    <ngs-event>\n      <ngs-event-date weekday=\"Thu\" day=\"19\"/>\n      <ngs-event-title>Octolane Check-in</ngs-event-title>\n      <ngs-event-status tone=\"success\">Confirmed</ngs-event-status>\n      <ngs-event-time>9:00 - 9:30 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/75.jpg\" label=\"DK\" class=\"size-9\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n    <ngs-event>\n      <ngs-event-date weekday=\"Fri\" day=\"20\"/>\n      <ngs-event-title>POC Progress</ngs-event-title>\n      <ngs-event-status tone=\"neutral\">Draft</ngs-event-status>\n      <ngs-event-time>9:00 - 9:15 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar label=\"PO\" class=\"size-9 bg-primary text-on-primary\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n    <ngs-event>\n      <ngs-event-date weekday=\"Sat\" day=\"21\"/>\n      <ngs-event-title>Octolane Weekly Review</ngs-event-title>\n      <ngs-event-time>9:00 - 10:00 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/46.jpg\" label=\"MR\" class=\"size-9\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n  </ngs-events-section>\n</ngs-events-l\n..."
         },
         {
           "name": "weekly-events-example",
           "title": "Weekly events",
           "file": "projects/docs/src/app/components/events/_examples/weekly-events-example/weekly-events-example.html",
-          "source": "<ngs-events-list groupBy=\"week\">\n  <ngs-events-section label=\"This week\">\n    <ngs-event>\n      <ngs-event-date weekday=\"Sat\" day=\"21\"/>\n      <ngs-event-title>Octolane Weekly Review</ngs-event-title>\n      <ngs-event-status tone=\"success\">Confirmed</ngs-event-status>\n      <ngs-event-time>9:00 - 10:00 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/46.jpg\" label=\"MR\" class=\"size-9\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n  </ngs-events-section>\n  <ngs-events-section label=\"Next week\">\n    <ngs-event>\n      <ngs-event-date weekday=\"Mon\" day=\"23\"/>\n      <ngs-event-title>POC Progress</ngs-event-title>\n      <ngs-event-status tone=\"neutral\">Draft</ngs-event-status>\n      <ngs-event-time>9:00 - 9:15 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar label=\"PO\" class=\"size-9 bg-neutral-950 text-white\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n  </ngs-events-section>\n</ngs-events-list>"
+          "source": "<ngs-events-list groupBy=\"week\">\n  <ngs-events-section label=\"This week\">\n    <ngs-event>\n      <ngs-event-date weekday=\"Sat\" day=\"21\"/>\n      <ngs-event-title>Octolane Weekly Review</ngs-event-title>\n      <ngs-event-status tone=\"success\">Confirmed</ngs-event-status>\n      <ngs-event-time>9:00 - 10:00 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/46.jpg\" label=\"MR\" class=\"size-9\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n  </ngs-events-section>\n  <ngs-events-section label=\"Next week\">\n    <ngs-event>\n      <ngs-event-date weekday=\"Mon\" day=\"23\"/>\n      <ngs-event-title>POC Progress</ngs-event-title>\n      <ngs-event-status tone=\"neutral\">Draft</ngs-event-status>\n      <ngs-event-time>9:00 - 9:15 AM</ngs-event-time>\n      <ngs-avatar-group ngsEventActions>\n        <ngs-avatar image=\"https://randomuser.me/api/portraits/men/32.jpg\" label=\"AM\" class=\"size-9\"/>\n        <ngs-avatar label=\"PO\" class=\"size-9 bg-primary text-on-primary\"/>\n      </ngs-avatar-group>\n    </ngs-event>\n  </ngs-events-section>\n</ngs-events-list>"
         }
       ],
       "previewAsset": "projects/components/events/preview.svg",
@@ -5612,7 +5671,7 @@
           "name": "gauge-custom-size-example",
           "title": "Gauge custom size",
           "file": "projects/docs/src/app/components/gauge/_examples/gauge-custom-size-example/gauge-custom-size-example.html",
-          "source": "<div class=\"flex flex-wrap items-center gap-8\">\n  <ngs-gauge [value]=\"50\" class=\"size-10\"/>\n  <ngs-gauge [value]=\"75\" class=\"size-40\">\n    <ngs-gauge-value>75</ngs-gauge-value>\n  </ngs-gauge>\n  <ngs-gauge [value]=\"22\" class=\"size-32\">\n    <ngs-gauge-value>75</ngs-gauge-value>\n  </ngs-gauge>\n  <ngs-gauge [value]=\"50\" class=\"size-6\"/>\n</div>"
+          "source": "<div class=\"flex flex-wrap items-center gap-8\">\n  <ngs-gauge [value]=\"50\" class=\"size-10\"/>\n  <ngs-gauge #large [value]=\"75\" class=\"size-40\">\n    <ngs-gauge-value>{{ large.value() }}%</ngs-gauge-value>\n  </ngs-gauge>\n  <ngs-gauge #medium [value]=\"22\" class=\"size-32\">\n    <ngs-gauge-value>{{ medium.value() }}%</ngs-gauge-value>\n  </ngs-gauge>\n  <ngs-gauge [value]=\"50\" class=\"size-6\"/>\n</div>"
         },
         {
           "name": "gauge-custom-stroke-width-example",
@@ -5644,7 +5703,11 @@
         "--ngs-gauge-bg",
         "--ngs-gauge-fill",
         "--ngs-gauge-size",
-        "--ngs-gauge-value-color"
+        "--ngs-gauge-value-color",
+        "--ngs-gauge-value-font-size",
+        "--ngs-gauge-value-font-weight",
+        "--ngs-gauge-value-line-height",
+        "--ngs-gauge-value-tracking"
       ],
       "example": null
     },
@@ -5769,6 +5832,7 @@
         "TourAnchorDirective",
         "TourBackdrop",
         "TourConfig",
+        "tourPosition",
         "TourService",
         "TourState",
         "TourStep",
@@ -5788,12 +5852,9 @@
         "backdropClick"
       ],
       "cssTokens": [
-        "--ngs-button-height",
-        "--ngs-button-padding",
         "--ngs-color-primary",
         "--ngs-color-subtle",
         "--ngs-color-surface-container-lowest",
-        "--ngs-control-height-sm",
         "--ngs-dropdown-border",
         "--ngs-guided-tour-arrow-border-color",
         "--ngs-guided-tour-step-bg",
@@ -6209,16 +6270,36 @@
         "snapshotChanged"
       ],
       "cssTokens": [
+        "--ngs-button-content-gap",
+        "--ngs-color-black",
+        "--ngs-color-danger",
+        "--ngs-color-outline-variant",
         "--ngs-color-picker-thumbnail-bg",
+        "--ngs-color-surface-container-high",
+        "--ngs-designer-colors",
+        "--ngs-designer-frame",
+        "--ngs-designer-gradient-stops",
+        "--ngs-designer-layer-colors",
+        "--ngs-designer-mask",
+        "--ngs-designer-selection",
+        "--ngs-designer-stroke",
+        "--ngs-font-size-sm",
         "--ngs-list-item-radius",
         "--ngs-list-padding",
         "--ngs-nav-item-radius",
+        "--ngs-panel-tab-width",
         "--ngs-slider-thumb-size",
         "--ngs-slider-track-height",
+        "--ngs-space-1",
+        "--ngs-space-2",
         "--ngs-space-4",
         "--ngs-tab-label-padding",
         "--ngs-tab-panel-aside-width",
-        "--ngs-tab-panel-nav-padding"
+        "--ngs-tab-panel-item-padding",
+        "--ngs-tab-panel-layout",
+        "--ngs-tab-panel-nav-gap",
+        "--ngs-tab-panel-nav-padding",
+        "--ngs-toolbar-gap"
       ],
       "example": null
     },
@@ -6267,12 +6348,16 @@
         "--ngs-control-text-size",
         "--ngs-image-placeholder-bg",
         "--ngs-image-placeholder-font-size",
+        "--ngs-image-placeholder-font-weight",
         "--ngs-image-placeholder-gap",
+        "--ngs-image-placeholder-icon-display",
         "--ngs-image-placeholder-illustration-accent",
         "--ngs-image-placeholder-illustration-accent-border",
         "--ngs-image-placeholder-illustration-bg",
+        "--ngs-image-placeholder-illustration-display",
         "--ngs-image-placeholder-illustration-primary",
-        "--ngs-image-placeholder-illustration-secondary"
+        "--ngs-image-placeholder-illustration-secondary",
+        "--ngs-image-placeholder-radius"
       ],
       "example": null
     },
@@ -6326,9 +6411,11 @@
         "imageResized"
       ],
       "cssTokens": [
-        "--ngs-color-primary",
+        "--ngs-color-black",
         "--ngs-color-white",
-        "--ngs-image-resizer-handle-opacity"
+        "--ngs-image-resizer-handle-opacity",
+        "--ngs-radius-full",
+        "--ngs-radius-lg"
       ],
       "example": null
     },
@@ -6401,18 +6488,9 @@
       ],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-neutral-50",
-        "--ngs-color-on-surface",
-        "--ngs-color-on-surface-variant",
         "--ngs-color-surface",
-        "--ngs-control-radius",
         "--ngs-font-size-sm",
-        "--ngs-image-viewer-picture-scale",
-        "--ngs-shadow-sm",
-        "--ngs-state-hover-bg",
-        "--ngs-state-selected-bg",
-        "--ngs-state-selected-color",
-        "--ngs-viewer-heading-weight"
+        "--ngs-radius-lg"
       ],
       "example": null
     },
@@ -6455,7 +6533,9 @@
       "inputs": [],
       "outputs": [],
       "cssTokens": [
-        "--ngs-overlay-backdrop-bg"
+        "--ngs-color-primary",
+        "--ngs-overlay-backdrop-bg",
+        "--ngs-radius-lg"
       ],
       "example": null
     },
@@ -6515,7 +6595,9 @@
         "fixed",
         "incidentId"
       ],
-      "outputs": [],
+      "outputs": [
+        "closed"
+      ],
       "cssTokens": [
         "--ngs-card-radius",
         "--ngs-color-neutral-900",
@@ -6551,10 +6633,11 @@
         "--ngs-incidents-list-padding",
         "--ngs-incidents-title-font-size",
         "--ngs-incidents-title-font-weight",
-        "--ngs-layout-top-header-height",
-        "--ngs-layout-top-header-top",
         "--ngs-overlay-backdrop-bg",
-        "--ngs-shadow-sm"
+        "--ngs-shadow-sm",
+        "--ngs-space-1",
+        "--ngs-space-2",
+        "--ngs-space-3"
       ],
       "example": null
     },
@@ -6574,13 +6657,13 @@
       "exampleTopics": [
         "Basic inline text edit"
       ],
-      "minimalExample": "<ngs-alert variant=\"informative\">\n  Hover and edit, then press <strong>Enter</strong> or click outside to save. Press <strong>Esc</strong> to cancel.\n</ngs-alert>\n<div class=\"w-full max-w-md px-2 mt-10\">\n  <ngs-inline-text-edit\n    placeholder=\"Project Name\"\n    (contentChanged)=\"onSaveName($event)\" class=\"text-2xl font-bold leading-[2]\">\n    {{ projectName() }}\n  </ngs-inline-text-edit>\n  <ngs-inline-text-edit (contentChanged)=\"onSaveDescription($event)\" class=\"mt-1\">\n    {{ projectDescription() }}\n  </ngs-inline-text-edit>\n</div>\n<div class=\"mt-10\">\n  <ngs-divider/>\n</div>\n<div class=\"mt-5 text-sm\">\n  Project Name: {{ projectName() }}\n</div>\n<div class=\"mt-3 text-sm\">\n  Project Description: {{ projectDescription() }}\n</div>",
+      "minimalExample": "<ngs-alert variant=\"informative\">\n  Hover and edit, then press <strong>Enter</strong> or click outside to save. Press <strong>Esc</strong> to cancel.\n</ngs-alert>\n<div class=\"w-full max-w-md px-2 mt-10\">\n  <ngs-inline-text-edit\n    placeholder=\"Project Name\"\n    (contentChanged)=\"onSaveName($event)\" class=\"text-lg font-semibold leading-7\">\n    {{ projectName() }}\n  </ngs-inline-text-edit>\n  <ngs-inline-text-edit (contentChanged)=\"onSaveDescription($event)\" class=\"mt-1\">\n    {{ projectDescription() }}\n  </ngs-inline-text-edit>\n</div>\n<div class=\"mt-10\">\n  <ngs-divider/>\n</div>\n<div class=\"mt-5 text-sm\">\n  Project Name: {{ projectName() }}\n</div>\n<div class=\"mt-3 text-sm\">\n  Project Description: {{ projectDescription() }}\n</div>",
       "exampleFiles": [
         {
           "name": "basic-inline-text-edit-example",
           "title": "Basic inline text edit",
           "file": "projects/docs/src/app/forms/inline-text-edit/_examples/basic-inline-text-edit-example/basic-inline-text-edit-example.html",
-          "source": "<ngs-alert variant=\"informative\">\n  Hover and edit, then press <strong>Enter</strong> or click outside to save. Press <strong>Esc</strong> to cancel.\n</ngs-alert>\n<div class=\"w-full max-w-md px-2 mt-10\">\n  <ngs-inline-text-edit\n    placeholder=\"Project Name\"\n    (contentChanged)=\"onSaveName($event)\" class=\"text-2xl font-bold leading-[2]\">\n    {{ projectName() }}\n  </ngs-inline-text-edit>\n  <ngs-inline-text-edit (contentChanged)=\"onSaveDescription($event)\" class=\"mt-1\">\n    {{ projectDescription() }}\n  </ngs-inline-text-edit>\n</div>\n<div class=\"mt-10\">\n  <ngs-divider/>\n</div>\n<div class=\"mt-5 text-sm\">\n  Project Name: {{ projectName() }}\n</div>\n<div class=\"mt-3 text-sm\">\n  Project Description: {{ projectDescription() }}\n</div>"
+          "source": "<ngs-alert variant=\"informative\">\n  Hover and edit, then press <strong>Enter</strong> or click outside to save. Press <strong>Esc</strong> to cancel.\n</ngs-alert>\n<div class=\"w-full max-w-md px-2 mt-10\">\n  <ngs-inline-text-edit\n    placeholder=\"Project Name\"\n    (contentChanged)=\"onSaveName($event)\" class=\"text-lg font-semibold leading-7\">\n    {{ projectName() }}\n  </ngs-inline-text-edit>\n  <ngs-inline-text-edit (contentChanged)=\"onSaveDescription($event)\" class=\"mt-1\">\n    {{ projectDescription() }}\n  </ngs-inline-text-edit>\n</div>\n<div class=\"mt-10\">\n  <ngs-divider/>\n</div>\n<div class=\"mt-5 text-sm\">\n  Project Name: {{ projectName() }}\n</div>\n<div class=\"mt-3 text-sm\">\n  Project Description: {{ projectDescription() }}\n</div>"
         }
       ],
       "previewAsset": "projects/components/inline-text-edit/preview.svg",
@@ -6807,7 +6890,8 @@
       ],
       "inputs": [
         "colors",
-        "columns"
+        "columns",
+        "emptyText"
       ],
       "outputs": [
         "columnDelete",
@@ -6822,20 +6906,30 @@
         "--ngs-card-bg",
         "--ngs-card-raised-shadow",
         "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-outline",
         "--ngs-color-surface-container-low",
-        "--ngs-color-surface-container-lowest",
         "--ngs-control-letter-spacing",
         "--ngs-control-text-size",
         "--ngs-font-size-lg",
+        "--ngs-font-size-sm",
         "--ngs-kanban-board-col-width",
         "--ngs-kanban-board-column-gap",
         "--ngs-kanban-board-padding-x",
+        "--ngs-kanban-drag-angle",
+        "--ngs-kanban-drag-shadow",
         "--ngs-kanban-header-inset",
         "--ngs-kanban-item-hover-shadow",
         "--ngs-kanban-item-padding",
         "--ngs-motion-fast",
+        "--ngs-nav-badge-bg",
+        "--ngs-nav-badge-color",
+        "--ngs-nav-badge-font-size",
+        "--ngs-nav-badge-font-weight",
+        "--ngs-nav-badge-padding",
+        "--ngs-nav-badge-radius",
+        "--ngs-nav-badge-size",
         "--ngs-radius-lg",
-        "--ngs-radius-xl",
         "--ngs-shadow-md",
         "--ngs-shadow-sm",
         "--ngs-space-2",
@@ -6904,11 +6998,17 @@
         "--ngs-color-outline",
         "--ngs-color-surface-container-high",
         "--ngs-color-surface-container-low",
+        "--ngs-kbd-active-scale",
+        "--ngs-kbd-active-shadow",
+        "--ngs-kbd-bg",
         "--ngs-kbd-font-size",
         "--ngs-kbd-font-weight",
+        "--ngs-kbd-group-gap",
         "--ngs-kbd-height",
         "--ngs-kbd-min-width",
+        "--ngs-kbd-padding",
         "--ngs-kbd-radius",
+        "--ngs-kbd-separator-display",
         "--ngs-kbd-shadow",
         "--ngs-radius-xs"
       ],
@@ -7470,6 +7570,7 @@
         "ngs-mchart-bar",
         "ngs-mchart-line",
         "ngs-mchart-pie",
+        "ngs-mchart-state",
         "ngs-mchart-tooltip",
         "ngs-mchart-tooltip-body",
         "ngs-mchart-tooltip-title"
@@ -7480,6 +7581,7 @@
         "MchartLine",
         "MchartLineCurveType",
         "MchartPie",
+        "MchartState",
         "MchartTooltip",
         "MchartTooltipBody",
         "MchartTooltipTitle"
@@ -7491,6 +7593,7 @@
         "data",
         "dataItemStrokeWidth",
         "emphasizedIndex",
+        "emptyText",
         "fillAreaGradient",
         "fillGradient",
         "gap",
@@ -7503,6 +7606,7 @@
         "legendItemSymbolBorderRadius",
         "legendItemSymbolSize",
         "legendOffset",
+        "loading",
         "markerDotSize",
         "radius",
         "responsive",
@@ -7522,6 +7626,7 @@
       ],
       "outputs": [],
       "cssTokens": [
+        "--ngs-action-weight",
         "--ngs-chart-series-",
         "--ngs-color-neutral",
         "--ngs-color-neutral-950",
@@ -7530,7 +7635,9 @@
         "--ngs-color-primary-500",
         "--ngs-color-primary-container",
         "--ngs-color-surface",
+        "--ngs-color-surface-container",
         "--ngs-color-surface-container-low",
+        "--ngs-control-text-size",
         "--ngs-dropdown-bg",
         "--ngs-dropdown-shadow",
         "--ngs-font-size-xs",
@@ -7553,8 +7660,13 @@
         "--ngs-mchart-pie-stroke-color",
         "--ngs-mchart-pie-value-color",
         "--ngs-mchart-series",
+        "--ngs-mchart-tooltip-bg",
+        "--ngs-mchart-tooltip-color",
+        "--ngs-mchart-tooltip-font-size",
         "--ngs-radius-lg",
-        "--ngs-state-selected-bg"
+        "--ngs-space-2",
+        "--ngs-state-selected-bg",
+        "--ngs-tooltip-radius"
       ],
       "example": null
     },
@@ -7641,6 +7753,7 @@
         "appearance",
         "badgeTextOnly",
         "dataSource",
+        "disabled",
         "forceActive",
         "itemTypeProperty",
         "key"
@@ -7659,6 +7772,8 @@
         "--ngs-font-size-xs",
         "--ngs-icon-size",
         "--ngs-motion-fast",
+        "--ngs-nav-action-disabled-opacity",
+        "--ngs-nav-action-pressed-bg",
         "--ngs-nav-arrow-size",
         "--ngs-nav-badge-bg",
         "--ngs-nav-badge-color",
@@ -7935,7 +8050,7 @@
           "name": "number-input-custom-controls-example",
           "title": "Number input custom controls",
           "file": "projects/docs/src/app/forms/number-input/_examples/number-input-custom-controls-example/number-input-custom-controls-example.html",
-          "source": "<div class=\"flex flex-col gap-8\">\n  <div>\n    <ngs-form-field class=\"w-1/2\">\n      <ngs-label>Type Number</ngs-label>\n      <ngs-number-input>\n        <ng-template ngsDecreaseControl>\n          <ngs-icon name=\"fluent:add-24-regular\"/>\n        </ng-template>\n        <ng-template ngsIncreaseControl>\n          <ngs-icon name=\"fluent:subtract-24-regular\"/>\n        </ng-template>\n      </ngs-number-input>\n    </ngs-form-field>\n  </div>\n  <div>\n    <ngs-form-field class=\"w-1/2\">\n      <ngs-label>Type Number</ngs-label>\n      <ngs-number-input>\n        <ng-template ngsDecreaseControl>\n          <ngs-icon name=\"fluent:chevron-down-24-regular\"/>\n        </ng-template>\n        <ng-template ngsIncreaseControl>\n          <ngs-icon name=\"fluent:chevron-up-24-regular\"/>\n        </ng-template>\n      </ngs-number-input>\n    </ngs-form-field>\n  </div>\n</div>"
+          "source": "<div class=\"flex flex-col gap-8\">\n  <div>\n    <ngs-form-field class=\"w-1/2\">\n      <ngs-label>Type Number</ngs-label>\n      <ngs-number-input>\n        <ng-template ngsDecreaseControl>\n          <ngs-icon name=\"fluent:subtract-24-regular\"/>\n        </ng-template>\n        <ng-template ngsIncreaseControl>\n          <ngs-icon name=\"fluent:add-24-regular\"/>\n        </ng-template>\n      </ngs-number-input>\n    </ngs-form-field>\n  </div>\n  <div>\n    <ngs-form-field class=\"w-1/2\">\n      <ngs-label>Type Number</ngs-label>\n      <ngs-number-input>\n        <ng-template ngsDecreaseControl>\n          <ngs-icon name=\"fluent:chevron-down-24-regular\"/>\n        </ng-template>\n        <ng-template ngsIncreaseControl>\n          <ngs-icon name=\"fluent:chevron-up-24-regular\"/>\n        </ng-template>\n      </ngs-number-input>\n    </ngs-form-field>\n  </div>\n</div>"
         },
         {
           "name": "number-input-min-max-example",
@@ -7980,6 +8095,7 @@
         "--ngs-color-primary",
         "--ngs-color-surface",
         "--ngs-control-line-height",
+        "--ngs-disabled-opacity",
         "--ngs-field-label-color",
         "--ngs-icon-size",
         "--ngs-number-input-control-active-bg",
@@ -8157,13 +8273,17 @@
         "PageLoadingBar"
       ],
       "inputs": [
-        "fixed"
+        "fixed",
+        "mode"
       ],
       "outputs": [],
       "cssTokens": [
+        "--ngs-color-surface-container-low",
         "--ngs-loading-bar-bg",
         "--ngs-loading-bar-height",
-        "--ngs-progress-bar-height"
+        "--ngs-progress-bar-height",
+        "--ngs-progress-bar-track-color",
+        "--ngs-range-track"
       ],
       "example": null
     },
@@ -8291,25 +8411,25 @@
         "Password strength info",
         "Password toggle visibility"
       ],
-      "minimalExample": "<div class=\"w-full sm:w-1/2\">\n  <ngs-form-field class=\"w-full\">\n    <ngs-label>Password</ngs-label>\n    <input type=\"password\" ngsInput [formField]=\"password\" autocomplete=\"off\">\n  </ngs-form-field>\n  <ngs-password-strength [password]=\"password().value()\" class=\"relative -top-4\"/>\n</div>",
+      "minimalExample": "<div class=\"w-full sm:w-1/2\">\n  <ngs-form-field class=\"w-full\">\n    <ngs-label>Password</ngs-label>\n    <input type=\"password\" ngsInput [formField]=\"password\" autocomplete=\"off\">\n  </ngs-form-field>\n  <ngs-password-strength showLabel [password]=\"password().value()\" class=\"relative -top-4\"/>\n</div>",
       "exampleFiles": [
         {
           "name": "basic-password-strength-example",
           "title": "Basic password strength",
           "file": "projects/docs/src/app/forms/password-strength/_examples/basic-password-strength-example/basic-password-strength-example.html",
-          "source": "<div class=\"w-full sm:w-1/2\">\n  <ngs-form-field class=\"w-full\">\n    <ngs-label>Password</ngs-label>\n    <input type=\"password\" ngsInput [formField]=\"password\" autocomplete=\"off\">\n  </ngs-form-field>\n  <ngs-password-strength [password]=\"password().value()\" class=\"relative -top-4\"/>\n</div>"
+          "source": "<div class=\"w-full sm:w-1/2\">\n  <ngs-form-field class=\"w-full\">\n    <ngs-label>Password</ngs-label>\n    <input type=\"password\" ngsInput [formField]=\"password\" autocomplete=\"off\">\n  </ngs-form-field>\n  <ngs-password-strength showLabel [password]=\"password().value()\" class=\"relative -top-4\"/>\n</div>"
         },
         {
           "name": "password-strength-info-example",
           "title": "Password strength info",
           "file": "projects/docs/src/app/forms/password-strength/_examples/password-strength-info-example/password-strength-info-example.html",
-          "source": "<div class=\"w-full sm:w-1/2\">\n  <ngs-form-field class=\"w-full\">\n    <ngs-label>Password</ngs-label>\n    <input type=\"text\" ngsInput [formField]=\"password\" autocomplete=\"off\">\n    <ngs-hint align=\"end\" aria-live=\"polite\">\n      {{ password().value()?.length }} / 25\n    </ngs-hint>\n  </ngs-form-field>\n  <ngs-password-strength #passwordStrengthComponent [password]=\"password().value()!\" />\n  <ngs-password-strength-info [passwordComponent]=\"passwordStrengthComponent\" />\n</div>"
+          "source": "<div class=\"w-full sm:w-1/2\">\n  <ngs-form-field class=\"w-full\">\n    <ngs-label>Password</ngs-label>\n    <input type=\"text\" ngsInput [formField]=\"password\" autocomplete=\"off\">\n    <ngs-hint align=\"end\" aria-live=\"polite\">\n      {{ password().value()?.length }} / 25\n    </ngs-hint>\n  </ngs-form-field>\n  <ngs-password-strength showLabel #passwordStrengthComponent [password]=\"password().value()!\" />\n  <ngs-password-strength-info [passwordComponent]=\"passwordStrengthComponent\" />\n</div>"
         },
         {
           "name": "password-toggle-visibility-example",
           "title": "Password toggle visibility",
           "file": "projects/docs/src/app/forms/password-strength/_examples/password-toggle-visibility-example/password-toggle-visibility-example.html",
-          "source": "<div class=\"w-full sm:w-1/2\">\n  <ngs-form-field class=\"w-full\">\n    <ngs-label>Password</ngs-label>\n    <ngs-pass-toggle-visibility #toggle ngsSuffix/>\n    <input [type]=\"toggle.type\" ngsInput [formField]=\"password\" autocomplete=\"off\">\n  </ngs-form-field>\n  <ngs-password-strength [password]=\"password().value()!\" class=\"relative -top-4\"/>\n</div>"
+          "source": "<div class=\"w-full sm:w-1/2\">\n  <ngs-form-field class=\"w-full\">\n    <ngs-label>Password</ngs-label>\n    <ngs-pass-toggle-visibility #toggle ngsSuffix/>\n    <input [type]=\"toggle.type\" ngsInput [formField]=\"password\" autocomplete=\"off\">\n  </ngs-form-field>\n  <ngs-password-strength showLabel [password]=\"password().value()!\" class=\"relative -top-4\"/>\n</div>"
         }
       ],
       "previewAsset": "projects/components/password-strength/preview.svg",
@@ -8348,6 +8468,7 @@
         "password",
         "passwordComponent",
         "segments",
+        "showLabel",
         "specialCharsCriteriaMessage",
         "tabindex",
         "upperCaseCriteriaMessage",
@@ -8361,9 +8482,13 @@
       "cssTokens": [
         "--ngs-color-danger",
         "--ngs-color-green-500",
+        "--ngs-color-on-review-container",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-on-warning-container",
         "--ngs-color-outline-variant",
         "--ngs-color-success",
         "--ngs-color-warning",
+        "--ngs-font-size-sm",
         "--ngs-progress-bar-active-indicator-color",
         "--ngs-progress-bar-active-indicator-height",
         "--ngs-progress-bar-height",
@@ -8373,7 +8498,10 @@
         "--ngs-status-danger-dot",
         "--ngs-status-success-dot",
         "--ngs-status-warning-dot",
-        "--ngs-strength-height"
+        "--ngs-strength-gap",
+        "--ngs-strength-good",
+        "--ngs-strength-height",
+        "--ngs-strength-track"
       ],
       "example": null
     },
@@ -8612,8 +8740,10 @@
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
         "--ngs-color-on-warning-container",
+        "--ngs-color-outline-variant",
         "--ngs-color-primary",
         "--ngs-color-surface",
+        "--ngs-color-surface-container-low",
         "--ngs-color-warning",
         "--ngs-color-warning-container",
         "--ngs-color-white",
@@ -8623,14 +8753,19 @@
         "--ngs-font-size-sm",
         "--ngs-font-size-xl",
         "--ngs-font-size-xs",
+        "--ngs-icon-size",
+        "--ngs-pdf-ink",
+        "--ngs-pdf-muted-ink",
         "--ngs-pdf-viewer-height",
         "--ngs-pdf-viewer-min-height",
         "--ngs-pdf-viewer-page-gap",
         "--ngs-pdf-viewer-page-padding",
         "--ngs-pdf-viewer-sidebar-width",
+        "--ngs-radius-lg",
         "--ngs-radius-sm",
         "--ngs-radius-xs",
-        "--ngs-shadow-sm"
+        "--ngs-state-hover-bg",
+        "--ngs-state-selected-bg"
       ],
       "example": null
     },
@@ -8825,6 +8960,7 @@
         "touch"
       ],
       "cssTokens": [
+        "--ngs-button-sm-height",
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
         "--ngs-control-radius",
@@ -8834,7 +8970,9 @@
         "--ngs-phone-input-opacity",
         "--ngs-space-1",
         "--ngs-space-2",
-        "--ngs-state-focus-ring"
+        "--ngs-state-active-bg",
+        "--ngs-state-focus-ring",
+        "--ngs-state-hover-bg"
       ],
       "example": null
     },
@@ -8916,13 +9054,15 @@
         "--ngs-font-size-lg",
         "--ngs-form-field-input-text-align",
         "--ngs-form-field-width",
+        "--ngs-pin-count",
         "--ngs-pin-gap",
         "--ngs-pin-height",
         "--ngs-pin-input-width",
         "--ngs-pin-size",
         "--ngs-pin-spacing",
         "--ngs-pin-weight",
-        "--ngs-pin-width"
+        "--ngs-pin-width",
+        "--ngs-space-1"
       ],
       "example": null
     },
@@ -9082,6 +9222,10 @@
         "--ngs-progress-bar-height",
         "--ngs-progress-bar-indicator-color",
         "--ngs-progress-bar-track-color",
+        "--ngs-progress-buffer-color",
+        "--ngs-progress-buffer-motion",
+        "--ngs-progress-buffer-opacity",
+        "--ngs-progress-buffer-track",
         "--ngs-progress-fill-radius",
         "--ngs-radius-full",
         "--ngs-range-track"
@@ -9295,19 +9439,19 @@
         "Basic rail nav",
         "Rail nav customization"
       ],
-      "minimalExample": "<ngs-rail-nav #railNav activeKey=\"fonts\">\n  <button key=\"fonts\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:text-font-size-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('fonts')\"/>\n    Fonts\n  </button>\n  <button key=\"noto\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:globe-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('noto')\"/>\n    Noto\n  </button>\n  <button key=\"icons\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:star-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('icons')\"/>\n    Icons\n  </button>\n  <button key=\"knowlenge\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:hat-graduation-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('knowlenge')\"/>\n    Knowlenge\n  </button>\n</ngs-rail-nav>",
+      "minimalExample": "<ngs-rail-nav #railNav activeKey=\"fonts\">\n  <button key=\"fonts\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:text-font-size-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('fonts')\"/>\n    Fonts\n  </button>\n  <button key=\"noto\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:globe-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('noto')\"/>\n    Noto\n  </button>\n  <button key=\"icons\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:star-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('icons')\"/>\n    Icons\n  </button>\n  <button key=\"knowledge\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:hat-graduation-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('knowledge')\"/>\n    Knowledge\n  </button>\n</ngs-rail-nav>",
       "exampleFiles": [
         {
           "name": "basic-rail-nav-example",
           "title": "Basic rail nav",
           "file": "projects/docs/src/app/navigation/rail-nav/_examples/basic-rail-nav-example/basic-rail-nav-example.html",
-          "source": "<ngs-rail-nav #railNav activeKey=\"fonts\">\n  <button key=\"fonts\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:text-font-size-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('fonts')\"/>\n    Fonts\n  </button>\n  <button key=\"noto\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:globe-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('noto')\"/>\n    Noto\n  </button>\n  <button key=\"icons\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:star-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('icons')\"/>\n    Icons\n  </button>\n  <button key=\"knowlenge\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:hat-graduation-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('knowlenge')\"/>\n    Knowlenge\n  </button>\n</ngs-rail-nav>"
+          "source": "<ngs-rail-nav #railNav activeKey=\"fonts\">\n  <button key=\"fonts\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:text-font-size-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('fonts')\"/>\n    Fonts\n  </button>\n  <button key=\"noto\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:globe-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('noto')\"/>\n    Noto\n  </button>\n  <button key=\"icons\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:star-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('icons')\"/>\n    Icons\n  </button>\n  <button key=\"knowledge\" ngs-rail-nav-item>\n    <ngs-icon name=\"fluent:hat-graduation-24-regular\" ngsRailNavItemIcon\n              [class.filled]=\"railNav.api.isActive('knowledge')\"/>\n    Knowledge\n  </button>\n</ngs-rail-nav>"
         },
         {
           "name": "rail-nav-customization-example",
           "title": "Rail nav customization",
           "file": "projects/docs/src/app/navigation/rail-nav/_examples/rail-nav-customization-example/rail-nav-customization-example.html",
-          "source": "<div class=\"flex flex-wrap gap-10\">\n  <ngs-rail-nav #railNav1 activeKey=\"fonts\" class=\"style-vibrant\">\n    <button key=\"fonts\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:text-font-size-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav1.api.isActive('fonts')\"/>\n      Fonts\n    </button>\n    <button key=\"noto\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:globe-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav1.api.isActive('noto')\"/>\n      Noto\n    </button>\n    <button key=\"icons\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:star-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav1.api.isActive('icons')\"/>\n      Icons\n    </button>\n    <button key=\"knowlenge\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:hat-graduation-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav1.api.isActive('knowlenge')\"/>\n      Knowlenge\n    </button>\n  </ngs-rail-nav>\n  <ngs-rail-nav #railNav2 activeKey=\"noto\" class=\"style-ocean\">\n    <button key=\"fonts\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:text-font-size-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav2.api.isActive('fonts')\"/>\n      Fonts\n    </button>\n    <button key=\"noto\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:globe-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav2.api.isActive('noto')\"/>\n      Noto\n    </button>\n    <button key=\"icons\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:star-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav2.api.isActive('icons')\"/>\n..."
+          "source": "<div class=\"flex flex-wrap gap-10\">\n  <ngs-rail-nav #railNav1 activeKey=\"fonts\" class=\"style-vibrant\">\n    <button key=\"fonts\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:text-font-size-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav1.api.isActive('fonts')\"/>\n      Fonts\n    </button>\n    <button key=\"noto\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:globe-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav1.api.isActive('noto')\"/>\n      Noto\n    </button>\n    <button key=\"icons\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:star-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav1.api.isActive('icons')\"/>\n      Icons\n    </button>\n    <button key=\"knowledge\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:hat-graduation-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav1.api.isActive('knowledge')\"/>\n      Knowledge\n    </button>\n  </ngs-rail-nav>\n  <ngs-rail-nav #railNav2 activeKey=\"noto\" class=\"style-ocean\">\n    <button key=\"fonts\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:text-font-size-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav2.api.isActive('fonts')\"/>\n      Fonts\n    </button>\n    <button key=\"noto\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:globe-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav2.api.isActive('noto')\"/>\n      Noto\n    </button>\n    <button key=\"icons\" ngs-rail-nav-item>\n      <ngs-icon name=\"fluent:star-24-regular\" ngsRailNavItemIcon\n                [class.filled]=\"railNav2.api.isActive('icons')\"/>\n..."
         }
       ],
       "previewAsset": "projects/components/rail-nav/preview.svg",
@@ -9327,6 +9471,7 @@
       ],
       "inputs": [
         "activeKey",
+        "disabled",
         "key"
       ],
       "outputs": [],
@@ -9335,6 +9480,8 @@
         "--ngs-font-size-xs",
         "--ngs-icon-color",
         "--ngs-icon-size",
+        "--ngs-nav-action-disabled-opacity",
+        "--ngs-nav-action-hover-filter",
         "--ngs-nav-hover-filter",
         "--ngs-nav-item-active-bg",
         "--ngs-nav-item-active-color",
@@ -9350,6 +9497,7 @@
         "--ngs-nav-pressed-scale",
         "--ngs-nav-rail-current",
         "--ngs-nav-rail-current-icon",
+        "--ngs-nav-rail-focus-inset",
         "--ngs-nav-rail-hover",
         "--ngs-nav-rail-padding",
         "--ngs-nav-rail-pressed",
@@ -9464,8 +9612,11 @@
       "outputs": [],
       "cssTokens": [
         "--ngs-color-background",
+        "--ngs-screen-loader-bar-display",
         "--ngs-screen-loader-bg",
-        "--ngs-screen-loader-overlay-bg"
+        "--ngs-screen-loader-message-size",
+        "--ngs-screen-loader-overlay-bg",
+        "--ngs-screen-loader-spinner-display"
       ],
       "example": null
     },
@@ -9510,11 +9661,21 @@
       ],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-border",
-        "--ngs-color-primary",
+        "--ngs-action-weight",
+        "--ngs-color-on-surface",
+        "--ngs-color-on-surface-variant",
+        "--ngs-color-outline-variant",
+        "--ngs-color-surface-container-low",
         "--ngs-font-size-sm",
         "--ngs-font-size-xl",
-        "--ngs-icon-size"
+        "--ngs-icon-size",
+        "--ngs-radius-sm",
+        "--ngs-state-active-bg",
+        "--ngs-state-disabled-bg",
+        "--ngs-state-disabled-color",
+        "--ngs-state-focus-ring",
+        "--ngs-state-hover-bg",
+        "--ngs-state-selected-bg"
       ],
       "example": null
     },
@@ -9557,7 +9718,9 @@
         "scrolled"
       ],
       "cssTokens": [
+        "--ngs-radius-full",
         "--ngs-radius-sm",
+        "--ngs-scrollbar-area-inset",
         "--ngs-scrollbar-area-scroll-track-bg",
         "--ngs-scrollbar-area-thumb-active-bg",
         "--ngs-scrollbar-area-thumb-bg",
@@ -9981,19 +10144,19 @@
         "Only compact sidebar",
         "Sidebar with custom icons"
       ],
-      "minimalExample": "<div class=\"h-[600px] w-[300px] relative\">\n  <ngs-sidebar class=\"border border-border rounded-2xl\">\n    <ngs-sidebar-header class=\"h-14 px-4 font-bold text-primary border-b border-b-muted\">\n      NGSTARTER\n    </ngs-sidebar-header>\n    <ngs-sidebar-body>\n      <ngs-sidebar-nav activeKey=\"home\" class=\"p-4\">\n        @for (navItem of navItems; track navItem) {\n          @switch (navItem.type) {\n            @case ('group') {\n              <ngs-sidebar-nav-group>\n                <ngs-sidebar-nav-group-toggle>\n                  <ng-container ngsSidebarNavItemIcon>\n                    @if (navItem.icon) {\n                      <ngs-icon name=\"fluent:{{ navItem.icon }}\"/>\n                    }\n                  </ng-container>\n                  {{ navItem.label }}\n                  <ngs-icon name=\"fluent:chevron-down-24-regular\" class=\"size-4\" ngsSidebarNavGroupToggleIcon/>\n                </ngs-sidebar-nav-group-toggle>\n                <ngs-sidebar-nav-group-menu>\n                  @for (childNavItem of navItem.children; track childNavItem) {\n                    <ngs-sidebar-nav-item [key]=\"childNavItem.key\">\n                      <ng-container ngsSidebarNavItemIcon>\n                        @if (childNavItem.icon) {\n                          <ngs-icon name=\"fluent:{{ childNavItem.icon }}\"/>\n                        }\n                      </ng-container>\n                      {{ childNavItem.label }}\n                    </ngs-sidebar-nav-item>\n                  }\n                </ngs-sidebar-nav-group-menu>\n              </ngs-sidebar-nav-group>\n            }\n            @case ('h\n...",
+      "minimalExample": "<div class=\"h-[600px] w-full max-w-[300px] relative\">\n  <ngs-sidebar class=\"border border-border rounded-2xl\">\n    <ngs-sidebar-header class=\"h-14 px-4 font-bold text-primary border-b border-b-muted\">\n      NGSTARTER\n    </ngs-sidebar-header>\n    <ngs-sidebar-body>\n      <ngs-sidebar-nav activeKey=\"home\" class=\"p-4\">\n        @for (navItem of navItems; track navItem) {\n          @switch (navItem.type) {\n            @case ('group') {\n              <ngs-sidebar-nav-group>\n                <ngs-sidebar-nav-group-toggle>\n                  <ng-container ngsSidebarNavItemIcon>\n                    @if (navItem.icon) {\n                      <ngs-icon name=\"fluent:{{ navItem.icon }}\"/>\n                    }\n                  </ng-container>\n                  {{ navItem.label }}\n                  <ngs-icon name=\"fluent:chevron-down-24-regular\" class=\"size-4\" ngsSidebarNavGroupToggleIcon/>\n                </ngs-sidebar-nav-group-toggle>\n                <ngs-sidebar-nav-group-menu>\n                  @for (childNavItem of navItem.children; track childNavItem) {\n                    <ngs-sidebar-nav-item [key]=\"childNavItem.key\">\n                      <ng-container ngsSidebarNavItemIcon>\n                        @if (childNavItem.icon) {\n                          <ngs-icon name=\"fluent:{{ childNavItem.icon }}\"/>\n                        }\n                      </ng-container>\n                      {{ childNavItem.label }}\n                    </ngs-sidebar-nav-item>\n                  }\n                </ngs-sidebar-nav-group-menu>\n              </ngs-sidebar-nav-group>\n            }\n...",
       "exampleFiles": [
         {
           "name": "basic-sidebar-example",
           "title": "Basic sidebar",
           "file": "projects/docs/src/app/navigation/sidebar/_examples/basic-sidebar-example/basic-sidebar-example.html",
-          "source": "<div class=\"h-[600px] w-[300px] relative\">\n  <ngs-sidebar class=\"border border-border rounded-2xl\">\n    <ngs-sidebar-header class=\"h-14 px-4 font-bold text-primary border-b border-b-muted\">\n      NGSTARTER\n    </ngs-sidebar-header>\n    <ngs-sidebar-body>\n      <ngs-sidebar-nav activeKey=\"home\" class=\"p-4\">\n        @for (navItem of navItems; track navItem) {\n          @switch (navItem.type) {\n            @case ('group') {\n              <ngs-sidebar-nav-group>\n                <ngs-sidebar-nav-group-toggle>\n                  <ng-container ngsSidebarNavItemIcon>\n                    @if (navItem.icon) {\n                      <ngs-icon name=\"fluent:{{ navItem.icon }}\"/>\n                    }\n                  </ng-container>\n                  {{ navItem.label }}\n                  <ngs-icon name=\"fluent:chevron-down-24-regular\" class=\"size-4\" ngsSidebarNavGroupToggleIcon/>\n                </ngs-sidebar-nav-group-toggle>\n                <ngs-sidebar-nav-group-menu>\n                  @for (childNavItem of navItem.children; track childNavItem) {\n                    <ngs-sidebar-nav-item [key]=\"childNavItem.key\">\n                      <ng-container ngsSidebarNavItemIcon>\n                        @if (childNavItem.icon) {\n                          <ngs-icon name=\"fluent:{{ childNavItem.icon }}\"/>\n                        }\n                      </ng-container>\n                      {{ childNavItem.label }}\n                    </ngs-sidebar-nav-item>\n                  }\n                </ngs-sidebar-nav-group-menu>\n              </ngs-sidebar-nav-group>\n            }\n            @case ('h\n..."
+          "source": "<div class=\"h-[600px] w-full max-w-[300px] relative\">\n  <ngs-sidebar class=\"border border-border rounded-2xl\">\n    <ngs-sidebar-header class=\"h-14 px-4 font-bold text-primary border-b border-b-muted\">\n      NGSTARTER\n    </ngs-sidebar-header>\n    <ngs-sidebar-body>\n      <ngs-sidebar-nav activeKey=\"home\" class=\"p-4\">\n        @for (navItem of navItems; track navItem) {\n          @switch (navItem.type) {\n            @case ('group') {\n              <ngs-sidebar-nav-group>\n                <ngs-sidebar-nav-group-toggle>\n                  <ng-container ngsSidebarNavItemIcon>\n                    @if (navItem.icon) {\n                      <ngs-icon name=\"fluent:{{ navItem.icon }}\"/>\n                    }\n                  </ng-container>\n                  {{ navItem.label }}\n                  <ngs-icon name=\"fluent:chevron-down-24-regular\" class=\"size-4\" ngsSidebarNavGroupToggleIcon/>\n                </ngs-sidebar-nav-group-toggle>\n                <ngs-sidebar-nav-group-menu>\n                  @for (childNavItem of navItem.children; track childNavItem) {\n                    <ngs-sidebar-nav-item [key]=\"childNavItem.key\">\n                      <ng-container ngsSidebarNavItemIcon>\n                        @if (childNavItem.icon) {\n                          <ngs-icon name=\"fluent:{{ childNavItem.icon }}\"/>\n                        }\n                      </ng-container>\n                      {{ childNavItem.label }}\n                    </ngs-sidebar-nav-item>\n                  }\n                </ngs-sidebar-nav-group-menu>\n              </ngs-sidebar-nav-group>\n            }\n..."
         },
         {
           "name": "dynamic-compact-sidebar-example",
           "title": "Dynamic compact sidebar",
           "file": "projects/docs/src/app/navigation/sidebar/_examples/dynamic-compact-sidebar-example/dynamic-compact-sidebar-example.html",
-          "source": "<div class=\"flex flex-col gap-4\">\n  <button ngsButton=\"tonal\" type=\"button\" class=\"w-fit\" (click)=\"toggleCompact()\">\n    <ngs-icon [name]=\"compact() ? 'fluent:panel-left-expand-24-regular' : 'fluent:panel-left-contract-24-regular'\"/>\n    {{ compact() ? 'Expand sidebar' : 'Compact sidebar' }}\n  </button>\n  <div class=\"h-[420px] w-full relative border border-border rounded-2xl overflow-hidden\">\n    <ngs-sidenav-container autosize hasBackdrop=\"false\">\n      <ngs-sidenav [opened]=\"true\" mode=\"side\" [collapsed]=\"compact()\" disableClose>\n        <ngs-sidebar class=\"border-r border-r-muted\">\n          <ngs-sidebar-header class=\"h-14 px-4 border-b border-b-muted text-primary font-bold\">\n            <div *ngsSidenavCollapsed class=\"text-center w-full\">NG</div>\n            <span *ngsSidenavExpanded>NgStarter</span>\n          </ngs-sidebar-header>\n          <ngs-sidebar-body>\n            <ngs-sidebar-nav activeKey=\"home\" class=\"p-4\">\n              @for (navItem of navItems; track navItem.key) {\n                <ngs-sidebar-nav-item [key]=\"navItem.key\" [attr.aria-label]=\"navItem.label\">\n                  <ngs-icon [name]=\"navItem.icon\" ngsSidebarNavItemIcon/>\n                  {{ navItem.label }}\n                </ngs-sidebar-nav-item>\n              }\n            </ngs-sidebar-nav>\n          </ngs-sidebar-body>\n          <ngs-sidebar-footer class=\"h-14 px-4 border-t border-t-muted text-sm\">\n            <div *ngsSidenavCollapsed class=\"text-center w-full\">WS</div>\n            <span *ngsSidenavExpanded>Workspace</span>\n          </ngs-sidebar-footer>\n        </ngs-sidebar>\n      </ngs-si\n..."
+          "source": "<div class=\"flex flex-col gap-4\">\n  <button ngsButton=\"tonal\" type=\"button\" class=\"w-fit max-w-full\" size=\"sm\" (click)=\"toggleCompact()\">\n    <ngs-icon [name]=\"compact() ? 'fluent:panel-left-expand-24-regular' : 'fluent:panel-left-contract-24-regular'\"/>\n    {{ compact() ? 'Expand sidebar' : 'Compact sidebar' }}\n  </button>\n  <div class=\"h-[420px] w-full relative border border-border rounded-2xl overflow-hidden\">\n    <ngs-sidenav-container autosize hasBackdrop=\"false\">\n      <ngs-sidenav [opened]=\"true\" [adaptive]=\"false\" mode=\"side\" [collapsed]=\"compact()\" disableClose>\n        <ngs-sidebar class=\"border-r border-r-muted\">\n          <ngs-sidebar-header class=\"h-14 px-4 border-b border-b-muted text-primary font-bold\">\n            <div *ngsSidenavCollapsed class=\"text-center w-full\">NG</div>\n            <span *ngsSidenavExpanded>NgStarter</span>\n          </ngs-sidebar-header>\n          <ngs-sidebar-body>\n            <ngs-sidebar-nav activeKey=\"home\" class=\"p-4\">\n              @for (navItem of navItems; track navItem.key) {\n                <ngs-sidebar-nav-item [key]=\"navItem.key\" [attr.aria-label]=\"navItem.label\">\n                  <ngs-icon [name]=\"navItem.icon\" ngsSidebarNavItemIcon/>\n                  {{ navItem.label }}\n                </ngs-sidebar-nav-item>\n              }\n            </ngs-sidebar-nav>\n          </ngs-sidebar-body>\n          <ngs-sidebar-footer class=\"h-14 px-4 border-t border-t-muted text-sm\">\n            <div *ngsSidenavCollapsed class=\"text-center w-full\">WS</div>\n            <span *ngsSidenavExpanded>Workspace</span>\n          </ngs-sidebar-foote\n..."
         },
         {
           "name": "only-compact-sidebar-example",
@@ -10051,6 +10214,7 @@
         "autoScrollToActiveItem",
         "block",
         "dataSource",
+        "disabled",
         "forceActive",
         "itemTypeProperty",
         "key",
@@ -10069,6 +10233,9 @@
         "--ngs-control-letter-spacing",
         "--ngs-font-size-xs",
         "--ngs-icon-size",
+        "--ngs-nav-action-disabled-opacity",
+        "--ngs-nav-action-hover-filter",
+        "--ngs-nav-action-pressed-bg",
         "--ngs-nav-arrow-size",
         "--ngs-nav-badge-bg",
         "--ngs-nav-badge-color",
@@ -10406,13 +10573,13 @@
       "exampleTopics": [
         "Basic Skeleton"
       ],
-      "minimalExample": "<div class=\"flex flex-col gap-8\">\n  <div class=\"w-1/2 flex flex-col gap-5\">\n    <ngs-skeleton-circle class=\"size-24\"/>\n    <ngs-skeleton class=\"h-5\"/>\n    <ngs-skeleton class=\"h-5\"/>\n    <ngs-skeleton class=\"h-5\"/>\n    <ngs-skeleton class=\"h-5\"/>\n  </div>\n  <div class=\"flex flex-wrap gap-5\">\n    <ngs-skeleton class=\"h-7 w-24\"/>\n    <ngs-skeleton class=\"h-7 w-20\"/>\n    <ngs-skeleton class=\"h-7 w-28\"/>\n    <ngs-skeleton class=\"h-7 w-16\"/>\n  </div>\n  <div class=\"flex flex-wrap items-center gap-5\">\n    <ngs-skeleton-circle class=\"size-10\"/>\n    <ngs-skeleton-circle class=\"size-14\"/>\n    <ngs-skeleton-circle class=\"size-20\"/>\n  </div>\n  <ngs-skeleton-rectangle class=\"h-32 w-full max-w-sm\"/>\n</div>",
+      "minimalExample": "<div class=\"flex flex-col gap-8\">\n  <div class=\"w-full sm:w-1/2 flex flex-col gap-5\">\n    <ngs-skeleton-circle class=\"size-24\"/>\n    <ngs-skeleton class=\"h-5\"/>\n    <ngs-skeleton class=\"h-5\"/>\n    <ngs-skeleton class=\"h-5\"/>\n    <ngs-skeleton class=\"h-5\"/>\n  </div>\n  <div class=\"flex flex-wrap gap-5\">\n    <ngs-skeleton class=\"h-7 w-24\"/>\n    <ngs-skeleton class=\"h-7 w-20\"/>\n    <ngs-skeleton class=\"h-7 w-28\"/>\n    <ngs-skeleton class=\"h-7 w-16\"/>\n  </div>\n  <div class=\"flex flex-wrap items-center gap-5\">\n    <ngs-skeleton-circle class=\"size-10\"/>\n    <ngs-skeleton-circle class=\"size-14\"/>\n    <ngs-skeleton-circle class=\"size-20\"/>\n  </div>\n  <ngs-skeleton-rectangle class=\"h-32 w-full max-w-sm\"/>\n</div>",
       "exampleFiles": [
         {
           "name": "basic-skeleton-example",
           "title": "Basic skeleton",
           "file": "projects/docs/src/app/components/skeleton/_examples/basic-skeleton-example/basic-skeleton-example.html",
-          "source": "<div class=\"flex flex-col gap-8\">\n  <div class=\"w-1/2 flex flex-col gap-5\">\n    <ngs-skeleton-circle class=\"size-24\"/>\n    <ngs-skeleton class=\"h-5\"/>\n    <ngs-skeleton class=\"h-5\"/>\n    <ngs-skeleton class=\"h-5\"/>\n    <ngs-skeleton class=\"h-5\"/>\n  </div>\n  <div class=\"flex flex-wrap gap-5\">\n    <ngs-skeleton class=\"h-7 w-24\"/>\n    <ngs-skeleton class=\"h-7 w-20\"/>\n    <ngs-skeleton class=\"h-7 w-28\"/>\n    <ngs-skeleton class=\"h-7 w-16\"/>\n  </div>\n  <div class=\"flex flex-wrap items-center gap-5\">\n    <ngs-skeleton-circle class=\"size-10\"/>\n    <ngs-skeleton-circle class=\"size-14\"/>\n    <ngs-skeleton-circle class=\"size-20\"/>\n  </div>\n  <ngs-skeleton-rectangle class=\"h-32 w-full max-w-sm\"/>\n</div>"
+          "source": "<div class=\"flex flex-col gap-8\">\n  <div class=\"w-full sm:w-1/2 flex flex-col gap-5\">\n    <ngs-skeleton-circle class=\"size-24\"/>\n    <ngs-skeleton class=\"h-5\"/>\n    <ngs-skeleton class=\"h-5\"/>\n    <ngs-skeleton class=\"h-5\"/>\n    <ngs-skeleton class=\"h-5\"/>\n  </div>\n  <div class=\"flex flex-wrap gap-5\">\n    <ngs-skeleton class=\"h-7 w-24\"/>\n    <ngs-skeleton class=\"h-7 w-20\"/>\n    <ngs-skeleton class=\"h-7 w-28\"/>\n    <ngs-skeleton class=\"h-7 w-16\"/>\n  </div>\n  <div class=\"flex flex-wrap items-center gap-5\">\n    <ngs-skeleton-circle class=\"size-10\"/>\n    <ngs-skeleton-circle class=\"size-14\"/>\n    <ngs-skeleton-circle class=\"size-20\"/>\n  </div>\n  <ngs-skeleton-rectangle class=\"h-32 w-full max-w-sm\"/>\n</div>"
         }
       ],
       "previewAsset": "projects/components/skeleton/preview.svg",
@@ -11191,25 +11358,25 @@
         "Stepper hidden header border",
         "Stepper with errors state"
       ],
-      "minimalExample": "<button ngsButton=\"tonal\" (click)=\"isLinear = !isLinear\" id=\"toggle-linear\" class=\"mb-6\">\n  {{ !isLinear ? 'Enable linear mode' : 'Disable linear mode' }}\n</button>\n<ngs-stepper [linear]=\"isLinear\" #stepper>\n  <ngs-step [stepControl]=\"firstFormGroup\">\n    <form novalidate>\n      <ng-template ngsStepLabel>Fill out your name</ng-template>\n      <ngs-form-field class=\"w-1/2 mt-2\">\n        <ngs-label>Name</ngs-label>\n        <input ngsInput placeholder=\"Last name, First name\" [formField]=\"firstFormGroup.firstCtrl\">\n      </ngs-form-field>\n      <div>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step [stepControl]=\"secondFormGroup\" label=\"Fill out your address\">\n    <form novalidate>\n      <ngs-form-field class=\"w-1/2 mt-2\">\n        <ngs-label>Address</ngs-label>\n        <input ngsInput [formField]=\"secondFormGroup.secondCtrl\" placeholder=\"Ex. 1 Main St, New York, NY\">\n      </ngs-form-field>\n      <div class=\"flex gap-3\">\n        <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step>\n    <ng-template ngsStepLabel>Done</ng-template>\n    <p>You are now done.</p>\n    <div class=\"flex gap-3\">\n      <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n      <button ngsButton=\"filled\" (click)=\"stepper.reset()\">Reset</button>\n    </div>\n  </ngs-step>\n</ngs-stepper>",
+      "minimalExample": "<button ngsButton=\"tonal\" (click)=\"isLinear = !isLinear\" id=\"toggle-linear\" class=\"mb-6\">\n  {{ !isLinear ? 'Enable linear mode' : 'Disable linear mode' }}\n</button>\n<ngs-stepper [linear]=\"isLinear\" #stepper>\n  <ngs-step [stepControl]=\"firstFormGroup\">\n    <form novalidate>\n      <ng-template ngsStepLabel>Fill out your name</ng-template>\n      <ngs-form-field class=\"w-1/2 mt-2\">\n        <ngs-label>Name</ngs-label>\n        <input ngsInput placeholder=\"Alex Morgan\" [formField]=\"firstFormGroup.firstCtrl\">\n      </ngs-form-field>\n      <div>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step [stepControl]=\"secondFormGroup\" label=\"Fill out your address\">\n    <form novalidate>\n      <ngs-form-field class=\"w-1/2 mt-2\">\n        <ngs-label>Address</ngs-label>\n        <input ngsInput [formField]=\"secondFormGroup.secondCtrl\" placeholder=\"1 Main St\">\n      </ngs-form-field>\n      <div class=\"flex flex-wrap gap-2\">\n        <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step>\n    <ng-template ngsStepLabel>Done</ng-template>\n    <p class=\"mb-3\">You are now done.</p>\n    <div class=\"flex flex-wrap gap-2\">\n      <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n      <button ngsButton=\"filled\" (click)=\"stepper.reset()\">Reset</button>\n    </div>\n  </ngs-step>\n</ngs-stepper>",
       "exampleFiles": [
         {
           "name": "basic-stepper-example",
           "title": "Basic stepper",
           "file": "projects/docs/src/app/components/stepper/_examples/basic-stepper-example/basic-stepper-example.html",
-          "source": "<button ngsButton=\"tonal\" (click)=\"isLinear = !isLinear\" id=\"toggle-linear\" class=\"mb-6\">\n  {{ !isLinear ? 'Enable linear mode' : 'Disable linear mode' }}\n</button>\n<ngs-stepper [linear]=\"isLinear\" #stepper>\n  <ngs-step [stepControl]=\"firstFormGroup\">\n    <form novalidate>\n      <ng-template ngsStepLabel>Fill out your name</ng-template>\n      <ngs-form-field class=\"w-1/2 mt-2\">\n        <ngs-label>Name</ngs-label>\n        <input ngsInput placeholder=\"Last name, First name\" [formField]=\"firstFormGroup.firstCtrl\">\n      </ngs-form-field>\n      <div>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step [stepControl]=\"secondFormGroup\" label=\"Fill out your address\">\n    <form novalidate>\n      <ngs-form-field class=\"w-1/2 mt-2\">\n        <ngs-label>Address</ngs-label>\n        <input ngsInput [formField]=\"secondFormGroup.secondCtrl\" placeholder=\"Ex. 1 Main St, New York, NY\">\n      </ngs-form-field>\n      <div class=\"flex gap-3\">\n        <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step>\n    <ng-template ngsStepLabel>Done</ng-template>\n    <p>You are now done.</p>\n    <div class=\"flex gap-3\">\n      <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n      <button ngsButton=\"filled\" (click)=\"stepper.reset()\">Reset</button>\n    </div>\n  </ngs-step>\n</ngs-stepper>"
+          "source": "<button ngsButton=\"tonal\" (click)=\"isLinear = !isLinear\" id=\"toggle-linear\" class=\"mb-6\">\n  {{ !isLinear ? 'Enable linear mode' : 'Disable linear mode' }}\n</button>\n<ngs-stepper [linear]=\"isLinear\" #stepper>\n  <ngs-step [stepControl]=\"firstFormGroup\">\n    <form novalidate>\n      <ng-template ngsStepLabel>Fill out your name</ng-template>\n      <ngs-form-field class=\"w-1/2 mt-2\">\n        <ngs-label>Name</ngs-label>\n        <input ngsInput placeholder=\"Alex Morgan\" [formField]=\"firstFormGroup.firstCtrl\">\n      </ngs-form-field>\n      <div>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step [stepControl]=\"secondFormGroup\" label=\"Fill out your address\">\n    <form novalidate>\n      <ngs-form-field class=\"w-1/2 mt-2\">\n        <ngs-label>Address</ngs-label>\n        <input ngsInput [formField]=\"secondFormGroup.secondCtrl\" placeholder=\"1 Main St\">\n      </ngs-form-field>\n      <div class=\"flex flex-wrap gap-2\">\n        <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step>\n    <ng-template ngsStepLabel>Done</ng-template>\n    <p class=\"mb-3\">You are now done.</p>\n    <div class=\"flex flex-wrap gap-2\">\n      <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n      <button ngsButton=\"filled\" (click)=\"stepper.reset()\">Reset</button>\n    </div>\n  </ngs-step>\n</ngs-stepper>"
         },
         {
           "name": "stepper-header-position-example",
           "title": "Stepper header position",
           "file": "projects/docs/src/app/components/stepper/_examples/stepper-header-position-example/stepper-header-position-example.html",
-          "source": "<ngs-stepper headerPosition=\"bottom\" #stepper>\n  <ngs-step [stepControl]=\"firstFormGroup\">\n    <form novalidate>\n      <ng-template ngsStepLabel>Fill out your name</ng-template>\n      <ngs-form-field class=\"w-1/2\">\n        <input ngsInput placeholder=\"Last name, First name\" [formField]=\"firstFormGroup.firstCtrl\">\n      </ngs-form-field>\n      <div>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step [stepControl]=\"secondFormGroup\" optional>\n    <form novalidate>\n      <ng-template ngsStepLabel>Fill out your address</ng-template>\n      <ngs-form-field class=\"w-1/2\">\n        <input ngsInput placeholder=\"Address\" [formField]=\"secondFormGroup.secondCtrl\">\n      </ngs-form-field>\n      <div class=\"flex gap-3\">\n        <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step>\n    <ng-template ngsStepLabel>Done</ng-template>\n    You are now done.\n    <div class=\"flex gap-3\">\n      <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n      <button ngsButton=\"filled\" (click)=\"stepper.reset()\">Reset</button>\n    </div>\n  </ngs-step>\n</ngs-stepper>"
+          "source": "<ngs-stepper headerPosition=\"bottom\" #stepper>\n  <ngs-step [stepControl]=\"firstFormGroup\">\n    <form novalidate>\n      <ng-template ngsStepLabel>Fill out your name</ng-template>\n      <ngs-form-field class=\"w-1/2\">\n        <input ngsInput placeholder=\"Alex Morgan\" [formField]=\"firstFormGroup.firstCtrl\">\n      </ngs-form-field>\n      <div>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step [stepControl]=\"secondFormGroup\" optional>\n    <form novalidate>\n      <ng-template ngsStepLabel>Fill out your address</ng-template>\n      <ngs-form-field class=\"w-1/2\">\n        <input ngsInput placeholder=\"Address\" [formField]=\"secondFormGroup.secondCtrl\">\n      </ngs-form-field>\n      <div class=\"flex flex-wrap gap-2\">\n        <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step>\n    <ng-template ngsStepLabel>Done</ng-template>\n    You are now done.\n    <div class=\"flex flex-wrap gap-2\">\n      <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n      <button ngsButton=\"filled\" (click)=\"stepper.reset()\">Reset</button>\n    </div>\n  </ngs-step>\n</ngs-stepper>"
         },
         {
           "name": "stepper-hidden-header-border-example",
           "title": "Stepper hidden header border",
           "file": "projects/docs/src/app/components/stepper/_examples/stepper-hidden-header-border-example/stepper-hidden-header-border-example.html",
-          "source": "<ngs-stepper hideHeaderBorder headerPosition=\"bottom\" #stepper>\n  <ngs-step [stepControl]=\"accountForm\">\n    <form novalidate>\n      <ng-template ngsStepLabel>Account</ng-template>\n      <ngs-form-field class=\"w-1/2 mt-2\">\n        <ngs-label>Account name</ngs-label>\n        <input ngsInput [formField]=\"accountForm.accountName\" placeholder=\"Acme Finance\">\n      </ngs-form-field>\n      <div>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step [stepControl]=\"workspaceForm\">\n    <form novalidate>\n      <ng-template ngsStepLabel>Workspace</ng-template>\n      <ngs-form-field class=\"w-1/2 mt-2\">\n        <ngs-label>Workspace name</ngs-label>\n        <input ngsInput [formField]=\"workspaceForm.workspaceName\" placeholder=\"Revenue operations\">\n      </ngs-form-field>\n      <div class=\"flex gap-3\">\n        <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step>\n    <ng-template ngsStepLabel>Review</ng-template>\n    <p>Review the setup before creating the workspace.</p>\n    <div class=\"flex gap-3\">\n      <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n      <button ngsButton=\"filled\" (click)=\"stepper.reset()\">Reset</button>\n    </div>\n  </ngs-step>\n</ngs-stepper>"
+          "source": "<ngs-stepper hideHeaderBorder headerPosition=\"bottom\" #stepper>\n  <ngs-step [stepControl]=\"accountForm\">\n    <form novalidate (submit)=\"$event.preventDefault()\">\n      <ng-template ngsStepLabel>Account</ng-template>\n      <ngs-form-field class=\"w-1/2 mt-2\">\n        <ngs-label>Account name</ngs-label>\n        <input ngsInput [formField]=\"accountForm.accountName\" placeholder=\"Acme Finance\">\n      </ngs-form-field>\n      <div>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step [stepControl]=\"workspaceForm\">\n    <form novalidate (submit)=\"$event.preventDefault()\">\n      <ng-template ngsStepLabel>Workspace</ng-template>\n      <ngs-form-field class=\"w-1/2 mt-2\">\n        <ngs-label>Workspace name</ngs-label>\n        <input ngsInput [formField]=\"workspaceForm.workspaceName\" placeholder=\"Operations\">\n      </ngs-form-field>\n      <div class=\"flex flex-wrap gap-2\">\n        <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n        <button ngsButton=\"filled\" ngsStepperNext>Next</button>\n      </div>\n    </form>\n  </ngs-step>\n  <ngs-step>\n    <ng-template ngsStepLabel>Review</ng-template>\n    <p class=\"mb-3\">Review the setup before creating the workspace.</p>\n    <div class=\"flex flex-wrap gap-2\">\n      <button ngsButton=\"outlined\" ngsStepperPrevious>Back</button>\n      <button ngsButton=\"filled\" (click)=\"stepper.reset()\">Reset</button>\n    </div>\n  </ngs-step>\n</ngs-stepper>"
         }
       ],
       "previewAsset": "projects/components/stepper/preview.svg",
@@ -11267,7 +11434,6 @@
         "--ngs-stepper-header-container",
         "--ngs-stepper-header-gap",
         "--ngs-stepper-header-padding",
-        "--ngs-stepper-hover-surface",
         "--ngs-stepper-icon-active-bg",
         "--ngs-stepper-icon-active-color",
         "--ngs-stepper-icon-bg",
@@ -11282,7 +11448,6 @@
         "--ngs-stepper-line-color",
         "--ngs-stepper-number-size",
         "--ngs-stepper-panel-border",
-        "--ngs-stepper-panel-hover",
         "--ngs-stepper-panel-surface",
         "--ngs-stepper-pending-bg",
         "--ngs-stepper-track",
@@ -11364,6 +11529,7 @@
       "inputs": [
         "activeItemId",
         "compact",
+        "disabled",
         "for",
         "hideContentIfTabNotSelected",
         "ngsTabPanelAsideContent"
@@ -11375,6 +11541,10 @@
         "--ngs-control-letter-spacing",
         "--ngs-font-size-sm",
         "--ngs-icon-size",
+        "--ngs-nav-action-disabled-opacity",
+        "--ngs-nav-action-hover-filter",
+        "--ngs-nav-action-pressed-bg",
+        "--ngs-nav-focus-radius",
         "--ngs-nav-hover-filter",
         "--ngs-nav-item-active-bg",
         "--ngs-nav-item-active-color",
@@ -11397,6 +11567,8 @@
         "--ngs-panel-tab-surface",
         "--ngs-panel-tab-underline",
         "--ngs-panel-tab-width",
+        "--ngs-space-1",
+        "--ngs-space-2",
         "--ngs-state-focus-ring",
         "--ngs-tab-panel-aside-width",
         "--ngs-tab-panel-compact-item-height",
@@ -11414,6 +11586,7 @@
         "--ngs-tab-panel-item-padding",
         "--ngs-tab-panel-item-text-font-size",
         "--ngs-tab-panel-item-width",
+        "--ngs-tab-panel-layout",
         "--ngs-tab-panel-nav-gap",
         "--ngs-tab-panel-nav-padding",
         "--ngs-tab-panel-width"
@@ -12626,13 +12799,13 @@
           "name": "file-grid-example",
           "title": "File grid",
           "file": "projects/docs/src/app/components/upload/_examples/file-grid-example/file-grid-example.html",
-          "source": "<ngs-files-grid>\n  @for (file of fileList; track file) {\n    <ngs-grid-file [size]=\"file.size\"\n                   [state]=\"file.state\"\n                   [errorMessage]=\"file.errorMessage\"\n                   [remainingTime]=\"file.remainingTime\"\n                   [name]=\"file.name\"\n                   [progress]=\"file.progress\">\n      <ng-container ngsFileIcon>\n        @switch (file.type) {\n          @case ('pdf') {\n            <img src=\"assets/file-types/pdf.svg\" alt=\"file\">\n          }\n          @case ('doc') {\n            <img src=\"assets/file-types/doc.svg\" alt=\"file\">\n          }\n          @case ('xls') {\n            <img src=\"assets/file-types/xls.svg\" alt=\"file\">\n          }\n        }\n      </ng-container>\n      @if (file.state === 'error') {\n        <button ngsIconButton ngsGridFileControl>\n          <ngs-icon name=\"fluent:arrow-clockwise-24-regular\" ngsGridFileControl/>\n        </button>\n      }\n      <button ngsIconButton ngsGridFileControl>\n        <ngs-icon name=\"fluent:dismiss-24-regular\" (click)=\"delete($index)\"/>\n      </button>\n    </ngs-grid-file>\n  }\n</ngs-files-grid>"
+          "source": "<ngs-files-grid>\n  @for (file of files(); track file.name) {\n    <ngs-grid-file [name]=\"file.name\" [size]=\"file.size\" [state]=\"file.state\"\n                   [errorMessage]=\"file.errorMessage\" [progress]=\"file.progress\">\n      <img ngsFileIcon [src]=\"'assets/' + file.preview\" class=\"h-20 w-full object-cover\" alt=\"\">\n      @if (file.state === 'rejected') {\n        <ngs-icon ngsGridFileControl name=\"fluent:warning-24-regular\" aria-hidden=\"true\"/>\n      } @else if (file.state !== 'uploaded') {\n        <button type=\"button\" ngsIconButton size=\"sm\" ngsGridFileControl (click)=\"toggle(file)\"\n                [attr.aria-label]=\"(file.state === 'uploading' ? 'Pause ' : file.state === 'paused' ? 'Resume ' : file.state === 'error' ? 'Retry ' : 'Upload ') + file.name\">\n          @switch (file.state) {\n            @case ('uploading') { <ngs-icon name=\"fluent:pause-24-regular\"/> }\n            @case ('paused') { <ngs-icon name=\"fluent:play-24-regular\"/> }\n            @case ('error') { <ngs-icon name=\"fluent:arrow-clockwise-24-regular\"/> }\n            @default { <ngs-icon name=\"fluent:arrow-upload-24-regular\"/> }\n          }\n        </button>\n      }\n      <button type=\"button\" ngsIconButton size=\"sm\" ngsGridFileControl (click)=\"remove(file)\" [attr.aria-label]=\"'Remove ' + file.name\">\n        <ngs-icon name=\"fluent:dismiss-20-regular\"/>\n      </button>\n    </ngs-grid-file>\n  }\n</ngs-files-grid>"
         },
         {
           "name": "file-list-example",
           "title": "File list",
           "file": "projects/docs/src/app/components/upload/_examples/file-list-example/file-list-example.html",
-          "source": "<ngs-file-list>\n  @for (uploadFile of fileList; track uploadFile) {\n    <ngs-file [size]=\"uploadFile.size\"\n              [state]=\"uploadFile.state\"\n              [errorMessage]=\"uploadFile.errorMessage\"\n              [remainingTime]=\"uploadFile.remainingTime\"\n              [name]=\"uploadFile.name\"\n              [progress]=\"uploadFile.progress\">\n      @if (uploadFile.state === 'error') {\n        <button type=\"button\" ngs-file-control>\n          <ngs-icon name=\"fluent:arrow-clockwise-24-regular\"/>\n        </button>\n      }\n      <button type=\"button\" ngs-file-control>\n        <ngs-icon name=\"fluent:dismiss-24-regular\"/>\n      </button>\n    </ngs-file>\n  }\n</ngs-file-list>"
+          "source": "<ngs-file-list>\n  @for (file of files(); track file.name) {\n    <ngs-file [name]=\"file.name\" [size]=\"file.size\" [state]=\"file.state\"\n                   [errorMessage]=\"file.errorMessage\" [progress]=\"file.progress\">\n      <ngs-icon ngsFileIcon [name]=\"file.icon\"/>\n      @if (file.state === 'rejected') {\n        <ngs-file-control aria-hidden=\"true\"><ngs-icon name=\"fluent:warning-24-regular\"/></ngs-file-control>\n      } @else if (file.state !== 'uploaded') {\n        <button type=\"button\" ngs-file-control (click)=\"toggle(file)\"\n                [attr.aria-label]=\"(file.state === 'uploading' ? 'Pause ' : file.state === 'paused' ? 'Resume ' : file.state === 'error' ? 'Retry ' : 'Upload ') + file.name\">\n          @switch (file.state) {\n            @case ('uploading') { <ngs-icon name=\"fluent:pause-24-regular\"/> }\n            @case ('paused') { <ngs-icon name=\"fluent:play-24-regular\"/> }\n            @case ('error') { <ngs-icon name=\"fluent:arrow-clockwise-24-regular\"/> }\n            @default { <ngs-icon name=\"fluent:arrow-upload-24-regular\"/> }\n          }\n        </button>\n      }\n      <button type=\"button\" ngs-file-control (click)=\"remove(file)\" [attr.aria-label]=\"'Remove ' + file.name\">\n        <ngs-icon name=\"fluent:dismiss-20-regular\"/>\n      </button>\n    </ngs-file>\n  }\n</ngs-file-list>"
         }
       ],
       "previewAsset": "projects/components/upload/preview.svg",
@@ -12648,6 +12821,7 @@
         "ngs-file",
         "ngs-file-control",
         "ngs-file-list",
+        "ngs-file-status",
         "ngs-files-grid",
         "ngs-grid-file",
         "ngs-list-file",
@@ -12663,6 +12837,7 @@
         "FileList",
         "fileProgress",
         "FilesGrid",
+        "FileStatus",
         "GridFile",
         "GridFileControlDirective",
         "ListFile",
@@ -12713,10 +12888,12 @@
         "--ngs-file-error-color",
         "--ngs-file-error-font-size",
         "--ngs-file-gap",
+        "--ngs-file-icon-bg",
         "--ngs-file-info-color",
         "--ngs-file-info-font-size",
         "--ngs-file-list-gap",
         "--ngs-file-name-font-size",
+        "--ngs-file-name-weight",
         "--ngs-file-padding",
         "--ngs-file-progress-bar-bg",
         "--ngs-file-progress-bg",
@@ -12726,10 +12903,17 @@
         "--ngs-font-size-sm",
         "--ngs-font-size-xl",
         "--ngs-font-size-xs",
+        "--ngs-grid-file-align",
+        "--ngs-grid-file-direction",
+        "--ngs-grid-file-icon-width",
+        "--ngs-grid-file-wrap",
         "--ngs-icon-size",
         "--ngs-progress-bar-height",
         "--ngs-radius-lg",
+        "--ngs-radius-md",
         "--ngs-radius-xl",
+        "--ngs-state-focus-ring",
+        "--ngs-state-hover-bg",
         "--ngs-state-selected-bg",
         "--ngs-upload-area-bg",
         "--ngs-upload-area-border",
@@ -12798,9 +12982,18 @@
         "play"
       ],
       "cssTokens": [
-        "--ngs-action-weight",
-        "--ngs-button-height",
-        "--ngs-font-family-base",
+        "--ngs-button-active-filter",
+        "--ngs-button-color",
+        "--ngs-button-focus-offset",
+        "--ngs-button-hover-bg",
+        "--ngs-button-hover-filter",
+        "--ngs-button-pressed-surface",
+        "--ngs-color-black",
+        "--ngs-color-on-surface",
+        "--ngs-color-surface",
+        "--ngs-color-surface-container-high",
+        "--ngs-color-white",
+        "--ngs-font-size-sm",
         "--ngs-progress-spinner-color",
         "--ngs-progress-spinner-track",
         "--ngs-radius-lg",
@@ -12810,6 +13003,8 @@
         "--ngs-slider-thumb-color",
         "--ngs-slider-track-active-color",
         "--ngs-slider-track-color",
+        "--ngs-space-2",
+        "--ngs-state-focus-ring",
         "--ngs-video-controls-bg",
         "--ngs-video-controls-bottom",
         "--ngs-video-controls-inset",
@@ -12818,10 +13013,10 @@
         "--ngs-video-play-bg",
         "--ngs-video-play-color",
         "--ngs-video-play-icon-size",
-        "--ngs-video-play-offset",
         "--ngs-video-play-radius",
         "--ngs-video-play-shadow",
         "--ngs-video-play-size",
+        "--ngs-video-radius",
         "--ngs-video-seek-active",
         "--ngs-video-seek-track"
       ],
@@ -12891,18 +13086,7 @@
       ],
       "outputs": [],
       "cssTokens": [
-        "--ngs-color-neutral-50",
-        "--ngs-color-on-surface",
-        "--ngs-color-on-surface-variant",
-        "--ngs-color-surface",
-        "--ngs-control-radius",
-        "--ngs-font-size-sm",
-        "--ngs-radius-lg",
-        "--ngs-shadow-sm",
-        "--ngs-state-hover-bg",
-        "--ngs-state-selected-bg",
-        "--ngs-state-selected-color",
-        "--ngs-viewer-heading-weight"
+        "--ngs-radius-lg"
       ],
       "example": null
     },
@@ -12932,7 +13116,10 @@
         "VisualBuilder"
       ],
       "inputs": [
-        "preview"
+        "emptyText",
+        "errorText",
+        "preview",
+        "readonly"
       ],
       "outputs": [],
       "cssTokens": [
@@ -12943,17 +13130,18 @@
         "--ngs-builder-padding",
         "--ngs-builder-selection-inset",
         "--ngs-builder-selection-stroke",
-        "--ngs-card-raised-shadow",
+        "--ngs-choice-disabled-opacity",
+        "--ngs-color-danger",
+        "--ngs-color-on-surface-variant",
         "--ngs-color-outline-variant",
         "--ngs-color-primary",
         "--ngs-color-surface",
-        "--ngs-color-surface-container-low",
-        "--ngs-field-bg",
-        "--ngs-field-container-height",
-        "--ngs-field-radius",
+        "--ngs-font-size-lg",
+        "--ngs-font-size-sm",
         "--ngs-radius-lg",
-        "--ngs-space-4",
-        "--ngs-space-6"
+        "--ngs-radius-sm",
+        "--ngs-space-3",
+        "--ngs-space-4"
       ],
       "example": null
     },

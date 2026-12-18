@@ -5,6 +5,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .content {
@@ -13,16 +15,18 @@
   justify-content: center;
   font-size: var(--ngs-kbd-font-size, 0.8125rem);
   font-weight: var(--ngs-kbd-font-weight, 700);
-  padding: --spacing(1.5);
-  height: var(--ngs-kbd-height, 1.5rem);
+  padding: var(--ngs-kbd-padding, --spacing(1.5));
+  min-height: var(--ngs-kbd-height, 1.5rem);
   border-radius: var(--ngs-kbd-radius, var(--ngs-radius-xs));
-  background: var(--ngs-color-surface-container-low);
+  background: var(--ngs-kbd-bg, var(--ngs-color-surface-container-low));
   box-shadow: var(--ngs-kbd-shadow, inset 0 0 0 1px var(--ngs-color-border));
   color: var(--ngs-color-on-surface-variant);
   min-width: var(--ngs-kbd-min-width, 1.75rem);
   line-height: 1;
-  white-space: nowrap;
-  flex: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  max-width: 100%;
   gap: --spacing(0.5);
 }
 
@@ -33,12 +37,13 @@
 }
 
 :host-context(.ngs-kdb-group):not(:last-child) .plus {
-  display: inline-flex;
+  display: var(--ngs-kbd-separator-display, inline-flex);
   margin: 0 --spacing(1);
 }
 
 :host:active .content,
 :host-context(.ngs-kdb-group:active) .content {
   background: var(--ngs-color-surface-container-high);
-  box-shadow: inset 0 0 0 1px var(--ngs-color-outline);
+  box-shadow: var(--ngs-kbd-active-shadow, inset 0 0 0 1px var(--ngs-color-outline));
+  scale: var(--ngs-kbd-active-scale, none);
 }

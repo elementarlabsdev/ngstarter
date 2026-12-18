@@ -30,6 +30,15 @@ import {
 export class Api {
   properties = [
     {
+      name: 'withSearch', description: 'Show the search field above the emoji list.', type: 'boolean', default: 'false'
+    },
+    {
+      name: 'search', description: 'Filter by emoji, name or tag. Supports two-way binding.', type: 'string', default: ''
+    },
+    {
+      name: 'selectedEmoji', description: 'Highlight the selected emoji in the grid and shortcuts.', type: 'string', default: ''
+    },
+    {
       name: 'language',
       description: 'The language to use for emoji category names and descriptions.',
       type: 'string',

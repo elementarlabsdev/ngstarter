@@ -337,3 +337,33 @@
     .ngs-calendar-period { font-size: 0.875rem; white-space: normal; }
   }
 }
+
+:host button.ngs-calendar-day:focus-visible {
+  outline: 2px solid var(--ngs-state-focus-ring);
+  outline-offset: -2px;
+
+  &.ngs-calendar-day-selected {
+    outline-color: var(--ngs-calendar-day-selected-color);
+    outline-offset: -4px;
+  }
+}
+
+.ngs-calendar-selected-events {
+  display: none;
+}
+
+@container (width < 28rem) {
+  .ngs-calendar-event-list { display: none; }
+
+  .ngs-calendar-selected-events {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ngs-space-2);
+    margin-block-start: var(--ngs-space-2);
+
+    button {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+  }
+}

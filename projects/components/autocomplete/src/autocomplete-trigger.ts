@@ -1,5 +1,7 @@
 import {
   Directive,
+  DestroyRef,
+  Renderer2,
   ElementRef,
   inject,
   input,
@@ -67,6 +69,18 @@ export class AutocompleteTrigger implements OnDestroy {
 
   constructor() {
     this._initKeyManager();
+    if (this._chipInput) {
+      // ChipInput can receive Enter before this directive, depending on import order.
+      // Let an active suggestion consume it before the free-text separator runs.
+      const unlisten = inject(Renderer2).listen(this._elementRef.nativeElement, 'keydown', (event: KeyboardEvent) => {
+        if (event.key === 'Enter' && this.panelOpen) this._handleKeydown(event);
+      }, { capture: true });
+      inject(DestroyRef).onDestroy(unlisten);
+      this._chipInput.chipInputTokenEnd.subscribe(() => {
+        this._pauseReopening();
+        this.closePanel();
+      });
+    }
     effect(() => {
       const chipsLength = this._chipInput?.chipGrid?.chipsLength;
 
@@ -163,7 +177,9 @@ export class AutocompleteTrigger implements OnDestroy {
   }
 
   openPanel(): void {
-    if (this.panelOpen || this._elementRef.nativeElement.disabled || !this.autocomplete().options().length) {
+    const inputElement = this._elementRef.nativeElement;
+    if (this.panelOpen || inputElement.disabled || (this._chipInput && inputElement.readOnly) ||
+        !this.autocomplete().options().length) {
       return;
     }
 
@@ -366,16 +382,20 @@ export class AutocompleteTrigger implements OnDestroy {
     }
   }
 
+  private _pauseReopening(): void {
+    this._canOpenOnInput = false;
+    setTimeout(() => this._canOpenOnInput = true);
+  }
+
   private _selectOption(option: Option): void {
     const value = option.viewValue;
     this.autocomplete().options().forEach(o => o.deselect());
     option.select();
-    this._canOpenOnInput = false;
+    this._pauseReopening();
     this._elementRef.nativeElement.value = value;
     this._elementRef.nativeElement.dispatchEvent(new Event('input', { bubbles: true }));
     this._elementRef.nativeElement.dispatchEvent(new Event('change', { bubbles: true }));
     this.autocomplete()._emitSelectEvent(option);
     this.closePanel();
-    setTimeout(() => this._canOpenOnInput = true);
   }
 }

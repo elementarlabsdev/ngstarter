@@ -1,5 +1,6 @@
 import { CdkDragDrop, CdkDropList, CdkDrag, CdkDragPlaceholder } from '@angular/cdk/drag-drop';
 import {
+  afterNextRender,
   AfterViewInit,
   Component,
   computed,
@@ -152,7 +153,7 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
   snapToShapes = input(true);
   snapToStageCenter = input(true);
   snapToStageBorders = input(true);
-  guidelineColor = input('blue');
+  guidelineColor = input('');
   snapRange = input(5);
   showDownloadButton = input(true, {
     transform: booleanAttribute
@@ -184,39 +185,13 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
 
   resizeWidth = signal(0);
   resizeHeight = signal(0);
+  readonly validSize = computed(() => [this.resizeWidth(), this.resizeHeight()]
+    .every(value => Number.isSafeInteger(value) && value > 0));
   resizeUnit = signal('px');
   presetCategories = signal<ImagePresetCategory[]>(PRESET_CATEGORIES);
 
-  presetColors = signal<string[]>([
-    // Basic & Neutral
-    '#000000', '#7a7a7a', '#ffffff',
-    // Reds & Pinks
-    '#f44336', '#d32f2f', '#ff5252',
-    '#e91e63', '#c2185b', '#ff4081',
-    // Purples & Deep Purples
-    '#9c27b0', '#7b1fa2', '#e040fb',
-    '#673ab7', '#512da8', '#7c4dff',
-    // Blues
-    '#3f51b5', '#303f9f', '#536dfe',
-    '#2196f3', '#1976d2', '#448aff',
-    '#03a9f4', '#0288d1', '#40c4ff',
-    // Teals & Cyans
-    '#00bcd4', '#0097a7', '#18ffff',
-    '#009688', '#00796b', '#64ffda',
-    // Greens
-    '#4caf50', '#388e3c', '#00c853',
-    '#8bc34a', '#689f38', '#b2ff59',
-    '#cddc39', '#afb42b', '#eeff41',
-    // Yellows & Oranges
-    '#ffeb3b', '#fbc02d', '#ffff00',
-    '#ffc107', '#ffa000', '#ffc400',
-    '#ff9800', '#f57c00', '#ff9100',
-    '#ff5722', '#e64a19', '#ff3d00',
-    // Browns
-    '#795548', '#5d4037', '#8d6e63',
-    // Blue Grays & Grays
-    '#607d8b', '#455a64', '#78909c',
-  ]);
+  readonly presetColors = signal<string[]>([]);
+  private readonly gradientStops = signal<string[][]>([]);
   background = signal([]);
   resize = signal([]);
 
@@ -232,44 +207,10 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
   ]);
 
   presetGradients = computed(() => {
-    const width = this.resizeWidth();
-    const height = this.resizeHeight();
+    const { width, height } = this.designerService.canvasSize();
     const isLandscape = width >= height;
 
-    const baseColors = [
-      // --- VIBRANT & ENERGETIC ---
-      ['#ff9a9e', '#fecfef'], ['#f093fb', '#f5576c'], ['#4facfe', '#00f2fe'],
-      ['#43e97b', '#38f8d4'], ['#fa709a', '#fee140'], ['#30cfd0', '#330867'],
-      ['#ff0844', '#ffb199'], ['#ff8177', '#ff867a'], ['#f83600', '#f9d423'],
-      ['#b721ff', '#21d4fd'], ['#00dbde', '#fc00ff'], ['#8ec5fc', '#e0c3fc'],
-      ['#6a11cb', '#2575fc'], ['#09203f', '#537895'], ['#00c6fb', '#005bea'],
-      ['#ffecd2', '#fcb69f'], ['#ff758c', '#ff7eb3'], ['#868f96', '#596164'],
-      ['#0ba360', '#3cba92'], ['#13547a', '#80d0c7'], ['#6a85b6', '#bac8e0'],
-      ['#434343', '#000000'], ['#92fe9d', '#00c9ff'], ['#f40076', '#df98fa'],
-      ['#f067b4', '#81ffef'], ['#ff4b1f', '#ff9068'], ['#16a085', '#f4d03f'],
-      ['#00d2ff', '#3a7bd5'], ['#f7971e', '#ffd200'], ['#f12711', '#f5af19'],
-      ['#12c2e9', '#c471ed'], ['#f64f59', '#12c2e9'], ['#74ebd5', '#acb6e5'],
-      ['#ff9966', '#ff5e62'], ['#00b09b', '#96c93d'], ['#654ea3', '#eaafc8'],
-      ['#4e54c8', '#8f94fb'], ['#ff0099', '#493240'], ['#8e2de2', '#4a00e0'],
-      ['#3a1c71', '#d76d77'], ['#1f4037', '#99f2c8'], ['#56ab2f', '#a8e063'],
-      ['#f11712', '#0099f7'], ['#11998e', '#38ef7d'], ['#fc466b', '#3f5efb'],
-      ['#c94b4b', '#4b134f'], ['#00b4db', '#0083b0'], ['#7b4397', '#dc2430'],
-      ['#1e3c72', '#2a5298'], ['#2c3e50', '#fd746c'], ['#f00000', '#dc281e'],
-      ['#ff512f', '#dd2476'], ['#ff5f6d', '#ffc371'], ['#114357', '#f29492'],
-      ['#40e0d0', '#ff8c00'], ['#ff0080', '#ff8c00'], ['#000046', '#1cb5e0'],
-      ['#642b73', '#c6426e'], ['#cb2d3e', '#ef473a'], ['#5614b0', '#dbd65d'],
-      ['#00c3ff', '#ffff1c'], ['#1d2b64', '#f8cdda'], ['#1a2a6c', '#b21f1f'],
-      ['#cc2b5e', '#753a88'], ['#2193b0', '#6dd5ed'], ['#ee9ca7', '#ffdde1'],
-      ['#e65100', '#fdb813'], ['#360033', '#0b8793'], ['#141e30', '#243b55'],
-      ['#2c3e50', '#4ca1af'], ['#ff512f', '#f06292'], ['#70e1f5', '#ffd194'],
-      ['#1c92d2', '#f2fcfe'], ['#3ca55c', '#b5ac49'], ['#4b6cb7', '#182848'],
-      ['#00bf8f', '#001510'], ['#517fa4', '#243949'], ['#1e130c', '#9a8478'],
-      ['#000000', '#533440'], ['#304352', '#d7d2cc'], ['#83a4d4', '#b6fbff'],
-      ['#4568dc', '#b06ab3'], ['#ef3b36', '#ffffff'], ['#000000', '#434343'],
-      ['#0f2027', '#203a43'], ['#373b44', '#4286f4'], ['#8e9eab', '#eef2f3']
-    ];
-
-    return baseColors.map(([c1, c2]) => ({
+    return this.gradientStops().map(([c1, c2]) => ({
       x0: 0,
       y0: 0,
       x1: isLandscape ? width : 0,
@@ -287,15 +228,21 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
   }
 
   constructor() {
-    this.resizeWidth.set(this.imageSize().width);
-    this.resizeHeight.set(this.imageSize().height);
-
+    const host = inject(ElementRef<HTMLElement>);
+    afterNextRender(() => {
+      // Konva needs resolved color values when exporting a drawing.
+      const styles = getComputedStyle(host.nativeElement);
+      const values = (token: string) => styles.getPropertyValue(token).trim().split(/\s+/).filter(Boolean);
+      this.presetColors.set(values('--ngs-designer-colors'));
+      const stops = values('--ngs-designer-gradient-stops');
+      this.gradientStops.set(stops.flatMap((stop, index) =>
+        index % 2 ? [[stops[index - 1], stop]] : []));
+    });
     effect(() => {
-      const size = this.imageSize();
-      untracked(() => {
-        this.resizeWidth.set(size.width);
-        this.resizeHeight.set(size.height);
-      });
+      const canvas = this.designerService.canvasSize();
+      const size = canvas.width ? canvas : this.imageSize();
+      this.resizeWidth.set(size.width);
+      this.resizeHeight.set(size.height);
     });
 
     this.designerService.change$.pipe(
@@ -305,10 +252,13 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
     });
 
     effect(() => {
-      this.designerService.setScale(this.scale());
+      const scale = this.scale();
+      untracked(() => this.designerService.setScale(scale));
     });
     effect(() => {
-      this.designerService.setMinMaxScale(this.minScale(), this.maxScale());
+      const min = this.minScale();
+      const max = this.maxScale();
+      untracked(() => this.designerService.setMinMaxScale(min, max));
     });
     effect(() => {
       this.designerService.updateSnapSettings({
@@ -468,8 +418,7 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
   }
 
   async addUploadedImage(photo: ImageDesignerPhoto, x = 0, y = 0) {
-    const canvasWidth = this.resizeWidth();
-    const canvasHeight = this.resizeHeight();
+    const { width: canvasWidth, height: canvasHeight } = this.designerService.canvasSize();
     const url = photo.url;
 
     let width = canvasWidth;
@@ -578,8 +527,7 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
   }
 
   async addImage(photo: ImageDesignerPhoto, x = 0, y = 0) {
-    const canvasWidth = this.resizeWidth();
-    const canvasHeight = this.resizeHeight();
+    const { width: canvasWidth, height: canvasHeight } = this.designerService.canvasSize();
 
     let width = canvasWidth;
     let height = canvasWidth * (photo.height / photo.width);
@@ -608,38 +556,16 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
       return;
     }
     const container = this.canvasContainer()?.nativeElement;
-    if (container) {
-      console.log('Initializing ImageDesignerService in requestAnimationFrame');
-      requestAnimationFrame(() => {
-        if (!this.canvasContainer()) {
-          console.warn('Canvas container disappeared before initialization');
-          return;
-        }
-        const currentContainer = this.canvasContainer()!.nativeElement;
-
-        // Final check before init, if dimensions are 0, wait a bit more
-        if (currentContainer.offsetWidth === 0 || currentContainer.offsetHeight === 0) {
-          console.warn('Container dimensions are still 0, retrying init');
-          setTimeout(() => this.ngAfterViewInit(), 250);
-          return;
-        }
-
-        console.log('Initializing ImageDesignerService with container:', currentContainer);
-        console.log('Container dimensions in rAF:', currentContainer.offsetWidth, 'x', currentContainer.offsetHeight);
-        this.designerService.init(
-          currentContainer,
-          this.imageSize(),
-          this.defaultFont(),
-          this.scale(),
-          this.minScale(),
-          this.maxScale()
-        ).then(() => {
-          console.log('ImageDesignerService initialization completed');
-        });
-      });
-    } else {
-      console.warn('Canvas container not found during ngAfterViewInit');
-    }
+    if (!container) return;
+    const observer = new ResizeObserver(() => {
+      if (!container.clientWidth || !container.clientHeight) return;
+      observer.disconnect();
+      void this.designerService.init(
+        container, this.imageSize(), this.defaultFont(), this.scale(), this.minScale(), this.maxScale()
+      );
+    });
+    observer.observe(container);
+    this.destroyRef.onDestroy(() => observer.disconnect());
   }
 
   ngOnDestroy() {
@@ -667,7 +593,8 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
   }
 
   resetZoom() {
-    this.designerService.setScale(1);
+    const container = this.canvasContainer()?.nativeElement;
+    if (container) this.designerService.fitCanvas(container);
   }
 
   onWheel(event: WheelEvent) {
@@ -950,8 +877,7 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
       type: 'pattern',
       name: 'Pattern',
       patternImage: url,
-      width: this.resizeWidth(),
-      height: this.resizeHeight(),
+      ...this.designerService.canvasSize(),
       x: 0,
       y: 0
     });
@@ -961,6 +887,7 @@ export class ImageDesigner implements AfterViewInit, OnDestroy, OnInit {
   }
 
   applyResize() {
+    if (!this.validSize()) return;
     this.designerService.updateSize(this.canvasContainer()!.nativeElement, {
       width: this.resizeWidth(),
       height: this.resizeHeight()

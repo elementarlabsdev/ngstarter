@@ -505,7 +505,7 @@ export class CommentEditor {
     }
 
     const viewportWidth = this.documentRef.documentElement.clientWidth;
-    const layerWidth = layer.getBoundingClientRect().width;
+    const { width: layerWidth, height: layerHeight } = layer.getBoundingClientRect();
     const edge = 8;
     const halfWidth = layerWidth / 2;
     const selectionCenter = selectionRect.left + selectionRect.width / 2;
@@ -517,7 +517,10 @@ export class CommentEditor {
       );
 
     this.renderer.setStyle(layer, 'left', `${x}px`);
-    this.renderer.setStyle(layer, 'top', `${selectionRect.top}px`);
+    const below = selectionRect.top < layerHeight + edge * 2;
+    layer.classList.toggle('bubble-menu-below', below);
+    const top = below ? selectionRect.bottom : selectionRect.top;
+    this.renderer.setStyle(layer, 'top', `${top}px`);
     this.renderer.addClass(layer, 'bubble-menu-positioned');
   }
 }

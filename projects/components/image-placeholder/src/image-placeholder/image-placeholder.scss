@@ -1,7 +1,6 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-image-placeholder-bg: var(--ngs-color-surface-container-low);
   --ngs-image-placeholder-illustration-bg: var(--ngs-color-primary-container);
   --ngs-image-placeholder-illustration-primary: var(--ngs-color-neutral-600);
   --ngs-image-placeholder-illustration-secondary: var(--ngs-color-neutral-500);
@@ -9,14 +8,24 @@
   --ngs-image-placeholder-illustration-accent-border: var(--ngs-color-outline-variant);
 
   display: flex;
-  background: var(--ngs-image-placeholder-bg);
+  background: var(--ngs-image-placeholder-bg, var(--ngs-color-surface-container-low));
+  border-radius: var(--ngs-image-placeholder-radius, 0);
   align-items: center;
   justify-content: center;
 }
 
-svg {
+.placeholder-icon {
+  display: var(--ngs-image-placeholder-icon-display, none);
+  width: min(100%, 2.125rem);
+  max-height: 100%;
+  color: var(--ngs-color-on-surface-variant);
+}
+
+.placeholder-illustration {
+  display: var(--ngs-image-placeholder-illustration-display, block);
   width: 40%;
-  min-width: 100px;
+  min-width: min(100%, 100px);
+  max-height: 100%;
 }
 
 .placeholder-mountain-bg {
@@ -39,10 +48,12 @@ svg {
 .placeholder-label {
   color: var(--ngs-color-on-surface-variant);
   font-size: var(--ngs-image-placeholder-font-size, var(--ngs-control-text-size, 0.9375rem));
-  font-weight: 600;
+  font-weight: var(--ngs-image-placeholder-font-weight, 600);
+  overflow-wrap: anywhere;
+  text-align: center;
   display: grid;
   justify-items: center;
   gap: var(--ngs-image-placeholder-gap, 1.375rem);
   &:empty {display: none;}
-  &:not(:empty) + svg {display: none;}
+  &:not(:empty) ~ svg {display: none;}
 }

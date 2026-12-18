@@ -40,6 +40,75 @@ describe('PdfSigner', () => {
     expect(component).toBeTruthy();
   });
 
+  it('fits a narrow page again after manual zoom and container resize', async () => {
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.width = '320px';
+    host.style.setProperty('--spacing', '0.25rem');
+    fixture.autoDetectChanges();
+    setInputs(createSchema(), currentSigner);
+    const page = host.querySelector<HTMLElement>('.pdf-page-shell')!;
+    const fit = host.querySelector<HTMLButtonElement>('[aria-label="Fit to width"]')!;
+    const zoom = host.querySelector<HTMLButtonElement>('[aria-label="Zoom in"]')!;
+    await expect.poll(() => page.offsetWidth).toBe(296);
+    zoom.click();
+    await expect.poll(() => page.offsetWidth).toBeGreaterThan(320);
+    const zoomed = page.offsetWidth;
+    host.style.width = '400px';
+    await fixture.whenStable();
+    expect(page.offsetWidth).toBe(zoomed);
+    fit.click();
+    await expect.poll(() => page.offsetWidth).toBe(376);
+  });
+
+  it('fits both sides of a rotated cover spread inside a narrow viewer', async () => {
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.width = '320px';
+    host.style.setProperty('--spacing', '0.25rem');
+    fixture.autoDetectChanges();
+    const schema = createSchema();
+    setInputs({ ...schema, view: { ...schema.view, spreadMode: 'two-even', pageRotation: 1 } }, currentSigner);
+    const cover = host.querySelector<HTMLElement>('.pdf-page-shell')!;
+    const placeholder = host.querySelector<HTMLElement>('.pdf-signer-spread-placeholder')!;
+    await expect.poll(() => cover.offsetWidth).toBe(140);
+    expect(placeholder.offsetWidth).toBe(cover.offsetWidth);
+    expect(placeholder.offsetHeight).toBe(cover.offsetHeight);
+    expect(cover.getBoundingClientRect().right).toBeLessThanOrEqual(host.getBoundingClientRect().right);
+  });
+
+  it('enlarges a compact checkbox only when there is room beside it', async () => {
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.width = '320px';
+    host.style.setProperty('--spacing', '0.25rem');
+    fixture.autoDetectChanges();
+    const schema = createSchema();
+    const [text, checkbox] = schema.fields;
+    const adjacent = { ...checkbox, id: 'adjacent', y: text.y, x: text.x - checkbox.width - 2 };
+    setInputs({ ...schema, fields: [text, checkbox, adjacent] }, currentSigner);
+    const isolated = host.querySelector<HTMLElement>('[data-field-id="current-checkbox"]')!;
+    const dense = host.querySelector<HTMLElement>('[data-field-id="adjacent"]')!;
+    const next = host.querySelector<HTMLElement>('[data-field-id="current-text"]')!;
+    await expect.poll(() => isolated.offsetWidth).toBe(16);
+    expect(dense.getBoundingClientRect().right).toBeLessThanOrEqual(next.getBoundingClientRect().left);
+  });
+
+  it('counts only fields the current signer can complete', () => {
+    const schema = createSchema();
+    const [text, checkbox] = schema.fields;
+    setInputs({
+      ...schema,
+      fields: [
+        { ...text, value: 'Done' },
+        { ...checkbox, readonly: true },
+        { ...text, id: 'locked', locked: true },
+        { ...text, id: 'variable', type: 'variable' },
+        { ...text, id: 'other', signer: otherSigner },
+      ],
+    }, currentSigner);
+    const host: HTMLElement = fixture.nativeElement;
+    expect(host.querySelector('.completion')?.textContent?.trim()).toBe('1 / 1 completed');
+    expect(host.querySelector('.next-field-marker')).toBeNull();
+  });
+
   it('does not render recipients or recipient action menus', () => {
     setInputs(createSchema(), currentSigner);
 
@@ -378,11 +447,15 @@ describe('PdfSigner', () => {
     await new Promise<void>(resolve => setTimeout(resolve, 260));
   });
 
-  it('renders an uploaded stamp file as an image instead of its file name', async () => {
-    const stamp = createField({
-      id: 'current-stamp',
-      type: 'stamp',
-      label: 'Stamp',
+  it.each([
+    ['stamp', 'applyStampDialogResult'],
+    ['signature', 'applySignatureDialogResult'],
+    ['initials', 'applyInitialsDialogResult'],
+  ] as const)('renders an uploaded %s image without an upload callback', async (type, method) => {
+    const field = createField({
+      id: 'current-' + type,
+      type,
+      label: 'Document mark',
       signer: currentSigner,
       value: '',
       x: 40,
@@ -391,33 +464,28 @@ describe('PdfSigner', () => {
       height: 64,
     });
     const schema = createSchema();
-    const state = component as unknown as {
-      applyStampDialogResult: (
-        field: PdfBuilderField,
-        result: { type: 'file'; file: File },
-      ) => Promise<void>;
-      fields: () => readonly PdfBuilderField[];
-    };
-
-    setInputs({
-      ...schema,
-      fields: [...schema.fields, stamp],
-    }, currentSigner);
-
-    await state.applyStampDialogResult(stamp, {
-      type: 'file',
-      file: new File(['stamp'], 'stamp.png', { type: 'image/png' }),
-    });
+    setInputs({ ...schema, fields: [...schema.fields, field] }, currentSigner);
+    const file = new File(['stamp'], 'stamp.png', { type: 'image/png' });
+    await component[method](field, { type: 'file', file });
     fixture.detectChanges();
-    const element: HTMLElement = fixture.nativeElement;
 
-    expect(state.fields().find(field => field.id === stamp.id)).toEqual(expect.objectContaining({
-      label: 'Stamp',
-      value: 'data:image/png;base64,c3RhbXA=',
-    }));
-    expect(element
-      .querySelector<HTMLImageElement>(`[data-field-id="${stamp.id}"] img.field-image`)
-      ?.getAttribute('src')).toBe('data:image/png;base64,c3RhbXA=');
+    const host: HTMLElement = fixture.nativeElement;
+    const image = host.querySelector<HTMLImageElement>(`[data-field-id="${field.id}"] img.field-image`);
+    expect(image?.getAttribute('src')).toBe('data:image/png;base64,c3RhbXA=');
+    if (type === 'stamp') {
+      expect(component['fields']().find(item => item.id === field.id)?.label).toBe('Document mark');
+    }
+  });
+
+  it.each(['Enter', ' '])('activates an editable checkbox once with %s', key => {
+    setInputs(createSchema(), currentSigner);
+    const host: HTMLElement = fixture.nativeElement;
+    const checkbox = host.querySelector<HTMLElement>('[role="checkbox"]')!;
+    expect(checkbox.getAttribute('aria-checked')).toBe('false');
+    checkbox.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+    checkbox.dispatchEvent(new KeyboardEvent('keydown', { key, repeat: true, bubbles: true }));
+    fixture.detectChanges();
+    expect(checkbox.getAttribute('aria-checked')).toBe('true');
   });
 
   it('renders an immediately editable text field and emits its value', async () => {

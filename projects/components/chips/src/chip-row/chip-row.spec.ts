@@ -71,6 +71,25 @@ describe('ChipRow', () => {
     expect(label().getAttribute('contenteditable')).toBe('true');
   });
 
+  it('keeps the caret reachable in a long label and restores truncation on cancel', () => {
+    fixture.componentInstance.label.set('Customer experience and product operations');
+    fixture.detectChanges();
+    row().style.width = '160px';
+    editButton().click();
+    fixture.detectChanges();
+
+    const editor = label();
+    expect(editor.scrollWidth).toBeGreaterThan(editor.clientWidth);
+    expect(getComputedStyle(editor).textOverflow).toBe('clip');
+    editor.scrollLeft = editor.scrollWidth;
+    expect(editor.scrollLeft).toBeGreaterThan(0);
+
+    editor.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(getComputedStyle(label()).textOverflow).toBe('ellipsis');
+    expect(fixture.componentInstance.edited()).toHaveLength(0);
+  });
+
   it('emits edited with trimmed text when Enter saves editing', () => {
     editButton().click();
     fixture.detectChanges();

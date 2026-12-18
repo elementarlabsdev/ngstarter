@@ -39,7 +39,8 @@
   flex: auto;
   transform: rotate(180deg);
   animation: ngs-linear-progress-buffering calc(250ms * var(--ngs-progress-bar-animation-multiplier)) infinite linear;
-  background-color: transparent;
+  animation-play-state: var(--ngs-progress-buffer-motion, running);
+  background-color: var(--ngs-progress-buffer-track, transparent);
 }
 
 .ngs-progress-bar-track,
@@ -58,8 +59,8 @@
 }
 
 .ngs-progress-bar-buffer-bar {
-  background: var(--ngs-progress-bar-track-color);
-  opacity: 0.25;
+  background: var(--ngs-progress-buffer-color, var(--ngs-progress-bar-track-color));
+  opacity: var(--ngs-progress-buffer-opacity, 0.25);
   transform-origin: top left;
   transition: transform 250ms linear;
 }

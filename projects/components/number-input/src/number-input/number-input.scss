@@ -116,7 +116,7 @@
 
   &[disabled] {
     pointer-events: none;
-    opacity: 0.65;
+    opacity: var(--ngs-disabled-opacity, 0.45);
   }
 }
 .formatted-number {

@@ -28,9 +28,9 @@
 
   ::ng-deep {
     .ngs-breadcrumb-item-icon {
-      font-size: 22px;
-      width: 22px;
-      height: 22px;
+      font-size: var(--ngs-breadcrumb-icon-size, 22px);
+      width: var(--ngs-breadcrumb-icon-size, 22px);
+      height: var(--ngs-breadcrumb-icon-size, 22px);
       flex: none;
     }
   }
@@ -69,6 +69,7 @@
 :host-context(.ngs-breadcrumbs.last-item-as-link):last-child {
   color: var(--ngs-breadcrumbs-item-color);
   cursor: pointer;
+  font-weight: var(--ngs-breadcrumbs-item-font-weight);
 }
 
 :host-context(.ngs-breadcrumbs.last-item-as-link):last-child:hover .icon {

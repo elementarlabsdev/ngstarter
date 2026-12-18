@@ -46,3 +46,11 @@
     --ngs-event-status-color: var(--ngs-color-on-surface-variant);
   }
 }
+
+@container event-content (max-width: 14rem) {
+  :host {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

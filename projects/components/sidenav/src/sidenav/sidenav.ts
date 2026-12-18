@@ -46,6 +46,7 @@ export type SidenavPosition = 'start' | 'end';
     '[class.is-settled]': '_isSettled()',
     '[class.is-collapsed]': 'collapsed()',
     '[attr.tabindex]': '-1',
+    '[attr.inert]': 'opened() ? null : ""',
     '(mouseenter)': 'isHovered.set(true)',
     '(mouseleave)': 'isHovered.set(false)',
   },
