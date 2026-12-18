@@ -9,8 +9,6 @@
   font-size: 15px;
   font-weight: 500;
   letter-spacing: normal;
-  --ngs-pin-width: 42px;
-  --ngs-pin-height: 52px;
   --ngs-pin-spacing: 7px;
 }
 
@@ -31,7 +29,7 @@ ngs-avatar-more {
   --ngs-avatar-total-font-size: 14px;
 }
 
-ngs-chip { --ngs-chip-height: 30px; --ngs-chip-font-size: 14px; }
+ngs-chip { --ngs-chip-font-size: 14px; }
 
 ngs-segmented button {
   flex: 1;

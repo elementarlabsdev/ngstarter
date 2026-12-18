@@ -1,16 +1,20 @@
-<div class="avatar">
-  <ng-content select="[ngsNotificationAvatar]"/>
-</div>
-<div class="body">
-  <div class="message">
-    <ng-content select="ngs-notification-message,[ngs-notification-message]"/>
+<div class="summary">
+  <div class="avatar">
+    <ng-content select="[ngsNotificationAvatar]"/>
   </div>
-  <div class="content">
-    <ng-content select="ngs-notification-content,[ngs-notification-content]"/>
+  <div class="body">
+    <div class="message">
+      <ng-content select="ngs-notification-message,[ngs-notification-message]"/>
+    </div>
+    <div class="metadata">
+      <div class="content">
+        <ng-content select="ngs-notification-content,[ngs-notification-content]"/>
+      </div>
+      <div class="time">
+        <ng-content select="ngs-notification-time,[ngs-notification-time]"/>
+      </div>
+    </div>
   </div>
-</div>
-<div class="time">
-  <ng-content select="ngs-notification-time,[ngs-notification-time]"/>
 </div>
 <div class="controls">
   <ng-content select="[ngsNotificationControls]"/>

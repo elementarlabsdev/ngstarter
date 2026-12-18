@@ -83,7 +83,6 @@
   width: 16px;
   height: 16px;
   flex: none;
-  margin-inline-start: 8px;
   opacity: 0.5;
 }
 
@@ -101,6 +100,10 @@
   svg {
     width: var(--ngs-checkbox-mark-size, 1.125rem);
   }
+}
+
+:host:not([aria-checked]) .indicator {
+  width: var(--ngs-checkbox-mark-size, 1.125rem);
 }
 
 :host([aria-checked]) .indicator {

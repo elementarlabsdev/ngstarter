@@ -22,7 +22,7 @@
   @if (compact()) {
     <div class="compact-header absolute top-3 flex items-center gap-2">
       <span class="min-w-0 flex-1 truncate font-semibold">{{ title() }}</span>
-      <button ngsButton="tonal" size="sm" type="button" [ngsMenuTriggerFor]="toolMenu">{{ labels().tools[tool()] }}</button>
+      <button ngsButton="tonal" size="sm" type="button" reverse [ngsMenuTriggerFor]="toolMenu"><ngs-icon name="ngs:chevron-down" class="size-4" aria-hidden="true"/>{{ labels().tools[tool()] }}</button>
       <button ngsIconButton type="button" class="tool-lock" [attr.aria-label]="labels().lockTool"
               [attr.aria-pressed]="toolLocked()" (click)="toolLocked.set(!toolLocked())" [disabled]="readOnly()">
         <ngs-icon [name]="toolLocked() ? 'fluent:lock-closed-24-regular' : 'fluent:lock-open-24-regular'"/>
@@ -224,7 +224,7 @@
           <button ngsIconButton type="button" [attr.aria-label]="labels().zoomOut" [ngsTooltip]="labels().zoomOut"
                   [ngsTooltipShowDelay]="toolbarTooltipDelay" (click)="zoomOut()"><ngs-icon name="fluent:subtract-24-regular"/></button>
           <button ngsButton type="button" class="zoom-value" [ngsMenuTriggerFor]="zoomMenu" [attr.aria-label]="labels().resetZoom" reverse>
-            <ngs-icon name="fluent:chevron-down-16-regular"/>{{ zoomLabel() }}
+            <ngs-icon name="ngs:chevron-down" aria-hidden="true" class="size-4"/>{{ zoomLabel() }}
           </button>
           <button ngsIconButton type="button" [attr.aria-label]="labels().zoomIn" [ngsTooltip]="labels().zoomIn"
                   [ngsTooltipShowDelay]="toolbarTooltipDelay" (click)="zoomIn()"><ngs-icon name="fluent:add-24-regular"/></button>

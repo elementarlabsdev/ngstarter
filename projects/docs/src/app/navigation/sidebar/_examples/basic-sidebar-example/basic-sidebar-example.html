@@ -1,6 +1,6 @@
 <div class="h-[600px] w-full max-w-[300px] relative">
   <ngs-sidebar class="border border-border rounded-2xl">
-    <ngs-sidebar-header class="h-14 px-4 font-bold text-primary border-b border-b-muted">
+    <ngs-sidebar-header class="px-4 font-bold text-primary border-b border-b-muted">
       NGSTARTER
     </ngs-sidebar-header>
     <ngs-sidebar-body>
@@ -16,7 +16,7 @@
                     }
                   </ng-container>
                   {{ navItem.label }}
-                  <ngs-icon name="fluent:chevron-down-24-regular" class="size-4" ngsSidebarNavGroupToggleIcon/>
+                  <ngs-icon name="ngs:chevron-down" class="size-4" ngsSidebarNavGroupToggleIcon/>
                 </ngs-sidebar-nav-group-toggle>
                 <ngs-sidebar-nav-group-menu>
                   @for (childNavItem of navItem.children; track childNavItem) {
@@ -55,7 +55,7 @@
         }
       </ngs-sidebar-nav>
     </ngs-sidebar-body>
-    <ngs-sidebar-footer class="h-14 px-4 text-sm border-t border-t-muted">
+    <ngs-sidebar-footer class="px-4 text-sm border-t border-t-muted">
       Copyright &copy; 2026
     </ngs-sidebar-footer>
   </ngs-sidebar>

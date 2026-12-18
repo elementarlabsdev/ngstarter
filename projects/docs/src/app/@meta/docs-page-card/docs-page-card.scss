@@ -8,4 +8,8 @@ ngs-card.docs-page {
   background: var(--ngs-color-surface);
   border-radius: var(--docs-page-radius, 0);
   box-shadow: none;
+
+  &:has(> app-dataview-layout) {
+    height: 100%;
+  }
 }

@@ -26,9 +26,9 @@ import { Button } from '@ngstarter-ui/components/button';
     MenuFooter
   ],
   template: `
-    <button type="button" [ngsMenuTriggerFor]="menu">Open menu</button>
+    <button type="button" [ngsMenuTriggerFor]="menu" [xPosition]="alignment()">Open menu</button>
 
-    <ngs-menu #menu="ngsMenu" classList="custom-menu-panel" [pushIntoViewport]="push()">
+    <ngs-menu #menu="ngsMenu" classList="custom-menu-panel" [pushIntoViewport]="push()" [yPosition]="placement()">
       <ngs-menu-header>
         <div class="header-marker">Header content</div>
       </ngs-menu-header>
@@ -44,6 +44,8 @@ import { Button } from '@ngstarter-ui/components/button';
 })
 class MenuProjectionHost {
   readonly push = signal(false);
+  readonly alignment = signal<'before' | 'after' | undefined>(undefined);
+  readonly placement = signal<'above' | 'below'>('below');
 }
 
 @Component({
@@ -107,7 +109,7 @@ class MenuContentHost {
     <ngs-menu #menu="ngsMenu">
       <ngs-menu-item (click)="selected.set(selected() + 1)">Alpha</ngs-menu-item>
       <button ngs-menu-item disabled>Disabled</button>
-      <button ngs-menu-item [ngsMenuTriggerFor]="submenu">More</button>
+      <button ngs-menu-item [selected]="parentSelected()" [ngsMenuTriggerFor]="submenu">More</button>
       <button ngs-menu-item>Zebra</button>
     </ngs-menu>
     <ngs-menu #submenu="ngsMenu">
@@ -118,6 +120,7 @@ class MenuContentHost {
   `,
 })
 class KeyboardMenuHost {
+  readonly parentSelected = signal(false);
   readonly selected = signal(0);
   readonly restoreFocus = signal(true);
 }
@@ -187,6 +190,26 @@ afterEach(() => {
 });
 
 describe('Menu', () => {
+  it('refreshes menu placement and trigger overrides on each open', async () => {
+    const fixture = await createHost(MenuProjectionHost);
+    const trigger = getTrigger(fixture);
+    trigger.style.cssText = 'position:fixed;top:50vh;left:50vw';
+    for (const above of [false, true, false]) {
+      fixture.componentInstance.alignment.set(above ? 'before' : undefined);
+      fixture.componentInstance.placement.set(above ? 'above' : 'below');
+      fixture.componentInstance.push.set(above);
+      fixture.detectChanges();
+      openMenu(fixture);
+      await fixture.whenStable();
+      const panel = getPanel();
+      await expect.poll(() => panel.classList.contains(above ? 'ngs-menu-above' : 'ngs-menu-below')).toBe(true);
+      expect(panel.classList.contains(above ? 'ngs-menu-before' : 'ngs-menu-after')).toBe(true);
+      keydown(panel, 'Escape');
+      fixture.detectChanges();
+      expect(getPanel()).toBeNull();
+    }
+  });
+
   it('leaves focus on the trigger after a mouse click and enters the commands only on a keyboard action', async () => {
     const fixture = await createHost(StyledKeyboardMenuHost);
     fixture.autoDetectChanges();
@@ -306,6 +329,19 @@ describe('Menu', () => {
     fixture.detectChanges();
     expect(fixture.componentInstance.selected()).toBe(1);
     expect(getPanel()).toBeNull();
+  });
+
+  it('keeps the submenu arrow when the parent item is selected', async () => {
+    const fixture = await createHost(KeyboardMenuHost);
+    keydown(getTrigger(fixture), 'ArrowDown');
+    fixture.detectChanges();
+    const item = getOverlayRoot().querySelector<HTMLElement>('.ngs-menu-item[aria-haspopup="menu"]')!;
+    for (const selected of [true, false]) {
+      fixture.componentInstance.parentSelected.set(selected);
+      fixture.detectChanges();
+      expect(!!item.querySelector('.indicator')).toBe(selected);
+      expect(item.querySelector('.ngs-menu-item-submenu-icon')).toBeTruthy();
+    }
   });
 
   it('opens submenus with ArrowRight and returns to the parent with ArrowLeft', async () => {

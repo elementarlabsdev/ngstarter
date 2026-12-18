@@ -37,4 +37,6 @@ export const controlIcons = new Map<string, IconData>([
   ['fluent:more-horizontal-24-regular', { ...defaults, "width":24,"height":24,"body":"<path fill=\"currentColor\" d=\"M7.75 12a1.75 1.75 0 1 1-3.5 0a1.75 1.75 0 0 1 3.5 0m6 0a1.75 1.75 0 1 1-3.5 0a1.75 1.75 0 0 1 3.5 0M18 13.75a1.75 1.75 0 1 0 0-3.5a1.75 1.75 0 0 0 0 3.5\"/>" }],
   ['fluent:more-vertical-24-regular', { ...defaults, "width":24,"height":24,"body":"<path fill=\"currentColor\" d=\"M12 7.75a1.75 1.75 0 1 1 0-3.5a1.75 1.75 0 0 1 0 3.5m0 6a1.75 1.75 0 1 1 0-3.5a1.75 1.75 0 0 1 0 3.5M10.25 18a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 0 0-3.5 0\"/>" }],
   ['fluent:search-24-regular', { ...defaults, "width":24,"height":24,"body":"<path fill=\"currentColor\" d=\"M16.102 17.162a8 8 0 1 1 1.06-1.06l4.618 4.618a.75.75 0 1 1-1.06 1.06zM17.5 11a6.5 6.5 0 1 0-13 0a6.5 6.5 0 0 0 13 0\"/>" }],
+  ['ngs:chevron-down', { ...defaults, width: 24, height: 24, body: '<polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>' }],
+  ['ngs:chevron-right', { ...defaults, width: 24, height: 24, body: '<polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>' }],
 ]);

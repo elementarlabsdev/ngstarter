@@ -11,13 +11,14 @@ import { RadioCard } from './radio-card';
   template: `
     <ngs-radio-card-group [(value)]="value" [readonly]="locked()" [disabled]="disabled()">
       @for (option of options; track option) {
-        <ngs-radio-card [value]="option">{{ option }}</ngs-radio-card>
+        <ngs-radio-card [value]="option" [disabled]="unavailable().includes(option)">{{ option }}</ngs-radio-card>
       }
     </ngs-radio-card-group>
   `,
 })
 class CardHost {
   readonly options = ['one', 'two'];
+  readonly unavailable = signal<string[]>([]);
   readonly value = signal('two');
   readonly locked = signal(false);
   readonly disabled = signal(false);
@@ -42,6 +43,30 @@ describe('RadioCard selection', () => {
     expect(second.querySelector('input')!.checked).toBe(false);
     second.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
     expect(fixture.componentInstance.value()).toBe('two');
+  });
+
+  it('keeps a disabled selection visible and skips unavailable choices in both directions', () => {
+    const fixture = TestBed.createComponent(CardHost);
+    const group = fixture.componentInstance;
+    group.options.push('three');
+    group.unavailable.set(['two']);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    const [first, second, last] = host.querySelectorAll<HTMLElement>('ngs-radio-card');
+    expect(second.getAttribute('aria-checked')).toBe('true');
+    expect(second.getAttribute('aria-disabled')).toBe('true');
+    expect([first.tabIndex, second.tabIndex, last.tabIndex]).toEqual([0, -1, -1]);
+    first.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    expect(group.value()).toBe('three');
+    expect(document.activeElement).toBe(last);
+    second.click();
+    second.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    expect(group.value()).toBe('three');
+    last.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+    expect(group.value()).toBe('one');
+    group.unavailable.set(group.options);
+    fixture.detectChanges();
+    expect(host.querySelector('[tabindex="0"][role="radio"]')).toBeNull();
   });
 
   it('does not select a locked card with pointer or keyboard', () => {

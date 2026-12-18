@@ -59,6 +59,8 @@ type IconData = NonNullable<ReturnType<typeof getIcon>>;
 const defaults = { left: 0, top: 0, hFlip: false, vFlip: false, rotate: 0 };
 export const controlIcons = new Map<string, IconData>([
 ${core.join('\n')}
+  ['ngs:chevron-down', { ...defaults, width: 24, height: 24, body: '<polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>' }],
+  ['ngs:chevron-right', { ...defaults, width: 24, height: 24, body: '<polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>' }],
 ]);
 `);
 writeFileSync('projects/docs/src/app/docs-icons.ts', `${notice}

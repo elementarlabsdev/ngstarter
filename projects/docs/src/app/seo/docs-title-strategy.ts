@@ -302,7 +302,7 @@ export class DocsTitleStrategy extends TitleStrategy {
       return this.metadata(
         'Documentation',
         'AI-Friendly Angular Components Library',
-        'Browse NgStarter documentation for standalone Angular UI components, themes, admin templates, examples, and API references.',
+        'Browse NgStarter documentation for standalone Angular UI components, design tokens, admin templates, examples, and API references.',
       );
     }
 
@@ -447,14 +447,6 @@ export class DocsTitleStrategy extends TitleStrategy {
         'Angular Typography Theme',
         'Type Scales and Text Styles',
         'Use NgStarter Angular typography tokens to configure type scales, text styles, headings, body copy, and component typography.',
-      );
-    }
-
-    if (slug === 'playground') {
-      return this.metadata(
-        'Angular Theme Playground',
-        'Preview the Default Component Styles',
-        'Use the NgStarter Angular theme playground to preview the default tokens, component styles, light and dark color schemes, and radius settings.',
       );
     }
 

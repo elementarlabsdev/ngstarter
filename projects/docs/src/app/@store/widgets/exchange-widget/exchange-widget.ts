@@ -4,7 +4,6 @@ import { Button } from '@ngstarter-ui/components/button';
 import { FormField as SignalFormField, form, min } from '@angular/forms/signals';
 import { GRID, Grid } from '@ngstarter-ui/components/grid';
 import { Divider } from '@ngstarter-ui/components/divider';
-import { Ripple } from '@ngstarter-ui/components/core';
 
 @Component({
   selector: 'ngs-exchange-content',
@@ -12,8 +11,7 @@ import { Ripple } from '@ngstarter-ui/components/core';
     Icon,
     Button,
     SignalFormField,
-    Divider,
-    Ripple
+    Divider
   ],
   templateUrl: './exchange-widget.html',
   changeDetection: ChangeDetectionStrategy.Eager,

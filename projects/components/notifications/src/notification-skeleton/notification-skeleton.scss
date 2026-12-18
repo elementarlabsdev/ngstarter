@@ -1,5 +1,27 @@
 @reference 'tailwindcss';
 
 :host {
-  display: contents;
+  display: flex;
+  align-items: center;
+  gap: var(--ngs-notification-gap);
+  max-width: 100%;
+}
+
+.avatar {
+  flex: none;
+  width: 2.6875rem;
+  height: 2.6875rem;
+}
+
+.lines {
+  display: grid;
+  gap: --spacing(3);
+  min-width: 0;
+  width: 9.75rem;
+}
+
+.message { height: --spacing(3); }
+.details {
+  width: 72%;
+  height: --spacing(2.5);
 }

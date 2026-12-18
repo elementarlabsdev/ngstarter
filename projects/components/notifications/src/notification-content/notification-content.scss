@@ -1,10 +1,8 @@
 @reference 'tailwindcss';
 
 :host {
-  --ngs-notification-content-margin: --spacing(0.5) 0 0;
-
   display: block;
-  margin: var(--ngs-notification-content-margin);
+  margin: var(--ngs-notification-content-margin, --spacing(0.5) 0 0);
   line-height: 1.25rem;
 }
 

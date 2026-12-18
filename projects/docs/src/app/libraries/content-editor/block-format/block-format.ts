@@ -29,7 +29,7 @@ export const appConfig = {
   --ngs-content-editor-block-radius: var(--ngs-radius-md);
 }
 // Floating toolbar and menus inherit editor tokens, including scoped overrides.
-// Shared surface/on-surface roles also follow Default/Chalk light/dark themes.`;
+// Shared surface/on-surface roles follow the light and dark color schemes.`;
   readonly registrationExample = `import { ContentEditorBlockBase, ContentEditorRendererBase,
   ContentEditorConfig, provideContentEditorConfig } from '@ngstarter-ui/components/content-editor';
 

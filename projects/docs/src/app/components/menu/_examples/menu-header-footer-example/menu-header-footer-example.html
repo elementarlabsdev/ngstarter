@@ -1,4 +1,6 @@
-<button ngsButton [ngsMenuTriggerFor]="menu">Menu</button>
+<button ngsButton reverse [ngsMenuTriggerFor]="menu">
+  <ngs-icon name="ngs:chevron-down" class="size-4" aria-hidden="true"/> Menu
+</button>
 <ngs-menu #menu="ngsMenu">
   <ngs-menu-header class="p-3">Header</ngs-menu-header>
   <button ngs-menu-item>Item 1</button>

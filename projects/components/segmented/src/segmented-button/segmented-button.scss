@@ -14,6 +14,7 @@
   gap: var(--ngs-segmented-button-gap);
   flex: none;
   padding: var(--ngs-segmented-button-padding);
+  white-space: nowrap;
   height: var(--ngs-segmented-button-height, 2rem);
   position: relative;
   z-index: 1;
@@ -76,6 +77,10 @@
   &.is-selected {
     font-weight: var(--ngs-segmented-selected-weight, 700);
     color: var(--ngs-segmented-button-selected-color);
+  }
+
+  &.is-selected.is-disabled {
+    background: var(--ngs-segmented-button-selected-bg);
   }
 
   &:disabled,

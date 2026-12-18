@@ -32,7 +32,7 @@ export class Api {
   groupProperties = [
     {
       name: 'selector',
-      description: 'Groups projected slide toggles with consistent vertical spacing.',
+      description: 'In the default theme, two toggles share a row when space allows. Longer lists stack vertically.',
       type: 'ngs-slide-toggle-group',
       default: '–'
     },

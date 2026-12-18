@@ -1,12 +1,13 @@
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
+  ElementRef,
   Component,
   forwardRef,
   inject,
   input,
-  OnInit,
+  linkedSignal,
+  viewChild,
   output,
 } from '@angular/core';
 import { Icon } from '@ngstarter-ui/components/icon';
@@ -28,13 +29,14 @@ let nextId = 0;
   host: {
     '[class.ngs-button-toggle-checked]': 'isChecked',
     '[class.ngs-button-toggle-disabled]': 'isDisabled',
+    '[class.standalone]': '!buttonToggleGroup',
     '[class.is-readonly]': 'buttonToggleGroup?.readonly()',
     '[class.only-icon]': 'onlyIcon()',
     '[attr.id]': 'id()',
     'class': 'ngs-button-toggle',
   },
 })
-export class ButtonToggle implements OnInit {
+export class ButtonToggle {
   id = input<string>(`ngs-button-toggle-${nextId++}`);
   value = input<any>(undefined);
   name = input<string | undefined>(undefined);
@@ -42,39 +44,41 @@ export class ButtonToggle implements OnInit {
   disabled = input(false, { transform: booleanAttribute });
   onlyIcon = input(false, { transform: booleanAttribute });
 
-  private _internalChecked = false;
+  private readonly standaloneChecked = linkedSignal(() => this.checked());
+  private readonly button = viewChild.required<ElementRef<HTMLButtonElement>>('button');
+
   get isChecked(): boolean {
-    return this.checked() || this._internalChecked;
+    const group = this.buttonToggleGroup;
+    if (!group) return this.standaloneChecked();
+    return group.value() === undefined ? this.checked() : group._isSelected(this.value());
   }
-  _setChecked(value: boolean) {
-    this._internalChecked = value;
-    this._changeDetectorRef.markForCheck();
+
+  protected get isRadio(): boolean {
+    return !!this.buttonToggleGroup && !this.buttonToggleGroup.multiple();
+  }
+
+  _focus(): void {
+    this.button().nativeElement.focus();
   }
 
   readonly change = output<any>();
 
   public buttonToggleGroup = inject(forwardRef(() => ButtonToggleGroup), { optional: true });
-  private _changeDetectorRef = inject(ChangeDetectorRef);
 
   get isDisabled(): boolean {
-    return this.disabled() || (this.buttonToggleGroup && this.buttonToggleGroup.disabled());
+    return this.disabled() || !!this.buttonToggleGroup?.disabled();
   }
 
   get _hasSelectionIndicator(): boolean {
     return !!this.buttonToggleGroup && !this.buttonToggleGroup.hideSelectionIndicator();
   }
 
-  ngOnInit() {
-    if (this.buttonToggleGroup && this.buttonToggleGroup.value() === this.value()) {
-      this._setChecked(true);
-    }
-  }
-
   _onButtonClick() {
+    if (this.isDisabled) return;
     if (this.buttonToggleGroup) {
       this.buttonToggleGroup._onButtonClick(this);
     } else {
-      this._setChecked(!this.isChecked);
+      this.standaloneChecked.update(checked => !checked);
       this.change.emit({ source: this, value: this.value() });
     }
   }

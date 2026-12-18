@@ -74,6 +74,11 @@ describe('IconRegistry', () => {
     await expect(registry.get('fluent:dismiss-24-regular')).resolves.toMatchObject({
       width: 24, height: 24, body: expect.stringContaining('<path'),
     });
+    for (const name of ['ngs:chevron-down', 'ngs:chevron-right']) {
+      await expect(registry.get(name)).resolves.toMatchObject({
+        width: 24, height: 24, body: expect.stringContaining('<polyline'),
+      });
+    }
     await expect(registry.get(`${prefix}:server-only`)).rejects.toThrow(
       'is not available during server rendering',
     );

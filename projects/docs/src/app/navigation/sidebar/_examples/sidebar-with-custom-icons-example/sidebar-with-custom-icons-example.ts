@@ -11,6 +11,7 @@ import {
   SidebarNavGroupToggle,
   SidebarNavGroupToggleIconDirective,
   SidebarHeading, SidebarNavItem,
+  SidebarNavItemBadgeDirective,
   SidebarNavItemIconDirective
 } from '@ngstarter-ui/components/sidebar';
 import { Icon } from '@ngstarter-ui/components/icon';
@@ -23,6 +24,7 @@ import { Icon } from '@ngstarter-ui/components/icon';
     SidebarNav,
     SidebarFooter,
     SidebarBody,
+    SidebarNavItemBadgeDirective,
     SidebarNavItemIconDirective,
     Icon,
     SidebarNavGroup,
@@ -40,16 +42,25 @@ import { Icon } from '@ngstarter-ui/components/icon';
 export class SidebarWithCustomIconsExample {
   navItems: any[] = [
     {
-      key: 'home',
+      key: 'projects',
       type: 'item',
-      label: 'Home',
-      icon: 'fluent:home-24-regular',
+      label: 'Projects',
+      icon: 'lucide:folder',
+      count: 12,
     },
     {
-      key: 'account',
+      key: 'people',
       type: 'item',
-      label: 'Account',
-      icon: 'fluent:person-24-regular',
+      label: 'People',
+      icon: 'lucide:users',
+      count: 8,
+    },
+    {
+      key: 'files',
+      type: 'item',
+      label: 'Files',
+      icon: 'lucide:image',
+      count: 3,
     },
     {
       type: 'group',

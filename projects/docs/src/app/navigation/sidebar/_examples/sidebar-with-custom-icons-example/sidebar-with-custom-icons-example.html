@@ -1,10 +1,10 @@
 <div class="h-[600px] w-full max-w-[300px] relative">
   <ngs-sidebar class="border border-border rounded-2xl">
-    <ngs-sidebar-header class="h-14 px-4 font-bold border-b border-b-muted text-primary">
+    <ngs-sidebar-header class="px-4 font-bold border-b border-b-muted text-primary">
       NgStarter
     </ngs-sidebar-header>
     <ngs-sidebar-body>
-      <ngs-sidebar-nav activeKey="home" class="p-4">
+      <ngs-sidebar-nav class="p-4">
         @for (navItem of navItems; track navItem) {
           @switch (navItem.type) {
             @case ('group') {
@@ -16,7 +16,8 @@
                     }
                   </ng-container>
                   {{ navItem.label }}
-                  <ngs-icon ngsSidebarNavGroupToggleIcon name="fluent:add-24-regular"/>
+                  <span ngsSidebarNavItemBadge>{{ navItem.children.length }}</span>
+                  <ngs-icon ngsSidebarNavGroupToggleIcon name="ngs:chevron-down" class="size-4" aria-hidden="true"/>
                 </ngs-sidebar-nav-group-toggle>
                 <ngs-sidebar-nav-group-menu>
                   @for (childNavItem of navItem.children; track childNavItem) {
@@ -46,13 +47,14 @@
                   }
                 </ng-container>
                 {{ navItem.label }}
+                <span ngsSidebarNavItemBadge>{{ navItem.count }}</span>
               </ngs-sidebar-nav-item>
             }
           }
         }
       </ngs-sidebar-nav>
     </ngs-sidebar-body>
-    <ngs-sidebar-footer class="h-14 px-4 border-t border-t-muted text-sm">
+    <ngs-sidebar-footer class="px-4 border-t border-t-muted text-sm">
       Copyright &copy; 2024
     </ngs-sidebar-footer>
   </ngs-sidebar>

@@ -1,10 +1,9 @@
 import {
-  AfterContentInit,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   contentChildren,
-  effect,
+  computed,
   forwardRef,
   input,
   model,
@@ -31,7 +30,7 @@ export type ButtonToggleAppearance = 'standard' | 'legacy';
     '[attr.aria-disabled]': 'disabled()',
   },
 })
-export class ButtonToggleGroup implements FormValueControl<any>, AfterContentInit {
+export class ButtonToggleGroup implements FormValueControl<any> {
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly touch = output<void>();
 
@@ -53,32 +52,43 @@ export class ButtonToggleGroup implements FormValueControl<any>, AfterContentIni
 
   readonly change = output<any>();
 
-  constructor() {
-    effect(() => {
-      this.value();
-      this._buttonToggles();
-      this._updateSelectedButtonsFromValue();
-    });
+  private readonly enabled = computed(() => this._buttonToggles().filter(toggle => !toggle.isDisabled));
+  private readonly tabStop = computed(() => this.enabled().find(toggle => toggle.isChecked) ?? this.enabled()[0]);
+
+  _tabIndex(toggle: ButtonToggle): number {
+    return this.tabStop() === toggle ? 0 : -1;
   }
 
-  ngAfterContentInit() {
-    this._updateSelectedButtonsFromValue();
+  _onKeydown(event: KeyboardEvent, toggle: ButtonToggle): void {
+    if (this.multiple() || this.disabled() || event.altKey || event.ctrlKey || event.metaKey) return;
+    const items = this.enabled();
+    const index = items.indexOf(toggle);
+    if (index < 0) return;
+
+    const rtl = (event.currentTarget as HTMLElement).matches(':dir(rtl)');
+    let next: number;
+    switch (event.key) {
+      case 'Home': next = 0; break;
+      case 'End': next = items.length - 1; break;
+      case 'ArrowDown': next = index + 1; break;
+      case 'ArrowUp': next = index - 1; break;
+      case 'ArrowRight': next = index + (rtl ? -1 : 1); break;
+      case 'ArrowLeft': next = index + (rtl ? 1 : -1); break;
+      default: return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+    const target = items[(next + items.length) % items.length];
+    target._focus();
+    if (!target.isChecked && !this.readonly()) this._onButtonClick(target);
   }
 
   _emitChangeEvent(value: any): void {
     this.change.emit({ source: this, value });
   }
 
-  private _updateSelectedButtonsFromValue() {
-    const _buttonToggles = this._buttonToggles();
-    if (_buttonToggles) {
-      _buttonToggles.forEach(toggle => {
-        toggle._setChecked(this._isSelected(toggle.value()));
-      });
-    }
-  }
-
-  private _isSelected(val: any): boolean {
+  _isSelected(val: any): boolean {
     if (this.multiple()) {
       return Array.isArray(this.value()) && this.value().includes(val);
     }
@@ -91,7 +101,10 @@ export class ButtonToggleGroup implements FormValueControl<any>, AfterContentIni
     }
 
     if (this.multiple()) {
-      const currentValue = Array.isArray(this.value()) ? [...this.value()] : [];
+      const value = this.value();
+      const currentValue = Array.isArray(value)
+        ? [...value]
+        : this._buttonToggles().filter(item => item.isChecked).map(item => item.value());
       const index = currentValue.indexOf(toggle.value());
 
       if (index !== -1) {

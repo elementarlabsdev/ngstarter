@@ -90,7 +90,7 @@ export class NotificationList<T extends NotificationInterface> {
   private isEventFromInteractiveElement(event: Event): boolean {
     const target = event.target;
 
-    if (!(target instanceof HTMLElement)) {
+    if (!(target instanceof Element)) {
       return false;
     }
 

@@ -18,7 +18,7 @@ import { TemplatePortal } from '@angular/cdk/portal';
 import { Menu } from './menu/menu';
 import { MenuCloseReason } from './menu-types';
 import { Subscription, merge, EMPTY, fromEvent } from 'rxjs';
-import { filter } from 'rxjs/operators';
+import { filter, takeUntil } from 'rxjs/operators';
 import { MENU_TRIGGER, MENU_ITEM } from './menu-tokens';
 
 @Directive({
@@ -54,8 +54,9 @@ export class MenuTrigger implements OnDestroy {
   readonly menu = input<Menu | null>(null, { alias: 'ngsMenuTriggerFor' });
   readonly menuData = input<any>(undefined, { alias: 'ngsMenuTriggerData' });
   readonly menuDisabled = input(false, { transform: booleanAttribute, alias: 'ngsMenuDisabled' });
-  readonly xPosition = input<'before' | 'after'>('after');
-  readonly yPosition = input<'above' | 'below'>('below');
+  /** Omitted axes inherit the position defined by the menu. */
+  readonly xPosition = input<'before' | 'after'>();
+  readonly yPosition = input<'above' | 'below'>();
 
   readonly menuOpened = output<void>();
   readonly menuClosed = output<MenuCloseReason>();
@@ -150,7 +151,13 @@ export class MenuTrigger implements OnDestroy {
     const overlayRef = this._createOverlay();
     const strategy = overlayRef.getConfig().positionStrategy as FlexibleConnectedPositionStrategy;
 
-    strategy.positionChanges.subscribe(change => {
+    // The overlay is reused, but its menu and placement can change between opens.
+    const push = menu.pushIntoViewport();
+    strategy.withPositions(this._getPositions())
+      .withFlexibleDimensions(!push)
+      .withPush(push)
+      .withViewportMargin(push ? 8 : 0);
+    strategy.positionChanges.pipe(takeUntil(overlayRef.detachments())).subscribe(change => {
       menu._setPanelClasses(this._getPanelClasses(change.connectionPair));
     });
 
@@ -287,11 +294,7 @@ export class MenuTrigger implements OnDestroy {
       positionStrategy: this._overlay.position()
         .flexibleConnectedTo(this._elementRef)
         .withLockedPosition(false)
-        .withTransformOriginOn('.ngs-menu-panel')
-        .withPositions(this._getPositions())
-        .withFlexibleDimensions(!this.menu()?.pushIntoViewport())
-        .withPush(this.menu()?.pushIntoViewport() ?? false)
-        .withViewportMargin(this.menu()?.pushIntoViewport() ? 8 : 0),
+        .withTransformOriginOn('.ngs-menu-panel'),
       scrollStrategy: this._overlay.scrollStrategies.block(),
       hasBackdrop: !this._parentMenu,
       backdropClass: 'cdk-overlay-transparent-backdrop'
@@ -334,8 +337,8 @@ export class MenuTrigger implements OnDestroy {
       ];
     }
 
-    const xPosition = menu?.xPosition() || this.xPosition();
-    const yPosition = menu?.yPosition() || this.yPosition();
+    const xPosition = this.xPosition() ?? menu?.xPosition();
+    const yPosition = this.yPosition() ?? menu?.yPosition();
 
     if (yPosition === 'above') {
       return [

@@ -42,6 +42,8 @@ export class Api {
     { name: 'ngsMenuTriggerFor', description: 'The menu instance to be opened by this trigger.', type: 'Menu', default: 'null' },
     { name: 'ngsMenuTriggerData', description: 'Data to be passed to the menu instance.', type: 'any', default: 'undefined' },
     { name: 'ngsMenuDisabled', description: 'Whether the menu trigger is disabled.', type: 'boolean', default: 'false' },
+    { name: 'xPosition', description: 'Overrides horizontal alignment for this trigger.', type: "'before' | 'after'", default: 'Inherited from menu' },
+    { name: 'yPosition', description: 'Overrides vertical alignment for this trigger.', type: "'above' | 'below'", default: 'Inherited from menu' },
     { name: 'ngsMenuTriggerRestoreFocus', description: 'Whether the menu should restore focus to the trigger on close.', type: 'boolean', default: 'true' },
   ];
 

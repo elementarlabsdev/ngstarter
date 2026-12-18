@@ -24,6 +24,81 @@ class ButtonToggleHost {
 }
 
 describe('ButtonToggle', () => {
+  it('preserves initially checked siblings on the first multiple selection', () => {
+    TestBed.overrideTemplate(ButtonToggleHost, `
+      <ngs-button-toggle-group multiple>
+        <ngs-button-toggle value="red" checked>Red</ngs-button-toggle>
+        <ngs-button-toggle value="green" checked disabled>Green</ngs-button-toggle>
+        <ngs-button-toggle value="blue">Blue</ngs-button-toggle>
+      </ngs-button-toggle-group>
+    `);
+    const fixture = TestBed.createComponent(ButtonToggleHost);
+    fixture.detectChanges();
+    const group = fixture.debugElement.query(By.directive(ButtonToggleGroup)).injector.get(ButtonToggleGroup);
+    toggleButton(fixture, 'Red').click();
+    fixture.detectChanges();
+    expect(group.value()).toEqual(['green']);
+    expect(selectionIndicatorLabels(fixture)).toEqual(['Green']);
+    toggleButton(fixture, 'Blue').click();
+    fixture.detectChanges();
+    expect(group.value()).toEqual(['green', 'blue']);
+    expect(selectionIndicatorLabels(fixture)).toEqual(['Green', 'Blue']);
+  });
+
+  it('fills the toggle height even if the group wraps onto several rows', () => {
+    const fixture = TestBed.createComponent(ButtonToggleHost);
+    fixture.detectChanges();
+    const group = fixture.nativeElement.querySelector('ngs-button-toggle-group') as HTMLElement;
+    group.style.setProperty('--ngs-button-toggle-button-height', '35px');
+    group.style.width = '90px';
+    for (const button of group.querySelectorAll('button')) {
+      expect(button.clientHeight).toBeGreaterThanOrEqual(35);
+      expect(button.clientHeight).toBe(button.parentElement!.clientHeight);
+    }
+  });
+
+  it('moves the single tab stop and checked state together, including in RTL', () => {
+    const fixture = TestBed.createComponent(ButtonToggleHost);
+    fixture.detectChanges();
+    const green = toggleButton(fixture, 'Green');
+    const blue = toggleButton(fixture, 'Blue');
+    expect(green.tabIndex).toBe(0);
+    expect(blue.tabIndex).toBe(-1);
+    green.focus();
+    green.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    fixture.detectChanges();
+    expect(document.activeElement).toBe(blue);
+    expect(blue.getAttribute('aria-checked')).toBe('true');
+    expect(green.tabIndex).toBe(-1);
+    expect(blue.tabIndex).toBe(0);
+    fixture.nativeElement.dir = 'rtl';
+    blue.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    fixture.detectChanges();
+    expect(document.activeElement).toBe(green);
+    expect(green.getAttribute('aria-checked')).toBe('true');
+    fixture.componentInstance.readonly.set(true);
+    fixture.detectChanges();
+    green.dispatchEvent(new KeyboardEvent('keydown', { key: 'End' }));
+    fixture.detectChanges();
+    expect(document.activeElement).toBe(blue);
+    expect(green.getAttribute('aria-checked')).toBe('true');
+    expect(blue.getAttribute('aria-checked')).toBe('false');
+  });
+
+  it('lets an initially checked standalone button toggle off and on', () => {
+    const fixture = TestBed.createComponent(ButtonToggle);
+    fixture.componentRef.setInput('checked', true);
+    fixture.detectChanges();
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+    button.click();
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-pressed')).toBe('false');
+    button.click();
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-pressed')).toBe('true');
+  });
+
   it('restores press feedback only after both group restrictions are lifted', () => {
     const fixture = TestBed.createComponent(ButtonToggleHost);
     fixture.detectChanges();

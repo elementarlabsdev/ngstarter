@@ -1,20 +1,17 @@
 import {
-  AfterContentInit,
+  afterRenderEffect,
   booleanAttribute,
-  ChangeDetectorRef,
-  Component, effect,
+  ChangeDetectionStrategy,
+  Component,
+  contentChildren,
   ElementRef,
   forwardRef,
-  inject, input,
-  OnChanges,
-  OnInit, model, output,
-  Renderer2, SimpleChanges,
-  contentChildren,
-  Signal,
-  DestroyRef,
-  ChangeDetectionStrategy
+  inject,
+  input,
+  model,
+  output,
+  signal,
 } from '@angular/core';
-import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { FormValueControl } from '@angular/forms/signals';
 import { SegmentedTriggerSize, SEGMENTED } from '../types';
 import { SegmentedButton } from '../segmented-button/segmented-button';
@@ -36,10 +33,10 @@ import { SegmentedButton } from '../segmented-button/segmented-button';
     '[attr.aria-readonly]': 'readonly() || null',
     'class': 'ngs-segmented',
     '[class.is-disabled]': 'disabled()',
-    '(window:resize)': '_onResize()',
+    '[attr.ngs-segmented-size]': 'size()',
   },
 })
-export class Segmented implements OnInit, OnChanges, AfterContentInit, FormValueControl<any> {
+export class Segmented implements FormValueControl<any> {
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly touch = output<void>();
 
@@ -49,19 +46,12 @@ export class Segmented implements OnInit, OnChanges, AfterContentInit, FormValue
     }
   }
 
-  private _elementRef = inject(ElementRef);
-  private _renderer = inject(Renderer2);
-  private _cdr = inject(ChangeDetectorRef);
-  private _destroyRef = inject(DestroyRef);
-  private _isDestroyed = false;
-
-  readonly _buttons = contentChildren(forwardRef(() => SegmentedButton), { descendants: true });
-
-  readonly _buttonElements = contentChildren(forwardRef(() => SegmentedButton), { read: ElementRef, descendants: true });
-
-  _thumbWidth = 0;
-  _thumbLeft = 0;
-  _thumbOpacity = 0;
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  readonly _buttons = contentChildren(SegmentedButton, { descendants: true });
+  readonly _buttonElements = contentChildren(SegmentedButton, {
+    read: ElementRef<HTMLElement>, descendants: true,
+  });
+  protected readonly thumb = signal<{ start: number; top: number; width: number; height: number } | null>(null);
 
   readonly value = model<any>(null);
   disabled = input(false, {
@@ -77,66 +67,42 @@ export class Segmented implements OnInit, OnChanges, AfterContentInit, FormValue
   }
 
   constructor() {
-    this._destroyRef.onDestroy(() => {
-      this._isDestroyed = true;
-    });
-
-    effect(() => {
-      this.value();
-      this._updateThumb();
-    });
-
-    toObservable(this._buttons).pipe(takeUntilDestroyed()).subscribe(() => {
-      this._updateThumb();
-    });
-  }
-
-  ngOnInit() {
-    this._renderer.setAttribute(this._elementRef.nativeElement, 'ngs-segmented-size', this.size());
-  }
-
-  ngAfterContentInit() {
-    this._updateThumb();
-  }
-
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes['size']) {
-      this._renderer.setAttribute(this._elementRef.nativeElement, 'ngs-segmented-size', this.size());
-      this._updateThumb();
-    }
-
-  }
-
-  _onResize() {
-    this._updateThumb();
-  }
-
-  private _updateThumb() {
-    setTimeout(() => {
-      if (this._isDestroyed) return;
-      const buttons = this._buttons();
-      if (!buttons) {
+    afterRenderEffect(onCleanup => {
+      this.size();
+      this.readonly();
+      this.disabled();
+      const elements = this._buttonElements();
+      const index = this._buttons().findIndex(button => button._isSelected);
+      const selected = elements[index]?.nativeElement;
+      if (!selected) {
+        this.thumb.set(null);
         return;
       }
-      const index = buttons.findIndex(btn => btn._isSelected);
-      const element = this._buttonElements()[index]?.nativeElement;
 
-      if (element) {
-        this._thumbWidth = element.offsetWidth;
-        this._thumbLeft = element.offsetLeft;
-        this._thumbOpacity = 1;
-        const host: HTMLElement = this._elementRef.nativeElement;
-        if (host.scrollWidth > host.clientWidth) {
-          const bounds = host.getBoundingClientRect();
-          const selected = element.getBoundingClientRect();
-          if (selected.left < bounds.left) host.scrollLeft += selected.left - bounds.left;
-          else if (selected.right > bounds.right) host.scrollLeft += selected.right - bounds.right;
-        }
-      } else {
-        this._thumbWidth = 0;
-        this._thumbOpacity = 0;
-      }
-      this._cdr.detectChanges();
+      const host = this.host.nativeElement;
+      const measure = () => {
+        const top = selected.offsetTop;
+        const width = selected.offsetWidth;
+        const height = selected.offsetHeight;
+        const rtl = getComputedStyle(host).direction === 'rtl';
+        const start = rtl ? host.clientWidth - selected.offsetLeft - width : selected.offsetLeft;
+        this.thumb.update(previous =>
+          previous && previous.start === start && previous.width === width &&
+          previous.top === top && previous.height === height ? previous : { start, top, width, height });
+
+        if (host.scrollWidth <= host.clientWidth) return;
+        const bounds = host.getBoundingClientRect();
+        const button = selected.getBoundingClientRect();
+        if (button.left < bounds.left) host.scrollLeft += button.left - bounds.left;
+        else if (button.right > bounds.right) host.scrollLeft += button.right - bounds.right;
+      };
+
+      measure();
+      // A label, projected icon or web font can move the selected item without a window resize.
+      const observer = new ResizeObserver(measure);
+      observer.observe(host);
+      for (const element of elements) observer.observe(element.nativeElement);
+      onCleanup(() => observer.disconnect());
     });
   }
 

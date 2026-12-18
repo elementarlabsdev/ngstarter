@@ -7,7 +7,7 @@
 .ngs-menu-panel {
   background: var(--ngs-menu-background, var(--ngs-dropdown-bg));
   box-shadow: var(--ngs-menu-shadow, var(--ngs-dropdown-shadow));
-  border-radius: var(--ngs-dropdown-radius);
+  border-radius: var(--ngs-menu-radius, var(--ngs-dropdown-radius));
   max-height: var(--ngs-menu-max-height, 80dvh);
 
   display: flex;

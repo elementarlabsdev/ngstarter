@@ -13,7 +13,8 @@ import { RadioCard } from '../radio-card/radio-card';
     '(focusout)': 'onFocusOut($event)',
     '[attr.aria-readonly]': 'readonly() || null',
     'class': 'ngs-radio-card-group',
-    '[class.is-disabled]': 'disabled()'
+    '[class.is-disabled]': 'disabled()',
+    '[attr.aria-disabled]': 'disabled() || null'
   }
 })
 export class RadioCardGroup implements FormValueControl<any> {
@@ -30,8 +31,9 @@ export class RadioCardGroup implements FormValueControl<any> {
   readonly disabled = input(false, { transform: booleanAttribute });
 
   readonly cards = contentChildren(forwardRef(() => RadioCard), { descendants: true });
-  readonly tabStop = computed(() => this.disabled() ? null :
-    this.cards().find(card => card.ready() && card.isSelected()) ?? this.cards()[0] ?? null);
+  readonly enabledCards = computed(() => this.cards().filter(card => !card.isDisabled()));
+  readonly tabStop = computed(() => this.enabledCards().find(card => card.ready() && card.isSelected())
+    ?? this.enabledCards()[0] ?? null);
 
   selectValue(value: any): void {
     if (this.disabled() || this.readonly()) {

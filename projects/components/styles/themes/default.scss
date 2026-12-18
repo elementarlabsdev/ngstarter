@@ -134,9 +134,10 @@
   --ngs-screen-loader-overlay-bg: rgb(242 242 242 / 96%);
 
   --ngs-density-scale: 0;
-  --ngs-control-height-sm: calc(2.25rem + var(--ngs-density-scale) * 1px);
-  --ngs-control-height-md: calc(2.75rem + var(--ngs-density-scale) * 1px);
-  --ngs-control-height-lg: calc(3.25rem + var(--ngs-density-scale) * 1px);
+  --ngs-control-height-md: calc(2.375rem + var(--ngs-density-scale) * 1px);
+  --ngs-control-height-step: 0.375rem;
+  --ngs-control-height-sm: calc(var(--ngs-control-height-md) - var(--ngs-control-height-step));
+  --ngs-control-height-lg: calc(var(--ngs-control-height-md) + var(--ngs-control-height-step));
   --ngs-control-padding-x: --spacing(4);
   --ngs-control-gap: --spacing(2);
   --ngs-control-radius: var(--ngs-radius-md);
@@ -145,10 +146,11 @@
 
   --ngs-button-height: var(--ngs-button-md-height);
   --ngs-button-radius: var(--ngs-control-radius);
-  --ngs-button-font-size: 1.0625rem;
+  --ngs-button-md-text-size: var(--ngs-control-text-size);
+  --ngs-button-font-size: var(--ngs-button-md-text-size);
   --ngs-button-font-weight: 560;
-  --ngs-button-sm-height: calc(2.1875rem + var(--ngs-density-scale) * 1px);
-  --ngs-button-md-height: calc(2.8125rem + var(--ngs-density-scale) * 1px);
+  --ngs-button-sm-height: var(--ngs-control-height-sm);
+  --ngs-button-md-height: var(--ngs-control-height-md);
   --ngs-button-padding-x: 1.0625rem;
   --ngs-button-lg-padding-x: 1.3125rem;
   --ngs-button-lg-radius: 0.625rem;
@@ -183,10 +185,10 @@
   --ngs-field-border-width: 0px;
   --ngs-field-radius: 0.6875rem;
   --ngs-field-font-size: var(--ngs-control-text-size);
-  --ngs-field-container-height: calc(2.625rem + var(--ngs-density-scale) * 1px);
+  --ngs-field-container-height: var(--ngs-control-height-md);
   --ngs-field-infix-height: var(--ngs-field-container-height);
   --ngs-field-input-height: 1.5rem;
-  --ngs-field-no-label-padding-y: 0.5rem;
+  --ngs-field-no-label-padding-y: max(0px, calc((var(--ngs-field-container-height) - var(--ngs-field-input-height)) / 2));
   --ngs-field-padding-x: 0.9375rem;
   --ngs-field-filled-bg: var(--ngs-field-bg);
 
@@ -194,7 +196,7 @@
   --ngs-dropdown-shadow: var(--ngs-shadow-md);
   --ngs-dropdown-radius: 1rem;
   --ngs-dropdown-border: 1px solid var(--ngs-color-border);
-  --ngs-dropdown-height: 2.625rem;
+  --ngs-dropdown-height: var(--ngs-control-height-md);
   --ngs-dropdown-padding: var(--ngs-space-2);
   --ngs-dropdown-item-radius: var(--ngs-radius-sm);
   --ngs-dropdown-item-hover-bg: var(--ngs-state-hover-bg);
@@ -210,7 +212,9 @@
   --ngs-overlay-backdrop-blur: 0px;
 
   --ngs-table-bg: var(--ngs-color-surface);
-  --ngs-table-header-bg: var(--ngs-color-surface-container-low);
+  --ngs-table-header-bg: var(--ngs-color-surface-container);
+  --ngs-table-hover-bg: var(--ngs-color-surface-container-low);
+  --ngs-table-selected-bg: var(--ngs-color-surface-container-high);
   --ngs-table-row-bg: var(--ngs-color-surface);
   --ngs-table-border-color: var(--ngs-color-border);
   --ngs-table-row-height: 3rem;
@@ -232,11 +236,11 @@
   --ngs-status-success-color: #167255;
   --ngs-status-review-bg: #f0ebff;
   --ngs-status-review-color: #6341c0;
-  --ngs-table-header-color: var(--ngs-color-on-surface);
+  --ngs-table-header-color: var(--ngs-color-on-surface-variant);
   --ngs-table-header-row-height: 2.265625rem;
   --ngs-table-cell-font-size: 0.9375rem;
   --ngs-table-header-cell-font-size: 0.9375rem;
-  --ngs-table-header-cell-font-weight: 610;
+  --ngs-table-header-cell-font-weight: 400;
 
   --ngs-avatar-size: 2rem;
   --ngs-avatar-label-weight: 550;
@@ -260,16 +264,26 @@
   --ngs-slide-toggle-height: 1.5625rem;
   --ngs-slide-toggle-thumb-size: 1.1875rem;
 
-  --ngs-segmented-label-weight: 560;
-  --ngs-segmented-selected-weight: 560;
-  --ngs-segmented-bg: transparent;
-  --ngs-segmented-inset: 0px;
-  --ngs-segmented-item-bg: var(--ngs-color-surface-container-high);
+  --ngs-segmented-label-weight: 450;
+  --ngs-segmented-selected-weight: 600;
+  --ngs-segmented-bg: var(--ngs-color-surface-container-high);
+  --ngs-segmented-inset: var(--ngs-space-1);
+  --ngs-segmented-item-gap: var(--ngs-space-1);
+  --ngs-segmented-item-bg: transparent;
   --ngs-segmented-item-color: var(--ngs-color-on-surface);
+  --ngs-segmented-item-hover-bg: var(--ngs-color-neutral-400);
   --ngs-segmented-item-icon-gap: 0.5625rem;
   --ngs-segmented-item-icon-size: 1.125rem;
-  --ngs-segmented-button-selected-bg: var(--ngs-button-filled-bg);
-  --ngs-segmented-button-selected-shadow: none;
+  --ngs-segmented-active-color: var(--ngs-color-on-surface);
+  --ngs-segmented-button-selected-bg: var(--ngs-color-surface);
+  --ngs-segmented-button-selected-hover-bg: var(--ngs-segmented-button-selected-bg);
+  --ngs-segmented-button-selected-shadow: var(--ngs-shadow-sm);
+  --ngs-segmented-button-height: calc(var(--ngs-control-height-md) - 2 * var(--ngs-segmented-inset));
+  --ngs-segmented-sm-button-height: calc(var(--ngs-control-height-sm) - 2 * var(--ngs-segmented-inset));
+  --ngs-segmented-label-size: var(--ngs-control-text-size);
+  --ngs-segmented-sm-label-size: var(--ngs-font-size-sm);
+  --ngs-segmented-button-radius: var(--ngs-radius-sm);
+  --ngs-segmented-radius: var(--ngs-radius-lg);
 
   --ngs-card-bg: var(--ngs-color-surface);
   --ngs-card-border-color: #ddd;
@@ -291,7 +305,9 @@
   --ngs-card-radius: 1rem;
 
   --ngs-nav-heading-font-size: 0.875rem;
-  --ngs-sidebar-nav-heading-font-size: var(--ngs-nav-heading-font-size);
+  --ngs-sidebar-nav-heading-font-size: var(--ngs-font-size-base);
+  --ngs-sidebar-nav-heading-color: #6a6a6a;
+  --ngs-sidebar-nav-heading-tracking: -0.01em;
   --ngs-navigation-item-space-y: var(--ngs-nav-items-gap);
   --ngs-nav-heading-text-transform: none;
   --ngs-nav-heading-font-weight: 400;
@@ -325,6 +341,7 @@
   --ngs-panel-action-size: 2rem;
   --ngs-panel-content-radius: 0.75rem;
   --ngs-nav-item-height: 2.265625rem;
+  --ngs-nav-arrow-size: 1rem;
   --ngs-nav-item-icon-size: 1.125rem;
   --ngs-breadcrumb-gap: var(--ngs-nav-item-gap);
   --ngs-breadcrumb-weight: var(--ngs-nav-item-font-weight);
@@ -347,6 +364,7 @@
 
 @mixin default-dark {
   color-scheme: dark;
+  --ngs-segmented-button-selected-bg: var(--ngs-color-outline-variant);
   --ngs-status-success-bg: var(--ngs-color-success-container);
   --ngs-status-success-color: var(--ngs-color-on-success-container);
   --ngs-status-review-bg: var(--ngs-color-review-container);
@@ -421,6 +439,7 @@
   --ngs-color-on-surface-loading: #f4f4f4;
   --ngs-color-on-surface: #f4f4f4;
   --ngs-color-on-surface-variant: #b4b4b4;
+  --ngs-sidebar-nav-heading-color: var(--ngs-color-on-surface-variant);
   --ngs-color-neutral-50: #141414;
   --ngs-color-neutral-100: #202020;
   --ngs-color-neutral-200: #262626;
@@ -480,6 +499,29 @@
 :root:not([data-ngs-theme]),
 [data-ngs-theme='default'] {
   @include default-light;
+
+  ngs-sidebar {
+    --ngs-nav-item-height: var(--ngs-control-height-md);
+    --ngs-nav-nested-item-height: var(--ngs-nav-item-height);
+    --ngs-nav-item-padding: 0 var(--ngs-space-2);
+    --ngs-sidebar-nav-badge-arrow-spacing: var(--ngs-space-2);
+    --ngs-nav-item-hover-bg: var(--ngs-color-neutral-400);
+    --ngs-nav-action-pressed-bg: color-mix(in srgb, var(--ngs-nav-item-hover-bg), var(--ngs-color-on-surface) 8%);
+
+    :where(.ngs-sidebar-nav-item, .ngs-sidebar-nav-group-toggle):where(:has([ngsSidebarNavItemBadge])) {
+      --ngs-sidebar-nav-item-font-size: var(--ngs-sidebar-counted-item-font-size, var(--ngs-font-size-lg));
+      --ngs-sidebar-nav-item-icon-size: var(--ngs-sidebar-counted-item-icon-size, 1.375rem);
+      --ngs-sidebar-nav-item-icon-width: var(--ngs-sidebar-nav-item-icon-size);
+      --ngs-sidebar-nav-item-gap: 0.625rem;
+      --ngs-sidebar-nav-item-padding: 0 var(--ngs-space-3);
+      --ngs-sidebar-nav-item-radius: var(--ngs-radius-md);
+    }
+
+    ngs-sidebar-header ngs-form-field:has(input[type='search']) {
+      --ngs-form-field-bg: var(--ngs-color-tertiary-container);
+      --ngs-field-hover-bg: var(--ngs-nav-item-hover-bg);
+    }
+  }
 
   --ngs-content-editor-grid-gap-small: 0.25rem;
   --ngs-content-editor-grid-gap-medium: 0.625rem;
@@ -609,8 +651,6 @@
     --ngs-field-textarea-padding: 0.5rem 0 0.59375rem;
   }
   --ngs-field-focus-width: 1.5px;
-  --ngs-segmented-radius: var(--ngs-radius-lg);
-  --ngs-segmented-active-color: var(--ngs-button-filled-color);
   --ngs-tooltip-radius: 0.5rem;
   --ngs-tooltip-font-size: var(--ngs-control-text-size);
   --ngs-tooltip-font-weight: 400;
@@ -866,7 +906,7 @@
   --ngs-step-tracker-item-gap: 1.5625rem;
   --ngs-step-tracker-label-font-size: 1.0625rem;
   --ngs-alert-action-height: 2.25rem;
-  --ngs-notification-gap: 0.9375rem;
+  --ngs-notification-gap: 0.625rem;
   --ngs-expansion-open-bg: var(--ngs-color-surface-container-low);
   --ngs-expansion-open-shadow: none;
   --ngs-expansion-title-font-size: var(--ngs-control-text-size);
@@ -926,7 +966,6 @@
 
     &.ngs-select-disabled {
       background: var(--ngs-field-disabled-bg);
-      .ngs-select-arrow-wrapper { opacity: var(--ngs-select-disabled-opacity, 0.38); }
     }
 
     .ngs-select-clear-button:focus-visible {
@@ -1064,10 +1103,11 @@
   --ngs-digit-roller-default-min-width: 0;
   --ngs-digit-roller-number-variant: normal;
   --ngs-digit-roller-features: normal;
-  --ngs-sort-arrow-gap: 0.5625rem;
+  --ngs-sort-arrow-gap: 0.625rem;
   --ngs-sort-arrow-size: 1.125rem;
 
   ngs-data-view {
+    --ngs-table-header-cell-font-weight: var(--ngs-data-view-header-weight);
     --ngs-data-view-column-settings-display: flex;
     --ngs-data-view-hl-header-row-bg: var(--ngs-data-view-highlight);
     --ngs-state-selected-bg: var(--ngs-color-surface-container-high);
@@ -1181,6 +1221,16 @@
     --ngs-sort-disabled-opacity: 1;
     --ngs-data-view-cell-padding: var(--ngs-table-cell-padding);
 
+    // The header clips its contents. Reserve room for the inset focus ring.
+    .header-cell > .ngs-sort-header:not(.ngs-sort-header-disabled) {
+      margin-inline: -0.375rem;
+
+      .ngs-sort-header-content {
+        padding: 0.25rem 0.375rem;
+        --ngs-sort-hover-shadow: none;
+      }
+    }
+
     // Keep the end-aligned heading above its values when column actions are available.
     .header-cell:has(> .justify-end) .ngs-data-view-column-settings-btn {
       order: -1;
@@ -1190,6 +1240,11 @@
     // Selection already provides the leading inset for the first data column.
     .grid-root:has(.cell-selection) :is(.header-cell, .cell)[aria-colindex="2"] {
       padding-inline-start: 0.0625rem;
+    }
+
+    .grid-root:has(.cell-selection):has(.header-cell[aria-colindex="2"] > .ngs-sort-header:not(.ngs-sort-header-disabled))
+      :is(.header-cell, .cell)[aria-colindex="2"] {
+      padding-inline-start: 0.375rem;
     }
 
     --ngs-data-view-row-divider: none;
@@ -1212,11 +1267,20 @@
   --ngs-sort-focus-radius: var(--ngs-radius-md);
   --ngs-sort-focus-offset: 3px;
   --ngs-sort-hover-opacity: 1;
-  --ngs-sort-disabled-opacity: 0.46;
-  --ngs-sort-header-type: 610 0.9375rem/1.35 var(--ngs-font-family-base);
+  --ngs-sort-disabled-opacity: 0.38;
+  --ngs-sort-content-width: fit-content;
+  --ngs-sort-header-type: 400 1.125rem/1.35 var(--ngs-font-family-base);
   --ngs-sort-header-tracking: var(--ngs-control-letter-spacing);
-  --ngs-sort-hover-filter: var(--ngs-nav-hover-filter);
-  --ngs-sort-hover-bg: var(--ngs-nav-item-hover-bg);
+  --ngs-sort-hover-bg: var(--ngs-color-surface-container);
+  --ngs-sort-hover-shadow: 0 0 0 0.3125rem var(--ngs-state-hover-bg);
+  --ngs-sort-hover-idle-display: inline;
+  --ngs-sort-hover-direction-display: none;
+
+  :is(.ngs-table, .ngs-native-table, ngs-data-view) {
+    --ngs-sort-header-type: var(--ngs-table-header-cell-font-weight) var(--ngs-table-header-cell-font-size)/1.35 var(--ngs-font-family-base);
+    --ngs-sort-hover-bg: var(--ngs-color-surface-container-highest);
+    --ngs-sort-hover-shadow: 0 0 0 0.25rem var(--ngs-sort-hover-bg);
+  }
   --ngs-autocomplete-label-leading: calc(0.875rem * 1.3);
   --ngs-autocomplete-focus-shadow: 0 0 0 1.6px var(--ngs-color-primary),
     0 0 0 4px color-mix(in srgb, var(--ngs-color-primary) 6.67%, transparent);
@@ -1257,7 +1321,7 @@
   --ngs-button-filled-shadow: none;
   --ngs-button-spinner-size: 1.125rem;
   --ngs-button-loading-opacity: 0.46;
-  --ngs-button-lg-text-size: 1.125rem;
+  --ngs-button-lg-text-size: var(--ngs-font-size-base);
   --ngs-button-text-icon-radius: var(--ngs-button-radius);
   --ngs-radio-disabled-selected-bg: var(--ngs-choice-selected-bg);
   --ngs-choice-disabled-opacity: 0.46;
@@ -1284,6 +1348,13 @@
   --ngs-switch-thumb-top: calc((var(--ngs-slide-toggle-height) - var(--ngs-slide-toggle-thumb-size)) / 2);
   --ngs-switch-thumb-transform: none;
   --ngs-choice-focus-outline: 2px solid var(--ngs-state-focus-ring);
+
+  // Simple pairs share a row when they fit. Keep settings lists and descriptions stacked.
+  ngs-checkbox-group:has(> ngs-checkbox:first-child + ngs-checkbox:last-child):not(:has(.description:not(:empty))),
+  ngs-slide-toggle-group:has(> ngs-slide-toggle:first-child + ngs-slide-toggle:last-child) {
+    flex-flow: row wrap;
+    align-items: center;
+  }
 
   @media (hover: hover) {
     ngs-checkbox:not(.ngs-checkbox-disabled, :has(input[aria-readonly=true])):hover .ngs-checkbox-frame,
@@ -1346,6 +1417,24 @@
 
   --ngs-readonly-lock-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Crect x='4' y='8' width='12' height='10' rx='2.5'/%3E%3Cpath d='M6.5 8V5.5a3.5 3.5 0 0 1 7 0V8M10 12v2'/%3E%3C/svg%3E") center / contain no-repeat;
 
+  :is(ngs-segmented:not(.is-disabled), ngs-button-toggle-group:not([aria-disabled=true]))[aria-readonly=true],
+  ngs-radio-card-group[aria-readonly=true]:not(.is-disabled) {
+    position: relative;
+    padding-inline-end: 1.375rem;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline-end: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1rem;
+      height: 1rem;
+      background: currentColor;
+      mask: var(--ngs-readonly-lock-mask);
+    }
+  }
+
   :is(ngs-chip-grid, ngs-chip-listbox)[aria-readonly=true]:not([aria-disabled=true]):has(.ngs-chip, .ngs-chip-input) {
     position: relative;
     padding-inline-end: 1.5rem;
@@ -1374,6 +1463,20 @@
       height: 1rem;
       background: currentColor;
       mask: var(--ngs-readonly-lock-mask);
+    }
+  }
+
+  // Show a single trailing lock when both choices are read-only.
+  ngs-checkbox-group:not(:has(.description:not(:empty))),
+  ngs-slide-toggle-group {
+    > :first-child:has(+ :last-child input[aria-readonly=true]:not(:disabled, [aria-disabled=true])) {
+      :is(.ngs-checkbox-layout, .ngs-slide-toggle-label)::after { display: none; }
+    }
+  }
+
+  ngs-radio-group[aria-readonly=true].ngs-radio-group-horizontal {
+    > ngs-radio-button:first-child:has(+ ngs-radio-button:last-child:not(.ngs-radio-button-disabled)) .ngs-radio-button-label::after {
+      display: none;
     }
   }
 
@@ -1470,7 +1573,25 @@
   --ngs-choice-card-icon-gap: 1.3125rem;
   --ngs-choice-stroke: 1.5px;
   --ngs-choice-surface: var(--ngs-color-surface);
-  --ngs-segmented-item-gap: 0.3125rem;
+  // Keep the read-only lock outside the options. Long interactive strips can scroll.
+  .ngs-segmented[aria-readonly=true]:not(.is-disabled),
+  .ngs-segmented:not(:has(> :nth-child(5 of .ngs-segmented-button))) {
+    flex-wrap: wrap;
+    overflow: clip;
+
+    > .ngs-segmented-button:not(.icon-only) {
+      flex: 1 0 auto;
+      max-width: 100%;
+      min-height: var(--ngs-segmented-button-height);
+      height: auto;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .ngs-button-toggle-group:not(.ngs-button-toggle-group-vertical, .only-icon) > .ngs-button-toggle {
+    flex: 1 0 auto;
+  }
 
   @media (max-width: 30rem) {
     .ngs-button-toggle-group:not(.ngs-button-toggle-group-vertical) {
@@ -1520,18 +1641,9 @@
         padding-block: var(--ngs-space-1);
       }
 
-      // The sliding background spans one row. Use each button's surface when wrapping.
-      &:has(> :nth-child(4 of .ngs-segmented-button:not(.icon-only))) {
-        flex-wrap: wrap;
-
-        .ngs-segmented-thumb { display: none; }
-
+      &:has(> :nth-child(4 of .ngs-segmented-button:not(.icon-only))):not(:has(> :nth-child(5 of .ngs-segmented-button))) {
         .ngs-segmented-button {
-          flex: 1 0 40%;
-
-          &.is-selected {
-            background: var(--ngs-segmented-button-selected-bg);
-          }
+          flex-basis: 40%;
         }
       }
     }
@@ -1643,8 +1755,16 @@
   --ngs-kanban-drag-angle: -3deg;
   --ngs-kanban-drag-shadow: var(--ngs-shadow-sm);
   --ngs-kanban-header-inset: 0.5rem;
-  --ngs-notification-message-size: var(--ngs-control-text-size);
-  --ngs-notification-time-size: var(--ngs-font-size-sm);
+  --ngs-notification-message-size: 1rem;
+  --ngs-notification-time-size: 0.9375rem;
+
+  .ngs-notification-list, .ngs-notification {
+    --ngs-notification-hover-bg: var(--ngs-color-surface-container);
+    --ngs-notification-is-unread-hover-bg: var(--ngs-notification-hover-bg);
+    --ngs-notification-radius: var(--ngs-radius-md);
+
+    .ngs-notification-avatar { --ngs-avatar-size: 2.25rem; }
+  }
 
   ngs-step-tracker {
     --ngs-step-tracker-label-font-weight: var(--ngs-action-weight);
@@ -1743,16 +1863,17 @@
   --ngs-option-padding: var(--ngs-nav-item-padding);
   --ngs-option-gap: var(--ngs-nav-item-gap);
   --ngs-option-tracking: var(--ngs-control-letter-spacing);
-  --ngs-menu-padding: 0.6875rem;
-  --ngs-menu-item-height: 2.875rem;
-  --ngs-menu-item-font-size: 1rem;
-  --ngs-menu-item-radius: var(--ngs-radius-md);
-  --ngs-menu-item-icon-size: 1.375rem;
+  --ngs-menu-padding: var(--ngs-space-3);
+  --ngs-menu-radius: var(--ngs-radius-lg);
+  --ngs-menu-item-height: var(--ngs-nav-item-height);
+  --ngs-menu-item-font-size: var(--ngs-nav-item-font-size);
+  --ngs-menu-item-radius: var(--ngs-nav-item-radius);
+  --ngs-menu-item-icon-size: var(--ngs-nav-item-icon-size);
   --ngs-menu-item-selected-background: var(--ngs-color-surface-container-high);
   --ngs-menu-item-focus-background: var(--ngs-dropdown-bg);
   --ngs-menu-item-font-weight: 400;
-  --ngs-menu-item-gap: 0.625rem;
-  --ngs-menu-item-padding: 0.75rem;
+  --ngs-menu-item-gap: var(--ngs-nav-item-gap);
+  --ngs-menu-item-padding: var(--ngs-nav-item-padding);
 
   .ngs-menu-content > .ngs-menu-item + .ngs-menu-item {
     margin-block-start: var(--ngs-space-1);
@@ -1857,6 +1978,10 @@
   --ngs-dialog-actions-divider: var(--ngs-color-border);
   --ngs-dialog-action-height: var(--ngs-button-sm-height);
   --ngs-dialog-action-size: var(--ngs-font-size-sm);
+  .ngs-dialog-actions > .ngs-button:not([data-ngs-size], .ngs-icon-button) {
+    --ngs-button-padding-x: var(--ngs-space-3);
+    --ngs-button-radius: var(--ngs-radius-sm);
+  }
   --ngs-bottom-sheet-handle-content: "";
   --ngs-bottom-sheet-handle: var(--ngs-color-outline-variant);
   --ngs-bottom-sheet-padding: 1.125rem;
@@ -1915,14 +2040,14 @@
     }
 
     .footer, .toolbar {
-      button.ngs-button {
+      button.ngs-button:not([data-ngs-size]) {
         --ngs-button-height: var(--ngs-button-sm-height);
         --ngs-button-loading-min-width: auto;
         --ngs-button-font-size: var(--ngs-font-size-sm);
         --ngs-button-padding-x: 0.625rem;
       }
 
-      button.ngs-icon-button {
+      button.ngs-icon-button:not([data-ngs-size]) {
         --ngs-button-height: 2rem;
         --ngs-icon-size: 1.125rem;
       }
@@ -1962,7 +2087,7 @@
   --ngs-calendar-cell-today-border: 1px solid var(--ngs-color-primary);
   --ngs-calendar-header-padding: 8px;
   --ngs-calendar-cell-in-range-bg: var(--ngs-state-selected-bg);
-  --ngs-step-size: 2.625rem;
+  --ngs-step-size: var(--ngs-control-height-md);
   --ngs-tracker-size: 2.375rem;
   --ngs-tracker-active-stroke: 0px;
   --ngs-tracker-active-shadow: none;
@@ -2017,8 +2142,12 @@
   }
 
   ngs-radio-card:not(:has(> .leading-icon:not(:empty))) {
-    padding-inline-start: calc(var(--ngs-radio-card-padding) + var(--ngs-checkbox-size) + 0.8125rem);
-    padding-inline-end: var(--ngs-radio-card-padding);
+    @container ngs-radio-card (width >= 9rem) {
+      > .body {
+        padding-inline-start: calc(var(--ngs-checkbox-size) + 0.8125rem);
+        padding-inline-end: 0;
+      }
+    }
 
     > .button {
       inset-inline: var(--ngs-radio-card-padding) auto;
@@ -2059,17 +2188,23 @@
   --ngs-tab-content-gap: 0.5625rem;
   --ngs-tab-label-gap: 0.75rem;
   --ngs-tab-label-active-border-bottom: 2px solid var(--ngs-color-primary);
-  --ngs-segmented-button-height: var(--ngs-button-sm-height);
+  --ngs-toggle-group-bg: transparent;
+  --ngs-toggle-group-inset: 0px;
+  --ngs-toggle-group-gap: 0.3125rem;
+  --ngs-toggle-height: var(--ngs-button-sm-height);
+  --ngs-toggle-bg: var(--ngs-color-surface-container-high);
+  --ngs-toggle-checked-bg: var(--ngs-button-filled-bg);
+  --ngs-toggle-checked-color: var(--ngs-button-filled-color);
+  --ngs-toggle-checked-shadow: none;
   --ngs-toggle-disabled-opacity: var(--ngs-choice-disabled-opacity);
-  --ngs-toggle-disabled-bg: var(--ngs-segmented-item-bg);
+  --ngs-toggle-disabled-bg: var(--ngs-toggle-bg);
   --ngs-toggle-disabled-color: var(--ngs-segmented-item-color);
-  --ngs-toggle-checked-disabled-bg: var(--ngs-segmented-button-selected-bg);
-  --ngs-toggle-checked-disabled-color: var(--ngs-segmented-active-color);
+  --ngs-toggle-checked-disabled-bg: var(--ngs-toggle-checked-bg);
+  --ngs-toggle-checked-disabled-color: var(--ngs-toggle-checked-color);
   --ngs-toggle-group-stroke: 0px;
   --ngs-toggle-group-min-height: 0px;
   --ngs-toggle-label-size: 0.875rem;
-  --ngs-toggle-label-weight: var(--ngs-segmented-label-weight);
-  --ngs-segmented-button-radius: var(--ngs-radius-sm);
+  --ngs-toggle-label-weight: var(--ngs-button-font-weight);
   --ngs-progress-bar-height: 0.5rem;
   --ngs-dialog-header-padding: 1.125rem 3.5rem 0.875rem 1.125rem;
   --ngs-dialog-title-font-size: 1.25rem;

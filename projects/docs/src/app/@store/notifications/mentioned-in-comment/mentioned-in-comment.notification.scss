@@ -4,8 +4,7 @@
   gap: var(--ngs-notification-gap);
 }
 .action-icon {
-  height: 16px !important;
-  width: 11px !important;
+  --ngs-icon-size: var(--ngs-font-size-base);
   font-size: theme(--text-xs) !important;
   line-height: 1.25;
 }

@@ -29,6 +29,21 @@ html {
   }
 }
 
+// Disclosure buttons and menu triggers share the downward chevron.
+:is([aria-haspopup="menu"], .ngs-button)[aria-expanded] {
+  --_ngs-chevron-transform: none;
+
+  &[aria-expanded="true"] {
+    --_ngs-chevron-transform: rotate(180deg);
+  }
+
+  > ngs-icon[name="ngs:chevron-down"],
+  > .icon > ngs-icon[name="ngs:chevron-down"] {
+    transform: var(--_ngs-chevron-transform);
+    transition: var(--ngs-dropdown-chevron-transition);
+  }
+}
+
 .link {
   color: var(--color-primary);
   text-decoration: none;

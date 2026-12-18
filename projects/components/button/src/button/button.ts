@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { Ripple } from '@ngstarter-ui/components/core';
 
-export type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonSize = 'sm' | 'default' | 'lg' | 'md';
 export type ButtonVariant = 'filled' | 'outlined' | 'text' | 'tonal' | '';
 
 @Component({

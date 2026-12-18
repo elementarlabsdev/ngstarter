@@ -1,0 +1,12 @@
+<div class="flex flex-wrap items-start gap-6">
+  @for (size of sizes; track size) {
+    <div class="flex flex-col items-start gap-3">
+      <span class="text-sm text-on-surface-variant">size="{{ size }}"</span>
+      <button ngsButton="filled" [size]="size">Save changes</button>
+      <button ngsButton="outlined" [size]="size">Save changes</button>
+      <button ngsButton="tonal" ngsIconButton [size]="size" aria-label="Add">
+        <ngs-icon name="fluent:add-24-regular"/>
+      </button>
+    </div>
+  }
+</div>

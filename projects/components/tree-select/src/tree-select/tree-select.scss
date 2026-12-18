@@ -29,10 +29,6 @@ button.ngs-select-trigger {
   pointer-events: none;
 }
 
-:host-context(.ngs-form-field-focused) .ngs-select-arrow-wrapper {
-  transform: rotate(180deg);
-}
-
 .ngs-select-panel-wrapper {
   @include select-panel.panel-wrapper;
 }

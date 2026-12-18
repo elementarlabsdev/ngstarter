@@ -1,4 +1,9 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Button } from '@ngstarter-ui/components/button';
+import {
+  EmptyState, EmptyStateActions, EmptyStateContent, EmptyStateIcon, EmptyStateTitle
+} from '@ngstarter-ui/components/empty-state';
+import { Icon } from '@ngstarter-ui/components/icon';
 import { FormField, Label } from '@ngstarter-ui/components/form-field';
 import {
   Cell,
@@ -36,6 +41,13 @@ const ELEMENT_DATA: PeriodicElement[] = [
 @Component({
   selector: 'app-table-with-filtering-example',
   imports: [
+    Button,
+    EmptyState,
+    EmptyStateActions,
+    EmptyStateContent,
+    EmptyStateIcon,
+    EmptyStateTitle,
+    Icon,
     Input,
     Label,
     FormField,
@@ -59,8 +71,13 @@ export class TableWithFilteringExample {
   displayedColumns: string[] = ['position', 'name', 'weight', 'symbol'];
   dataSource = new TableDataSource(ELEMENT_DATA);
 
-  applyFilter(event: Event) {
-    const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
+  applyFilter(value: string) {
+    this.dataSource.filter = value.trim().toLowerCase();
+  }
+
+  clearFilter(input: HTMLInputElement) {
+    input.value = '';
+    this.applyFilter('');
+    input.focus();
   }
 }

@@ -90,6 +90,23 @@ describe('Notification', () => {
     expect(notification.classList.contains('is-unread')).toBe(true);
   });
 
+  it('keeps wider actions clear of the message and timestamp at narrow widths', () => {
+    const root: HTMLElement = fixture.nativeElement.querySelector('ngs-notification');
+    const actions = root.querySelector<HTMLElement>('.projected-controls')!;
+    actions.style.width = '96px';
+    for (const width of [220, 360, 720]) {
+      root.style.width = width + 'px';
+      for (const dir of ['ltr', 'rtl']) {
+        root.dir = dir;
+        const button = actions.getBoundingClientRect();
+        const body = root.querySelector('.body')!.getBoundingClientRect();
+        expect(button.width).toBeGreaterThan(0);
+        expect(button.top >= body.bottom || button.right <= body.left || button.left >= body.right).toBe(true);
+        expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth + 1);
+      }
+    }
+  });
+
   it('marks anchor actors with link styling state', () => {
     const actor = fixture.nativeElement.querySelector('a[ngs-notification-actor]') as HTMLElement;
 

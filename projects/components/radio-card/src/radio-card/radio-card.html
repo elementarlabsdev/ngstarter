@@ -2,7 +2,9 @@
   <ngs-radio-button [value]="value()" [checked]="isSelected()"/>
 </div>
 <div class="leading-icon"><ng-content select="ngs-icon"/></div>
-<div class="header">
-  <ng-content select="ngs-radio-card-title"/>
+<div class="body">
+  <div class="header">
+    <ng-content select="ngs-radio-card-title"/>
+  </div>
+  <ng-content/>
 </div>
-<ng-content/>

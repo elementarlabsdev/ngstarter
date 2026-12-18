@@ -2,7 +2,7 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   Cell, CellDef, ColumnDef, FooterCell, FooterCellDef, FooterRow, FooterRowDef,
-  HeaderCell, HeaderCellDef, HeaderRow, HeaderRowDef, NoDataRow, Row, RowDef, Table,
+  HeaderCell, HeaderCellDef, HeaderRow, HeaderRowDef, NativeTable, NoDataRow, Row, RowDef, Table,
 } from '../../public-api';
 
 @Component({
@@ -35,6 +35,27 @@ class TableSectionsHost {
 }
 
 describe('Table sections', () => {
+  it('keeps a single gap between a native header and footer without a body', () => {
+    TestBed.overrideComponent(TableSectionsHost, {
+      set: {
+        imports: [NativeTable],
+        template: `
+          <table ngs-native-table>
+            <thead><tr><th>Client</th></tr></thead>
+            <tfoot><tr><td>Total</td></tr></tfoot>
+          </table>
+        `,
+      },
+    });
+    const fixture = TestBed.createComponent(TableSectionsHost);
+    fixture.detectChanges();
+    const table = fixture.nativeElement.querySelector('table') as HTMLTableElement;
+    table.style.setProperty('--ngs-table-section-gap', '8px');
+    const header = table.tHead!.rows[0].getBoundingClientRect();
+    const footer = table.tFoot!.rows[0].getBoundingClientRect();
+    expect(footer.top - header.bottom).toBeCloseTo(8);
+  });
+
   it('keeps gaps only between visible sections when data or visibility changes', async () => {
     const fixture = TestBed.createComponent(TableSectionsHost);
     fixture.autoDetectChanges();

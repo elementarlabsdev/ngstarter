@@ -1,4 +1,6 @@
-<button ngsButton [ngsMenuTriggerFor]="animals">Animal index</button>
+<button ngsButton reverse [ngsMenuTriggerFor]="animals">
+  <ngs-icon name="ngs:chevron-down" class="size-4" aria-hidden="true"/> Animal index
+</button>
 <ngs-menu #animals="ngsMenu">
   <button ngs-menu-item [ngsMenuTriggerFor]="vertebrates">Vertebrates</button>
   <button ngs-menu-item [ngsMenuTriggerFor]="invertebrates">Invertebrates</button>

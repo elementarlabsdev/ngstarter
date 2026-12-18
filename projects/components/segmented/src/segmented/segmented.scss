@@ -2,22 +2,22 @@
 @reference '../../../styles/_common.scss';
 
 :host {
-  --ngs-segmented-button-hover-bg: var(--ngs-color-surface-container-highest);
+  --ngs-segmented-button-hover-bg: var(--ngs-segmented-item-hover-bg, var(--ngs-color-surface-container-highest));
   --ngs-segmented-button-color: var(--ngs-segmented-item-color, var(--ngs-color-on-surface-variant));
   --ngs-segmented-button-hover-color: var(--ngs-color-on-surface);
   --ngs-segmented-button-selected-color: var(--ngs-segmented-active-color, var(--ngs-color-on-surface));
   --ngs-segmented-padding: var(--ngs-segmented-inset, --spacing(1));
   --ngs-segmented-button-padding: 0 --spacing(3);
   --ngs-segmented-button-min-width: --spacing(12);
-  --ngs-segmented-button-font-size: var(--ngs-font-size-sm);
+  --ngs-segmented-button-font-size: var(--ngs-segmented-label-size, var(--ngs-font-size-sm));
   --ngs-segmented-gap: var(--ngs-segmented-item-gap, --spacing(1));
   --ngs-segmented-button-gap: var(--ngs-segmented-item-icon-gap, --spacing(1));
   --ngs-segmented-button-icon-offset-margin: 0;
   --ngs-icon-size: var(--ngs-segmented-item-icon-size, --spacing(5));
 
   &[ngs-segmented-size="sm"] {
-    --ngs-segmented-button-height: --spacing(6);
-    --ngs-segmented-button-font-size: var(--ngs-font-size-xs);
+    --ngs-segmented-button-height: var(--ngs-segmented-sm-button-height, --spacing(6));
+    --ngs-segmented-button-font-size: var(--ngs-segmented-sm-label-size, var(--ngs-font-size-xs));
     --ngs-segmented-button-padding: 0 --spacing(2);
     --ngs-segmented-button-gap: --spacing(0.5);
     --ngs-icon-size: --spacing(5);
@@ -41,20 +41,29 @@
 .ngs-segmented-thumb {
   position: absolute;
   top: var(--ngs-segmented-padding);
-  bottom: var(--ngs-segmented-padding);
-  left: 0;
+  height: var(--ngs-segmented-button-height);
+  inset-inline-start: 0;
   background: var(--ngs-segmented-button-selected-bg);
   border-radius: var(--ngs-segmented-button-radius, var(--ngs-radius-sm));
   box-shadow: var(--ngs-segmented-button-selected-shadow);
-  transition: transform var(--ngs-motion-standard) cubic-bezier(0.4, 0, 0.2, 1), width var(--ngs-motion-standard) cubic-bezier(0.4, 0, 0.2, 1), opacity var(--ngs-motion-standard);
+  transition: inset-inline-start var(--ngs-motion-standard) cubic-bezier(0.4, 0, 0.2, 1), width var(--ngs-motion-standard) cubic-bezier(0.4, 0, 0.2, 1), opacity var(--ngs-motion-standard);
   pointer-events: none;
   z-index: 0;
 }
 
 :host:has(.ngs-segmented-button.is-selected.is-disabled) .ngs-segmented-thumb {
-  opacity: var(--ngs-choice-disabled-opacity, 0.65);
+  visibility: hidden;
+}
+
+:host:not([aria-readonly]):has(.ngs-segmented-button.is-selected:hover:not(.is-disabled, :active)) .ngs-segmented-thumb {
+  background: var(--ngs-segmented-button-selected-hover-bg,
+    color-mix(in srgb, var(--ngs-segmented-button-selected-bg) 86%, var(--ngs-segmented-button-selected-color)));
 }
 
 :host:not([aria-readonly]):has(.ngs-segmented-button.is-selected:active:not(.is-disabled)) .ngs-segmented-thumb {
   filter: var(--ngs-button-active-filter, none);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ngs-segmented-thumb { transition: none; }
 }

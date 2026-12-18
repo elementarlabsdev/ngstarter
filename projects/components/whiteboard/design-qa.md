@@ -15,7 +15,7 @@ Both source and desktop capture are 1623 × 969 pixels, with a matching CSS view
 
 ## Findings and corrections
 
-The previous pass was reopened following user feedback. The documentation shell, inherited Chalk theme and smaller control geometry were material differences. The user subsequently clarified that the interface and example content should be in English; the reference now guides visual structure, with English copy taking precedence.
+The previous pass was reopened following user feedback. The documentation shell, inherited theme and smaller control geometry were material differences. The user subsequently clarified that the interface and example content should be in English; the reference now guides visual structure, with English copy taking precedence.
 
 1. Removed documentation navigation/header from the fullscreen demo while keeping its route outlet stable. The component still has its normal embedded documentation example.
 2. Applied Default/light in the demo, and switched the running documentation UI to Default through its theme controls. Browser DOM confirmed `data-ngs-theme="default"`.

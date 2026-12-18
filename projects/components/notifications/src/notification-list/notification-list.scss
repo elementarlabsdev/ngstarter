@@ -13,6 +13,10 @@
 .notification {
   container: notification-row / inline-size;
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-width: 0;
 
   & + .notification {
     &::after {
@@ -34,12 +38,13 @@
     &:focus-visible {
       outline: 2px solid var(--ngs-color-primary);
       outline-offset: --spacing(1);
-      border-radius: var(--ngs-notification-radius, var(--ngs-radius-xl));
+      border-radius: var(--ngs-notification-radius, var(--ngs-radius-md));
     }
   }
 
   &:hover,
-  &:focus-within {
+  &:focus-within,
+  &:has(.controls [aria-expanded="true"]) {
     .controls {
       opacity: 1;
       pointer-events: auto;
@@ -47,31 +52,33 @@
   }
 }
 
-.controls {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  inset-inline-end: --spacing(2);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-50%);
-  transition: opacity 120ms ease;
+:host.has-controls .notification:is(:hover, :focus-within) {
+  border-radius: var(--ngs-notification-radius, var(--ngs-radius-md));
+  background: var(--ngs-notification-hover-bg, var(--ngs-color-surface-container-low));
 }
 
-:host.has-controls .notification {
-  --ngs-notification-action-space: --spacing(11);
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: --spacing(1);
+  margin-inline-end: --spacing(2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ngs-motion-fast);
+}
+
+@container notification-row (max-width: 17rem) {
+  .controls {
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin-block-end: --spacing(2);
+  }
 }
 
 @media (hover: none) {
   .controls {
     opacity: 1;
     pointer-events: auto;
-  }
-}
-
-@container notification-row (max-width: 26rem) {
-  .controls {
-    top: --spacing(2);
-    transform: none;
   }
 }

@@ -11,9 +11,4 @@ export const routes: Routes = [
     loadComponent: () => import('./typography/typography').then(c => c.Typography),
     title: 'Typography'
   },
-  {
-    path: 'playground',
-    loadComponent: () => import('./playground/playground').then(c => c.ThemePlayground),
-    title: 'Theme Playground'
-  },
 ];

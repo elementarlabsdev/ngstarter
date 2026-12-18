@@ -22,9 +22,8 @@
     </div>
     <div class="relative z-[1]">
       <div class="absolute start-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-max">
-        <button class="size-9 bg-surface-variant hover:bg-surface-container-highest rounded-full
-                       flex items-center justify-center cursor-pointer"
-                ngsRipple (click)="toggleCurrencies()">
+        <button ngsIconButton ngsButton="tonal" size="sm" type="button"
+                aria-label="Swap currencies" (click)="toggleCurrencies()">
           <ngs-icon name="fluent:arrow-sort-24-regular"/>
         </button>
       </div>

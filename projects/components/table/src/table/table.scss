@@ -21,6 +21,14 @@
 :host ::ng-deep {
   @include selection.table-sections;
 
+  > tbody > .cdk-no-data-row > td {
+    text-align: center;
+    padding: var(--ngs-table-cell-padding);
+    height: var(--ngs-table-row-height);
+    font-size: var(--ngs-table-cell-font-size);
+    overflow-wrap: anywhere;
+  }
+
   > tbody > tr > td > ngs-avatar {
     --ngs-avatar-size: var(--ngs-table-avatar-size, 2.5rem);
   }
@@ -71,7 +79,7 @@
       // Sticky footer cells
       &.ngs-footer-cell {
          z-index: 100;
-         background: var(--ngs-table-header-cell-background, var(--ngs-table-background));
+         background: var(--ngs-table-background);
       }
 
       &.ngs-table-sticky-border-elem-left {

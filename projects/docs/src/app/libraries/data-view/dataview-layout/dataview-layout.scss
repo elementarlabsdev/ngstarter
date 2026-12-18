@@ -74,7 +74,6 @@ button.filter-toggle {
 }
 
 ngs-data-view {
-  --ngs-data-view-min-height: 0px;
   --ngs-data-view-cell-padding: 0 --spacing(3);
   --ngs-data-view-body-bg: var(--ngs-color-surface);
   --ngs-data-view-row-bg: var(--ngs-color-surface);
@@ -82,7 +81,6 @@ ngs-data-view {
 }
 
 ngs-layout-footer {
-  --ngs-layout-footer-height: --spacing(15);
   border-top: 1px solid var(--ngs-color-border);
 }
 

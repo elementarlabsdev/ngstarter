@@ -60,7 +60,6 @@ function createDataset(): DemoDataset {
   selector: 'app-data-view-large-dataset-example',
   imports: [Button, DataView, FormField, FormsModule, Input],
   templateUrl: './data-view-large-dataset-example.html',
-  styleUrl: './data-view-large-dataset-example.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DataViewLargeDatasetExample {

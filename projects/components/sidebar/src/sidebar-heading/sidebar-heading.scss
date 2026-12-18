@@ -9,6 +9,7 @@
   min-width: 0;
   color: var(--ngs-sidebar-heading-color, var(--ngs-sidebar-nav-heading-color));
   font-size: var(--ngs-sidebar-heading-font-size, var(--ngs-sidebar-nav-heading-font-size));
+  letter-spacing: var(--ngs-sidebar-nav-heading-tracking, inherit);
   font-weight: var(--ngs-sidebar-heading-font-weight, var(--ngs-sidebar-nav-heading-font-weight));
   padding: var(--ngs-sidebar-heading-padding, var(--ngs-sidebar-nav-heading-padding));
   margin-top: var(--ngs-sidebar-heading-margin-top, var(--ngs-sidebar-nav-heading-margin-top));

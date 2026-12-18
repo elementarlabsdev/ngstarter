@@ -151,6 +151,23 @@ describe('NotificationList', () => {
     expect(notifications[1].classList.contains('is-unread')).toBe(false);
   });
 
+  it('shows the unread dot even if the template has no avatar or time', () => {
+    const summaries = fixture.nativeElement.querySelectorAll('.summary') as NodeListOf<HTMLElement>;
+    expect(getComputedStyle(summaries[0], '::after').content).not.toBe('none');
+    expect(getComputedStyle(summaries[1], '::after').content).toBe('none');
+  });
+
+  it('does not activate the row when a nested action icon is clicked', () => {
+    fixture.componentInstance.isStatic.set(false);
+    fixture.detectChanges();
+    const button = document.createElement('button');
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    button.append(icon);
+    fixture.nativeElement.querySelector('.comment-title').append(button);
+    icon.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(fixture.componentInstance.clicked()).toEqual([]);
+  });
+
   it('emits notificationClick when an interactive notification is clicked', () => {
     fixture.componentInstance.isStatic.set(false);
     fixture.detectChanges();
@@ -206,6 +223,18 @@ describe('NotificationList', () => {
     }));
     fixture.detectChanges();
 
+    expect(fixture.componentInstance.clicked()).toEqual([]);
+  });
+
+  it('lets Escape from a menu trigger reach the overlay keyboard handler', () => {
+    fixture.componentInstance.isStatic.set(false);
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    const trigger = host.querySelector('.notification-control')!;
+    const keys: string[] = [];
+    host.addEventListener('keydown', event => keys.push(event.key), { once: true });
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(keys).toEqual(['Escape']);
     expect(fixture.componentInstance.clicked()).toEqual([]);
   });
 

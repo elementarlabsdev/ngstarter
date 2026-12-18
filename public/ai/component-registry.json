@@ -1007,6 +1007,7 @@
       "purpose": "Trigger actions with filled, outlined, text, tonal, loading, disabled, and icon button states.",
       "useWhen": "Use for commands, form submission, toolbar actions, and navigation-like calls to action.",
       "exampleTopics": [
+        "Button sizes",
         "Basic Button",
         "Outlined Button",
         "Tonal Button",
@@ -1022,13 +1023,13 @@
         "Icon buttons",
         "Buttons with interactive disabled"
       ],
-      "minimalExample": "<div class=\"flex flex-wrap gap-3\">\n  <button ngsButton>Basic</button>\n  <button ngsButton disabled>Disabled</button>\n  <button ngsButton disabled disabledInteractive ngsTooltip=\"This button is disabled but interactive\">Disabled Interactive</button>\n  <button ngsButton>\n    <ngs-icon name=\"fluent:add-24-regular\"/> Basic\n  </button>\n  <button ngsButton reverse>\n    <ngs-icon name=\"fluent:search-24-regular\"/> Basic\n  </button>\n</div>\n<div class=\"mt-4 flex flex-wrap items-center gap-3\">\n  <button ngsButton=\"filled\" size=\"sm\">Small</button>\n  <button ngsButton=\"filled\" size=\"md\">Medium</button>\n  <button ngsButton=\"filled\" size=\"lg\">Large</button>\n</div>",
+      "minimalExample": "<div class=\"flex flex-wrap gap-3\">\n  <button ngsButton>Basic</button>\n  <button ngsButton disabled>Disabled</button>\n  <button ngsButton disabled disabledInteractive ngsTooltip=\"This button is disabled but interactive\">Disabled Interactive</button>\n  <button ngsButton>\n    <ngs-icon name=\"fluent:add-24-regular\"/> Basic\n  </button>\n  <button ngsButton reverse>\n    <ngs-icon name=\"fluent:search-24-regular\"/> Basic\n  </button>\n</div>",
       "exampleFiles": [
         {
           "name": "basic-buttons-example",
           "title": "Basic buttons",
           "file": "projects/docs/src/app/forms/buttons/_examples/basic-buttons-example/basic-buttons-example.html",
-          "source": "<div class=\"flex flex-wrap gap-3\">\n  <button ngsButton>Basic</button>\n  <button ngsButton disabled>Disabled</button>\n  <button ngsButton disabled disabledInteractive ngsTooltip=\"This button is disabled but interactive\">Disabled Interactive</button>\n  <button ngsButton>\n    <ngs-icon name=\"fluent:add-24-regular\"/> Basic\n  </button>\n  <button ngsButton reverse>\n    <ngs-icon name=\"fluent:search-24-regular\"/> Basic\n  </button>\n</div>\n<div class=\"mt-4 flex flex-wrap items-center gap-3\">\n  <button ngsButton=\"filled\" size=\"sm\">Small</button>\n  <button ngsButton=\"filled\" size=\"md\">Medium</button>\n  <button ngsButton=\"filled\" size=\"lg\">Large</button>\n</div>"
+          "source": "<div class=\"flex flex-wrap gap-3\">\n  <button ngsButton>Basic</button>\n  <button ngsButton disabled>Disabled</button>\n  <button ngsButton disabled disabledInteractive ngsTooltip=\"This button is disabled but interactive\">Disabled Interactive</button>\n  <button ngsButton>\n    <ngs-icon name=\"fluent:add-24-regular\"/> Basic\n  </button>\n  <button ngsButton reverse>\n    <ngs-icon name=\"fluent:search-24-regular\"/> Basic\n  </button>\n</div>"
         },
         {
           "name": "button-loading-example",
@@ -1037,10 +1038,10 @@
           "source": "<div class=\"flex flex-wrap gap-5 items-center\">\n  <button ngsButton loading>Text</button>\n  <button ngsButton=\"tonal\" loading>Tonal</button>\n  <button ngsButton=\"filled\" loading>Filled</button>\n  <button ngsButton=\"outlined\" loading>Outlined</button>\n</div>"
         },
         {
-          "name": "buttons-with-interactive-disabled-example",
-          "title": "Buttons with interactive disabled",
-          "file": "projects/docs/src/app/forms/buttons/_examples/buttons-with-interactive-disabled-example/buttons-with-interactive-disabled-example.html",
-          "source": "<div class=\"flex flex-wrap gap-5\">\n  <button\n    ngsButton=\"filled\"\n    disabled\n    disabledInteractive\n    ngsTooltip=\"This is a tooltip!\">Interactive disabled</button>\n  <button\n    ngsButton=\"outlined\"\n    disabled\n    ngsTooltip=\"This is a tooltip!\">Default disabled button</button>\n</div>"
+          "name": "button-sizes-example",
+          "title": "Button sizes",
+          "file": "projects/docs/src/app/forms/buttons/_examples/button-sizes-example/button-sizes-example.html",
+          "source": "<div class=\"flex flex-wrap items-start gap-6\">\n  @for (size of sizes; track size) {\n    <div class=\"flex flex-col items-start gap-3\">\n      <span class=\"text-sm text-on-surface-variant\">size=\"{{ size }}\"</span>\n      <button ngsButton=\"filled\" [size]=\"size\">Save changes</button>\n      <button ngsButton=\"outlined\" [size]=\"size\">Save changes</button>\n      <button ngsButton=\"tonal\" ngsIconButton [size]=\"size\" aria-label=\"Add\">\n        <ngs-icon name=\"fluent:add-24-regular\"/>\n      </button>\n    </div>\n  }\n</div>"
         }
       ],
       "previewAsset": "projects/components/button/preview.svg",
@@ -1105,6 +1106,7 @@
         "--ngs-button-loading-min-width",
         "--ngs-button-loading-opacity",
         "--ngs-button-md-height",
+        "--ngs-button-md-text-size",
         "--ngs-button-outline-inset",
         "--ngs-button-outline-stroke",
         "--ngs-button-outline-width",
@@ -1233,6 +1235,7 @@
         "touch"
       ],
       "cssTokens": [
+        "--ngs-button-active-filter",
         "--ngs-button-font-size",
         "--ngs-button-height",
         "--ngs-button-label-line-height",
@@ -1279,13 +1282,21 @@
         "--ngs-segmented-item-icon-gap",
         "--ngs-shadow-sm",
         "--ngs-state-focus-ring",
+        "--ngs-toggle-bg",
+        "--ngs-toggle-checked-bg",
+        "--ngs-toggle-checked-color",
         "--ngs-toggle-checked-disabled-bg",
         "--ngs-toggle-checked-disabled-color",
+        "--ngs-toggle-checked-shadow",
         "--ngs-toggle-disabled-bg",
         "--ngs-toggle-disabled-color",
         "--ngs-toggle-disabled-opacity",
+        "--ngs-toggle-group-bg",
+        "--ngs-toggle-group-gap",
+        "--ngs-toggle-group-inset",
         "--ngs-toggle-group-min-height",
         "--ngs-toggle-group-stroke",
+        "--ngs-toggle-height",
         "--ngs-toggle-hover-bg",
         "--ngs-toggle-label-size",
         "--ngs-toggle-label-weight"
@@ -2305,7 +2316,7 @@
       "docsPath": "/components/color-switcher",
       "docsOverviewSource": "projects/docs/src/app/components/color-switcher/overview/overview.html",
       "purpose": "Let users choose one color from a fixed allowed palette.",
-      "useWhen": "Use for brand color presets, accent color presets, project colors, category colors, tag colors, tenant branding, and theme playground controls. Use ColorPicker for arbitrary custom colors and ColorScheme for light, dark, or auto theme mode.",
+      "useWhen": "Use for brand color presets, accent color presets, project colors, category colors, tag colors, tenant branding, and color preferences. Use ColorPicker for arbitrary custom colors and ColorScheme for light, dark, or auto theme mode.",
       "exampleTopics": [
         "Basic Color Switcher",
         "Custom Palette",
@@ -3709,13 +3720,13 @@
         "Data view with sorting",
         "Dataview with selection"
       ],
-      "minimalExample": "<ngs-data-view [columnDefs]=\"columnDefs\"\n               [data]=\"data\" autoHeight\n               class=\"h-[306px]\" />",
+      "minimalExample": "<ngs-data-view [columnDefs]=\"columnDefs\"\n               [data]=\"data\" autoHeight />",
       "exampleFiles": [
         {
           "name": "basic-dataview-example",
           "title": "Basic dataview",
           "file": "projects/docs/src/app/libraries/data-view/_examples/basic-dataview-example/basic-dataview-example.html",
-          "source": "<ngs-data-view [columnDefs]=\"columnDefs\"\n               [data]=\"data\" autoHeight\n               class=\"h-[306px]\" />"
+          "source": "<ngs-data-view [columnDefs]=\"columnDefs\"\n               [data]=\"data\" autoHeight />"
         },
         {
           "name": "data-view-column-pinning-example",
@@ -6543,18 +6554,35 @@
       "name": "incidents",
       "title": "Incidents",
       "overviewName": "Incidents",
-      "category": null,
+      "category": "components",
       "package": "@ngstarter-ui/components",
       "importPath": "@ngstarter-ui/components/incidents",
       "publicApi": "projects/components/incidents/public-api.ts",
       "sourceRoot": "projects/components/incidents/src",
-      "docsPath": null,
-      "docsOverviewSource": null,
+      "docsPath": "/components/incidents",
+      "docsOverviewSource": "projects/docs/src/app/components/incidents/overview/overview.html",
       "purpose": "Show an application-level service incident or operational notice with a compact bar and expandable incident updates.",
       "useWhen": "Use for service outages, degraded service, maintenance windows, global system status, and important operational notices that users should see across the app or portal. Compose manually with ngs-incidents, ngs-incidents-bar, ngs-incidents-title, ngs-incidents-description, ngs-incidents-list, ngs-incident, ngs-incident-title, ngs-incident-details, ngsIncidentIcon, ngsIncidentButton, and ngsIncidentClose. For global dynamic incidents, place ngs-incidents-global near the app root and call IncidentsStore.show({ title, description, incidents }) or hide(). Do not use for local inline messages; use Alert. Do not use for user-required critical actions; use ActionRequired. Do not use for toast notifications, table row statuses, empty states, or full incident management/history pages; use notification components, Badge, Status, EmptyState, Table, or DataView.",
-      "exampleTopics": [],
-      "minimalExample": null,
-      "exampleFiles": [],
+      "exampleTopics": [
+        "Basic Incidents",
+        "Show/Hide Dynamicly",
+        "Incidents show hide dynamicly"
+      ],
+      "minimalExample": "<div class=\"h-[400px] overflow-hidden\">\n  <ngs-incidents>\n    <ngs-incidents-bar>\n      <ngs-incidents-title>Maintenance work on the DNS</ngs-incidents-title>\n      <ngs-incidents-description>Description</ngs-incidents-description>\n      <ngs-icon name=\"fluent:chevron-down-24-regular\" ngsIncidentsToggleIcon/>\n    </ngs-incidents-bar>\n    <ngs-incidents-list>\n      @for (incident of incidents; track incident) {\n        <ngs-incident>\n          <ngs-icon name=\"fluent:info-24-regular\" ngsIncidentIcon/>\n          <ngs-icon name=\"fluent:dismiss-24-regular\" ngsIncidentClose/>\n          <ngs-incident-title>{{ incident.title }}</ngs-incident-title>\n          <ngs-incident-details>{{ incident.details }}</ngs-incident-details>\n        </ngs-incident>\n      }\n    </ngs-incidents-list>\n  </ngs-incidents>\n</div>",
+      "exampleFiles": [
+        {
+          "name": "basic-incidents-example",
+          "title": "Basic incidents",
+          "file": "projects/docs/src/app/components/incidents/_examples/basic-incidents-example/basic-incidents-example.html",
+          "source": "<div class=\"h-[400px] overflow-hidden\">\n  <ngs-incidents>\n    <ngs-incidents-bar>\n      <ngs-incidents-title>Maintenance work on the DNS</ngs-incidents-title>\n      <ngs-incidents-description>Description</ngs-incidents-description>\n      <ngs-icon name=\"fluent:chevron-down-24-regular\" ngsIncidentsToggleIcon/>\n    </ngs-incidents-bar>\n    <ngs-incidents-list>\n      @for (incident of incidents; track incident) {\n        <ngs-incident>\n          <ngs-icon name=\"fluent:info-24-regular\" ngsIncidentIcon/>\n          <ngs-icon name=\"fluent:dismiss-24-regular\" ngsIncidentClose/>\n          <ngs-incident-title>{{ incident.title }}</ngs-incident-title>\n          <ngs-incident-details>{{ incident.details }}</ngs-incident-details>\n        </ngs-incident>\n      }\n    </ngs-incidents-list>\n  </ngs-incidents>\n</div>"
+        },
+        {
+          "name": "incidents-show-hide-dynamicly-example",
+          "title": "Incidents show hide dynamicly",
+          "file": "projects/docs/src/app/components/incidents/_examples/incidents-show-hide-dynamicly-example/incidents-show-hide-dynamicly-example.html",
+          "source": "<button ngsButton=\"filled\" (click)=\"toggleIncidents()\">Show Incidents</button>"
+        }
+      ],
       "previewAsset": "projects/components/incidents/preview.svg",
       "selectors": [
         "[ngs-incident]",
@@ -7402,13 +7430,13 @@
         "Lazy Rendering Menu",
         "Lazy rendering"
       ],
-      "minimalExample": "<button ngsButton [ngsMenuTriggerFor]=\"menu\">Menu</button>\n<ngs-menu #menu=\"ngsMenu\">\n  <button ngs-menu-item>Item 1</button>\n  <button ngs-menu-item>Item 2</button>\n</ngs-menu>",
+      "minimalExample": "<button ngsButton reverse [ngsMenuTriggerFor]=\"menu\">\n  <ngs-icon name=\"ngs:chevron-down\" class=\"size-4\" aria-hidden=\"true\"/> Menu\n</button>\n<ngs-menu #menu=\"ngsMenu\">\n  <button ngs-menu-item>Item 1</button>\n  <button ngs-menu-item>Item 2</button>\n</ngs-menu>",
       "exampleFiles": [
         {
           "name": "basic-menu-example",
           "title": "Basic menu",
           "file": "projects/docs/src/app/components/menu/_examples/basic-menu-example/basic-menu-example.html",
-          "source": "<button ngsButton [ngsMenuTriggerFor]=\"menu\">Menu</button>\n<ngs-menu #menu=\"ngsMenu\">\n  <button ngs-menu-item>Item 1</button>\n  <button ngs-menu-item>Item 2</button>\n</ngs-menu>"
+          "source": "<button ngsButton reverse [ngsMenuTriggerFor]=\"menu\">\n  <ngs-icon name=\"ngs:chevron-down\" class=\"size-4\" aria-hidden=\"true\"/> Menu\n</button>\n<ngs-menu #menu=\"ngsMenu\">\n  <button ngs-menu-item>Item 1</button>\n  <button ngs-menu-item>Item 2</button>\n</ngs-menu>"
         },
         {
           "name": "context-menu-example",
@@ -7420,7 +7448,7 @@
           "name": "data-driven-menu-example",
           "title": "Data driven menu",
           "file": "projects/docs/src/app/components/menu/_examples/data-driven-menu-example/data-driven-menu-example.html",
-          "source": "<div class=\"flex flex-col items-start gap-3\">\n  <button ngsButton [ngsMenuTriggerFor]=\"projectMenu\">\n    Project actions\n  </button>\n  <span class=\"text-sm text-on-surface-variant\">{{ selectedAction() }}</span>\n</div>\n<ngs-menu #projectMenu=\"ngsMenu\">\n  @for (action of actions; track action.id) {\n    <button ngs-menu-item [disabled]=\"action.disabled ?? false\" (click)=\"selectAction(action)\">\n      <ngs-icon [name]=\"action.icon\"/>\n      <span>{{ action.label }}</span>\n    </button>\n  }\n</ngs-menu>"
+          "source": "<div class=\"flex flex-col items-start gap-3\">\n  <button ngsButton reverse [ngsMenuTriggerFor]=\"projectMenu\">\n    <ngs-icon name=\"ngs:chevron-down\" class=\"size-4\" aria-hidden=\"true\"/> Project actions\n  </button>\n  <span class=\"text-sm text-on-surface-variant\">{{ selectedAction() }}</span>\n</div>\n<ngs-menu #projectMenu=\"ngsMenu\">\n  @for (action of actions; track action.id) {\n    <button ngs-menu-item [disabled]=\"action.disabled ?? false\" (click)=\"selectAction(action)\">\n      <ngs-icon [name]=\"action.icon\"/>\n      <span>{{ action.label }}</span>\n    </button>\n  }\n</ngs-menu>"
         }
       ],
       "previewAsset": "projects/components/menu/preview.svg",
@@ -7541,6 +7569,7 @@
         "--ngs-menu-min-width",
         "--ngs-menu-padding",
         "--ngs-menu-panel-bg",
+        "--ngs-menu-radius",
         "--ngs-menu-shadow",
         "--ngs-motion-fast",
         "--ngs-radio-dot-size",
@@ -7703,7 +7732,7 @@
           "name": "navigation-with-badges-example",
           "title": "Navigation with badges",
           "file": "projects/docs/src/app/navigation/nav/_examples/navigation-with-badges-example/navigation-with-badges-example.html",
-          "source": "<ngs-navigation activeKey=\"profile\" class=\"border border-border p-4 rounded-2xl h-[500px] w-full max-w-[340px]\">\n  <ngs-navigation-item badgeTextOnly>\n    Dashboard <span ngsNavigationItemBadge>1</span>\n  </ngs-navigation-item>\n  <ngs-navigation-item>Projects</ngs-navigation-item>\n  <div ngs-navigation-item>Tasks</div>\n  <ngs-navigation-group>\n    <ngs-navigation-group-toggle>\n      Settings\n      <span ngsNavigationItemBadge>3</span>\n      <ngs-icon name=\"fluent:chevron-down-24-regular\" class=\"size-4.5\" ngsNavigationGroupToggleIcon/>\n    </ngs-navigation-group-toggle>\n    <ngs-navigation-group-menu>\n      <ngs-navigation-item key=\"profile\">Profile</ngs-navigation-item>\n      <div ngs-navigation-item>Security</div>\n    </ngs-navigation-group-menu>\n  </ngs-navigation-group>\n  <ngs-navigation-item>Support</ngs-navigation-item>\n</ngs-navigation>"
+          "source": "<ngs-navigation activeKey=\"profile\" class=\"border border-border p-4 rounded-2xl h-[500px] w-full max-w-[340px]\">\n  <ngs-navigation-item badgeTextOnly>\n    Dashboard <span ngsNavigationItemBadge>1</span>\n  </ngs-navigation-item>\n  <ngs-navigation-item>Projects</ngs-navigation-item>\n  <div ngs-navigation-item>Tasks</div>\n  <ngs-navigation-group>\n    <ngs-navigation-group-toggle>\n      Settings\n      <span ngsNavigationItemBadge>3</span>\n      <ngs-icon name=\"ngs:chevron-down\" class=\"size-4\" ngsNavigationGroupToggleIcon/>\n    </ngs-navigation-group-toggle>\n    <ngs-navigation-group-menu>\n      <ngs-navigation-item key=\"profile\">Profile</ngs-navigation-item>\n      <div ngs-navigation-item>Security</div>\n    </ngs-navigation-group-menu>\n  </ngs-navigation-group>\n  <ngs-navigation-item>Support</ngs-navigation-item>\n</ngs-navigation>"
         },
         {
           "name": "navigation-with-divider-example",
@@ -7769,6 +7798,7 @@
         "--ngs-color-primary",
         "--ngs-color-subtle",
         "--ngs-control-letter-spacing",
+        "--ngs-dropdown-chevron-transition",
         "--ngs-font-size-xs",
         "--ngs-icon-size",
         "--ngs-motion-fast",
@@ -7987,12 +8017,11 @@
         "--ngs-color-on-surface",
         "--ngs-color-on-surface-variant",
         "--ngs-color-primary",
-        "--ngs-color-surface",
         "--ngs-color-surface-container-low",
         "--ngs-font-size-sm",
         "--ngs-font-size-xs",
+        "--ngs-motion-fast",
         "--ngs-nav-item-radius",
-        "--ngs-notification-action-space",
         "--ngs-notification-bg",
         "--ngs-notification-content-margin",
         "--ngs-notification-divider-end",
@@ -8009,10 +8038,7 @@
         "--ngs-notification-radius",
         "--ngs-notification-time-size",
         "--ngs-notification-unread-indicator-color",
-        "--ngs-notification-unread-indicator-outline-color",
-        "--ngs-radius-full",
-        "--ngs-radius-xl",
-        "--ngs-space-2",
+        "--ngs-radius-md",
         "--ngs-state-selected-bg",
         "--ngs-status-dot-size"
       ],
@@ -9834,20 +9860,25 @@
         "--ngs-segmented-button-radius",
         "--ngs-segmented-button-selected-bg",
         "--ngs-segmented-button-selected-color",
+        "--ngs-segmented-button-selected-hover-bg",
         "--ngs-segmented-button-selected-shadow",
         "--ngs-segmented-gap",
         "--ngs-segmented-inset",
         "--ngs-segmented-item-bg",
         "--ngs-segmented-item-color",
         "--ngs-segmented-item-gap",
+        "--ngs-segmented-item-hover-bg",
         "--ngs-segmented-item-icon-gap",
         "--ngs-segmented-item-icon-size",
         "--ngs-segmented-label-end-padding",
+        "--ngs-segmented-label-size",
         "--ngs-segmented-label-weight",
         "--ngs-segmented-padding",
         "--ngs-segmented-radius",
         "--ngs-segmented-selected-weight",
         "--ngs-segmented-shadow",
+        "--ngs-segmented-sm-button-height",
+        "--ngs-segmented-sm-label-size",
         "--ngs-state-focus-ring"
       ],
       "example": null
@@ -9982,6 +10013,7 @@
         "--ngs-color-surface-container-lowest",
         "--ngs-dropdown-bg",
         "--ngs-dropdown-border",
+        "--ngs-dropdown-chevron-transition",
         "--ngs-dropdown-item-gap",
         "--ngs-dropdown-max-height",
         "--ngs-dropdown-padding",
@@ -10007,6 +10039,7 @@
         "--ngs-filter-trigger-value-color",
         "--ngs-filter-trigger-value-font-weight",
         "--ngs-font-size-sm",
+        "--ngs-icon-color",
         "--ngs-icon-size",
         "--ngs-option-gap",
         "--ngs-radius-md",
@@ -10144,25 +10177,25 @@
         "Only compact sidebar",
         "Sidebar with custom icons"
       ],
-      "minimalExample": "<div class=\"h-[600px] w-full max-w-[300px] relative\">\n  <ngs-sidebar class=\"border border-border rounded-2xl\">\n    <ngs-sidebar-header class=\"h-14 px-4 font-bold text-primary border-b border-b-muted\">\n      NGSTARTER\n    </ngs-sidebar-header>\n    <ngs-sidebar-body>\n      <ngs-sidebar-nav activeKey=\"home\" class=\"p-4\">\n        @for (navItem of navItems; track navItem) {\n          @switch (navItem.type) {\n            @case ('group') {\n              <ngs-sidebar-nav-group>\n                <ngs-sidebar-nav-group-toggle>\n                  <ng-container ngsSidebarNavItemIcon>\n                    @if (navItem.icon) {\n                      <ngs-icon name=\"fluent:{{ navItem.icon }}\"/>\n                    }\n                  </ng-container>\n                  {{ navItem.label }}\n                  <ngs-icon name=\"fluent:chevron-down-24-regular\" class=\"size-4\" ngsSidebarNavGroupToggleIcon/>\n                </ngs-sidebar-nav-group-toggle>\n                <ngs-sidebar-nav-group-menu>\n                  @for (childNavItem of navItem.children; track childNavItem) {\n                    <ngs-sidebar-nav-item [key]=\"childNavItem.key\">\n                      <ng-container ngsSidebarNavItemIcon>\n                        @if (childNavItem.icon) {\n                          <ngs-icon name=\"fluent:{{ childNavItem.icon }}\"/>\n                        }\n                      </ng-container>\n                      {{ childNavItem.label }}\n                    </ngs-sidebar-nav-item>\n                  }\n                </ngs-sidebar-nav-group-menu>\n              </ngs-sidebar-nav-group>\n            }\n...",
+      "minimalExample": "<div class=\"h-[600px] w-full max-w-[300px] relative\">\n  <ngs-sidebar class=\"border border-border rounded-2xl\">\n    <ngs-sidebar-header class=\"px-4 font-bold text-primary border-b border-b-muted\">\n      NGSTARTER\n    </ngs-sidebar-header>\n    <ngs-sidebar-body>\n      <ngs-sidebar-nav activeKey=\"home\" class=\"p-4\">\n        @for (navItem of navItems; track navItem) {\n          @switch (navItem.type) {\n            @case ('group') {\n              <ngs-sidebar-nav-group>\n                <ngs-sidebar-nav-group-toggle>\n                  <ng-container ngsSidebarNavItemIcon>\n                    @if (navItem.icon) {\n                      <ngs-icon name=\"fluent:{{ navItem.icon }}\"/>\n                    }\n                  </ng-container>\n                  {{ navItem.label }}\n                  <ngs-icon name=\"ngs:chevron-down\" class=\"size-4\" ngsSidebarNavGroupToggleIcon/>\n                </ngs-sidebar-nav-group-toggle>\n                <ngs-sidebar-nav-group-menu>\n                  @for (childNavItem of navItem.children; track childNavItem) {\n                    <ngs-sidebar-nav-item [key]=\"childNavItem.key\">\n                      <ng-container ngsSidebarNavItemIcon>\n                        @if (childNavItem.icon) {\n                          <ngs-icon name=\"fluent:{{ childNavItem.icon }}\"/>\n                        }\n                      </ng-container>\n                      {{ childNavItem.label }}\n                    </ngs-sidebar-nav-item>\n                  }\n                </ngs-sidebar-nav-group-menu>\n              </ngs-sidebar-nav-group>\n            }\n            @case ('heading')\n...",
       "exampleFiles": [
         {
           "name": "basic-sidebar-example",
           "title": "Basic sidebar",
           "file": "projects/docs/src/app/navigation/sidebar/_examples/basic-sidebar-example/basic-sidebar-example.html",
-          "source": "<div class=\"h-[600px] w-full max-w-[300px] relative\">\n  <ngs-sidebar class=\"border border-border rounded-2xl\">\n    <ngs-sidebar-header class=\"h-14 px-4 font-bold text-primary border-b border-b-muted\">\n      NGSTARTER\n    </ngs-sidebar-header>\n    <ngs-sidebar-body>\n      <ngs-sidebar-nav activeKey=\"home\" class=\"p-4\">\n        @for (navItem of navItems; track navItem) {\n          @switch (navItem.type) {\n            @case ('group') {\n              <ngs-sidebar-nav-group>\n                <ngs-sidebar-nav-group-toggle>\n                  <ng-container ngsSidebarNavItemIcon>\n                    @if (navItem.icon) {\n                      <ngs-icon name=\"fluent:{{ navItem.icon }}\"/>\n                    }\n                  </ng-container>\n                  {{ navItem.label }}\n                  <ngs-icon name=\"fluent:chevron-down-24-regular\" class=\"size-4\" ngsSidebarNavGroupToggleIcon/>\n                </ngs-sidebar-nav-group-toggle>\n                <ngs-sidebar-nav-group-menu>\n                  @for (childNavItem of navItem.children; track childNavItem) {\n                    <ngs-sidebar-nav-item [key]=\"childNavItem.key\">\n                      <ng-container ngsSidebarNavItemIcon>\n                        @if (childNavItem.icon) {\n                          <ngs-icon name=\"fluent:{{ childNavItem.icon }}\"/>\n                        }\n                      </ng-container>\n                      {{ childNavItem.label }}\n                    </ngs-sidebar-nav-item>\n                  }\n                </ngs-sidebar-nav-group-menu>\n              </ngs-sidebar-nav-group>\n            }\n..."
+          "source": "<div class=\"h-[600px] w-full max-w-[300px] relative\">\n  <ngs-sidebar class=\"border border-border rounded-2xl\">\n    <ngs-sidebar-header class=\"px-4 font-bold text-primary border-b border-b-muted\">\n      NGSTARTER\n    </ngs-sidebar-header>\n    <ngs-sidebar-body>\n      <ngs-sidebar-nav activeKey=\"home\" class=\"p-4\">\n        @for (navItem of navItems; track navItem) {\n          @switch (navItem.type) {\n            @case ('group') {\n              <ngs-sidebar-nav-group>\n                <ngs-sidebar-nav-group-toggle>\n                  <ng-container ngsSidebarNavItemIcon>\n                    @if (navItem.icon) {\n                      <ngs-icon name=\"fluent:{{ navItem.icon }}\"/>\n                    }\n                  </ng-container>\n                  {{ navItem.label }}\n                  <ngs-icon name=\"ngs:chevron-down\" class=\"size-4\" ngsSidebarNavGroupToggleIcon/>\n                </ngs-sidebar-nav-group-toggle>\n                <ngs-sidebar-nav-group-menu>\n                  @for (childNavItem of navItem.children; track childNavItem) {\n                    <ngs-sidebar-nav-item [key]=\"childNavItem.key\">\n                      <ng-container ngsSidebarNavItemIcon>\n                        @if (childNavItem.icon) {\n                          <ngs-icon name=\"fluent:{{ childNavItem.icon }}\"/>\n                        }\n                      </ng-container>\n                      {{ childNavItem.label }}\n                    </ngs-sidebar-nav-item>\n                  }\n                </ngs-sidebar-nav-group-menu>\n              </ngs-sidebar-nav-group>\n            }\n            @case ('heading')\n..."
         },
         {
           "name": "dynamic-compact-sidebar-example",
           "title": "Dynamic compact sidebar",
           "file": "projects/docs/src/app/navigation/sidebar/_examples/dynamic-compact-sidebar-example/dynamic-compact-sidebar-example.html",
-          "source": "<div class=\"flex flex-col gap-4\">\n  <button ngsButton=\"tonal\" type=\"button\" class=\"w-fit max-w-full\" size=\"sm\" (click)=\"toggleCompact()\">\n    <ngs-icon [name]=\"compact() ? 'fluent:panel-left-expand-24-regular' : 'fluent:panel-left-contract-24-regular'\"/>\n    {{ compact() ? 'Expand sidebar' : 'Compact sidebar' }}\n  </button>\n  <div class=\"h-[420px] w-full relative border border-border rounded-2xl overflow-hidden\">\n    <ngs-sidenav-container autosize hasBackdrop=\"false\">\n      <ngs-sidenav [opened]=\"true\" [adaptive]=\"false\" mode=\"side\" [collapsed]=\"compact()\" disableClose>\n        <ngs-sidebar class=\"border-r border-r-muted\">\n          <ngs-sidebar-header class=\"h-14 px-4 border-b border-b-muted text-primary font-bold\">\n            <div *ngsSidenavCollapsed class=\"text-center w-full\">NG</div>\n            <span *ngsSidenavExpanded>NgStarter</span>\n          </ngs-sidebar-header>\n          <ngs-sidebar-body>\n            <ngs-sidebar-nav activeKey=\"home\" class=\"p-4\">\n              @for (navItem of navItems; track navItem.key) {\n                <ngs-sidebar-nav-item [key]=\"navItem.key\" [attr.aria-label]=\"navItem.label\">\n                  <ngs-icon [name]=\"navItem.icon\" ngsSidebarNavItemIcon/>\n                  {{ navItem.label }}\n                </ngs-sidebar-nav-item>\n              }\n            </ngs-sidebar-nav>\n          </ngs-sidebar-body>\n          <ngs-sidebar-footer class=\"h-14 px-4 border-t border-t-muted text-sm\">\n            <div *ngsSidenavCollapsed class=\"text-center w-full\">WS</div>\n            <span *ngsSidenavExpanded>Workspace</span>\n          </ngs-sidebar-foote\n..."
+          "source": "<div class=\"flex flex-col gap-4\">\n  <button ngsButton=\"tonal\" type=\"button\" class=\"w-fit max-w-full\" size=\"sm\" (click)=\"toggleCompact()\">\n    <ngs-icon [name]=\"compact() ? 'fluent:panel-left-expand-24-regular' : 'fluent:panel-left-contract-24-regular'\"/>\n    {{ compact() ? 'Expand sidebar' : 'Compact sidebar' }}\n  </button>\n  <div class=\"h-[420px] w-full relative border border-border rounded-2xl overflow-hidden\">\n    <ngs-sidenav-container autosize hasBackdrop=\"false\">\n      <ngs-sidenav [opened]=\"true\" [adaptive]=\"false\" mode=\"side\" [collapsed]=\"compact()\" disableClose>\n        <ngs-sidebar class=\"border-r border-r-muted\">\n          <ngs-sidebar-header class=\"px-4 border-b border-b-muted text-primary font-bold\">\n            <div *ngsSidenavCollapsed class=\"text-center w-full\">NG</div>\n            <span *ngsSidenavExpanded>NgStarter</span>\n          </ngs-sidebar-header>\n          <ngs-sidebar-body>\n            <ngs-sidebar-nav activeKey=\"home\" class=\"p-4\">\n              @for (navItem of navItems; track navItem.key) {\n                <ngs-sidebar-nav-item [key]=\"navItem.key\" [attr.aria-label]=\"navItem.label\">\n                  <ngs-icon [name]=\"navItem.icon\" ngsSidebarNavItemIcon/>\n                  {{ navItem.label }}\n                </ngs-sidebar-nav-item>\n              }\n            </ngs-sidebar-nav>\n          </ngs-sidebar-body>\n          <ngs-sidebar-footer class=\"px-4 border-t border-t-muted text-sm\">\n            <div *ngsSidenavCollapsed class=\"text-center w-full\">WS</div>\n            <span *ngsSidenavExpanded>Workspace</span>\n          </ngs-sidebar-footer>\n..."
         },
         {
           "name": "only-compact-sidebar-example",
           "title": "Only compact sidebar",
           "file": "projects/docs/src/app/navigation/sidebar/_examples/only-compact-sidebar-example/only-compact-sidebar-example.html",
-          "source": "<div class=\"h-[420px] w-24 relative\">\n  <ngs-sidebar onlyCompact class=\"border border-border rounded-2xl\">\n    <ngs-sidebar-header class=\"h-14 px-4 border-b border-b-muted text-primary font-bold justify-center\">\n      NG\n    </ngs-sidebar-header>\n    <ngs-sidebar-body>\n      <ngs-sidebar-nav activeKey=\"dashboard\" class=\"p-3\">\n        @for (navItem of navItems; track navItem.key) {\n          <ngs-sidebar-nav-item [key]=\"navItem.key\" [attr.aria-label]=\"navItem.label\">\n            <ngs-icon [name]=\"navItem.icon\" ngsSidebarNavItemIcon/>\n            {{ navItem.label }}\n          </ngs-sidebar-nav-item>\n        }\n      </ngs-sidebar-nav>\n    </ngs-sidebar-body>\n    <ngs-sidebar-footer class=\"h-14 px-4 border-t border-t-muted justify-center\">\n      <ngs-icon name=\"fluent:person-circle-24-regular\"/>\n    </ngs-sidebar-footer>\n  </ngs-sidebar>\n</div>"
+          "source": "<div class=\"h-[420px] w-24 relative\">\n  <ngs-sidebar onlyCompact class=\"border border-border rounded-2xl\">\n    <ngs-sidebar-header class=\"px-4 border-b border-b-muted text-primary font-bold justify-center\">\n      NG\n    </ngs-sidebar-header>\n    <ngs-sidebar-body>\n      <ngs-sidebar-nav activeKey=\"dashboard\" class=\"p-3\">\n        @for (navItem of navItems; track navItem.key) {\n          <ngs-sidebar-nav-item [key]=\"navItem.key\" [attr.aria-label]=\"navItem.label\">\n            <ngs-icon [name]=\"navItem.icon\" ngsSidebarNavItemIcon/>\n            {{ navItem.label }}\n          </ngs-sidebar-nav-item>\n        }\n      </ngs-sidebar-nav>\n    </ngs-sidebar-body>\n    <ngs-sidebar-footer class=\"px-4 border-t border-t-muted justify-center\">\n      <ngs-icon name=\"fluent:person-circle-24-regular\"/>\n    </ngs-sidebar-footer>\n  </ngs-sidebar>\n</div>"
         }
       ],
       "previewAsset": "projects/components/sidebar/preview.svg",
@@ -10231,6 +10264,7 @@
         "--ngs-color-outline-variant",
         "--ngs-color-primary",
         "--ngs-control-letter-spacing",
+        "--ngs-dropdown-chevron-transition",
         "--ngs-font-size-xs",
         "--ngs-icon-size",
         "--ngs-nav-action-disabled-opacity",
@@ -10308,6 +10342,7 @@
         "--ngs-sidebar-heading-padding",
         "--ngs-sidebar-heading-text-align",
         "--ngs-sidebar-heading-text-transform",
+        "--ngs-sidebar-nav-badge-arrow-spacing",
         "--ngs-sidebar-nav-bg",
         "--ngs-sidebar-nav-divider-bg",
         "--ngs-sidebar-nav-divider-height",
@@ -10337,6 +10372,7 @@
         "--ngs-sidebar-nav-heading-padding",
         "--ngs-sidebar-nav-heading-text-align",
         "--ngs-sidebar-nav-heading-text-transform",
+        "--ngs-sidebar-nav-heading-tracking",
         "--ngs-sidebar-nav-item-active-bg",
         "--ngs-sidebar-nav-item-active-color",
         "--ngs-sidebar-nav-item-active-font-weight",
@@ -10569,7 +10605,7 @@
       "docsPath": "/components/skeleton",
       "docsOverviewSource": "projects/docs/src/app/components/skeleton/overview/overview.html",
       "purpose": "Show placeholder blocks for loading content when the final layout is already known.",
-      "useWhen": "Use ngs-skeleton to preserve layout while cards, lists, table rows, dashboard widgets, chart areas, avatars, text lines, or media blocks are loading. Shape and size each skeleton with TailwindCSS utilities such as h-*, w-*, size-*, flex, grid, gap, and wrapper layouts so it roughly matches the UI that will replace it. Use ngs-skeleton-circle for avatars or icon circles and ngs-skeleton-rectangle for card or media blocks. Import SkeletonCircle and SkeletonRectangle from @ngstarter-ui/components/skeleton. Size circles with size-* and rectangles with h-* and w-* utilities. Rectangular corners use --ngs-skeleton-item-border-radius, which follows --ngs-radius-xl (1rem in default and 0.25rem in chalk); circles stay fully round. The existing ngs-skeleton roundedFull input remains supported. Do not use Skeleton for unknown long operations where progress matters; use ProgressBar. Do not use for global route or app loading; use PageLoadingBar or ScreenLoader. Do not use for blocking a local section; use BlockLoader. Do not use for empty results; use EmptyState. Do not use for image fallback after load failure; use ImagePlaceholder. Do not use random grey blocks that do not resemble the final content.",
+      "useWhen": "Use ngs-skeleton to preserve layout while cards, lists, table rows, dashboard widgets, chart areas, avatars, text lines, or media blocks are loading. Shape and size each skeleton with TailwindCSS utilities such as h-*, w-*, size-*, flex, grid, gap, and wrapper layouts so it roughly matches the UI that will replace it. Use ngs-skeleton-circle for avatars or icon circles and ngs-skeleton-rectangle for card or media blocks. Import SkeletonCircle and SkeletonRectangle from @ngstarter-ui/components/skeleton. Size circles with size-* and rectangles with h-* and w-* utilities. Rectangular corners use --ngs-skeleton-item-border-radius, which follows --ngs-control-radius. Circles stay fully round. The existing ngs-skeleton roundedFull input remains supported. Do not use Skeleton for unknown long operations where progress matters; use ProgressBar. Do not use for global route or app loading; use PageLoadingBar or ScreenLoader. Do not use for blocking a local section; use BlockLoader. Do not use for empty results; use EmptyState. Do not use for image fallback after load failure; use ImagePlaceholder. Do not use random grey blocks that do not resemble the final content.",
       "exampleTopics": [
         "Basic Skeleton"
       ],
@@ -10967,18 +11003,21 @@
         "--ngs-radius-xs",
         "--ngs-sort-arrow-gap",
         "--ngs-sort-arrow-size",
+        "--ngs-sort-content-width",
         "--ngs-sort-disabled-opacity",
         "--ngs-sort-focus-offset",
         "--ngs-sort-focus-radius",
         "--ngs-sort-header-tracking",
         "--ngs-sort-header-type",
         "--ngs-sort-hover-bg",
+        "--ngs-sort-hover-direction-display",
         "--ngs-sort-hover-filter",
+        "--ngs-sort-hover-idle-display",
         "--ngs-sort-hover-opacity",
+        "--ngs-sort-hover-shadow",
         "--ngs-sort-idle-opacity",
         "--ngs-space-2",
-        "--ngs-state-focus-ring",
-        "--ngs-table-background"
+        "--ngs-state-focus-ring"
       ],
       "example": null
     },
@@ -11720,6 +11759,7 @@
         "--ngs-selection-column-width",
         "--ngs-selection-radius",
         "--ngs-space-4",
+        "--ngs-state-focus-ring",
         "--ngs-state-hover-bg",
         "--ngs-state-selected-bg",
         "--ngs-state-selected-color",
@@ -11740,11 +11780,13 @@
         "--ngs-table-header-divider",
         "--ngs-table-header-radius",
         "--ngs-table-header-row-height",
+        "--ngs-table-hover-bg",
         "--ngs-table-number-variant",
         "--ngs-table-row-bg",
         "--ngs-table-row-border-color",
         "--ngs-table-row-height",
-        "--ngs-table-section-gap"
+        "--ngs-table-section-gap",
+        "--ngs-table-selected-bg"
       ],
       "example": "<table ngs-table [dataSource]=\"dataSource\">...</table>"
     },

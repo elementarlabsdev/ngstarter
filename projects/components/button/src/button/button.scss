@@ -156,9 +156,11 @@
   --ngs-icon-size: var(--ngs-button-icon-size, 1rem);
 }
 
+:host([data-ngs-size='default']),
 :host([data-ngs-size='md']) {
   --ngs-button-height: var(--ngs-button-md-height, var(--ngs-control-height-md));
   --ngs-icon-size: var(--ngs-button-icon-size, 1.25rem);
+  font-size: var(--ngs-button-md-text-size, var(--ngs-button-font-size, var(--ngs-font-size-sm)));
 }
 
 :host([data-ngs-size='lg']) {

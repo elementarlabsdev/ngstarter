@@ -21,12 +21,11 @@ export class ThemeManagerService {
   private _window = this._document.defaultView;
   private _options = inject(NGS_THEME_OPTIONS);
 
-  private readonly _theme = signal<NgsThemeName>('default');
   private readonly _selectedColorScheme = signal<NgsColorScheme>('auto');
   private readonly _colorScheme = signal<Exclude<NgsColorScheme, 'auto'>>('light');
   private readonly _colorPreset = signal<NgsThemeColorPreset>('default');
 
-  readonly theme = this._theme.asReadonly();
+  readonly theme = signal<NgsThemeName>('default').asReadonly();
   readonly selectedColorScheme = this._selectedColorScheme.asReadonly();
   readonly colorScheme = this._colorScheme.asReadonly();
   readonly colorPreset = this._colorPreset.asReadonly();
@@ -68,9 +67,9 @@ export class ThemeManagerService {
     this.setColorScheme(colorScheme);
   }
 
-  setTheme(theme: NgsThemeName = 'default', persist = true): void {
-    this._theme.set(theme);
-    this._persist({ theme }, persist);
+  // Preserve the public setter for consumers that reset their saved preferences.
+  setTheme(_theme: NgsThemeName = 'default', persist = true): void {
+    this._persist({ theme: 'default' }, persist);
   }
 
   setColorPreset(_colorPreset: NgsThemeColorPreset = 'default', persist = true): void {
@@ -79,14 +78,10 @@ export class ThemeManagerService {
   }
 
   applyTheme(options: NgsThemeOptions, persist = false): void {
-    const theme = this._isThemeName(options.theme) ? options.theme : 'default';
-
-    this._theme.set(theme);
-
     this._colorPreset.set('default');
 
     this.setColorScheme(options.colorScheme || 'auto', persist);
-    this._persist({ ...options, theme, colorPreset: 'default' }, persist);
+    this._persist({ colorPreset: 'default', colorScheme: this._selectedColorScheme() }, persist);
   }
 
   private _getStoredColorScheme() {
@@ -123,7 +118,7 @@ export class ThemeManagerService {
     const meta = this._getStoredState();
 
     try {
-      storage.setItem(this._storageKey, JSON.stringify({ ...meta, ...state }));
+      storage.setItem(this._storageKey, JSON.stringify({ ...meta, ...state, theme: this.theme() }));
     } catch {
       // Keep the active theme in memory when browser storage is unavailable.
     }
@@ -179,14 +174,10 @@ export class ThemeManagerService {
     }
 
     root.classList?.toggle('dark', this._colorScheme() === 'dark');
-    root.setAttribute('data-ngs-theme', this._theme());
+    root.setAttribute('data-ngs-theme', this.theme());
     root.setAttribute('data-ngs-color-scheme', colorScheme);
     root.setAttribute('data-ngs-resolved-color-scheme', colorScheme);
     root.setAttribute('data-ngs-color-preset', colorPreset);
-  }
-
-  private _isThemeName(theme: NgsThemeName | undefined): theme is NgsThemeName {
-    return theme === 'default' || theme === 'chalk' || theme === 'mono' || theme === 'ledger';
   }
 
   private get _storageKey(): string {

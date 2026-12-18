@@ -42,11 +42,19 @@
   gap: --spacing(1);
   position: relative;
   justify-content: center;
-  padding-inline-end: calc(var(--ngs-radio-card-padding, var(--ngs-space-4)) + var(--ngs-radio-size, 20px) + 8px);
+  container: ngs-radio-card / inline-size;
 }
 
-:host:has(.leading-icon:not(:empty)) {
-  padding-inline-start: calc(var(--ngs-radio-card-padding, var(--ngs-space-4)) + var(--ngs-choice-card-icon-size, 1.5rem) + var(--ngs-choice-card-icon-gap, 1rem));
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  min-width: 0;
+  padding-inline-end: calc(var(--ngs-radio-size, 20px) + 8px);
+}
+
+:host:where(:has(.leading-icon:not(:empty))) .body {
+  padding-inline-start: calc(var(--ngs-choice-card-icon-size, 1.5rem) + var(--ngs-choice-card-icon-gap, 1rem));
 }
 
 .leading-icon {
@@ -103,4 +111,21 @@
   top: 50%;
   transform: translateY(-50%);
   inset-inline-end: var(--ngs-radio-card-padding, var(--ngs-space-4));
+}
+
+// Give the label its own row when the icon and radio would squeeze the text.
+@container ngs-radio-card (width < 9rem) {
+  .leading-icon, .button {
+    top: var(--ngs-choice-card-padding-block, var(--ngs-radio-card-padding, var(--ngs-space-4)));
+    transform: none;
+  }
+
+  :host .body {
+    padding-inline: 0;
+    padding-block-start: calc(max(var(--ngs-radio-size, 20px), var(--ngs-choice-card-icon-size, 1.5rem)) + --spacing(2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host, :host::before { transition: none; }
 }

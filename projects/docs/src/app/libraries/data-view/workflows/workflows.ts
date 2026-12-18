@@ -17,7 +17,7 @@ interface RecordRow { id: number; name: string; status: string; amount: number; 
   selector: 'app-data-view-workflows',
   imports: [FormsModule, DataView, Button, Input, FormField, Toolbar, ToolbarItem, ToolbarSpacer,
     SlideToggle, Page, PageTitleDirective, PageContentDirective, Kbd, CodeHighlighter],
-  templateUrl: './workflows.html', styleUrl: './workflows.scss', changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './workflows.html', changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DataViewWorkflows {
   readonly grid = viewChild<DataView<RecordRow>>(DataView);

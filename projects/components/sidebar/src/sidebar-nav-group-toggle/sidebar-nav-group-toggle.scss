@@ -73,11 +73,15 @@
   }
 }
 
+.badge:not(:empty) + .arrow:not(:empty) {
+  margin-inline-start: var(--ngs-sidebar-nav-badge-arrow-spacing, 0);
+}
+
 .arrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+  transition: var(--ngs-dropdown-chevron-transition);
   color: var(--ngs-sidebar-nav-group-arrow-color);
   width: var(--ngs-nav-arrow-size);
   height: var(--ngs-nav-arrow-size);
@@ -113,7 +117,7 @@
 
 :host.is-active .arrow {
   color: var(--ngs-sidebar-nav-group-toggle-active-icon-color);
-  transform: rotate(var(--ngs-sidebar-nav-group-arrow-rotation, -180deg));
+  transform: rotate(var(--ngs-sidebar-nav-group-arrow-rotation, 180deg));
 }
 
 @media (prefers-reduced-motion: reduce) {

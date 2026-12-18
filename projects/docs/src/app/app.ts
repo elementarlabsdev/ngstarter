@@ -1,10 +1,10 @@
-import { afterNextRender, Component, computed, signal, effect, inject, untracked, model, OnInit, ChangeDetectionStrategy, viewChild } from '@angular/core';
+import { afterNextRender, Component, computed, signal, inject, model, OnInit, ChangeDetectionStrategy, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PageLoadingBar } from '@ngstarter-ui/components/page-loading-bar';
 import {
-  AnalyticsService, SoundEffectDirective, ThemeManagerService,
+  AnalyticsService, SoundEffectDirective,
 } from '@ngstarter-ui/components/core';
 import { AnnouncementGlobal } from '@ngstarter-ui/components/announcement';
 import { IncidentsContainer } from '@ngstarter-ui/components/incidents';
@@ -36,6 +36,7 @@ import {
   SidebarHeader,
   SidebarNav, SidebarNavGroup, SidebarNavGroupMenu, SidebarNavGroupToggle,
   SidebarNavGroupToggleIconDirective, SidebarHeading, SidebarNavItem,
+  SidebarNavItemBadgeDirective,
   SidebarNavItemDefDirective,
   SidebarNavItemIconDirective
 } from '@ngstarter-ui/components/sidebar';
@@ -58,6 +59,7 @@ interface DocsNavItem {
   key?: string;
   icon?: string;
   link?: string;
+  pageCount?: number;
   children?: DocsNavItem[];
   sections?: DocsNavItem[];
 }
@@ -131,6 +133,7 @@ function componentNavigation(): DocsNavItem[] {
     children.sort(compareDocsNavItemsByName);
     return {
       type: 'group', name: group.label, icon: group.icon, children,
+      pageCount: children.length,
       sections: group.category === 'Forms' ? formSections(children) : undefined,
     };
   });
@@ -171,6 +174,7 @@ function componentNavigation(): DocsNavItem[] {
     SidebarNavGroupToggleIconDirective,
     SidebarHeading,
     SidebarNavItem,
+    SidebarNavItemBadgeDirective,
     SidebarNavItemDefDirective,
     SidebarNavItemIconDirective,
     ScrollbarArea,
@@ -195,7 +199,6 @@ export class App implements OnInit {
   router = inject(Router);
   location = inject(Location);
   readonly docsSidenav = viewChild(Sidenav);
-  private readonly themeManager = inject(ThemeManagerService);
   private readonly docsPath = toSignal(this.router.events.pipe(
     filter((event): event is NavigationEnd => event instanceof NavigationEnd),
     map(event => event.urlAfterRedirects),
@@ -586,7 +589,6 @@ export class App implements OnInit {
     { type: 'heading', name: 'Foundations' },
     link('Colors', '/theme/colors', 'lucide:swatch-book'),
     link('Typography', '/theme/typography', 'lucide:type'),
-    link('Playground', '/theme/playground', 'lucide:sliders-horizontal'),
     { type: 'heading', name: 'Components' },
     ...componentNavigation(),
     { type: 'heading', name: 'Libraries' },
@@ -637,15 +639,6 @@ export class App implements OnInit {
   }
 
   constructor() {
-    // Theme previews belong to the playground. Keep its saved choice and the global color scheme.
-    let previewTheme = this.themeManager.theme();
-    effect(onCleanup => {
-      const playground = this.docsPath() === '/theme/playground';
-      this.themeManager.setTheme(playground ? previewTheme : 'default', false);
-      if (playground) {
-        onCleanup(() => { previewTheme = untracked(this.themeManager.theme); });
-      }
-    });
     this.docsNavigation.registerNavItems(this.navItems);
 
     afterNextRender(() => {

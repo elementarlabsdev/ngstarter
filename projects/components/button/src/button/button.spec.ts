@@ -39,7 +39,7 @@ describe('Button', () => {
     host.style.setProperty('--ngs-button-sm-label-inset', '2px');
     host.style.setProperty('--ngs-button-height', '44px');
     host.style.setProperty('--ngs-icon-size', '20px');
-    for (const size of [undefined, 'sm', 'md', 'lg'] as const) {
+    for (const size of [undefined, 'sm', 'default', 'md', 'lg'] as const) {
       fixture.componentInstance.size.set(size);
       fixture.detectChanges();
       await fixture.whenStable();
@@ -73,6 +73,25 @@ describe('Button', () => {
     fixture.componentInstance.size.set('lg');
     fixture.detectChanges();
     expect(button.dataset['ngsSize']).toBe('lg');
+  });
+
+  it('uses the theme size in compact containers for default and its md alias', () => {
+    const fixture = TestBed.createComponent(ButtonHost);
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.setProperty('--ngs-button-font-size', '14px');
+    host.style.setProperty('--ngs-button-md-text-size', '15px');
+    host.style.setProperty('--ngs-button-height', '35px');
+    host.style.setProperty('--ngs-control-height-md', '39px');
+    host.style.setProperty('--ngs-button-md-height', 'var(--ngs-control-height-md)');
+    const button = host.querySelector('button')!;
+    for (const size of [undefined, 'default', 'md', undefined] as const) {
+      fixture.componentInstance.size.set(size);
+      fixture.detectChanges();
+      expect(getComputedStyle(button).fontSize).toBe(size ? '15px' : '14px');
+      expect(button.offsetHeight).toBe(parseFloat(getComputedStyle(host).getPropertyValue(
+        size ? '--ngs-control-height-md' : '--ngs-button-height',
+      )));
+    }
   });
 
   it('can show a label beside the spinner without changing the idle label', () => {

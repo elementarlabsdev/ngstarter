@@ -3,6 +3,8 @@
   Bind <code>[formField]</code> to the group's selected value. The same binding is available on
   <code>ngs-radio-card-group</code>, which also provides <code>[(value)]</code>,
   <code>disabled</code>, <code>readonly</code> and <code>touch</code>.
+  Set <code>disabled</code> on an individual <code>ngs-radio-card</code> to keep it visible while
+  preventing selection. Arrow keys, Home and End skip disabled cards.
 </p>
 <div class="border border-border rounded-xl shadow-sm overflow-hidden my-6">
   <table ngs-table [dataSource]="radioGroupProperties">

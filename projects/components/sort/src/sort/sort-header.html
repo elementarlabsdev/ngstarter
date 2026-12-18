@@ -5,23 +5,25 @@
           [attr.aria-label]="sortActionDescription() || 'Sort by ' + id()"
           (keydown)="_handleKeydown($event)"
           (click)="_handleClick()">
-    <ng-content />
-    <div class="ngs-sort-header-arrow"
-         [class.ngs-sort-header-arrow-asc]="_getArrowState() === 'asc' || (!_isDisabled() && _getArrowState() === 'void' && _getNextSortDirection() === 'asc')"
-         [class.ngs-sort-header-arrow-desc]="_getArrowState() === 'desc' || (!_isDisabled() && _getArrowState() === 'void' && _getNextSortDirection() === 'desc')"
-         [class.ngs-sort-header-arrow-hint]="_getArrowState() === 'void' && !_isDisabled()">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="ngs-sort-header-arrow-svg">
-        @if (!_isSorted()) {
-          <g class="sort-idle"><path fill="currentColor" d="m17.25 4l-.1.007a.75.75 0 0 0-.65.743v12.692l-3.22-3.218l-.084-.072a.75.75 0 0 0-.976 1.134l4.504 4.5l.084.072a.75.75 0 0 0 .976-.073l4.497-4.5l.072-.084a.75.75 0 0 0-.073-.977l-.084-.072a.75.75 0 0 0-.977.073L18 17.446V4.75l-.006-.102A.75.75 0 0 0 17.251 4m-11.036.22L1.72 8.715l-.073.084a.75.75 0 0 0 .073.976l.084.073a.75.75 0 0 0 .976-.073l3.217-3.218v12.698l.008.102a.75.75 0 0 0 .743.648l.101-.007a.75.75 0 0 0 .649-.743L7.497 6.559l3.223 3.217l.084.072a.75.75 0 0 0 .975-1.134L7.275 4.22l-.085-.072a.75.75 0 0 0-.976.073"/></g>
-        }
-        <g class="sort-direction">
-          @if (_getArrowState() === 'desc' || (!_isSorted() && _getNextSortDirection() === 'desc')) {
-            <path fill="currentColor" d="M19.79 13.267a.75.75 0 0 0-1.086-1.034l-5.954 6.251V3.75a.75.75 0 1 0-1.5 0v14.734l-5.955-6.251a.75.75 0 1 0-1.086 1.034l7.067 7.42c.16.168.366.268.58.3a.8.8 0 0 0 .29-.001a1 1 0 0 0 .578-.3z"/>
-          } @else {
-            <path fill="currentColor" d="M4.209 10.733a.75.75 0 0 0 1.086 1.034l5.954-6.251V20.25a.75.75 0 0 0 1.5 0V5.516l5.955 6.251a.75.75 0 0 0 1.087-1.034l-7.067-7.42a1 1 0 0 0-.58-.3a.8.8 0 0 0-.29.001a1 1 0 0 0-.578.3z"/>
+    <div class="ngs-sort-header-content">
+      <ng-content />
+      <div class="ngs-sort-header-arrow"
+           [class.ngs-sort-header-arrow-asc]="_getArrowState() === 'asc' || (!_isDisabled() && _getArrowState() === 'void' && _getNextSortDirection() === 'asc')"
+           [class.ngs-sort-header-arrow-desc]="_getArrowState() === 'desc' || (!_isDisabled() && _getArrowState() === 'void' && _getNextSortDirection() === 'desc')"
+           [class.ngs-sort-header-arrow-hint]="_getArrowState() === 'void' && !_isDisabled()">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="ngs-sort-header-arrow-svg">
+          @if (!_isSorted()) {
+            <g class="sort-idle"><path fill="currentColor" d="m17.25 4l-.1.007a.75.75 0 0 0-.65.743v12.692l-3.22-3.218l-.084-.072a.75.75 0 0 0-.976 1.134l4.504 4.5l.084.072a.75.75 0 0 0 .976-.073l4.497-4.5l.072-.084a.75.75 0 0 0-.073-.977l-.084-.072a.75.75 0 0 0-.977.073L18 17.446V4.75l-.006-.102A.75.75 0 0 0 17.251 4m-11.036.22L1.72 8.715l-.073.084a.75.75 0 0 0 .073.976l.084.073a.75.75 0 0 0 .976-.073l3.217-3.218v12.698l.008.102a.75.75 0 0 0 .743.648l.101-.007a.75.75 0 0 0 .649-.743L7.497 6.559l3.223 3.217l.084.072a.75.75 0 0 0 .975-1.134L7.275 4.22l-.085-.072a.75.75 0 0 0-.976.073"/></g>
           }
-        </g>
-      </svg>
+          <g class="sort-direction">
+            @if (_getArrowState() === 'desc' || (!_isSorted() && _getNextSortDirection() === 'desc')) {
+              <path fill="currentColor" d="M19.79 13.267a.75.75 0 0 0-1.086-1.034l-5.954 6.251V3.75a.75.75 0 1 0-1.5 0v14.734l-5.955-6.251a.75.75 0 1 0-1.086 1.034l7.067 7.42c.16.168.366.268.58.3a.8.8 0 0 0 .29-.001a1 1 0 0 0 .578-.3z"/>
+            } @else {
+              <path fill="currentColor" d="M4.209 10.733a.75.75 0 0 0 1.086 1.034l5.954-6.251V20.25a.75.75 0 0 0 1.5 0V5.516l5.955 6.251a.75.75 0 0 0 1.087-1.034l-7.067-7.42a1 1 0 0 0-.58-.3a.8.8 0 0 0-.29.001a1 1 0 0 0-.578.3z"/>
+            }
+          </g>
+        </svg>
+      </div>
     </div>
   </div>
 </div>

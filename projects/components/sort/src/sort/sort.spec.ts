@@ -92,6 +92,31 @@ describe('Sort', () => {
     ]);
   });
 
+  it('keeps the announced direction on the active column only', () => {
+    const name = headerElement('name');
+    const weight = headerElement('weight');
+    expect(name.hasAttribute('aria-sort')).toBe(false);
+    clickHeader('name');
+    expect(name.getAttribute('aria-sort')).toBe('ascending');
+    clickHeader('name');
+    expect(name.getAttribute('aria-sort')).toBe('descending');
+    clickHeader('weight');
+    expect(name.hasAttribute('aria-sort')).toBe(false);
+    expect(weight.getAttribute('aria-sort')).toBe('ascending');
+    clickHeader('weight');
+    clickHeader('weight');
+    expect(weight.hasAttribute('aria-sort')).toBe(false);
+  });
+
+  it('does not advance through multiple directions while a key is held down', () => {
+    const button = headerElement('name').querySelector('.ngs-sort-header-button')!;
+    for (const repeat of [false, true, true]) {
+      button.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', repeat, bubbles: true }));
+      fixture.detectChanges();
+    }
+    expect(host.changes).toEqual([{ active: 'name', direction: 'asc' }]);
+  });
+
   it('should use the configured start direction when a header first becomes active', () => {
     host.start.set('desc');
     fixture.detectChanges();

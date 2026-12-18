@@ -1,5 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Playground } from '@meta/playground/playground';
+import { ButtonSizesExample } from '../_examples/button-sizes-example/button-sizes-example';
 import { BasicButtonsExample } from '../_examples/basic-buttons-example/basic-buttons-example';
 import { StrokedButtonsExample } from '../_examples/stroked-buttons-example/stroked-buttons-example';
 import { FlatButtonsExample } from '../_examples/flat-buttons-example/flat-buttons-example';
@@ -14,6 +15,7 @@ import { HideTextOnMobileExample } from '../_examples/hide-text-on-mobile-exampl
 @Component({
   imports: [
     Playground,
+    ButtonSizesExample,
     BasicButtonsExample,
     StrokedButtonsExample,
     FlatButtonsExample,

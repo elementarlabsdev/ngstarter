@@ -1,6 +1,8 @@
-<button type="button" ngsButton [ngsMenuTriggerFor]="documentMenu">Document actions</button>
+<button type="button" ngsButton reverse [ngsMenuTriggerFor]="documentMenu">
+  <ngs-icon name="ngs:chevron-down" class="size-4" aria-hidden="true"/> Document actions
+</button>
 
-<ngs-menu #documentMenu="ngsMenu" maxHeight="12rem">
+<ngs-menu #documentMenu="ngsMenu" maxHeight="var(--ngs-dropdown-max-height)">
   <button type="button" ngs-menu-item>Rename</button>
   <button type="button" ngs-menu-item [ngsMenuTriggerFor]="exportMenu">Export</button>
   <button type="button" ngs-menu-item>Duplicate</button>

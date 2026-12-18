@@ -4,7 +4,7 @@
   display: inline-block;
   font-weight: 600;
   color: var(--ngs-color-on-surface);
-  font-size: var(--ngs-font-size-sm);
+  font-size: var(--ngs-notification-message-size, var(--ngs-font-size-sm));
 
   &.as-link {
     &:hover {

@@ -1,7 +1,4 @@
 @use "../../components/styles/themes/default";
-@use "../../components/styles/themes/chalk";
-@use "../../components/styles/themes/mono";
-@use "../../components/styles/themes/ledger";
 
 code.code {
   color: var(--ngs-color-primary);

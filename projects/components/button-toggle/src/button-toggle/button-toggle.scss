@@ -1,3 +1,4 @@
+@use '../button-toggle-tokens' as tokens;
 @reference 'tailwindcss';
 
 :host {
@@ -5,9 +6,14 @@
   display: inline-flex;
   box-sizing: border-box;
   min-width: 0;
-  height: var(--ngs-button-toggle-button-height);
+  max-width: 100%;
+  min-height: var(--ngs-button-toggle-button-height);
   border-radius: var(--ngs-button-toggle-button-border-radius);
   -webkit-tap-highlight-color: transparent;
+}
+
+:host.standalone {
+  @include tokens.button-tokens;
 }
 
 .ngs-button-toggle-button {
@@ -18,13 +24,13 @@
   gap: var(--ngs-button-toggle-button-gap);
   box-sizing: border-box;
   width: 100%;
-  height: 100%;
+  min-height: var(--ngs-button-toggle-button-height);
   min-width: 0;
   padding: var(--ngs-button-toggle-button-padding);
   border: none;
   border-radius: inherit;
   color: var(--ngs-button-toggle-text-color);
-  background: var(--ngs-segmented-item-bg, transparent);
+  background: var(--ngs-toggle-bg, var(--ngs-segmented-item-bg, transparent));
   outline: none;
   font: inherit;
   font-size: var(--ngs-button-toggle-button-font-size);
@@ -96,10 +102,25 @@
 .ngs-button-toggle-label-content {
   gap: var(--ngs-segmented-item-icon-gap, 0);
   display: inline-flex;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
   align-items: center;
   line-height: var(--ngs-button-label-line-height, 1.25rem);
 }
 
 :host-context(ngs-button-toggle-group.only-icon) .ngs-button-toggle-button {
   padding: var(--ngs-button-toggle-button-only-icon-padding);
+}
+
+:host:not(.is-readonly) .ngs-button-toggle-button:active:not(:disabled) {
+  filter: var(--ngs-button-active-filter, none);
+}
+
+:host.ngs-button-toggle-checked:not(.is-readonly) .ngs-button-toggle-button:hover:not(:disabled, :active) {
+  background: color-mix(in srgb, var(--ngs-button-toggle-checked-bg-color) 86%, var(--ngs-button-toggle-checked-text-color));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ngs-button-toggle-button { transition: none; }
 }

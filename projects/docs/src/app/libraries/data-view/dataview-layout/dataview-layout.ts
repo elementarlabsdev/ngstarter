@@ -53,19 +53,13 @@ import { STAFF_MEMBERS, STAFF_STATUSES, StaffMember, StaffStatus } from './staff
 export class DataViewLayout {
   private readonly resizeObserver = inject(ResizeObserverService);
   private readonly grid = viewChild.required(DataView, { read: ElementRef<HTMLElement> });
-  private readonly gridSize = signal({ width: 0, height: 0 });
-  readonly headerHeight = 48;
+  private readonly gridWidth = signal(0);
   readonly selectionWidth = 60;
-  readonly rowHeight = computed(() => {
-    // Leave room for the gap below the pinned header.
-    const available = this.gridSize().height - this.headerHeight - 8;
-    return Math.max(48, Math.min(60, Math.floor(available / this.pageSize())));
-  });
 
   constructor() {
     afterRenderEffect(onCleanup => {
       const subscription = this.resizeObserver.observe(this.grid().nativeElement).subscribe(([entry]) => {
-        this.gridSize.set(entry.contentRect);
+        this.gridWidth.set(entry.contentRect.width);
       });
       onCleanup(() => subscription.unsubscribe());
     });
@@ -154,7 +148,7 @@ export class DataViewLayout {
   ] satisfies DataViewColumnDef[];
 
   private readonly columnsWidth = this.columns.reduce((sum, column) => sum + column.width, 0);
-  private readonly wideTable = computed(() => this.gridSize().width >= this.columnsWidth + this.selectionWidth);
+  private readonly wideTable = computed(() => this.gridWidth() >= this.columnsWidth + this.selectionWidth);
 
   // Use the same proportions above the minimum width and horizontal scrolling below it.
   readonly columnDefs = computed<DataViewColumnDef[]>(() => this.wideTable()

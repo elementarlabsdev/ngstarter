@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  ElementRef,
   inject,
   input,
   OnDestroy,
@@ -19,11 +20,14 @@ import { Subscription } from 'rxjs';
   host: {
     'class': 'ngs-sort-header',
     '[class.ngs-sort-header-disabled]': '_isDisabled()',
+    '[attr.aria-sort]': 'ariaSort',
   },
 })
 export class SortHeader implements OnInit, OnDestroy {
   private _rerenderSubscription: Subscription | undefined;
   private _cdr = inject(ChangeDetectorRef);
+  private readonly isColumnHeader = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
+    .matches('th, ngs-header-cell, [ngs-header-cell], [role="columnheader"]');
 
   id = input('', { alias: 'ngs-sort-header' });
   sortActionDescription = input<string>('');
@@ -32,6 +36,11 @@ export class SortHeader implements OnInit, OnDestroy {
   });
 
   _sort = inject(SORT, { optional: true });
+
+  protected get ariaSort(): string | null {
+    if (!this.isColumnHeader || !this._isSorted()) return null;
+    return this._getArrowState() === 'asc' ? 'ascending' : 'descending';
+  }
 
   ngOnInit() {
     if (this._sort && (this._sort as any)._stateChanges) {
@@ -53,7 +62,9 @@ export class SortHeader implements OnInit, OnDestroy {
 
   _handleKeydown(event: KeyboardEvent): void {
     if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault(); event.stopPropagation(); this._handleClick();
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat) this._handleClick();
     }
   }
 

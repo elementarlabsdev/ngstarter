@@ -31,8 +31,8 @@ export class Api {
   properties = [
     {
       name: 'size',
-      description: 'Control height and icon scale. Omit to inherit the surrounding size.',
-      type: "'sm' | 'md' | 'lg'",
+      description: 'Controls button height, label size and spacing. Omit to inherit the surrounding size. The legacy md alias is supported for default.',
+      type: "'sm' | 'default' | 'lg'",
       default: 'undefined'
     },
     {

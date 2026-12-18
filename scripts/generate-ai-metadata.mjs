@@ -1,9 +1,9 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { docsAppDir, parseDocsRoutes } from './docs-routes.mjs';
 
 const rootDir = process.cwd();
 const componentsDir = path.join(rootDir, 'projects/components');
-const docsAppDir = path.join(rootDir, 'projects/docs/src/app');
 const registryTargets = [
   path.join(componentsDir, 'ai/component-registry.json'),
   path.join(rootDir, 'public/ai/component-registry.json'),
@@ -14,14 +14,6 @@ const llmsTargets = [
   path.join(rootDir, 'public/llms-full.txt'),
   path.join(rootDir, 'projects/docs/public/llms.txt'),
   path.join(rootDir, 'projects/docs/public/llms-full.txt'),
-];
-
-const docRouteFiles = [
-  ['components', path.join(docsAppDir, 'components/components.routes.ts')],
-  ['forms', path.join(docsAppDir, 'forms/routes.ts')],
-  ['libraries', path.join(docsAppDir, 'libraries/routes.ts')],
-  ['navigation', path.join(docsAppDir, 'navigation/routes.ts')],
-  ['micro-charts', path.join(docsAppDir, 'micro-charts/routes.ts')],
 ];
 
 const docsAliases = new Map([
@@ -193,7 +185,7 @@ const curatedGuidance = new Map(Object.entries({
   },
   'color-switcher': {
     purpose: 'Let users choose one color from a fixed allowed palette.',
-    useWhen: 'Use for brand color presets, accent color presets, project colors, category colors, tag colors, tenant branding, and theme playground controls. Use ColorPicker for arbitrary custom colors and ColorScheme for light, dark, or auto theme mode.',
+    useWhen: 'Use for brand color presets, accent color presets, project colors, category colors, tag colors, tenant branding, and color preferences. Use ColorPicker for arbitrary custom colors and ColorScheme for light, dark, or auto theme mode.',
   },
   'command-bar': {
     purpose: 'Show a floating contextual action bar for selected items or temporary page state.',
@@ -512,7 +504,7 @@ const curatedGuidance = new Map(Object.entries({
   },
   skeleton: {
     purpose: 'Show placeholder blocks for loading content when the final layout is already known.',
-    useWhen: 'Use ngs-skeleton to preserve layout while cards, lists, table rows, dashboard widgets, chart areas, avatars, text lines, or media blocks are loading. Shape and size each skeleton with TailwindCSS utilities such as h-*, w-*, size-*, flex, grid, gap, and wrapper layouts so it roughly matches the UI that will replace it. Use ngs-skeleton-circle for avatars or icon circles and ngs-skeleton-rectangle for card or media blocks. Import SkeletonCircle and SkeletonRectangle from @ngstarter-ui/components/skeleton. Size circles with size-* and rectangles with h-* and w-* utilities. Rectangular corners use --ngs-skeleton-item-border-radius, which follows --ngs-radius-xl (1rem in default and 0.25rem in chalk); circles stay fully round. The existing ngs-skeleton roundedFull input remains supported. Do not use Skeleton for unknown long operations where progress matters; use ProgressBar. Do not use for global route or app loading; use PageLoadingBar or ScreenLoader. Do not use for blocking a local section; use BlockLoader. Do not use for empty results; use EmptyState. Do not use for image fallback after load failure; use ImagePlaceholder. Do not use random grey blocks that do not resemble the final content.',
+    useWhen: 'Use ngs-skeleton to preserve layout while cards, lists, table rows, dashboard widgets, chart areas, avatars, text lines, or media blocks are loading. Shape and size each skeleton with TailwindCSS utilities such as h-*, w-*, size-*, flex, grid, gap, and wrapper layouts so it roughly matches the UI that will replace it. Use ngs-skeleton-circle for avatars or icon circles and ngs-skeleton-rectangle for card or media blocks. Import SkeletonCircle and SkeletonRectangle from @ngstarter-ui/components/skeleton. Size circles with size-* and rectangles with h-* and w-* utilities. Rectangular corners use --ngs-skeleton-item-border-radius, which follows --ngs-control-radius. Circles stay fully round. The existing ngs-skeleton roundedFull input remains supported. Do not use Skeleton for unknown long operations where progress matters; use ProgressBar. Do not use for global route or app loading; use PageLoadingBar or ScreenLoader. Do not use for blocking a local section; use BlockLoader. Do not use for empty results; use EmptyState. Do not use for image fallback after load failure; use ImagePlaceholder. Do not use random grey blocks that do not resemble the final content.',
   },
   'slide-toggle': {
     purpose: 'Capture a boolean on/off setting where checked means enabled.',
@@ -752,28 +744,6 @@ function parseModels(source) {
 
 function parseCssTokens(source) {
   return unique([...source.matchAll(/--ngs-[A-Za-z0-9_-]+/g)].map(match => match[0]));
-}
-
-async function parseDocsRoutes() {
-  const docs = new Map();
-  const docsByUrl = new Map();
-
-  for (const [section, file] of docRouteFiles) {
-    const source = await readText(file);
-    const routes = [
-      ...source.matchAll(/path:\s*['"]([^'"]+)['"][\s\S]*?loadChildren:\s*\(\)\s*=>\s*import\(['"]([^'"]+)['"]\)[\s\S]*?title:\s*['"]([^'"]+)['"]/g),
-    ];
-
-    for (const [, routePath, importPath, title] of routes) {
-      const url = `/${section}/${routePath}`;
-      const sourceDir = path.join(path.dirname(file), importPath.replace(/\/routes$/, ''));
-      const entry = { section, routePath, title, url, sourceDir };
-      docs.set(routePath, entry);
-      docsByUrl.set(url, entry);
-    }
-  }
-
-  return { docs, docsByUrl };
 }
 
 function findDocEntry(name, docs, docsByUrl) {

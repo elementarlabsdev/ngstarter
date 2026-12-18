@@ -3,7 +3,7 @@
   align-items: center;
   gap: --spacing(4);
   padding-inline-start: --spacing(3);
-  height: --spacing(11);
+  height: var(--ngs-control-height-md);
   position: relative;
   width: 600px;
 }

@@ -1,5 +1,7 @@
-<div class="ngs-segmented-thumb"
-     [style.width.px]="_thumbWidth"
-     [style.opacity]="_thumbOpacity ? null : 0"
-     [style.transform]="'translateX(' + _thumbLeft + 'px)'"></div>
+<div class="ngs-segmented-thumb" aria-hidden="true"
+     [style.top.px]="thumb()?.top"
+     [style.height.px]="thumb()?.height"
+     [style.width.px]="thumb()?.width ?? 0"
+     [style.opacity]="thumb() ? null : 0"
+     [style.inset-inline-start.px]="thumb()?.start ?? 0"></div>
 <ng-content select="ngs-segmented-button,[ngs-segmented-button]"/>

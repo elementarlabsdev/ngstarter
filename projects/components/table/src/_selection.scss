@@ -13,12 +13,6 @@
 }
 
 @mixin row {
-  transition: background-color var(--ngs-motion-fast);
-
-  &:hover {
-    background: var(--ngs-state-hover-bg);
-  }
-
   &.is-selected,
   &[aria-selected="true"] {
     // The fill belongs to the cells so the row cannot mask the rounded ends.
@@ -28,7 +22,7 @@
 }
 
 @mixin selected-cells {
-  background: var(--ngs-state-selected-bg);
+  background: var(--ngs-table-selected-bg, var(--ngs-state-selected-bg));
   border-block-color: transparent;
 
   &:first-child {
@@ -57,10 +51,29 @@
   // Keep gaps outside sticky cells and omit them alongside hidden sections.
   > thead:not(.hidden):has(+ tbody:not(.hidden))::after,
   > tbody:not(.hidden) + tfoot:not(.hidden)::before,
+  > thead:not(.hidden) + tfoot:not(.hidden)::before,
   > thead:not(.hidden) + tbody.hidden + tfoot:not(.hidden)::before {
     content: "";
     display: table-row;
     height: var(--ngs-table-section-gap, 0);
+  }
+
+  // Paint each cell so rounded ends, pinned columns and selection share one surface.
+  > tbody > tr > td {
+    transition: background-color var(--ngs-motion-fast);
+  }
+
+  @media (hover: hover) {
+    > tbody > tr:hover:not(.is-selected, [aria-selected="true"], .cdk-no-data-row) > td {
+      background: var(--ngs-table-hover-bg, var(--ngs-state-hover-bg));
+      @include header-cells;
+    }
+  }
+
+  > tbody > tr:focus-visible {
+    outline: 2px solid var(--ngs-state-focus-ring);
+    outline-offset: -2px;
+    border-radius: var(--ngs-selection-radius, var(--ngs-control-radius));
   }
 
   > tfoot > tr {

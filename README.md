@@ -70,38 +70,14 @@ Other entry points follow the same pattern, such as `@ngstarter-ui/components/di
 
 ## Theming
 
-NgStarter ships Default, Chalk, and Mono themes, each with light and dark colors. Import the Default
-theme once in the application's global `styles.scss`:
+The default theme supports light and dark color schemes. Import it once in the application's
+global `styles.scss` file.
 
 ```scss
 @use '@ngstarter-ui/components/styles/themes/default';
 ```
 
-If the application uses Chalk or lets users switch to it at runtime, also import:
-
-```scss
-@use '@ngstarter-ui/components/styles/themes/chalk';
-```
-
-For the Mono theme, import its stylesheet and select `theme: 'mono'`:
-
-```scss
-@use '@ngstarter-ui/components/styles/themes/mono';
-```
-
-```ts
-provideNgsTheme({ theme: 'mono', colorScheme: 'auto' });
-```
-
-Mono maps the [shadcn/ui Neutral palette](https://ui.shadcn.com/docs/theming)
-to NgStarter tokens, with monochrome actions, subtle borders, compact controls, and light/dark
-surfaces. It can also be imported on its own when the app only uses this theme. Select it before
-bootstrap with `data-ngs-theme="mono"` to avoid a flash of the default palette.
-
-The theme includes Tailwind CSS and shared base styles; an additional Tailwind import or a
-duplicate CSS reset is not needed.
-
-Themes use fixed light and dark color tokens. Their main layers are:
+The theme includes Tailwind CSS and shared base styles. It provides three layers of CSS tokens.
 
 - primitive tokens: spacing, radius, font sizes, shadows
 - semantic tokens: `--ngs-color-primary`, `--ngs-color-surface`, `--ngs-color-danger`
@@ -123,16 +99,15 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-`theme` accepts `'default'`, `'chalk'`, or `'mono'`. `colorScheme` accepts `'light'`, `'dark'`, or
-`'auto'`; auto follows the operating system preference. These options default to `'default'`
-and `'auto'`, respectively.
+The only supported `theme` is `'default'`. Set `colorScheme` to `'light'`, `'dark'`, or `'auto'`.
+The default value `'auto'` follows the operating system preference.
 
 `colorPreset` is optional and currently supports only `'default'`. The theme manager always
 uses that value, so it can be omitted. Customize colors and geometry through CSS tokens.
 
 Preferences are stored in localStorage under `ngs-admin` by default. Set `persist: false` to
 disable persistence or use `storageKey` to choose another key. Stored preferences take
-precedence over the initial theme and color scheme when persistence is enabled.
+precedence over the initial color scheme when persistence is enabled.
 
 Use `ThemeManagerService` to change preferences from a component:
 
@@ -146,7 +121,7 @@ import { ThemeManagerService } from '@ngstarter-ui/components/core';
   standalone: true,
   imports: [Button],
   template: `
-    <button ngsButton (click)="themeManager.setTheme('chalk')">Chalk</button>
+    <button ngsButton (click)="themeManager.setColorScheme('light')">Light mode</button>
     <button ngsButton (click)="themeManager.setColorScheme('auto')">System theme</button>
     <button ngsButton (click)="themeManager.setColorScheme('dark')">Dark mode</button>
   `,
@@ -158,10 +133,10 @@ export class ThemePreferences {
 ```
 
 The service synchronizes document attributes and the `dark` class. Without the runtime
-service, the imported stylesheets can also be controlled with document attributes:
+service, you can control the color scheme with document attributes.
 
 ```html
-<html data-ngs-theme="chalk" data-ngs-color-scheme="dark">
+<html data-ngs-theme="default" data-ngs-color-scheme="dark">
 ```
 
 ## Component Demos

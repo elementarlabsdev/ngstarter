@@ -114,7 +114,7 @@
         <ngs-icon ngsIconPrefix [name]="item().icon" />
         <input ngsInput [placeholder]="example" readonly />
         @if (item().id.endsWith('select') || item().id.endsWith('picker') || item().id === 'autocomplete') {
-          <ngs-icon ngsIconSuffix name="lucide:chevron-down" />
+          <ngs-icon ngsIconSuffix name="ngs:chevron-down" class="size-4" aria-hidden="true" />
         }
       </ngs-form-field>
     } @else {

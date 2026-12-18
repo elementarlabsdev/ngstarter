@@ -12,9 +12,9 @@
   <ngs-layout-content>
     <ngs-sidenav-container autosize autoFocus hasBackdrop="false">
       @if (!standaloneDemo()) {
-      <ngs-sidenav #sidenav [(opened)]="opened"
+      <ngs-sidenav #sidenav id="docs-sidebar" [(opened)]="opened"
                    adaptiveBreakpoint="(max-width: 1190px)"
-                   [mode]="sidebarExpanded() ? 'side' : 'over'"
+                   mode="side"
                    [collapsed]="!sidebarExpanded() && !sidenav.isMobile()"
                    class="docs-sidebar">
         <ngs-sidebar>
@@ -27,7 +27,7 @@
             </a>
             <button ngsIconButton size="sm" id="collapse-sidebar" (click)="toggleSidebar()"
                     [attr.aria-label]="sidenav.isMobile() ? 'Close menu' : sidebarExpanded() ? 'Collapse sidebar' : 'Expand sidebar'">
-              <ngs-icon [name]="sidenav.isMobile() ? 'lucide:x' : sidebarExpanded() ? 'lucide:panel-left-close' : 'lucide:panel-left-open'" />
+              <ngs-icon [name]="sidenav.isMobile() ? 'lucide:x' : sidebarExpanded() ? 'fluent:arrow-left-24-regular' : 'fluent:arrow-right-24-regular'" />
             </button>
             <ngs-form-field *ngsSidenavExpanded class="menu-search" subscriptHiddenIfEmpty>
               <ngs-icon name="lucide:search" ngsIconPrefix/>
@@ -50,32 +50,41 @@
                   } @else {
                     <ngs-sidebar-nav-group>
                       <ngs-sidebar-nav-group-toggle #toggle role="button" tabindex="0" [attr.aria-label]="item.name"
+                          [attr.aria-description]="item.pageCount ? item.pageCount + ' pages' : null"
                           [attr.aria-expanded]="toggle.active" (keydown.enter)="activateGroup($event)" (keydown.space)="activateGroup($event)">
                         <ngs-icon [name]="item.icon || 'lucide:folder'" ngsSidebarNavItemIcon/>
                         {{ item.name }}
-                        <ngs-icon name="lucide:chevron-right" class="size-4" ngsSidebarNavGroupToggleIcon/>
+                        @if (item.pageCount) {
+                          <span ngsSidebarNavItemBadge aria-hidden="true" title="{{ item.pageCount }} pages">{{ item.pageCount }}</span>
+                        }
+                        <ngs-icon name="ngs:chevron-down" class="size-4" ngsSidebarNavGroupToggleIcon aria-hidden="true"/>
                       </ngs-sidebar-nav-group-toggle>
                       <ngs-sidebar-nav-group-menu [dataSource]="item.sections || item.children">
                         <ng-container *ngsSidebarNavItemDef="let child">
+                          @let expanded = !child.children || openSections().has(child.name);
                           @if (child.children) {
                             <div class="tree-row">
                               <button type="button" ngsButton="text" class="section-toggle"
-                                      [attr.aria-expanded]="openSections().has(child.name)" (click)="toggleSection(child.name)">
-                                <ngs-icon [name]="openSections().has(child.name) ? 'lucide:chevron-down' : 'lucide:chevron-right'"/>
+                                      [attr.aria-description]="child.children.length + ' pages'"
+                                      [attr.aria-expanded]="expanded" (click)="toggleSection(child.name)">
+                                <ngs-icon name="ngs:chevron-down" aria-hidden="true"/>
                                 {{ child.name }}
+                                <span class="section-count" aria-hidden="true" title="{{ child.children.length }} pages">{{ child.children.length }}</span>
                               </button>
                             </div>
                           }
-                          @if (!child.children || openSections().has(child.name)) {
-                            @for (entry of child.children || [child]; track entry.key) {
-                              <div class="tree-row" [class.section-link]="child.children">
-                                <a ngs-sidebar-nav-item [routerLink]="entry.link" [key]="entry.key"
-                                   [attr.aria-current]="activeKey === entry.key ? 'page' : null">
-                                  {{ entry.name }}
-                                </a>
-                              </div>
-                            }
-                          }
+                          <div [class.section-links]="child.children" [inert]="!expanded">
+                            <div>
+                              @for (entry of child.children || [child]; track entry.key) {
+                                <div class="tree-row" [class.section-link]="child.children">
+                                  <a ngs-sidebar-nav-item [routerLink]="entry.link" [key]="entry.key" [attr.title]="entry.name"
+                                     [attr.aria-current]="activeKey === entry.key ? 'page' : null">
+                                    {{ entry.name }}
+                                  </a>
+                                </div>
+                              }
+                            </div>
+                          </div>
                         </ng-container>
                       </ngs-sidebar-nav-group-menu>
                     </ngs-sidebar-nav-group>
@@ -98,8 +107,9 @@
           @if (!standaloneDemo()) {
           <ngs-layout-header class="docs-header">
             <ngs-toolbar>
-              <button ngsIconButton aria-label="Toggle navigation" class="menu-toggle" (click)="toggleSidebar()">
-                <ngs-icon name="lucide:menu" />
+              <button ngsIconButton type="button" class="menu-toggle" aria-label="Toggle navigation"
+                      aria-controls="docs-sidebar" [attr.aria-expanded]="opened()" (click)="docsSidenav()?.toggle()">
+                <ngs-icon name="lucide:menu" aria-hidden="true" />
               </button>
               <a routerLink="/" class="wordmark mobile">
                 <span class="brand" aria-hidden="true"><i></i><i></i><i></i></span>

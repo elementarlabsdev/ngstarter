@@ -4,7 +4,7 @@
   --ngs-select-placeholder-color: var(--ngs-field-label-color);
   --ngs-select-border-color: var(--ngs-field-border-color);
   --ngs-select-min-width: 120px;
-  --ngs-select-arrow-size: 18px;
+  --ngs-select-arrow-size: 1rem;
   --ngs-select-arrow-container-width: --spacing(5);
   --ngs-select-clear-container-width: --spacing(6);
   --ngs-select-clear-icon-size: 20px;
@@ -45,8 +45,8 @@
 }
 
 @mixin control-content {
-  :host.ngs-select-panel-open.ngs-select-has-filter-trigger .ngs-select-arrow-wrapper {
-    transform: rotate(-180deg);
+  :host.ngs-select-panel-open .ngs-select-arrow-wrapper {
+    transform: rotate(180deg);
   }
 
   :host.ngs-select-disabled {
@@ -55,7 +55,7 @@
     --ngs-select-border-color: color-mix(in srgb, var(--ngs-color-outline), transparent 80%);
   }
 
-  :host.ngs-select-disabled .ngs-select-trigger {
+  :host.ngs-select-disabled :is(.ngs-select-trigger, .ngs-select-arrow-wrapper) {
     opacity: var(--ngs-select-disabled-opacity, 0.38);
   }
 
@@ -95,6 +95,8 @@
   }
 
   .ngs-select-arrow {
+    --ngs-icon-size: var(--ngs-select-arrow-size);
+    --ngs-icon-color: var(--ngs-select-arrow-color);
     width: var(--ngs-select-arrow-size);
     height: var(--ngs-select-arrow-size);
     display: flex;
@@ -146,7 +148,7 @@
     justify-content: center;
     flex-shrink: 0;
     display: inline-flex;
-    transition: transform 200ms ease;
+    transition: var(--ngs-dropdown-chevron-transition);
     position: absolute;
     inset-inline-end: 0;
     top: 0;

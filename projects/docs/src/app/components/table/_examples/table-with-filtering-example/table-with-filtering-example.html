@@ -1,6 +1,6 @@
 <ngs-form-field class="w-full">
   <ngs-label>Filter</ngs-label>
-  <input ngsInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
+  <input ngsInput (input)="applyFilter(input.value)" placeholder="Ex. ium" #input>
 </ngs-form-field>
 <div class="rounded-xl bg-surface overflow-x-auto">
   <table ngs-table [dataSource]="dataSource" class="">
@@ -31,9 +31,21 @@
     <tr ngs-header-row *ngsHeaderRowDef="displayedColumns"></tr>
     <tr ngs-row *ngsRowDef="let row; columns: displayedColumns;"></tr>
 
-    <!-- Row shown when there is no ngsching data. -->
     <tr class="ngs-row" *ngsNoDataRow>
-      <td class="ngs-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
+      <td class="ngs-cell" [attr.colspan]="displayedColumns.length">
+        <ngs-empty-state>
+          <ngs-empty-state-icon aria-hidden="true">
+            <ngs-icon name="fluent:search-info-24-regular"/>
+          </ngs-empty-state-icon>
+          <ngs-empty-state-title>No results</ngs-empty-state-title>
+          <ngs-empty-state-content class="max-w-full wrap-anywhere" role="status">
+            No matches for “{{ input.value }}”
+          </ngs-empty-state-content>
+          <ngs-empty-state-actions>
+            <button ngsButton="outlined" type="button" (click)="clearFilter(input)">Clear filter</button>
+          </ngs-empty-state-actions>
+        </ngs-empty-state>
+      </td>
     </tr>
   </table>
 </div>

@@ -1,7 +1,4 @@
-// Base tokens are declared on every theme scope, not only on :root. Custom
-// properties that reference other tokens (var(...)) are resolved where they are
-// declared, so a nested [data-ngs-theme='chalk'] scope must re-declare them to
-// pick up its own palette instead of inheriting values resolved for :root.
+// Re-declare the base tokens in nested scopes so var() resolves against local overrides.
 :root,
 [data-ngs-theme] {
   color-scheme: light;
@@ -305,6 +302,7 @@
   --ngs-content-editor-controls-opacity: 0;
   --ngs-content-editor-padding: 1.25rem 1.25rem 1.25rem 0;
   --ngs-content-editor-image-max-height: none;
+  --ngs-comment-editor-compact-max-height: 10rem;
   --ngs-content-editor-control-size: var(--ngs-control-height-sm);
   --ngs-content-editor-toolbar-bg: var(--ngs-color-inverse-surface);
   --ngs-content-editor-toolbar-color: var(--ngs-color-inverse-on-surface);
@@ -373,6 +371,7 @@
   --ngs-field-outlined-border: var(--ngs-color-outline);
   --ngs-field-outlined-border-focus: var(--ngs-color-primary);
   --ngs-dropdown-bg: var(--ngs-color-surface-container-lowest);
+  --ngs-dropdown-chevron-transition: transform var(--ngs-motion-standard) cubic-bezier(0.2, 0, 0, 1);
   --ngs-dropdown-shadow: var(--ngs-shadow-md);
   --ngs-dropdown-radius: 0.5rem;
   --ngs-dropdown-border: 1px solid var(--ngs-color-border);

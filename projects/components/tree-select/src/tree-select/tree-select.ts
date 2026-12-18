@@ -43,6 +43,7 @@ import {
     '[id]': 'id',
     class: 'ngs-tree-select',
     '[class.ngs-select-disabled]': 'disabled()',
+    '[class.ngs-select-panel-open]': 'panelOpen()',
     '[class.ngs-select-has-clear]': 'clearable() && !empty',
     '(click)': 'onHostClick()',
   },

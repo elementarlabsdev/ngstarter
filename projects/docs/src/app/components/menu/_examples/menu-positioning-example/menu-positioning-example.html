@@ -1,6 +1,8 @@
 <div class="flex flex-wrap gap-4">
   <div>
-    <button ngsButton [ngsMenuTriggerFor]="aboveMenu">Above</button>
+    <button ngsButton reverse [ngsMenuTriggerFor]="aboveMenu">
+      <ngs-icon name="ngs:chevron-down" class="size-4" aria-hidden="true"/> Above
+    </button>
     <ngs-menu #aboveMenu="ngsMenu" yPosition="above">
       <button ngs-menu-item>Item 1</button>
       <button ngs-menu-item>Item 2</button>
@@ -8,7 +10,9 @@
   </div>
 
   <div>
-    <button ngsButton [ngsMenuTriggerFor]="belowMenu">Below</button>
+    <button ngsButton reverse [ngsMenuTriggerFor]="belowMenu">
+      <ngs-icon name="ngs:chevron-down" class="size-4" aria-hidden="true"/> Below
+    </button>
     <ngs-menu #belowMenu="ngsMenu" yPosition="below">
       <button ngs-menu-item>Item 1</button>
       <button ngs-menu-item>Item 2</button>
@@ -16,7 +20,9 @@
   </div>
 
   <div>
-    <button ngsButton [ngsMenuTriggerFor]="beforeMenu">Before</button>
+    <button ngsButton reverse [ngsMenuTriggerFor]="beforeMenu">
+      <ngs-icon name="ngs:chevron-down" class="size-4" aria-hidden="true"/> Before
+    </button>
     <ngs-menu #beforeMenu="ngsMenu" xPosition="before">
       <button ngs-menu-item>Item 1</button>
       <button ngs-menu-item>Item 2</button>
@@ -24,7 +30,9 @@
   </div>
 
   <div>
-    <button ngsButton [ngsMenuTriggerFor]="afterMenu">After</button>
+    <button ngsButton reverse [ngsMenuTriggerFor]="afterMenu">
+      <ngs-icon name="ngs:chevron-down" class="size-4" aria-hidden="true"/> After
+    </button>
     <ngs-menu #afterMenu="ngsMenu" xPosition="after">
       <button ngs-menu-item>Item 1</button>
       <button ngs-menu-item>Item 2</button>

@@ -9,9 +9,7 @@
       <ng-container [ngTemplateOutlet]="getNotificationTemplate(notification.type)"
                     [ngTemplateOutletContext]="{ $implicit: notification }" />
       @if (controlsDef()) {
-        <div class="controls"
-             (click)="stopControlsEvent($event)"
-             (keydown)="stopControlsEvent($event)">
+        <div class="controls" (click)="stopControlsEvent($event)">
           <ng-container [ngTemplateOutlet]="controlsTpl"
                         [ngTemplateOutletContext]="{ $implicit: notification }" />
         </div>
