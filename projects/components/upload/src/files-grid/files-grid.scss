@@ -1,7 +1,81 @@
-@reference 'tailwindcss';
-
 :host {
-  display: flex;
-  flex-wrap: wrap;
-  gap: --spacing(5);
+  display: block;
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  background: var(--ngs-file-bg);
+  color: var(--ngs-file-color);
+  border-radius: var(--ngs-file-list-radius);
+  font-family: var(--ngs-font-family-base);
+}
+
+.panel {
+  padding: var(--ngs-files-grid-padding);
+  container: files-grid / inline-size;
+}
+
+ngs-file-header { --ngs-file-header-margin: var(--ngs-files-grid-header-margin); }
+
+ngs-segmented {
+  max-width: 100%;
+  svg {
+    width: var(--ngs-file-action-icon-size);
+    height: var(--ngs-file-action-icon-size);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ngs-files-grid-gap);
+}
+
+:host([data-view="compact"]) .tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ngs-files-grid-compact-gap);
+}
+
+:host([data-view="focus"]) .tiles {
+  gap: 0;
+  border-top: 1px solid var(--ngs-file-divider);
+}
+
+.empty {
+  text-align: center;
+  padding-block: var(--ngs-file-empty-padding);
+  font-size: var(--ngs-file-info-font-size);
+  color: var(--ngs-file-info-color);
+}
+
+@container files-grid (max-width: 39rem) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container files-grid (max-width: 35rem) {
+  :host([data-view="compact"]) .tiles { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container (max-width: 30rem) {
+  .panel {
+    padding: var(--ngs-files-grid-mobile-padding);
+    --ngs-files-grid-gap: var(--ngs-files-grid-mobile-gap);
+    --ngs-files-grid-header-margin: var(--ngs-space-4);
+  }
+}
+
+@container files-grid (max-width: 19rem) {
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  ngs-segmented {
+    order: 1;
+    flex-basis: 100%;
+    [ngs-segmented-button] { flex: 1; }
+  }
+}
+
+@container (max-width: 16rem) {
+  .panel { padding: var(--ngs-file-list-narrow-padding); }
 }

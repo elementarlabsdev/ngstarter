@@ -1,9 +1,33 @@
-@reference 'tailwindcss';
-
 :host {
-  --ngs-file-list-gap: --spacing(3);
+  display: block;
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  background: var(--ngs-file-bg);
+  color: var(--ngs-file-color);
+  border-radius: var(--ngs-file-list-radius);
+  font-family: var(--ngs-font-family-base);
+}
 
+.panel { padding: var(--ngs-file-list-padding); }
+
+[role="list"] {
   display: flex;
   flex-direction: column;
   gap: var(--ngs-file-list-gap);
+}
+
+.empty {
+  text-align: center;
+  padding-block: var(--ngs-file-empty-padding);
+  font-size: var(--ngs-file-info-font-size);
+  color: var(--ngs-file-info-color);
+}
+
+@container (max-width: 28.75rem) {
+  .panel { padding: var(--ngs-file-list-compact-padding); }
+}
+
+@container (max-width: 18.75rem) {
+  .panel { padding: var(--ngs-file-list-narrow-padding); }
 }

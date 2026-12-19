@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 132" font-family="Arial, sans-serif" fill="#19191b">
+  <g transform="translate(58 22) scale(.927)">
+    <rect x="-.5" y="-.5" width="165" height="188" rx="6" fill="white" stroke="#000" stroke-opacity=".05"/>
+    <g transform="translate(16,15)">
+    <text y="10" font-weight="650" font-size="12" letter-spacing="-.4">Meeting notes</text>
+    <path d="M0 19h132" stroke="#d4d4d4"/>
+    <g transform="translate(0,27)">
+    <rect width="8" height="8" rx="2" stroke="#666" stroke-width=".6" fill="#232324"/>
+    <path d="M2 4l1.4 1.4L6 2.5" fill="none" stroke="white"/>
+    <text x="15" y="6.6" font-size="7">Review project goals</text>
+    </g>
+    <g transform="translate(0,44)">
+    <rect width="8" height="8" rx="2" stroke="#666" stroke-width=".6" fill="#232324"/>
+    <path d="M2 4l1.4 1.4L6 2.5" fill="none" stroke="white"/>
+    <text x="15" y="6.6" font-size="7">Confirm milestones</text>
+    </g>
+    <g transform="translate(0,61)">
+    <rect width="8" height="8" rx="2" stroke="#666" stroke-width=".6" fill="none"/>
+    <text x="15" y="6.6" font-size="7">Assign next steps</text>
+    </g>
+    <g transform="translate(0,78)">
+    <rect width="8" height="8" rx="2" stroke="#666" stroke-width=".6" fill="none"/>
+    <text x="15" y="6.6" font-size="7">Team updates</text>
+    </g>
+    </g>
+  </g>
+</svg>

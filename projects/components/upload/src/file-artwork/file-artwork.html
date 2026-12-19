@@ -1,0 +1,23 @@
+@if (custom()) {
+  <ng-content/>
+} @else {
+  <svg class="document" viewBox="0 0 44 50" aria-hidden="true">
+    <path class="page" d="M4.5 8a5 5 0 0 1 5-5h15.6L37 14.9V40a5 5 0 0 1-5 5H9.5a5 5 0 0 1-5-5Z"/>
+    <path class="fold" d="M25.1 3v8.2a3.7 3.7 0 0 0 3.7 3.7H37Z"/>
+    <path class="lines" d="M12 22h17M12 27h12M12 32h7"/>
+  </svg>
+}
+@if (hasBadge()) {
+  <svg class="badge" viewBox="0 0 44 50" aria-hidden="true">
+    <circle cx="33" cy="39" r="10.5"/>
+    <g transform="translate(26 32) scale(.7)">
+      @switch (state()) {
+        @case ('uploading') { <path d="M10 16V3M4.5 8.5 10 3l5.5 5.5"/> }
+        @case ('paused') { <path d="M7 4.5v11M13 4.5v11" stroke-width="3.5"/> }
+        @case ('uploaded') { <path d="M4 10l4 4 8-8"/> }
+        @case ('error') { <path d="M5 5l10 10M15 5 5 15"/> }
+        @case ('rejected') { <path d="M10 4v7m0 4v.25"/> }
+      }
+    </g>
+  </svg>
+}

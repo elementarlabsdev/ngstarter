@@ -1,0 +1,12 @@
+<div class="header">
+  <h2>Files</h2>
+  <span class="count">{{ count() }}</span>
+  <ng-content/>
+  <button type="button" ngsButton="tonal" size="sm" ngsUploadTrigger multiple
+          (fileSelected)="fileSelected.emit($event)">
+    <span class="label">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>
+      Add files
+    </span>
+  </button>
+</div>

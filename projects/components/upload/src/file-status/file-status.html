@@ -1,6 +1,11 @@
-<div class="name" [attr.title]="name()">{{ name() }}</div>
+@let compact = layout() === 'compact';
+@if (!compact) {
+  <div class="name" [attr.title]="name()">{{ name() }}</div>
+}
+@let failed = state() === 'error' || state() === 'rejected';
+@let message = errorMessage() || (state() === 'rejected' ? 'Rejected' : 'Upload failed');
 <div class="info">
-  @if (size()) { <span>{{ size() }}</span> }
+  @if (!compact && (size() || size() === 0)) { <span class="size">{{ size() }}</span> }
   @switch (state()) {
     @case ('ready') { <span>{{ progressingMessage() || 'Ready' }}</span> }
     @case ('uploading') {
@@ -8,15 +13,14 @@
       @if (progressingMessage()) { <span>{{ progressingMessage() }}</span> }
       @if (remainingTime()) { <span>{{ remainingTime() }}</span> }
     }
-    @case ('paused') { <span>{{ progressingMessage() || 'Paused' }}</span> }
+    @case ('paused') {
+      <span>{{ progressingMessage() || 'Paused' }}</span>
+      <span>{{ progress() }}%</span>
+    }
     @case ('uploaded') { <span>Uploaded</span> }
   }
+  @if (failed) { <span class="error">{{ message }}</span> }
 </div>
-@if (state() === 'error' || state() === 'rejected') {
-  <div class="error">{{ errorMessage() || (state() === 'rejected' ? 'Rejected' : 'Upload failed') }}</div>
-}
-@if (state() === 'uploading' || state() === 'paused') {
-  <div class="progress" role="progressbar" [attr.aria-label]="name()" [attr.aria-valuenow]="progress()">
-    <div class="progress-bar" [style.width.%]="progress()"></div>
-  </div>
+@if ((compact || layout() === 'list') && (state() === 'uploading' || state() === 'paused')) {
+  <ngs-progress-bar [value]="progress()" [attr.aria-label]="name()"/>
 }

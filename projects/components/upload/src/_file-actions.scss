@@ -1,0 +1,33 @@
+@mixin button {
+  --ngs-button-font-weight: 500;
+  --ngs-button-sm-label-inset: 0;
+  --ngs-button-radius: var(--ngs-file-action-radius);
+  --ngs-button-tonal-bg: var(--ngs-file-action-bg);
+  --ngs-button-tonal-color: var(--ngs-file-color);
+  --ngs-button-hover-bg: var(--ngs-file-action-hover-bg);
+  --ngs-button-pressed-surface: var(--ngs-file-action-pressed-bg);
+  --ngs-button-active-filter: none;
+  --ngs-button-filled-bg: var(--ngs-file-color);
+  --ngs-button-filled-color: var(--ngs-file-bg);
+  --ngs-button-filled-hover-bg: var(--ngs-file-upload-hover-bg);
+  letter-spacing: -.012em;
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ngs-file-action-gap);
+    vertical-align: middle;
+    line-height: 1;
+  }
+
+  svg {
+    display: block;
+    width: var(--ngs-file-action-icon-size);
+    height: var(--ngs-file-action-icon-size);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}

@@ -1,0 +1,45 @@
+@if (action(); as primary) {
+  <button type="button" class="primary" [ngsButton]="primary.id === 'upload' ? 'filled' : 'tonal'" size="sm"
+          [attr.aria-label]="primary.label + ' ' + name()" [title]="primary.label"
+          (click)="fileAction.emit(primary.id)">
+    <span class="label">
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        @switch (primary.id) {
+          @case ('upload') { <path d="M10 16V3M4.5 8.5 10 3l5.5 5.5"/> }
+          @case ('pause') { <path d="M7 4.5v11M13 4.5v11" stroke-width="2.6"/> }
+          @case ('resume') { <path d="M5.5 3.8a.6.6 0 0 1 .9-.5l10 6.2a.6.6 0 0 1 0 1l-10 6.2a.6.6 0 0 1-.9-.5Z"/> }
+          @case ('retry') { <path d="M3 9a7 7 0 1 1 1 5M3 4v5h5"/> }
+        }
+      </svg>
+      <span>{{ primary.label }}</span>
+    </span>
+  </button>
+} @else if (state() === 'rejected') {
+  <button type="button" class="primary" ngsButton="tonal" size="sm" ngsUploadTrigger
+          [attr.aria-label]="'Replace ' + name()" title="Replace" (fileSelected)="fileSelected.emit($event)">
+    <span class="label">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14m-4-4 4 4-4 4M17 13.5H3m4-4-4 4 4 4"/></svg>
+      <span>Replace</span>
+    </span>
+  </button>
+}
+@if (state() === 'uploaded' && layout() === 'focus') {
+  <button type="button" ngsButton="text" size="sm" class="remove-label"
+          [attr.aria-label]="'Remove ' + name()" (click)="fileAction.emit('remove')">
+    <span class="label">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+      Remove
+    </span>
+  </button>
+} @else {
+  @if (state() === 'uploaded' && layout() === 'gallery') {
+    <svg class="complete" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="11.5"/>
+      <path d="m7 12 3.5 3.5 6.5-7"/>
+    </svg>
+  }
+  <button type="button" class="remove" ngsIconButton size="sm" title="Remove"
+          [attr.aria-label]="'Remove ' + name()" (click)="fileAction.emit('remove')">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+  </button>
+}

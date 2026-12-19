@@ -1,0 +1,39 @@
+:host {
+  flex: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: var(--ngs-file-icon-width);
+  aspect-ratio: 44 / 50;
+  background: var(--ngs-file-icon-bg, transparent);
+}
+
+.document, .badge {
+  width: 100%;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.document {
+  stroke: var(--ngs-file-icon-outline);
+  stroke-width: 1.15;
+  .page { fill: var(--ngs-file-icon-paper); }
+  .fold { fill: var(--ngs-file-icon-fold); }
+  .lines { stroke: var(--ngs-file-icon-lines); stroke-width: 1.6; }
+}
+
+.badge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  stroke: var(--ngs-file-bg);
+  stroke-width: 2.5;
+  circle { fill: currentColor; stroke-width: 2.25; }
+}
+
+:host([data-state="error"]) .badge, :host([data-state="rejected"]) .badge {
+  color: var(--ngs-file-error-color);
+}
+
+:host([data-state="paused"]) .badge { color: var(--ngs-file-paused-color); }

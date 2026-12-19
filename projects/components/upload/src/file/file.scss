@@ -1,59 +1,71 @@
-@use '../file-status';
-@reference 'tailwindcss';
-
-@include file-status.status;
-
 :host {
-  --ngs-file-padding: --spacing(4);
-  --ngs-file-border-radius: var(--ngs-radius-xl);
-  --ngs-file-bg: var(--ngs-color-surface-container);
-  --ngs-file-error-bg: var(--ngs-color-danger-container-low);
-  --ngs-file-controls-gap: --spacing(1.5);
-  --ngs-file-progress-margin: --spacing(2) 0 0 0;
-  --ngs-file-progress-bg: var(--ngs-color-surface-container-highest);
-  --ngs-file-progress-height: var(--ngs-progress-bar-height);
-  --ngs-file-progress-border-radius: var(--ngs-radius-lg);
-  --ngs-file-progress-bar-bg: var(--ngs-color-primary);
-  --ngs-file-control-color: var(--ngs-color-on-surface-variant);
-  --ngs-file-control-hover-color: var(--ngs-color-primary);
-  --ngs-file-control-font-size: var(--ngs-font-size-xl);
-  --ngs-file-name-font-size: var(--ngs-font-size-sm);
-  --ngs-file-info-font-size: var(--ngs-font-size-xs);
-  --ngs-file-info-color: var(--ngs-color-on-surface-variant);
-  --ngs-file-error-font-size: var(--ngs-font-size-xs);
-  --ngs-file-error-color: var(--ngs-color-danger);
+  display: block;
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  color: var(--ngs-file-color);
+  background: var(--ngs-file-bg);
+  font-family: var(--ngs-font-family-base);
+  border-radius: var(--ngs-file-border-radius);
+}
 
+:host(.has-error) {
+  background: var(--ngs-file-error-bg);
+}
+
+:host([data-state="paused"]) {
+  --ngs-file-progress-bar-bg: var(--ngs-file-paused-progress);
+}
+
+.row {
   display: flex;
   align-items: center;
-  width: 100%;
-  flex-wrap: wrap;
+  gap: var(--ngs-file-gap);
+  box-sizing: border-box;
+  min-height: var(--ngs-file-min-height);
   padding: var(--ngs-file-padding);
-  border-radius: var(--ngs-file-border-radius);
-  background: var(--ngs-file-bg);
 }
 
-.icon {
-  display: grid;
-  place-items: center;
-  width: min(2.5rem, 25%);
-  aspect-ratio: 1;
-  background: var(--ngs-file-icon-bg, transparent);
-  border-radius: var(--ngs-radius-md);
-}
-
-ngs-file-status {
-  flex-basis: min(6.25rem, 60%);
+:host(:not(:first-child)) .row::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: calc(var(--ngs-file-icon-width) + var(--ngs-file-gap)) 0;
+  border-top: 1px solid var(--ngs-file-divider);
 }
 
 .controls {
-  margin-inline-start: auto;
   display: flex;
   align-items: center;
   gap: var(--ngs-file-controls-gap);
+
+  &:empty { display: none; }
 }
 
-:host {
-  &.has-error {
-    background: var(--ngs-file-error-bg);
+@container (max-width: 27.5rem) {
+  .row {
+    --ngs-file-gap: var(--ngs-file-compact-gap);
+    --ngs-file-icon-width: var(--ngs-file-compact-icon-width);
+    --ngs-file-name-font-size: var(--ngs-file-compact-name-size);
+    --ngs-file-info-font-size: var(--ngs-file-compact-info-size);
+    --ngs-file-info-gap: var(--ngs-file-compact-info-gap);
+    --ngs-file-error-font-size: var(--ngs-file-compact-info-size);
+    --ngs-file-controls-gap: var(--ngs-space-1);
+    min-height: var(--ngs-file-compact-min-height);
+    padding: var(--ngs-file-compact-padding);
   }
+}
+
+@container (max-width: 16.5rem) {
+  .row {
+    --ngs-file-gap: var(--ngs-file-action-gap);
+    --ngs-file-icon-width: var(--ngs-file-narrow-icon-width);
+    --ngs-file-controls-gap: 0;
+  }
+}
+
+@container (max-width: 13rem) {
+  ngs-file-artwork { display: none; }
+  :host(:not(:first-child)) .row::before { inset-inline-start: 0; }
 }

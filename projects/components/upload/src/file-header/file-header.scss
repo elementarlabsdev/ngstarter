@@ -1,0 +1,30 @@
+@use '../file-actions';
+
+:host { display: block; }
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ngs-file-header-gap);
+  margin-bottom: var(--ngs-file-header-margin, var(--ngs-file-header-gap));
+}
+
+h2 {
+  margin: 0;
+  font-size: var(--ngs-file-heading-size);
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+
+.count {
+  margin-inline-end: auto;
+  color: var(--ngs-file-info-color);
+  font-size: var(--ngs-file-name-font-size);
+  font-weight: 500;
+}
+
+button.ngs-button {
+  @include file-actions.button;
+}

@@ -1,24 +1,8 @@
-<ngs-file-list>
-  @for (file of files(); track file.name) {
-    <ngs-file [name]="file.name" [size]="file.size" [state]="file.state"
-                   [errorMessage]="file.errorMessage" [progress]="file.progress">
-      <ngs-icon ngsFileIcon [name]="file.icon"/>
-      @if (file.state === 'rejected') {
-        <ngs-file-control aria-hidden="true"><ngs-icon name="fluent:warning-24-regular"/></ngs-file-control>
-      } @else if (file.state !== 'uploaded') {
-        <button type="button" ngs-file-control (click)="toggle(file)"
-                [attr.aria-label]="(file.state === 'uploading' ? 'Pause ' : file.state === 'paused' ? 'Resume ' : file.state === 'error' ? 'Retry ' : 'Upload ') + file.name">
-          @switch (file.state) {
-            @case ('uploading') { <ngs-icon name="fluent:pause-24-regular"/> }
-            @case ('paused') { <ngs-icon name="fluent:play-24-regular"/> }
-            @case ('error') { <ngs-icon name="fluent:arrow-clockwise-24-regular"/> }
-            @default { <ngs-icon name="fluent:arrow-upload-24-regular"/> }
-          }
-        </button>
-      }
-      <button type="button" ngs-file-control (click)="remove(file)" [attr.aria-label]="'Remove ' + file.name">
-        <ngs-icon name="fluent:dismiss-20-regular"/>
-      </button>
-    </ngs-file>
+<ngs-file-list (fileSelected)="select($event)">
+  @for (file of files(); track file.id) {
+    <ngs-file [name]="file.name" [size]="file.size | formatFileSize" [state]="file.state"
+              [progress]="file.progress" [errorMessage]="file.errorMessage"
+              [remainingTime]="file.state === 'uploading' ? secondsLeft(file.progress) : null"
+              (fileAction)="handleAction(file, $event)" (fileSelected)="select($event, file)"/>
   }
 </ngs-file-list>

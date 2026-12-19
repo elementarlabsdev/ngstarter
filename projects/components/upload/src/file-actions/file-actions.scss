@@ -1,0 +1,90 @@
+@use '../file-actions';
+
+:host {
+  display: inline-flex;
+  gap: var(--ngs-file-controls-gap);
+  align-items: center;
+}
+
+button.ngs-button {
+  @include file-actions.button;
+
+  &.primary { width: var(--ngs-file-action-width); }
+
+  &.remove {
+    --ngs-button-hover-bg: var(--ngs-file-action-bg);
+    color: var(--ngs-file-control-color);
+    --ngs-file-action-icon-size: var(--ngs-file-remove-icon-size);
+    border-radius: 50%;
+    &:hover { color: var(--ngs-file-control-hover-color); }
+  }
+}
+
+@container (max-width: 27.5rem) {
+  :host([data-layout="list"]) button.ngs-button.primary {
+    width: var(--ngs-button-height);
+    padding: 0;
+    .label span { display: none; }
+  }
+}
+
+:host(:not([data-layout="list"])) button.ngs-button.remove {
+  --ngs-button-sm-height: var(--ngs-grid-file-remove-size);
+  --ngs-file-action-icon-size: var(--ngs-grid-file-remove-icon-size);
+  position: absolute;
+  inset-block-start: var(--ngs-grid-file-remove-inset);
+  inset-inline-end: var(--ngs-grid-file-remove-inset);
+  z-index: 1;
+}
+
+:host([data-layout="gallery"]) {
+  button.ngs-button.remove {
+    background: var(--ngs-file-bg);
+    color: var(--ngs-file-color);
+    &:hover { background: var(--ngs-file-action-hover-bg); }
+  }
+
+  button.ngs-button.primary {
+    width: var(--ngs-button-height);
+    padding: 0;
+    .label span { display: none; }
+  }
+
+  .complete {
+    width: var(--ngs-grid-file-check-size);
+    margin-inline: var(--ngs-space-1);
+    fill: var(--ngs-file-color);
+    path { stroke: var(--ngs-file-bg); stroke-width: 1.8; fill: none; stroke-linecap: round; }
+  }
+}
+
+:host([data-layout="compact"]) button.ngs-button.primary {
+  width: auto;
+  min-width: var(--ngs-grid-file-compact-action-width);
+
+  &.ngs-button-tonal {
+    --ngs-button-tonal-bg: var(--ngs-file-bg);
+    box-shadow: inset 0 0 0 1px var(--ngs-grid-file-edge);
+  }
+}
+
+:host([data-layout="focus"]) button.ngs-button.remove-label {
+  color: var(--ngs-file-control-color);
+  &:hover { color: var(--ngs-file-control-hover-color); }
+}
+
+@container (max-width: 17.5rem) {
+  :host([data-layout="compact"]) button.ngs-button.primary {
+    min-width: var(--ngs-button-height);
+    padding: 0;
+    .label span { display: none; }
+  }
+}
+
+@container (max-width: 12.5rem) {
+  :host([data-layout="gallery"]) button.ngs-button.primary {
+    --ngs-button-tonal-bg: var(--ngs-file-bg);
+    box-shadow: 0 0 0 1px var(--ngs-grid-file-edge);
+  }
+  :host([data-layout="focus"]) button.ngs-button.primary { width: auto; }
+}

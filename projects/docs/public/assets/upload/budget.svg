@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 132" font-family="Arial, sans-serif" fill="#19191b">
+  <g transform="translate(58 22) scale(.927)">
+    <rect x="-.5" y="-.5" width="165" height="188" rx="6" fill="white" stroke="#000" stroke-opacity=".05"/>
+    <g transform="translate(15,13)">
+    <text y="8" font-size="8">Monthly budget</text>
+    <text y="29" font-size="15" font-weight="600" letter-spacing="-.6">$24,850</text>
+    <rect x="0" y="68" width="8" height="18" fill="#d7d7db" rx="1.8"/>
+    <rect x="11.3" y="56" width="8" height="30" fill="#d7d7db" rx="1.8"/>
+    <rect x="22.6" y="64" width="8" height="22" fill="#d7d7db" rx="1.8"/>
+    <rect x="33.900000000000006" y="45" width="8" height="41" fill="#d7d7db" rx="1.8"/>
+    <rect x="45.2" y="54" width="8" height="32" fill="#d7d7db" rx="1.8"/>
+    <rect x="56.5" y="67" width="8" height="19" fill="#d7d7db" rx="1.8"/>
+    <rect x="67.80000000000001" y="65" width="8" height="21" fill="#d7d7db" rx="1.8"/>
+    <rect x="79.10000000000001" y="58" width="8" height="28" fill="#95959b" rx="1.8"/>
+    <rect x="90.4" y="43" width="8" height="43" fill="#95959b" rx="1.8"/>
+    <rect x="101.7" y="54" width="8" height="32" fill="#95959b" rx="1.8"/>
+    <rect x="113" y="38" width="8" height="48" fill="#171719" rx="1.8"/>
+    <rect x="124.30000000000001" y="47" width="8" height="39" fill="#95959b" rx="1.8"/>
+    </g>
+  </g>
+</svg>

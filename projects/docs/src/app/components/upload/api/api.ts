@@ -83,6 +83,42 @@ export class Api {
 
   fileProperties = [
     {
+      name: 'view',
+      description: 'Layout of ngs-files-grid. Supports two-way binding with [(view)].',
+      type: 'gallery | compact | focus',
+      default: 'gallery'
+    },
+    {
+      name: 'showViewSwitcher',
+      description: 'Show the layout selector in the ngs-files-grid header.',
+      type: 'boolean',
+      default: 'true'
+    },
+    {
+      name: 'preview',
+      description: 'Optional image URL on ngs-grid-file. Gallery uses a document icon if no preview is available.',
+      type: 'string',
+      default: 'undefined'
+    },
+    {
+      name: 'name',
+      description: 'Display name, also used for accessible action labels.',
+      type: 'string',
+      default: 'Required'
+    },
+    {
+      name: 'showHeader',
+      description: 'Show the title, count, Add files button and empty message on ngs-file-list and ngs-files-grid.',
+      type: 'boolean',
+      default: 'true'
+    },
+    {
+      name: 'showControls',
+      description: 'Show the default or projected actions on ngs-file and ngs-grid-file.',
+      type: 'boolean',
+      default: 'true'
+    },
+    {
       name: 'state',
       description: 'The file status. Paused uploads keep the last progress value.',
       type: 'ready | uploading | uploaded | paused | error | rejected',
@@ -90,8 +126,8 @@ export class Api {
     },
     {
       name: 'size',
-      description: 'The size of the file',
-      type: 'number',
+      description: 'Display size, for example 2.4 MB. Use formatFileSize for byte counts.',
+      type: 'string | number',
       default: 'undefined'
     },
     {
@@ -131,12 +167,20 @@ export class Api {
 
   events = [
     {
+      name: 'viewChange',
+      description: 'Emitted when a user changes the layout of ngs-files-grid.'
+    },
+    {
       name: 'uploadCancel',
       description: 'Requests cancellation. Stop the transfer and reset the area state in your application.'
     },
     {
       name: 'fileSelected',
-      description: 'Emitted when a file is selected'
+      description: 'Emitted after file selection. On a list or grid, append the selection. On a file, replace the rejected file.'
+    },
+    {
+      name: 'fileAction',
+      description: 'ngs-file or ngs-grid-file requests upload, pause, resume, retry or remove. The application owns the transfer and list.'
     }
   ];
 }

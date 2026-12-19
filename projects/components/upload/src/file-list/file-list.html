@@ -1,1 +1,9 @@
-<ng-content/>
+<div class="panel">
+  @if (showHeader()) {
+    <ngs-file-header [count]="files().length" (fileSelected)="fileSelected.emit($event)"/>
+  }
+  <div role="list" aria-label="Files"><ng-content/></div>
+  @if (showHeader() && !files().length) {
+    <div class="empty" role="status">No files selected</div>
+  }
+</div>

@@ -22,8 +22,10 @@
 
 <h3>File list</h3>
 <p>
-  Use ngs-file-list and ngs-file for a vertical list of selected or uploading files with progress,
-  errors, retry, remove, or cancel actions.
+  Add files to the list, start a transfer, pause or resume it, retry a failed upload, or replace a
+  rejected file. This example simulates transfers locally. Files stay on your device.
+  Bind fileAction to your transfer service and update each row’s state and progress.
+  Use ngsFileIcon and ngs-file-control to supply custom icons or actions.
 </p>
 <ngs-playground exampleUrl="_docs/components/upload/_examples" exampleName="file-list-example">
   <app-file-list-example/>
@@ -31,7 +33,10 @@
 
 <h3>File grid</h3>
 <p>
-  Use ngs-files-grid and ngs-grid-file when uploaded files should appear as compact cards or tiles.
+  Switch between Gallery, Compact and Focus in the header. Gallery shows optional previews,
+  Compact keeps actions next to each status, and Focus shows progress around the document icon.
+  Try pausing a transfer and resuming it in another view. The example simulates uploads locally.
+  Bind [(view)] to remember the layout or set [showViewSwitcher]="false" for a fixed view.
 </p>
 <ngs-playground exampleUrl="_docs/components/upload/_examples" exampleName="file-grid-example">
   <app-file-grid-example/>

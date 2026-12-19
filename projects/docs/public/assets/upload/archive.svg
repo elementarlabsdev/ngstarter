@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 132" font-family="Arial, sans-serif" fill="#19191b">
+  <g transform="translate(58 22) scale(.927)">
+    <rect x="-.5" y="-.5" width="165" height="188" rx="6" fill="white" stroke="#000" stroke-opacity=".05"/>
+    <g transform="translate(15,13)">
+    <text y="10" font-size="11" font-weight="600">Research archive</text>
+    <rect y="20" width="134" height="45" rx="3" fill="#dedee1"/>
+    <path d="M0 63l31-29 20 17 15-8 20 13 22-19 26 18v10H0" fill="#98989d"/>
+    <path d="M0 61l16-8 17 3 25-19 40 20 14-6 22 6v8H0" fill="#55555b"/>
+    <circle cx="86" cy="32" r="6" fill="white"/>
+    <path d="M0 74h134M0 81h120M0 88h128" stroke="#bcbcc1" stroke-width="2.7"/>
+    </g>
+  </g>
+</svg>

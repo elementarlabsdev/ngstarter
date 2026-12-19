@@ -11,14 +11,28 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  letter-spacing: -.02em;
+  line-height: var(--ngs-file-name-line-height);
 }
 
 .info {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 0.5rem;
   font-size: var(--ngs-file-info-font-size, var(--ngs-font-size-xs));
   color: var(--ngs-file-info-color, var(--ngs-color-on-surface-variant));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--ngs-file-info-gap);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ngs-file-info-line-height);
+  letter-spacing: -.012em;
+
+  &:not(:empty) { margin-top: var(--ngs-file-info-margin); }
+
+  span + span::before {
+    content: '·';
+    color: var(--ngs-file-info-separator);
+    margin-inline-end: var(--ngs-file-info-gap);
+  }
 }
 
 .error {
@@ -26,15 +40,52 @@
   color: var(--ngs-file-error-color);
 }
 
-.progress {
-  background: var(--ngs-file-progress-bg, var(--ngs-color-surface-container-highest));
-  height: var(--ngs-file-progress-height, var(--ngs-progress-bar-height));
-  border-radius: var(--ngs-file-progress-border-radius, var(--ngs-radius-lg));
-  margin: var(--ngs-file-progress-margin, 0.5rem 0 0);
+ngs-progress-bar {
+  --ngs-progress-bar-track-color: var(--ngs-file-progress-bg);
+  --ngs-progress-bar-indicator-color: var(--ngs-file-progress-bar-bg);
+  --ngs-progress-bar-height: var(--ngs-file-progress-height);
+  margin: var(--ngs-file-progress-margin);
 }
 
-.progress-bar {
-  background: var(--ngs-file-progress-bar-bg, var(--ngs-color-primary));
-  border-radius: inherit;
-  height: 100%;
+@container (max-width: 27.5rem) {
+  :host([data-layout="list"]) .info {
+    .size:has(+ .error), .error::before { display: none; }
+  }
+}
+
+@container (max-width: 16.5rem) {
+  :host([data-layout="list"]) .info:has(span:nth-child(3)) {
+    .size, .size + span::before { display: none; }
+  }
+}
+
+:host([data-layout="focus"]) .info { justify-content: center; }
+
+:host([data-layout="compact"]) {
+  display: flex;
+  align-items: center;
+  gap: var(--ngs-file-gap);
+
+  .info { margin: 0; }
+
+  ngs-progress-bar {
+    flex: 1;
+    min-width: var(--ngs-control-height-sm);
+    max-width: var(--ngs-grid-file-progress-width);
+    margin: 0;
+  }
+}
+
+@container (max-width: 14rem) {
+  :host(:is([data-layout="gallery"], [data-layout="focus"])) .info {
+    &:has(.error), &:has(span:nth-child(3)) {
+      .size, .size + span::before { display: none; }
+    }
+  }
+}
+
+@container (max-width: 9rem) {
+  :host(:is([data-layout="gallery"], [data-layout="focus"])) .info {
+    .size:has(+ span), .size + span::before { display: none; }
+  }
 }

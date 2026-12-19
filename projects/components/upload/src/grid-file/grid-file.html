@@ -1,16 +1,58 @@
-<div class="icon"><ng-content select="[ngsFileIcon]"/></div>
-<ngs-file-status [name]="name()" [size]="size()" [state]="state()" [progress]="progress()"
-                 [progressingMessage]="progressingMessage()" [remainingTime]="remainingTime()"
-                 [errorMessage]="errorMessage()"/>
-<div class="controls">
-  @if (state() === 'uploaded') {
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-      <circle cx="12" cy="12" r="9"/>
-      <path d="m8 12 3 3 5-6"/>
-    </svg>
+@let mode = layout();
+@let ring = mode === 'focus' && hasProgress();
+<div class="tile">
+  <div class="art" [attr.role]="ring ? 'progressbar' : null" [attr.aria-label]="ring ? name() : null"
+       [attr.aria-valuenow]="ring ? progress() : null">
+    <ng-content select="[ngsFileIcon]">
+      @if (mode === 'gallery' && thumbnail()) {
+        <img [src]="thumbnail()" (error)="thumbnail.set(undefined)" alt="">
+      } @else if (mode === 'focus') {
+        <svg class="stack" viewBox="0 0 96 84" aria-hidden="true">
+          <rect class="back" x="22" y="10" width="48" height="58" rx="6" transform="rotate(-12 46 50)"/>
+          <path class="sheet" d="M29 4H58L74 20V62Q74 68 68 68H29Q23 68 23 62V10Q23 4 29 4Z"/>
+          <path class="fold" d="M58 4V15Q58 20 63 20H74Z"/>
+          <path class="lines" d="M34 29h29M34 36h29M34 43h17"/>
+          <g transform="translate(48 65)">
+            <circle class="base" r="16"/>
+            @if (ring) {
+              <circle class="rim" r="12.5"/>
+              <circle class="arc" r="12.5" pathLength="100" [attr.stroke-dasharray]="progress() + ' 100'"
+                      transform="rotate(-90)"/>
+            }
+            <g class="symbol" transform="translate(-10 -10)">
+              @switch (state()) {
+                @case ('uploaded') { <path d="M4 10l4 4 8-8"/> }
+                @case ('error') { <path d="M5 5l10 10M15 5 5 15"/> }
+                @case ('rejected') { <path d="M10 4v7m0 4v.25"/> }
+                @case ('paused') { <path d="M7 4.5v11M13 4.5v11" stroke-width="3.2"/> }
+                @default { <path d="M10 16V3M4.5 8.5 10 3l5.5 5.5"/> }
+              }
+            </g>
+          </g>
+        </svg>
+      } @else {
+        <ngs-file-artwork [state]="state()"/>
+      }
+    </ng-content>
+    @if (mode === 'gallery' && hasProgress()) {
+      <ngs-progress-bar [value]="progress()" [attr.aria-label]="name()"/>
+    }
+  </div>
+  @if (mode === 'compact') {
+    <div class="heading">
+      <div class="name" [attr.title]="name()">{{ name() }}</div>
+      @if (size() || size() === 0) { <div class="size">{{ size() }}</div> }
+    </div>
   }
-  @if (state() === 'uploading') {
-    <ngs-gauge class="size-5" aria-hidden="true" [value]="progress()"/>
+  <ngs-file-status [layout]="mode" [name]="name()" [size]="size()" [state]="state()" [progress]="progress()"
+                   [progressingMessage]="progressingMessage()" [remainingTime]="remainingTime()"
+                   [errorMessage]="errorMessage()"/>
+  @if (showControls()) {
+    <div class="controls">
+      <ng-content select="[ngsGridFileControl]">
+        <ngs-file-actions [layout]="mode" [name]="name()" [state]="state()"
+                          (fileAction)="fileAction.emit($event)" (fileSelected)="fileSelected.emit($event)"/>
+      </ng-content>
+    </div>
   }
-  <ng-content select="[ngsGridFileControl]"/>
 </div>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 132" font-family="Arial, sans-serif" fill="#19191b">
+  <g transform="translate(58 22) scale(.927)">
+    <rect x="-.5" y="-.5" width="165" height="188" rx="6" fill="white" stroke="#000" stroke-opacity=".05"/>
+    <g>
+    <rect width="164" height="192" rx="6"/>
+    <text fill="white" x="14" y="28" font-size="15" letter-spacing="-.55" font-weight="600">Project brief</text>
+    <text fill="white" x="14" y="41" font-size="6">WORKSPACE   /   2026</text>
+    <g fill="none" stroke="white" stroke-width=".9" transform="translate(100,113) rotate(-25)">
+    <ellipse cy="0" rx="62" ry="22"/>
+    <ellipse cy="-2.8" rx="62" ry="22"/>
+    <ellipse cy="-5.6" rx="62" ry="22"/>
+    <ellipse cy="-8.399999999999999" rx="62" ry="22"/>
+    <ellipse cy="-11.2" rx="62" ry="22"/>
+    <ellipse cy="-14" rx="62" ry="22"/>
+    <ellipse cy="-16.799999999999997" rx="62" ry="22"/>
+    <ellipse cy="-19.599999999999998" rx="62" ry="22"/>
+    <ellipse cy="-22.4" rx="62" ry="22"/>
+    <ellipse cy="-25.2" rx="62" ry="22"/>
+    <ellipse cy="-28" rx="62" ry="22"/>
+    <ellipse cy="-30.799999999999997" rx="62" ry="22"/>
+    <ellipse cy="-33.599999999999994" rx="62" ry="22"/>
+    <ellipse cy="-36.4" rx="62" ry="22"/>
+    <ellipse cy="-39.199999999999996" rx="62" ry="22"/>
+    <ellipse cy="-42" rx="62" ry="22"/>
+    <ellipse cy="-44.8" rx="62" ry="22"/>
+    <ellipse cy="-47.599999999999994" rx="62" ry="22"/>
+    <ellipse cy="-50.4" rx="62" ry="22"/>
+    </g>
+    </g>
+  </g>
+</svg>

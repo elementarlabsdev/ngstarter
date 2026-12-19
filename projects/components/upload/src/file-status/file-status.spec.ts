@@ -4,7 +4,7 @@ import { GridFile } from '../grid-file/grid-file';
 
 describe.each([File, GridFile])('%s upload states', component => {
   it('retains progress on pause and clears it for terminal states', () => {
-    const fixture = TestBed.createComponent(component);
+    const fixture = TestBed.createComponent<File | GridFile>(component);
     const host = fixture.nativeElement as HTMLElement;
     fixture.componentRef.setInput('name', 'Brief.pdf');
     fixture.componentRef.setInput('progress', 42);

@@ -1,1 +1,35 @@
-<ng-content />
+<div class="panel">
+  @if (showHeader()) {
+    <ngs-file-header [count]="files().length" (fileSelected)="fileSelected.emit($event)">
+      @if (showViewSwitcher()) {
+        <ngs-segmented size="sm" [(value)]="view" role="group" aria-label="File grid view">
+          <button type="button" ngs-segmented-button value="gallery" iconOnly title="Gallery" aria-label="Gallery">
+            <svg ngsSegmentedIcon viewBox="0 0 20 20" aria-hidden="true">
+              <rect x="2" y="3" width="16" height="14" rx="2"/>
+              <circle cx="7" cy="8" r="1.25"/>
+              <path d="m4 16 8-8 6 6"/>
+            </svg>
+          </button>
+          <button type="button" ngs-segmented-button value="compact" iconOnly title="Compact" aria-label="Compact">
+            <svg ngsSegmentedIcon viewBox="0 0 20 20" aria-hidden="true">
+              <rect x="2" y="3" width="16" height="5" rx="1.5"/>
+              <rect x="2" y="12" width="16" height="5" rx="1.5"/>
+            </svg>
+          </button>
+          <button type="button" ngs-segmented-button value="focus" iconOnly title="Focus" aria-label="Focus">
+            <svg ngsSegmentedIcon viewBox="0 0 20 20" aria-hidden="true">
+              <rect x="2" y="2" width="6" height="6" rx="1.5"/>
+              <rect x="12" y="2" width="6" height="6" rx="1.5"/>
+              <rect x="2" y="12" width="6" height="6" rx="1.5"/>
+              <rect x="12" y="12" width="6" height="6" rx="1.5"/>
+            </svg>
+          </button>
+        </ngs-segmented>
+      }
+    </ngs-file-header>
+  }
+  <div class="tiles" role="list" aria-label="Files"><ng-content/></div>
+  @if (showHeader() && !files().length) {
+    <div class="empty" role="status">No files selected</div>
+  }
+</div>

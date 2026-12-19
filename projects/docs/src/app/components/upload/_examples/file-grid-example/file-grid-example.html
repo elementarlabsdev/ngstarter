@@ -1,24 +1,8 @@
-<ngs-files-grid>
-  @for (file of files(); track file.name) {
-    <ngs-grid-file [name]="file.name" [size]="file.size" [state]="file.state"
-                   [errorMessage]="file.errorMessage" [progress]="file.progress">
-      <img ngsFileIcon [src]="'assets/' + file.preview" class="h-20 w-full object-cover" alt="">
-      @if (file.state === 'rejected') {
-        <ngs-icon ngsGridFileControl name="fluent:warning-24-regular" aria-hidden="true"/>
-      } @else if (file.state !== 'uploaded') {
-        <button type="button" ngsIconButton size="sm" ngsGridFileControl (click)="toggle(file)"
-                [attr.aria-label]="(file.state === 'uploading' ? 'Pause ' : file.state === 'paused' ? 'Resume ' : file.state === 'error' ? 'Retry ' : 'Upload ') + file.name">
-          @switch (file.state) {
-            @case ('uploading') { <ngs-icon name="fluent:pause-24-regular"/> }
-            @case ('paused') { <ngs-icon name="fluent:play-24-regular"/> }
-            @case ('error') { <ngs-icon name="fluent:arrow-clockwise-24-regular"/> }
-            @default { <ngs-icon name="fluent:arrow-upload-24-regular"/> }
-          }
-        </button>
-      }
-      <button type="button" ngsIconButton size="sm" ngsGridFileControl (click)="remove(file)" [attr.aria-label]="'Remove ' + file.name">
-        <ngs-icon name="fluent:dismiss-20-regular"/>
-      </button>
-    </ngs-grid-file>
+<ngs-files-grid view="gallery" (fileSelected)="select($event)">
+  @for (file of files(); track file.id) {
+    <ngs-grid-file [name]="file.name" [size]="file.size | formatFileSize" [state]="file.state"
+                   [preview]="file.preview" [progress]="file.progress" [errorMessage]="file.errorMessage"
+                   [remainingTime]="file.state === 'uploading' ? secondsLeft(file.progress) : null"
+                   (fileAction)="handleAction(file, $event)" (fileSelected)="select($event, file)"/>
   }
 </ngs-files-grid>
