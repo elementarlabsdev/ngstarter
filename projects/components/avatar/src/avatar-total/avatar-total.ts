@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import type { AvatarSize } from '../types';
 
 // DEPRECATED
 @Component({
@@ -8,8 +9,10 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   styleUrl: './avatar-total.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
   host: {
+    '[attr.data-ngs-size]': 'size()',
     'class': 'ngs-avatar-total'
   }
 })
 export class AvatarTotal {
+  readonly size = input<AvatarSize>();
 }

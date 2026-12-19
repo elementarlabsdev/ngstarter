@@ -35,7 +35,7 @@
   <section>
     <h3>Avatar Sizes</h3>
     <p class="mb-4 text-neutral-600">
-      Change avatar size with utility classes when it appears in dense tables, account menus, or larger profile areas.
+      Use <code>sm</code>, <code>default</code>, or <code>lg</code> on an avatar or group. Group members and counters inherit the group size unless you set their own size.
     </p>
     <ngs-playground exampleUrl="_docs/components/avatar/_examples" exampleName="avatar-sizes-example">
       <app-avatar-sizes-example/>
@@ -45,7 +45,7 @@
   <section>
     <h3>Avatar With Images</h3>
     <p class="mb-4 text-neutral-600">
-      Use image avatars for real users or entities when a reliable image URL is available.
+      Select the first photo with a click, Enter, or Space to open the profile. Initials appear while the image loads or if the request fails.
     </p>
     <ngs-playground exampleUrl="_docs/components/avatar/_examples" exampleName="avatar-with-images-example">
       <app-avatar-with-images-example/>
@@ -75,7 +75,7 @@
   <section>
     <h3>Grouped and Total Avatars</h3>
     <p class="mb-4 text-neutral-600">
-      Add avatar-more when the group has more participants than can be shown directly.
+      Use avatar-more for the remaining count and avatar-total for the full count. Select either counter to see the team.
     </p>
     <ngs-playground exampleUrl="_docs/components/avatar/_examples" exampleName="grouped-and-total-avatars-example">
       <app-grouped-and-total-avatars-example/>
@@ -85,8 +85,8 @@
   <section>
     <h3>Avatar automatic color</h3>
     <p class="mb-4 text-neutral-600">
-      Use automaticColor with a valid hex color when avatars need consistent generated backgrounds,
-      readable text, and a matching border without writing custom styles.
+      Use automaticColor with a valid hex color when avatars need consistent generated backgrounds
+      and contrasting text.
     </p>
     <ngs-playground exampleUrl="_docs/components/avatar/_examples" exampleName="avatar-automatic-color-example">
       <app-avatar-automatic-color-example/>
@@ -96,7 +96,7 @@
   <section>
     <h3>Generated Avatar</h3>
     <p class="mb-4 text-neutral-600">
-      Use appearance identicon or initials when you need stable placeholders from a key instead of uploaded images.
+      With <code>appearance="identicon"</code>, the same <code>key</code> keeps the pattern and hue across sizes. Use <code>appearance="initials"</code> for a text placeholder.
     </p>
     <ngs-playground exampleUrl="_docs/components/avatar/_examples" exampleName="avatar-generated-example">
       <app-avatar-generated-example/>

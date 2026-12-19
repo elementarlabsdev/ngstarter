@@ -31,6 +31,12 @@ import {
 export class Api {
   properties = [
     {
+      name: 'size',
+      description: 'Size for an avatar, group, or counter. Inherits the surrounding size when omitted. The md alias selects the default size.',
+      type: 'AvatarSize',
+      default: 'undefined'
+    },
+    {
       name: 'image',
       description: 'The URL of the image to display',
       type: 'string',

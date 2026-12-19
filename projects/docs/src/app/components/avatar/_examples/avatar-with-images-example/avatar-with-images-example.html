@@ -1,5 +1,13 @@
-<div class="flex flex-wrap gap-3 sm:gap-6 items-center">
-  <ngs-avatar label="PS" class="size-12" image="assets/avatars/3.svg"/>
-  <ngs-avatar label="N" class="bg-pink-500 size-8" image="assets/avatars/4.svg"/>
-  <ngs-avatar label="OP" class="bg-blue-500 size-20" image="assets/avatars/5.svg"/>
+<div class="flex flex-wrap items-center gap-6">
+  <button ngs-avatar clickable type="button" [ngsPopoverTriggerFor]="details"
+          image="assets/avatars/alex.jpg" label="AM" aria-label="Show Alex Morgan’s profile"></button>
+  <ngs-avatar image="assets/avatars/olivia.jpg" label="OC" alt="Olivia Chen" presenceIndicator="online"/>
+  <ngs-avatar label="LS"/>
 </div>
+
+<ngs-popover #details="ngsPopover">
+  <div class="flex items-center gap-3 p-3">
+    <ngs-avatar image="assets/avatars/alex.jpg" label="AM"/>
+    Alex Morgan
+  </div>
+</ngs-popover>

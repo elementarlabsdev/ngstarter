@@ -11,10 +11,10 @@
   }
   @case ('avatar') {
     <ngs-avatar-group>
-      @for (person of ['designer', 'engineer', 'manager']; track person) {
-        <ngs-avatar [image]="'assets/avatars/chip-avatar-' + person + '.png'" />
+      @for (person of ['olivia', 'alex', 'clara']; track person) {
+        <ngs-avatar [image]="'assets/avatars/' + person + '.jpg'" />
       }
-      <ngs-avatar-more>+4</ngs-avatar-more>
+      <ngs-avatar-more>+12</ngs-avatar-more>
     </ngs-avatar-group>
   }
   @case ('chips') {

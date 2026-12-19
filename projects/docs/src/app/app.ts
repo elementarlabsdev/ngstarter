@@ -42,7 +42,7 @@ import {
 } from '@ngstarter-ui/components/sidebar';
 import { Location } from '@angular/common';
 import './navigation/lucide-icons';
-import { catalogGroups } from './navigation/component-catalog';
+import { componentNavigation, type DocsNavItem, link } from './navigation/sidebar-navigation';
 import { ScrollbarArea } from '@ngstarter-ui/components/scrollbar-area';
 import {
   Toolbar,
@@ -52,17 +52,6 @@ import {
   ToolbarSpacer
 } from '@ngstarter-ui/components/toolbar';
 import { DocsNavigationService } from './navigation/docs-navigation.service';
-
-interface DocsNavItem {
-  type: 'heading' | 'link' | 'group';
-  name: string;
-  key?: string;
-  icon?: string;
-  link?: string;
-  pageCount?: number;
-  children?: DocsNavItem[];
-  sections?: DocsNavItem[];
-}
 
 const navItemNameCollator = new Intl.Collator(undefined, { sensitivity: 'base' });
 
@@ -87,56 +76,6 @@ function sortDocsNavItem(item: DocsNavItem): DocsNavItem {
     ...item,
     children: item.children.map(sortDocsNavItem).sort(compareDocsNavItemsByName)
   };
-}
-
-function link(name: string, path: string, icon?: string): DocsNavItem {
-  return { type: 'link', name, link: path, key: path, icon };
-}
-
-function formSections(items: DocsNavItem[]): DocsNavItem[] {
-  const remaining = new Map(items.map(item => [item.name, item]));
-  const sections: DocsNavItem[] = [];
-  const add = (name: string, names: string[]) => {
-    const children: DocsNavItem[] = [];
-    for (const title of names) {
-      const item = remaining.get(title);
-      if (item) {
-        children.push(item);
-        remaining.delete(title);
-      }
-    }
-    if (children.length) sections.push({ type: 'group', name, children });
-  };
-  add('Selection', ['Autocomplete', 'Select', 'Tree Select', 'Option', 'Country Select', 'Currency Select', 'Timezone Select', 'Filter Select']);
-  add('Text inputs', ['Input', 'Number Input', 'Phone Input', 'Pin Input', 'Input Mask', 'Inline Text Edit']);
-  add('Date & time', ['Calendar', 'Datepicker', 'Timepicker', 'Date Format Select']);
-  add('Editors', ['Code Highlighter', 'Comment Editor', 'Color Picker']);
-  add('Other controls', [...remaining.keys()]);
-  return sections;
-}
-
-function componentNavigation(): DocsNavItem[] {
-  return catalogGroups.map(group => {
-    const children = group.items
-      .filter(item => !item.path.startsWith('/libraries/') || item.id === 'visual-builder')
-      .map(item => link(item.title, item.path, item.icon));
-    if (group.category === 'Forms') {
-      children.push(link('Filter Select', '/forms/filter-select', 'lucide:list-filter'));
-    }
-    if (group.category === 'Layout') {
-      children.push(link('Typed Signature Pad', '/components/typed-signature-pad', 'lucide:signature'));
-    }
-    if (group.category === 'Data') {
-      children.push(link('Line Chart', '/micro-charts/line-chart'), link('Bar Chart', '/micro-charts/bar-chart'),
-        link('Pie Chart', '/micro-charts/pie-chart'));
-    }
-    children.sort(compareDocsNavItemsByName);
-    return {
-      type: 'group', name: group.label, icon: group.icon, children,
-      pageCount: children.length,
-      sections: group.category === 'Forms' ? formSections(children) : undefined,
-    };
-  });
 }
 
 @Component({
@@ -590,7 +529,7 @@ export class App implements OnInit {
     link('Colors', '/theme/colors', 'lucide:swatch-book'),
     link('Typography', '/theme/typography', 'lucide:type'),
     { type: 'heading', name: 'Components' },
-    ...componentNavigation(),
+    ...componentNavigation,
     { type: 'heading', name: 'Libraries' },
     ...this.libraries
   ];
@@ -602,8 +541,10 @@ export class App implements OnInit {
     return this.navItems.flatMap(item => {
       if (item.type === 'heading') return [];
       if (!item.children) return item.name.toLowerCase().includes(query) ? [item] : [];
+      const matchingSections = item.sections?.filter(section => section.name.toLowerCase().includes(query));
       return item.children
-        .filter(child => (item.name + ' ' + child.name).toLowerCase().includes(query))
+        .filter(child => (item.name + ' ' + child.name).toLowerCase().includes(query)
+          || matchingSections?.some(section => section.children?.includes(child)))
         .map(child => ({ ...child, name: item.name + ' / ' + child.name, icon: child.icon ?? item.icon }));
     });
   });
@@ -635,7 +576,7 @@ export class App implements OnInit {
     const section = this.navItems.flatMap(item => item.sections ?? [])
       .find(group => activeLink && group.children?.includes(activeLink));
     this.openSections.set(new Set(section ? [section.name] : []));
-    this.activeTitle = activeLink?.name ?? 'Documentation';
+    this.activeTitle = activeLink?.pageTitle ?? activeLink?.name ?? 'Documentation';
   }
 
   constructor() {

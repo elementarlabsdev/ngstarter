@@ -1,0 +1,95 @@
+@mixin dimensions {
+  &:not([class*="w-"], [class*="size-"]) {
+    width: var(--ngs-avatar-size, 2.75rem);
+  }
+
+  &:not([class*="h-"], [class*="size-"]) {
+    height: var(--ngs-avatar-size, 2.75rem);
+  }
+}
+
+@mixin interaction {
+  &:not(:disabled, [aria-disabled="true"]) {
+    cursor: pointer;
+    transition: box-shadow var(--ngs-motion-fast), scale var(--ngs-motion-fast);
+
+    &:hover {
+      box-shadow: var(--ngs-avatar-hover-shadow);
+    }
+
+    &:focus-visible {
+      outline: var(--ngs-avatar-focus-outline);
+      outline-offset: var(--ngs-avatar-focus-offset);
+    }
+
+    &:active {
+      box-shadow: var(--ngs-avatar-pressed-shadow);
+      scale: var(--ngs-avatar-pressed-scale, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+      &:active { scale: none; }
+    }
+  }
+}
+
+@mixin counter {
+  @include dimensions;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0;
+  border-radius: var(--ngs-avatar-border-radius, 50%);
+  color: var(--ngs-avatar-total-color, var(--ngs-color-on-surface));
+  isolation: isolate;
+  background: transparent;
+  font-size: var(--ngs-avatar-total-font-size, var(--ngs-font-size-lg));
+  font-weight: var(--ngs-avatar-total-font-weight, 400);
+  letter-spacing: var(--ngs-control-letter-spacing);
+  line-height: var(--ngs-control-line-height);
+  white-space: nowrap;
+
+  // The circular count sits over the rounded interaction surface.
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  &::before {
+    border-radius: var(--ngs-radius-md);
+  }
+
+  &::after {
+    border-radius: inherit;
+    background: var(--ngs-avatar-total-bg, var(--ngs-color-surface-container-high));
+  }
+
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    &::before {
+      background: var(--ngs-avatar-hover-color);
+      box-shadow: var(--ngs-avatar-hover-shadow);
+    }
+
+    &::after {
+      background: var(--ngs-avatar-total-hover-bg, var(--ngs-avatar-total-bg));
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+    &::before {
+      outline: var(--ngs-avatar-focus-outline);
+      outline-offset: var(--ngs-avatar-focus-offset);
+    }
+  }
+
+  &:is(button, [role="button"], [tabindex="0"]) {
+    cursor: pointer;
+  }
+}

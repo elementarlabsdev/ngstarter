@@ -16,19 +16,6 @@ ngs-form-field, ngs-segmented, .progress {
   width: min(100%, 254px);
 }
 
-ngs-avatar-group {
-  --ngs-avatar-size: 56px;
-  --ngs-avatar-group-item-border: 3px solid var(--ngs-color-surface);
-  --ngs-avatar-group-item-offset: 15px;
-  --ngs-avatar-group-ring: none;
-}
-
-ngs-avatar-more {
-  --ngs-avatar-total-color: var(--ngs-color-primary);
-  --ngs-avatar-total-font-weight: 800;
-  --ngs-avatar-total-font-size: 14px;
-}
-
 ngs-chip { --ngs-chip-font-size: 14px; }
 
 ngs-segmented button {

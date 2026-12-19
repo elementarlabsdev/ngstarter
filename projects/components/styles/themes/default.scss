@@ -249,7 +249,46 @@
   --ngs-table-header-cell-font-size: 0.9375rem;
   --ngs-table-header-cell-font-weight: 400;
 
-  --ngs-avatar-size: 2rem;
+  --ngs-avatar-size-sm: 1.75rem;
+  --ngs-avatar-size-md: 2.75rem;
+  --ngs-avatar-size-lg: 5rem;
+  --ngs-avatar-size: var(--ngs-avatar-size-md);
+  --ngs-avatar-profile-size: 4.125rem;
+  --ngs-avatar-identity-size: 3.25rem;
+  --ngs-avatar-variant-size: 4.25rem;
+  --ngs-chip-avatar-size: 1.375rem;
+  --ngs-list-avatar-size: 2.3125rem;
+  --ngs-avatar-bg: #ececec;
+  --ngs-avatar-variant-weight: 600;
+  --ngs-avatar-variant-label-width: 3.125rem;
+  --ngs-avatar-border-width: 2px;
+  --ngs-avatar-outlined-border-color: var(--ngs-color-primary);
+  --ngs-avatar-fallback-size: 48.485%;
+  --ngs-avatar-pattern-size: 64%;
+  --ngs-avatar-pattern-ink: 51% 0.16;
+  --ngs-avatar-pattern-surface: 93% 0.045;
+  --ngs-avatar-presence-indicator-size: min(25%, 0.6875rem);
+  --ngs-avatar-presence-indicator-position-end: min(4%, 0.125rem);
+  --ngs-avatar-presence-indicator-position-bottom: min(8%, 0.25rem);
+  --ngs-avatar-presence-indicator-outline: 3px solid var(--ngs-color-surface);
+  --ngs-avatar-presence-indicator-online-bg: #3fbfa3;
+  --ngs-avatar-presence-indicator-offline-bg: #bcbcbc;
+  --ngs-avatar-presence-indicator-away-bg: #fcac58;
+  --ngs-avatar-hover-color: var(--ngs-choice-card-hover-color);
+  --ngs-avatar-hover-shadow: 0 0 0 0.3125rem var(--ngs-avatar-hover-color);
+  --ngs-avatar-pressed-shadow: 0 0 0 0.3125rem var(--ngs-state-active-bg);
+  --ngs-avatar-pressed-scale: 0.96;
+  --ngs-avatar-focus-outline: 2px solid var(--ngs-choice-selected-bg);
+  --ngs-avatar-focus-offset: 3px;
+  --ngs-avatar-group-ring: 0 0 0 2px var(--ngs-color-surface);
+  --ngs-avatar-group-item-offset: 0.5625rem;
+  --ngs-avatar-group-gap: 0.625rem;
+  --ngs-avatar-members-width: 19rem;
+  --ngs-notification-avatar-size: 3rem;
+  --ngs-notification-avatar-fallback-size: 2.375rem;
+  --ngs-avatar-total-bg: #ededed;
+  --ngs-avatar-total-font-size: var(--ngs-font-size-lg);
+  --ngs-avatar-total-font-weight: 400;
   --ngs-avatar-label-weight: 550;
   --ngs-avatar-initials-size: 18px;
   --ngs-chip-height: var(--ngs-status-height);
@@ -370,6 +409,10 @@
 }
 
 @mixin default-dark {
+  --ngs-avatar-pattern-ink: 80% 0.13;
+  --ngs-avatar-pattern-surface: 32% 0.06;
+  --ngs-avatar-bg: var(--ngs-color-surface-container-high);
+  --ngs-avatar-total-bg: var(--ngs-color-surface-container-high);
   color-scheme: dark;
   --ngs-segmented-button-selected-bg: var(--ngs-color-outline-variant);
   --ngs-status-success-bg: var(--ngs-color-success-container);
@@ -747,31 +790,38 @@
   --ngs-builder-canvas-radius: 1.125rem;
   --ngs-filter-chip-font-size: 0.875rem;
   --ngs-filter-chip-font-weight: 500;
-  --ngs-avatar-group-ring: none;
 
-  ngs-avatar-group {
-    max-width: 100%;
-    flex-wrap: wrap;
-    gap: 0.1875rem;
-    --ngs-avatar-group-item-offset: 0px;
-    --ngs-avatar-group-item-border: none;
+  :is(.ngs-card-avatar, [ngsCardAvatar], [ngs-card-avatar]):not([data-ngs-size]) {
+    --ngs-avatar-size: var(--ngs-avatar-identity-size);
   }
 
-  :is(ngs-avatar-more, ngs-avatar-total) {
-    --ngs-avatar-total-font-size: var(--ngs-status-font-size);
-    --ngs-avatar-total-bg: var(--ngs-chip-surface);
-    --ngs-avatar-total-color: var(--ngs-color-on-surface);
-    --ngs-avatar-border-radius: var(--ngs-radius-sm);
-    line-height: var(--ngs-control-line-height);
-    letter-spacing: -0.005em;
+  .ngs-avatar .generated-avatar {
+    @for $tone from 0 through 11 {
+      &[data-tone="#{$tone}"] {
+        --ngs-avatar-pattern-hue: #{($tone * 137 + 125) % 360};
+      }
+    }
 
-    &:not([class*="size-"], [class*="w-"], [class*="h-"]) {
-      width: auto;
-      height: auto;
-      padding: 0.3125rem 0.625rem;
-      white-space: nowrap;
+    --ngs-avatar-pattern-color: oklch(var(--ngs-avatar-pattern-ink) var(--ngs-avatar-pattern-hue));
+    --ngs-avatar-pattern-bg: oklch(var(--ngs-avatar-pattern-surface) var(--ngs-avatar-pattern-hue));
+  }
+
+  :where(.ngs-avatar, .ngs-avatar-group, .ngs-avatar-more, .ngs-avatar-total) {
+    &[data-ngs-size='sm'] {
+      --ngs-avatar-size: var(--ngs-avatar-size-sm);
+      --ngs-avatar-total-font-size: var(--ngs-font-size-xs);
+      --ngs-avatar-presence-indicator-outline: 2px solid var(--ngs-color-surface);
+    }
+
+    &:is([data-ngs-size='default'], [data-ngs-size='md']) {
+      --ngs-avatar-size: var(--ngs-avatar-size-md);
+    }
+
+    &[data-ngs-size='lg'] {
+      --ngs-avatar-size: var(--ngs-avatar-size-lg);
     }
   }
+
   // CDK sizes the drag preview from the pressed chip's bounding box.
   .ngs-chip.cdk-drag {
     --ngs-chip-active-scale: none;
@@ -817,10 +867,7 @@
   --ngs-list-large-line-gap: 0.1875rem;
   --ngs-timeline-description-gap: 0.375rem;
   --ngs-timeline-line-width: 2px;
-  --ngs-status-dot-inset: 0.6875rem;
   --ngs-status-dot-gap: 0.5rem;
-  --ngs-status-label-inset: 0.125rem;
-  --ngs-status-end-inset: 0.8125rem;
   --ngs-button-sm-label-inset: 0px;
   --ngs-mchart-tooltip-bg: var(--ngs-tooltip-surface);
   --ngs-mchart-tooltip-color: var(--ngs-color-surface);
@@ -1798,7 +1845,13 @@
     --ngs-notification-is-unread-hover-bg: var(--ngs-notification-hover-bg);
     --ngs-notification-radius: var(--ngs-radius-md);
 
-    .ngs-notification-avatar { --ngs-avatar-size: 2.25rem; }
+    .ngs-notification-avatar:not([data-ngs-size]) {
+      --ngs-avatar-size: var(--ngs-notification-avatar-size);
+
+      &:has(.text):not(:has(img)) {
+        --ngs-avatar-size: var(--ngs-notification-avatar-fallback-size);
+      }
+    }
   }
 
   ngs-step-tracker {

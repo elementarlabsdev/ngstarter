@@ -1,7 +1,29 @@
-<ngs-avatar-group>
-  <ngs-avatar label="am"/>
-  <ngs-avatar appearance="identicon"/>
-  <ngs-avatar label="ps" class="bg-cyan-500 text-white"/>
-  <ngs-avatar appearance="identicon"/>
-  <ngs-avatar-more>+20</ngs-avatar-more>
-</ngs-avatar-group>
+<div class="flex flex-wrap items-center gap-6">
+  <ngs-avatar-group>
+    <ngs-avatar image="assets/avatars/olivia.jpg" alt="Olivia Chen"/>
+    <button ngs-avatar-more type="button" [ngsPopoverTriggerFor]="members" aria-label="Show team members">+2</button>
+  </ngs-avatar-group>
+  <ngs-avatar-group>
+    <ngs-avatar image="assets/avatars/olivia.jpg" alt="Olivia Chen"/>
+    <ngs-avatar image="assets/avatars/alex.jpg" alt="Alex Morgan"/>
+    <ngs-avatar image="assets/avatars/clara.jpg" alt="Clara Wells"/>
+    <button ngs-avatar-total type="button" [ngsPopoverTriggerFor]="members" aria-label="Show all three team members">3</button>
+  </ngs-avatar-group>
+</div>
+
+<ngs-popover #members="ngsPopover">
+  <ngs-list data-ngs-size="sm" class="max-w-full">
+    <ngs-list-item>
+      <ngs-avatar ngsListItemAvatar image="assets/avatars/olivia.jpg"/>
+      Olivia Chen
+    </ngs-list-item>
+    <ngs-list-item>
+      <ngs-avatar ngsListItemAvatar image="assets/avatars/alex.jpg"/>
+      Alex Morgan
+    </ngs-list-item>
+    <ngs-list-item>
+      <ngs-avatar ngsListItemAvatar image="assets/avatars/clara.jpg"/>
+      Clara Wells
+    </ngs-list-item>
+  </ngs-list>
+</ngs-popover>

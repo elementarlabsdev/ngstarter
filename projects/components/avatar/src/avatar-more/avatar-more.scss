@@ -1,36 +1,5 @@
-@reference 'tailwindcss';
+@use '../avatar-styles';
 
 :host {
-  --ngs-avatar-font-weight: 500;
-  --ngs-avatar-border-radius: calc(infinity * 1px);
-  --ngs-avatar-bg: var(--ngs-color-success);
-  --ngs-avatar-color: var(--ngs-color-on-success);
-  --ngs-avatar-inner-border: inset 0 0 2px var(--ngs-color-border);
-  --ngs-avatar-total-font-size: clamp(0.75rem, calc(var(--ngs-avatar-size, 2.5rem) / 3), 1.25rem);
-  --ngs-avatar-total-font-weight: 500;
-  --ngs-avatar-total-color: var(--ngs-color-on-primary-container);
-  --ngs-avatar-total-bg: var(--ngs-color-primary-container);
-  --ngs-avatar-total-hover-bg: var(--ngs-state-selected-bg);
-
-  background: var(--ngs-avatar-total-bg);
-  font-size: var(--ngs-avatar-total-font-size);
-  font-weight: var(--ngs-avatar-total-font-weight);
-  color: var(--ngs-avatar-total-color);
-  border-radius: var(--ngs-avatar-border-radius);
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  &:hover {
-    background: var(--ngs-avatar-total-hover-bg);
-  }
-}
-
-:host:not([class*="w-"]):not([class*="size-"]) {
-  width: var(--ngs-avatar-size, 2.5rem);
-}
-
-:host:not([class*="h-"]):not([class*="size-"]) {
-  height: var(--ngs-avatar-size, 2.5rem);
+  @include avatar-styles.counter;
 }

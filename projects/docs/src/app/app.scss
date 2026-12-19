@@ -59,7 +59,7 @@ ngs-sidebar {
 
 ngs-sidebar-heading:first-child { margin-top: var(--ngs-space-2); }
 
-[ngsSidebarNavItemBadge], .section-count {
+[ngsSidebarNavItemBadge] {
   font-variant-numeric: tabular-nums;
   font-size: var(--ngs-nav-badge-font-size);
   font-weight: var(--ngs-nav-badge-font-weight);
@@ -147,13 +147,6 @@ button.section-toggle {
   --ngs-button-padding: var(--ngs-sidebar-nav-item-padding);
   --ngs-icon-size: var(--ngs-nav-arrow-size);
   &[aria-expanded="true"] { --ngs-button-font-weight: var(--ngs-sidebar-nav-item-active-font-weight); }
-}
-
-.section-count {
-  position: absolute;
-  inset-inline-end: calc(var(--ngs-space-3) + var(--ngs-nav-arrow-size) + var(--ngs-sidebar-nav-item-gap));
-  top: 50%;
-  transform: translateY(-50%);
 }
 
 ngs-sidebar-header {

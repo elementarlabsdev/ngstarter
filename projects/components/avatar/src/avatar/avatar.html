@@ -2,36 +2,32 @@
   <img class="image" loading="lazy" [src]="image()" [alt]="alt()" (load)="onImageLoaded()" (error)="imageLoaded = false">
 }
 
-@if (!imageLoaded && generatedAvatar(); as avatar) {
-  @if (avatar.kind === 'identicon') {
-    <svg class="generated-avatar" viewBox="0 0 9 9" fill="none" shape-rendering="crispEdges" aria-hidden="true">
-      <rect width="9" height="9" x="0" y="0" [attr.fill]="avatar.background"></rect>
+@if (!imageLoaded) {
+  @let avatar = generatedAvatar();
+  @if (avatar && avatar.kind === 'identicon') {
+    <svg class="generated-avatar" viewBox="0 0 54 54" [attr.data-tone]="avatar.tone" aria-hidden="true">
+      <rect width="54" height="54" [attr.fill]="avatar.background"/>
       <g>
         @for (cell of avatar.cells; track cell.id) {
-          <rect
-            [attr.x]="cell.x + 2"
-            [attr.y]="cell.y + 2"
-            width="1"
-            height="1"
-            [attr.fill]="avatar.foreground"></rect>
+          <rect class="filled" [attr.x]="cell.x * 11" [attr.y]="cell.y * 11"
+                width="10" height="10" rx="1" [attr.fill]="avatar.foreground"/>
         }
       </g>
     </svg>
-  } @else {
-    <svg class="generated-avatar" viewBox="0 0 100 100" aria-hidden="true">
-      <rect width="100" height="100" x="0" y="0" [attr.fill]="avatar.background"></rect>
-      <g transform="translate(12.5 12.5) scale(0.75)">
-        <text
-          x="50%"
-          y="50%"
-          font-family="Arial, sans-serif"
-          font-weight="500"
-          font-size="50"
-          dy="17.800"
-          text-anchor="middle"
-          [attr.fill]="avatar.foreground">{{ avatar.label }}</text>
-      </g>
+  } @else if (avatar?.label || label()) {
+    <svg viewBox="0 0 50 50" class="text">
+      @if (avatar && avatar.background) {
+        <rect width="50" height="50" [attr.fill]="avatar.background"/>
+      }
+      <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle"
+            [attr.fill]="avatar?.foreground || 'currentColor'">{{ avatar?.label || label() }}</text>
     </svg>
+  } @else {
+    <ng-content select="mat-icon,ngs-icon">
+      <svg class="fallback" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 1.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7ZM6.25 14A2.25 2.25 0 0 0 4 16.25v.58c0 .89.32 1.76.9 2.43C6.47 21.1 8.85 22 12 22s5.53-.9 7.1-2.74c.58-.67.9-1.54.9-2.43v-.58A2.25 2.25 0 0 0 17.75 14H6.25Zm0 1.5h11.5a.75.75 0 0 1 .75.75v.58c0 .53-.19 1.05-.54 1.46-1.25 1.46-3.2 2.21-5.96 2.21s-4.71-.75-5.96-2.21a2.25 2.25 0 0 1-.54-1.46v-.58a.75.75 0 0 1 .75-.75Z"/>
+      </svg>
+    </ng-content>
   }
 }
 
@@ -41,18 +37,3 @@
        [class.is-offline]="presenceIndicator() === 'offline'"
        [class.is-away]="presenceIndicator() === 'away'"></div>
 }
-
-@if (label() && !imageLoaded && !generatedAvatar()) {
-  <svg viewBox="0 0 50 50" class="text">
-    <text
-      x="50%"
-      y="50%"
-      alignment-baseline="central"
-      text-anchor="middle"
-      font-weight="inherit"
-      font-size="20"
-      fill="currentColor">{{ label() }}</text>
-  </svg>
-}
-
-<ng-content select="mat-icon,ngs-icon"/>

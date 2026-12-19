@@ -96,14 +96,12 @@
     display: none;
   }
 
-  ::ng-deep {
-    ngs-avatar {
-      --ngs-avatar-size: --spacing(6);
-    }
+  --ngs-avatar-size: var(--ngs-chip-avatar-size);
 
-    img {
-      width: --spacing(6);
-      height: --spacing(6);
+  ::ng-deep {
+    img[ngsChipAvatar], ngs-chip-avatar > img {
+      width: var(--ngs-chip-avatar-size);
+      height: var(--ngs-chip-avatar-size);
       border-radius: 50%;
     }
   }

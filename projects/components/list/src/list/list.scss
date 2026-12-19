@@ -1,6 +1,7 @@
 @reference 'tailwindcss';
 
 :host {
+  --ngs-avatar-size: var(--ngs-list-avatar-size);
   --ngs-list-padding: --spacing(3) 0;
   --ngs-list-item-padding: var(--ngs-nav-item-padding);
   --ngs-list-item-min-height: var(--ngs-nav-item-height);

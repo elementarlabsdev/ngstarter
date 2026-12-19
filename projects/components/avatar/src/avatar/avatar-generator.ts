@@ -3,52 +3,7 @@ import { AvatarAppearance, AvatarKey } from '../types';
 const GENERATED_AVATAR_RANDOM_MIN = -2147483648;
 const GENERATED_AVATAR_RANDOM_MAX = 2147483647;
 const GENERATED_AVATAR_MAX_SEED_LENGTH = 1024;
-const GENERATED_AVATAR_PATTERN_COLORS = [
-  '3ead46',
-  'c65abd',
-  '2697d4',
-  'f59e0b',
-  'ef4444',
-  '14b8a6',
-  '8b5cf6',
-  '64748b',
-  '22c55e',
-  'e11d48',
-  '0ea5e9',
-  'a855f7'
-];
-const GENERATED_AVATAR_BACKGROUND_COLORS = [
-  'bbf7d0',
-  'f0abfc',
-  'bae6fd',
-  'fed7aa',
-  'fecaca',
-  '99f6e4',
-  'ddd6fe',
-  'cbd5e1',
-  '86efac',
-  'fecdd3',
-  '7dd3fc',
-  'e9d5ff'
-];
-const GENERATED_INITIALS_BACKGROUND_COLORS = [
-  'e53935',
-  '3949ab',
-  '43a047',
-  'ffb300',
-  '8e24aa',
-  '039be5',
-  'fb8c00',
-  '00897b',
-  'd81b60',
-  'fbc02d',
-  '5e35b1',
-  '00acc1',
-  'f4511e',
-  '7cb342',
-  '1e88e5',
-  'c0ca33'
-];
+const DEFAULT_IDENTICON = ['00x00', 'x000x', '00x00', '0x00x', '000x0'];
 const GENERATED_AVATAR_PATTERNS = [
   [
     '0x0x0',
@@ -143,8 +98,9 @@ export interface GeneratedAvatarCell {
 
 export interface GeneratedAvatar {
   kind: 'identicon' | 'initials';
-  background: string;
-  foreground: string;
+  tone?: number;
+  background: string | null;
+  foreground: string | null;
   label: string;
   cells: GeneratedAvatarCell[];
 }
@@ -167,7 +123,7 @@ interface GeneratedAvatarRandom {
 
 export class AvatarGenerator {
   generate(options: AvatarGeneratorOptions): GeneratedAvatar | null {
-    const seed = String(options.seed || '');
+    const seed = String(options.seed ?? '');
 
     if (options.appearance === 'initials') {
       return this._initialsAvatar(seed, options.label, options.backgroundColors, options.foregroundColors);
@@ -182,15 +138,18 @@ export class AvatarGenerator {
 
   private _identiconAvatar(seed: string, backgroundColorValues: string[], foregroundColorValues: string[]): GeneratedAvatar {
     const random = this._createGeneratedAvatarRandom(seed || 'avatar');
-    const pattern = random.pick(GENERATED_AVATAR_PATTERNS, GENERATED_AVATAR_PATTERNS[0]);
-    const foregroundColors = this._colorPalette(foregroundColorValues, GENERATED_AVATAR_PATTERN_COLORS);
-    const backgroundColors = this._colorPalette(backgroundColorValues, GENERATED_AVATAR_BACKGROUND_COLORS);
-    const foreground = random.pick(foregroundColors, foregroundColors[0]);
-    const rotation = random.integer(0, 3);
+    const pattern = seed ? random.pick(GENERATED_AVATAR_PATTERNS, DEFAULT_IDENTICON) : DEFAULT_IDENTICON;
+    const foregroundColors = this._colorPalette(foregroundColorValues);
+    const backgroundColors = this._colorPalette(backgroundColorValues);
+    const foreground = random.pick(foregroundColors, null);
+    const rotation = seed ? random.integer(0, 3) : 0;
+    // Draw from the same keyed sequence as the pattern, independently of its size.
+    const tone = random.integer(0, 11);
     const background = this._generatedAvatarBackground(random, backgroundColors);
 
     return {
       kind: 'identicon',
+      tone,
       background,
       foreground,
       label: '',
@@ -200,9 +159,9 @@ export class AvatarGenerator {
 
   private _initialsAvatar(seed: string, label: string, backgroundColorValues: string[], foregroundColorValues: string[]): GeneratedAvatar {
     const random = this._createGeneratedAvatarRandom(seed || 'avatar');
-    const backgroundColors = this._colorPalette(backgroundColorValues, GENERATED_INITIALS_BACKGROUND_COLORS);
-    const foregroundColors = this._colorPalette(foregroundColorValues, ['ffffff']);
-    const foreground = random.pick(foregroundColors, foregroundColors[0]);
+    const backgroundColors = this._colorPalette(backgroundColorValues);
+    const foregroundColors = this._colorPalette(foregroundColorValues);
+    const foreground = random.pick(foregroundColors, null);
     const background = this._pickColorBySeed(seed || 'avatar', backgroundColors);
 
     return {
@@ -235,13 +194,12 @@ export class AvatarGenerator {
 
     rowPatterns.forEach((pattern, row) => {
       for (let column = 0; column < pattern.length; column++) {
-        if (pattern[column] === 'x') {
-          cells.push({
-            id: `${column}-${row}`,
-            x: column,
-            y: row
-          });
-        }
+        if (pattern[column] !== 'x') continue;
+        cells.push({
+          id: `${column}-${row}`,
+          x: column,
+          y: row
+        });
       }
     });
 
@@ -278,17 +236,19 @@ export class AvatarGenerator {
     });
   }
 
-  private _colorPalette(colors: string[], fallbackColors: string[]): string[] {
-    return (colors.length ? colors : fallbackColors).map(color => {
+  private _colorPalette(colors: string[]): string[] {
+    return colors.map(color => {
       return color === 'transparent' ? color : `#${color.replace('#', '')}`;
     });
   }
 
-  private _pickColorBySeed(seed: string, colors: string[]): string {
+  private _pickColorBySeed(seed: string, colors: string[]): string | null {
+    if (!colors.length) return null;
     return colors[Math.abs(this._hashGeneratedAvatarSeed(seed)) % colors.length] ?? 'transparent';
   }
 
-  private _generatedAvatarBackground(random: GeneratedAvatarRandom, backgroundColors: string[]): string {
+  private _generatedAvatarBackground(random: GeneratedAvatarRandom, backgroundColors: string[]): string | null {
+    if (!backgroundColors.length) return null;
     let shuffledBackgroundColors = random.shuffle(backgroundColors);
 
     if (shuffledBackgroundColors.length <= 1) {

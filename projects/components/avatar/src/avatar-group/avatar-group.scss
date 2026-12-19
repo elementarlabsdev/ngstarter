@@ -1,28 +1,26 @@
-@reference 'tailwindcss';
-
 :host {
-  --ngs-avatar-group-item-offset: 0.8125rem;
-  --ngs-avatar-group-item-border: 2px solid var(--ngs-color-surface);
-
-  display: flex;
-  flex: none;
-  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  flex-wrap: wrap;
   align-items: center;
+  isolation: isolate;
+  row-gap: var(--ngs-avatar-group-gap);
 }
 
 :host ::ng-deep {
-  :is(.ngs-avatar, .ngs-avatar-more, .ngs-avatar-total) + :is(.ngs-avatar, .ngs-avatar-more, .ngs-avatar-total) {
-    margin-inline-start: calc(var(--ngs-avatar-group-item-offset) * -1);
+  .ngs-avatar:has(+ .ngs-avatar) {
+    margin-inline-end: calc(-1 * var(--ngs-avatar-group-item-offset));
   }
 
-  .ngs-avatar,
-  .ngs-avatar-total,
-  .ngs-avatar-more {
-    border: var(--ngs-avatar-group-item-border);
-    box-shadow: var(--ngs-avatar-group-ring, none);
-    z-index: 0;
+  .ngs-avatar + :is(.ngs-avatar-more, .ngs-avatar-total) {
+    margin-inline-start: var(--ngs-avatar-group-gap);
+  }
 
-    &:hover {
+  .ngs-avatar {
+    border: var(--ngs-avatar-group-item-border, none);
+    box-shadow: var(--ngs-avatar-group-ring, none);
+
+    &:hover, &:focus-visible {
       z-index: 1;
     }
   }

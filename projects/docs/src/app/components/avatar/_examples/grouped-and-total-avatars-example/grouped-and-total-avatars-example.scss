@@ -1,0 +1,9 @@
+ngs-list[data-ngs-size='sm'] {
+  width: var(--ngs-avatar-members-width);
+  --ngs-list-padding: var(--ngs-space-3);
+  --ngs-list-gap: var(--ngs-space-3);
+  --ngs-list-item-gap: var(--ngs-space-3);
+  --ngs-list-item-padding: 0;
+  --ngs-list-item-font-size: var(--ngs-font-size-lg);
+  --ngs-list-avatar-row-height: var(--ngs-avatar-size);
+}

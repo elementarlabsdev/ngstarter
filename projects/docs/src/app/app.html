@@ -70,7 +70,6 @@
                                       [attr.aria-expanded]="expanded" (click)="toggleSection(child.name)">
                                 <ngs-icon name="ngs:chevron-down" aria-hidden="true"/>
                                 {{ child.name }}
-                                <span class="section-count" aria-hidden="true" title="{{ child.children.length }} pages">{{ child.children.length }}</span>
                               </button>
                             </div>
                           }
