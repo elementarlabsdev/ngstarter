@@ -6,6 +6,7 @@ import {
   input, output,
   Renderer2
 } from '@angular/core';
+import { UploadArea } from './upload-area/upload-area';
 import { UploadFileSelectedEvent } from './types';
 import { fromEvent } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -19,6 +20,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   }
 })
 export class UploadTriggerDirective {
+  private readonly area = inject(UploadArea, { optional: true, self: true });
   private _elementRef = inject(ElementRef);
   protected _renderer = inject(Renderer2);
   protected _destroyRef = inject(DestroyRef);
@@ -31,6 +33,9 @@ export class UploadTriggerDirective {
   readonly fileSelected = output<UploadFileSelectedEvent>();
 
   _handleClick() {
+    // An area owns the picker so browsing and dropping use the same validation.
+    if (this.area) return this.area.openPicker();
+
     const element: HTMLInputElement = this._renderer.createElement('input');
     this._renderer.setAttribute(element, 'type', 'file');
     let accept = this.accept();

@@ -1,23 +1,20 @@
-<ngs-upload-container class="mb-5">
-  <ngs-upload-area ngsUploadTrigger accept="image/*" (fileSelected)="onFileSelected($event)">
-    <ng-container ngsUploadAreaMainState>
-      <ngs-icon name="lucide:cloud-upload" class="mb-2"/>
-      <div class="font-semibold">Upload image</div>
-      <div class="my-2 text-sm">Drag an image here</div>
-      <button type="button" ngsButton="filled" size="sm">Choose file</button>
-    </ng-container>
-    <ng-container ngsUploadAreaDropState>
-      <ngs-icon name="fluent:arrow-download-24-regular" class="mb-2"/>
-      <div class="font-semibold">Drop image here</div>
-      <div class="mt-2 text-sm">Release to select</div>
-    </ng-container>
-    <ng-container ngsUploadAreaInvalidState>
-      <ngs-icon name="fluent:warning-24-regular" class="mb-2"/>
-      <div class="font-semibold">Unsupported file</div>
-      <div class="mt-2 text-sm">Choose an image</div>
-    </ng-container>
-  </ngs-upload-area>
-  <ngs-upload-allowed-types>Images only</ngs-upload-allowed-types>
-  <ngs-upload-max-file-size>Up to 2 MB</ngs-upload-max-file-size>
-</ngs-upload-container>
-<p class="wrap-anywhere text-sm" role="status">{{ message() }}</p>
+<div class="flex flex-col gap-4">
+  <ngs-form-field subscriptHiddenIfEmpty class="w-full sm:w-52">
+    <ngs-label>Preview state</ngs-label>
+    <ngs-select [value]="preview()" (valueChange)="preview.set($event); message.set('')">
+      <ngs-option value="idle">Default</ngs-option>
+      <ngs-option value="rejected">Rejected</ngs-option>
+      <ngs-option value="too-large">Too large</ngs-option>
+      <ngs-option value="uploading">Uploading</ngs-option>
+      <ngs-option value="disabled">Disabled</ngs-option>
+    </ngs-select>
+  </ngs-form-field>
+  <ngs-upload-container>
+    <ngs-upload-area multiple [maxFileSize]="10000000" [state]="state()" [disabled]="preview() === 'disabled'"
+                     [size]="state() === 'too-large' ? 14000000 : 10000000" [progress]="42"
+                     (fileSelected)="onFileSelected($event)" (uploadCancel)="cancel()"/>
+  </ngs-upload-container>
+  @if (message()) {
+    <p class="wrap-anywhere text-sm" role="status">{{ message() }}</p>
+  }
+</div>

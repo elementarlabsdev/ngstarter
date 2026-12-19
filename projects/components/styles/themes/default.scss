@@ -999,8 +999,6 @@
     }
   }
 
-  --ngs-upload-area-padding: 1.625rem 1.5rem 2rem;
-  --ngs-upload-area-color: var(--ngs-color-on-surface);
   --ngs-tree-node-min-height: 2.265625rem;
   --ngs-tree-node-checkbox-gap: 0px;
   --ngs-tree-row-inset: 0.125rem 0.5rem;
@@ -1868,15 +1866,50 @@
     --ngs-tab-panel-item-text-font-size: var(--ngs-control-text-size);
   }
 
-  ngs-upload-area {
-    --ngs-upload-area-bg: var(--ngs-color-surface);
-    text-align: center;
-    overflow-wrap: anywhere;
-    --ngs-upload-area-font-size: var(--ngs-control-text-size);
-    --ngs-upload-area-border-radius: var(--ngs-radius-lg);
-    --ngs-upload-area-drop-active-border: 1.5px dashed var(--ngs-color-primary);
-    --ngs-upload-area-drop-invalid-border: 1.5px dashed var(--ngs-color-danger);
-  }
+  --ngs-upload-area-min-height: 12.75rem;
+  --ngs-upload-area-padding: 0.75rem 0.875rem;
+  --ngs-upload-area-border-radius: 1rem;
+  --ngs-upload-area-font-size: var(--ngs-font-size-sm);
+  --ngs-upload-area-title-size: 1.0625rem;
+  --ngs-upload-area-title-weight: 600;
+  --ngs-upload-area-action-weight: 550;
+  --ngs-upload-area-art-size: 6.25rem;
+  --ngs-upload-area-art-row: 4.75rem;
+  --ngs-upload-area-drag-art-row: 5.375rem;
+  --ngs-upload-area-disabled-art-row: 5rem;
+  --ngs-upload-area-title-row: 1.5625rem;
+  --ngs-upload-area-hint-row: 1.25rem;
+  --ngs-upload-area-action-row: 1.875rem;
+  --ngs-upload-area-action-height: 1.5rem;
+  --ngs-upload-area-action-gap: 0.375rem;
+  --ngs-upload-area-cancel-size: 1.6875rem;
+  --ngs-upload-area-progress-width: 15.375rem;
+  --ngs-upload-area-progress-height: 0.375rem;
+  --ngs-upload-area-progress-size: 0.8125rem;
+  --ngs-upload-area-color: light-dark(#19191b, #f4f4f5);
+  --ngs-upload-area-muted: light-dark(#69696e, #b9b9bf);
+  --ngs-upload-area-bg: light-dark(#fafafa, #252527);
+  --ngs-upload-area-hover-bg: light-dark(#f5f5f6, #2c2c2f);
+  --ngs-upload-area-hover-border: 1px dashed light-dark(#79797d, #ababaf);
+  --ngs-upload-area-drop-active-bg: light-dark(#f2f2f3, #323235);
+  --ngs-upload-area-drop-active-border: 1.5px dashed light-dark(#202023, #ededee);
+  --ngs-upload-area-drop-active-color: var(--ngs-upload-area-color);
+  --ngs-upload-area-drop-invalid-bg: light-dark(#fffafa, #331f22);
+  --ngs-upload-area-drop-invalid-border: 1px dashed light-dark(#efabab, #a5555d);
+  --ngs-upload-area-drop-invalid-color: light-dark(#c52e39, #ff9ba3);
+  --ngs-upload-area-disabled-bg: light-dark(#f8f8f8, #222224);
+  --ngs-upload-area-disabled-border: 1px dashed light-dark(#dadadc, #47474b);
+  --ngs-upload-area-disabled-color: light-dark(#89898e, #97979c);
+  --ngs-upload-area-disabled-muted: light-dark(#909094, #939399);
+  --ngs-upload-area-progress-border: 1px solid light-dark(#dedee1, #49494c);
+  --ngs-upload-area-progress-color: light-dark(#515155, #ccccd0);
+  --ngs-upload-area-track: light-dark(#eaeaec, #434347);
+  --ngs-upload-area-cancel-bg: light-dark(#f1f1f2, #353538);
+  --ngs-upload-area-underline: light-dark(#a3a3a5, #89898f);
+  --ngs-upload-folder-back: light-dark(#d4d5d9, #55555d);
+  --ngs-upload-folder-front: light-dark(#f0f0f2, #777781);
+  --ngs-upload-folder-line: light-dark(#bdbec4, #a6a6af);
+  --ngs-upload-folder-paper: light-dark(#ffffff, #bcbcc3);
 
   ngs-kanban-board {
     --ngs-kanban-board-padding-x: var(--ngs-card-padding);
@@ -2153,7 +2186,7 @@
   --ngs-comment-composer-font-size: var(--ngs-control-text-size);
   --ngs-comment-composer-weight: 400;
   --ngs-comment-composer-gap: 0.625rem;
-  --ngs-upload-outline: 1.5px dashed var(--ngs-color-outline-variant);
+  --ngs-upload-outline: 1px dashed light-dark(#c7c7ca, #616167);
   --ngs-step-tracker-description-weight: 400;
   --ngs-calendar-padding: 0.5rem;
   --ngs-calendar-cell-size: 2.25rem;

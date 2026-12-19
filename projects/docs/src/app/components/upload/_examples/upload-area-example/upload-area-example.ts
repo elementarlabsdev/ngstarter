@@ -1,49 +1,30 @@
-import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
-import {
-  UploadAllowedTypes,
-  UploadArea,
-  UploadAreaDropStateDirective,
-  UploadAreaInvalidStateDirective,
-  UploadAreaMainStateDirective,
-  UploadContainer,
-  UploadFileSelectedEvent,
-  UploadMaxFileSize,
-  UploadTriggerDirective
-} from '@ngstarter-ui/components/upload';
-import { Button } from '@ngstarter-ui/components/button';
-import { Icon } from '@ngstarter-ui/components/icon';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { FormField, Label } from '@ngstarter-ui/components/form-field';
+import { Option, Select } from '@ngstarter-ui/components/select';
+import { UploadArea, UploadAreaState, UploadContainer, UploadFileSelectedEvent } from '@ngstarter-ui/components/upload';
 
 @Component({
   selector: 'app-upload-area-example',
-  imports: [
-    Button,
-    UploadArea,
-    Icon,
-    UploadTriggerDirective,
-    UploadAllowedTypes,
-    UploadMaxFileSize,
-    UploadContainer,
-    UploadAreaMainStateDirective,
-    UploadAreaDropStateDirective,
-    UploadAreaInvalidStateDirective
-  ],
+  imports: [FormField, Label, Option, Select, UploadArea, UploadContainer],
   templateUrl: './upload-area-example.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './upload-area-example.scss'
 })
 export class UploadAreaExample {
-  readonly message = signal('No image selected');
+  readonly preview = signal<UploadAreaState | 'disabled'>('idle');
+  readonly state = computed(() => {
+    const current = this.preview();
+    return current === 'disabled' ? 'idle' : current;
+  });
+  readonly message = signal('');
 
   onFileSelected(event: UploadFileSelectedEvent): void {
-    const [file] = event.files;
-    if (!file) return;
+    this.preview.set('idle');
+    this.message.set(event.files.map(file => file.name).join(', '));
+  }
 
-    if (!file.type.startsWith('image/')) {
-      this.message.set('Choose an image file.');
-    } else if (file.size > 2_000_000) {
-      this.message.set('Image exceeds the 2 MB limit.');
-    } else {
-      this.message.set(file.name);
-    }
+  cancel(): void {
+    this.preview.set('idle');
+    this.message.set('Upload cancelled');
   }
 }

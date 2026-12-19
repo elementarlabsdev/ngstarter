@@ -5,3 +5,5 @@ export interface UploadFileSelectedEvent {
   fileList: FileList | null;
   files: File[];
 }
+
+export type UploadAreaState = 'idle' | 'rejected' | 'too-large' | 'uploading';
